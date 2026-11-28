@@ -13,6 +13,7 @@ import {
 import { absoluteUrl } from "@/lib/site";
 import { subscriptionFields } from "@/lib/stripe-subscriptions";
 import { notify } from "@/lib/telegram";
+import { submitMessageWithoutCheckbox, termsAcceptanceMessage } from "./checkout-terms";
 
 /**
  * Pro passes sold through Stripe Checkout.
@@ -57,6 +58,11 @@ export async function createPassCheckout(opts: {
   change: PlanChange;
   /** Sell an auto-renewing plan instead of a one-time pass. */
   renew?: boolean;
+  /**
+   * The buyer's country as the request reports it (two letters), or null.
+   * Only decides the wording of the consent text; see lib/checkout-terms.ts.
+   */
+  country?: string | null;
 }): Promise<string> {
   if (opts.renew) {
     // A refused renewing checkout must not cost the sale: fall back to the
@@ -143,6 +149,7 @@ async function createRenewingCheckout(opts: {
   userId: string | null;
   email: string | null;
   test?: boolean;
+  country?: string | null;
 }): Promise<string> {
   const plan = PLANS[opts.plan];
   const guest = opts.userId === null;
@@ -153,8 +160,9 @@ async function createRenewingCheckout(opts: {
   const renewal = `${renewalPhrase(plan)}. Cancel anytime from your account page; you keep Pro until the end of the period you paid for.`;
   // Pro starts the moment payment goes through, which ends the 14-day right of
   // withdrawal that EU and UK law gives online buyers — but only if the buyer
-  // asked for that, in so many words, before paying.
-  const waiver = "I ask for Pro to start now, so I give up the 14-day right of withdrawal some countries (including the EU and UK) give for online purchases.";
+  // asked for that, in so many words, before paying. That sentence is shown
+  // to every buyer except one reported to be in the United States, where the
+  // right does not exist; the rule and its reasons are in lib/checkout-terms.ts.
 
   const base = {
     mode: "subscription" as const,
@@ -188,7 +196,7 @@ async function createRenewingCheckout(opts: {
       custom_text: {
         submit: { message: renewal },
         terms_of_service_acceptance: {
-          message: `I agree to the [Terms of Service](${terms}), including the automatic renewal above. ${waiver}`,
+          message: termsAcceptanceMessage(terms, opts.country),
         },
       },
     });
@@ -199,7 +207,7 @@ async function createRenewingCheckout(opts: {
       ...base,
       custom_text: {
         submit: {
-          message: `${renewal} By subscribing you agree to the Terms of Service at ${terms}. ${waiver}`,
+          message: submitMessageWithoutCheckbox(renewal, terms, opts.country),
         },
       },
     });
