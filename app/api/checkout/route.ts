@@ -113,6 +113,9 @@ export async function GET(request: Request) {
   // No session, no alert, no event. A person who somehow lands here is sent to
   // /pricing, one click from trying again.
   if (isAutomated(request)) return go(absoluteUrl("/pricing"));
+  // Where Vercel says the request came from. It only picks the wording of the
+  // consent text at Stripe (lib/checkout-terms.ts); absent, the full text shows.
+  const country = request.headers.get("x-vercel-ip-country");
 
   const account = await getAccountStatus();
 
@@ -134,7 +137,7 @@ export async function GET(request: Request) {
       try {
         // A guest has no history we can see, so they are a new buyer: the plan
         // renews, and the Stripe page says so before they pay.
-        const url = await createPassCheckout({ plan, userId: null, email: null, change: "new", renew: true });
+        const url = await createPassCheckout({ plan, userId: null, email: null, change: "new", renew: true, country });
         after(() =>
           notify("🛒 Checkout started", {
             Plan: `${chosen.name} (${formatPlanPrice(chosen)})`,
@@ -193,6 +196,7 @@ export async function GET(request: Request) {
         test: stripeTest,
         change,
         renew,
+        country,
       });
       after(() =>
         notify("🛒 Checkout started", {
