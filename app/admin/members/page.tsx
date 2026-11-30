@@ -1,6 +1,12 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isProEntitled } from "@/lib/plans";
 import { startOfUsageMonth } from "@/lib/usage";
+import {
+  getPlanRenewals,
+  RENEWAL_LABEL,
+  RENEWAL_STYLE,
+  type PlanRenewal,
+} from "@/lib/admin-renewals";
 import { grantPro, revokePro } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -51,6 +57,51 @@ function PassEnd({ end, status, pro }: { end: string | null | undefined; status?
   );
 }
 
+/**
+ * Where the member's auto-renewing plan stands, how often it has renewed, and
+ * what happens next. A member who only ever bought passes is told so: a pass
+ * never renews, so "no renewal" there is expected, not a cancel.
+ */
+function Renewal({ plan, hadPass }: { plan: PlanRenewal | null; hadPass: boolean }) {
+  if (!plan) {
+    return hadPass ? (
+      <span className="text-xs text-slate-400">One-time pass</span>
+    ) : (
+      <span className="text-slate-400">—</span>
+    );
+  }
+  const next =
+    plan.state === "renewing"
+      ? plan.periodEnd && `next ${shortDate(plan.periodEnd)}`
+      : plan.state === "cancelled"
+        ? plan.cancelledAt
+          ? `cancelled ${shortDate(plan.cancelledAt)}`
+          : "renewal off"
+        : plan.state === "failing"
+          ? `${plan.failedAttempts} failed ${plan.failedAttempts === 1 ? "try" : "tries"}`
+          : plan.cancelledAt
+            ? `cancelled ${shortDate(plan.cancelledAt)}`
+            : null;
+  return (
+    <div className="whitespace-nowrap">
+      <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${RENEWAL_STYLE[plan.state]}`}>
+        {RENEWAL_LABEL[plan.state]}
+      </span>
+      {plan.test && (
+        <span className="ml-1 rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600">
+          TEST
+        </span>
+      )}
+      <div className="mt-1 text-xs text-slate-500">
+        {plan.renewals === 0
+          ? "not renewed yet"
+          : `renewed ${plan.renewals}× · $${plan.renewalRevenue.toFixed(2)}`}
+        {next && <> · {next}</>}
+      </div>
+    </div>
+  );
+}
+
 async function getMembers() {
   const admin = createAdminClient();
   // Pull recent profiles and their latest subscription in two queries, then join
@@ -63,7 +114,7 @@ async function getMembers() {
 
   const { data: subs } = await admin
     .from("subscriptions")
-    .select("user_id, plan, status, current_period_end")
+    .select("id, user_id, plan, status, current_period_end")
     // Every pass is its own row, and an extension stacks on the previous end,
     // so the latest end is the member's real one — and the first row kept below.
     // Unordered, an extended member could show their old, expired pass.
@@ -73,7 +124,11 @@ async function getMembers() {
     string,
     { plan: string | null; status: string; current_period_end: string | null }
   >();
+  // Only `sub_` rows renew; every other row (Checkout passes, manual grants,
+  // Shopify orders) is a pass.
+  const hadPass = new Set<string>();
   for (const s of subs ?? []) {
+    if (!String(s.id).startsWith("sub_")) hadPass.add(s.user_id);
     if (!subByUser.has(s.user_id))
       subByUser.set(s.user_id, {
         plan: s.plan,
@@ -164,9 +219,17 @@ async function getMembers() {
     aiByUser.set(r.user_id, entry);
   }
 
+  // The member's newest auto-renewing plan (the list comes newest first).
+  const planByUser = new Map<string, PlanRenewal>();
+  for (const plan of await getPlanRenewals(admin)) {
+    if (!planByUser.has(plan.userId)) planByUser.set(plan.userId, plan);
+  }
+
   const members = (profiles ?? []).map((p) => ({
     ...p,
     sub: subByUser.get(p.id) ?? null,
+    renewal: planByUser.get(p.id) ?? null,
+    hadPass: hadPass.has(p.id),
     provider: providerByUser.get(p.id) ?? null,
     confirmed: confirmedByUser.get(p.id) ?? false,
     signedIn: signedInByUser.get(p.id) ?? false,
@@ -179,6 +242,10 @@ async function getMembers() {
 export default async function AdminMembers() {
   const { members, unattributedDownloads } = await getMembers();
 
+  // Over the members listed, live plans only.
+  const live = members.map((m) => m.renewal).filter((r): r is PlanRenewal => Boolean(r && !r.test));
+  const byState = (state: PlanRenewal["state"]) => live.filter((r) => r.state === state).length;
+
   return (
     <div>
       <h1 className="text-2xl font-bold text-slate-900">Members</h1>
@@ -188,6 +255,19 @@ export default async function AdminMembers() {
           <> · {unattributedDownloads} signed-out downloads not tied to an account yet</>
         )}
       </p>
+      {live.length > 0 && (
+        <p className="mt-1 text-sm text-slate-500">
+          Auto-renew: <span className="font-medium text-emerald-700">{byState("renewing")} renewing</span>
+          {" · "}
+          <span className="font-medium text-amber-700">{byState("cancelled")} cancelled</span>
+          {" · "}
+          <span className="font-medium text-red-700">{byState("failing")} payment failing</span>
+          {" · "}
+          {byState("ended")} ended
+          {" · "}
+          {live.reduce((n, r) => n + r.renewals, 0)} renewals charged
+        </p>
+      )}
 
       <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
         <table className="w-full text-sm">
@@ -199,6 +279,7 @@ export default async function AdminMembers() {
               <th className="px-4 py-3">Signup</th>
               <th className="px-4 py-3">Plan</th>
               <th className="px-4 py-3">Pro until</th>
+              <th className="px-4 py-3">Auto-renew</th>
               <th className="px-4 py-3">Downloads</th>
               <th className="px-4 py-3">AI gens</th>
               <th className="px-4 py-3">Joined</th>
@@ -266,6 +347,9 @@ export default async function AdminMembers() {
                   </td>
                   <td className="px-4 py-3">
                     <PassEnd end={m.sub?.current_period_end} status={m.sub?.status} pro={pro} />
+                  </td>
+                  <td className="px-4 py-3">
+                    <Renewal plan={m.renewal} hadPass={m.hadPass} />
                   </td>
                   <td className="px-4 py-3 font-medium text-slate-600 tabular-nums">
                     {m.downloads.total}
