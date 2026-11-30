@@ -6,6 +6,13 @@ import { TRACKED_EVENT_NAMES } from "@/lib/analytics-events";
 import { getTraffic, FUNNEL_STEPS, ROW_CAP, isoDay, type StepKey } from "@/lib/admin-traffic";
 import { getBingSearch, getGoogleSearch, type DailySearch, type SearchSource } from "@/lib/search-stats";
 import { DailyBars, Funnel, type Point } from "./charts";
+import {
+  getPlanRenewals,
+  summarizeRenewals,
+  RENEWAL_LABEL,
+  RENEWAL_STYLE,
+  type PlanRenewal,
+} from "@/lib/admin-renewals";
 
 export const dynamic = "force-dynamic";
 
@@ -66,6 +73,37 @@ async function getStats() {
     openChats: openChats.count ?? 0,
     subscribers: subscribers.count ?? 0,
   };
+}
+
+/** Auto-renewing plans with their member's email, newest first. */
+async function getRenewals() {
+  const admin = createAdminClient();
+  const plans = await getPlanRenewals(admin);
+  const ids = [...new Set(plans.map((p) => p.userId))];
+  const { data: profiles } = ids.length
+    ? await admin.from("profiles").select("id, email").in("id", ids)
+    : { data: [] as { id: string; email: string | null }[] };
+  const emailById = new Map<string, string | null>();
+  for (const p of profiles ?? []) emailById.set(p.id, p.email ?? null);
+  return {
+    summary: summarizeRenewals(plans),
+    plans: plans.map((p) => ({ ...p, email: emailById.get(p.userId) ?? null })),
+  };
+}
+
+/** "Dec 4, 2026", or a dash. */
+function day(iso: string | null): string {
+  return iso
+    ? new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+    : "—";
+}
+
+/** What the date column means depends on where the plan stands. */
+function renewalWhen(p: PlanRenewal): string {
+  if (p.state === "renewing") return `Next charge ${day(p.periodEnd)}`;
+  if (p.state === "cancelled") return `Pro until ${day(p.periodEnd)}`;
+  if (p.state === "failing") return `Retrying · ${p.failedAttempts} failed`;
+  return `Ended ${day(p.periodEnd)}`;
 }
 
 interface AiMember {
@@ -324,8 +362,9 @@ const SOURCE_LABEL: Record<string, string> = {
 };
 
 export default async function AdminOverview() {
-  const [stats, ai, eventRollup, events, traffic, google, bing] = await Promise.all([
+  const [stats, renewals, ai, eventRollup, events, traffic, google, bing] = await Promise.all([
     getStats(),
+    getRenewals(),
     getAiUsage(),
     getEventRollup(),
     getRecentEvents(),
@@ -545,7 +584,7 @@ export default async function AdminOverview() {
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Members" value={stats.members.toLocaleString()} hint={`+${stats.newMembers} in 30 days`} />
         <Stat label="Active subscriptions" value={stats.activeSubs.toLocaleString()} />
-        <Stat label="Est. MRR" value={`$${stats.mrr.toFixed(0)}`} hint="Monthly recurring revenue" />
+        <Stat label="Est. MRR" value={`$${stats.mrr.toFixed(0)}`} hint="Every active plan, one-time passes included" />
         <Stat label="Open chats" value={stats.openChats.toLocaleString()} />
       </div>
 
@@ -554,6 +593,105 @@ export default async function AdminOverview() {
           <Stat label="Email subscribers" value={stats.subscribers.toLocaleString()} hint="Newsletter list · click to export" />
         </Link>
       </div>
+
+      <h2 className="mt-10 text-lg font-semibold text-slate-900">Auto-renewing plans</h2>
+      <p className="mt-1 text-sm text-slate-500">
+        Plans sold since Nov 24, 2026 that charge again until cancelled. One-time
+        passes are not in here — they never renew.
+        {renewals.summary.testHidden > 0 &&
+          ` ${renewals.summary.testHidden} test-mode plan${renewals.summary.testHidden === 1 ? "" : "s"} left out of the cards.`}
+      </p>
+
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Stat
+          label="Renewing"
+          value={renewals.summary.renewing.toLocaleString()}
+          hint={`$${renewals.summary.recurringMrr.toFixed(0)}/mo if they all keep renewing`}
+        />
+        <Stat
+          label="Cancelled"
+          value={renewals.summary.cancelled.toLocaleString()}
+          hint="Renewal switched off · Pro runs to the period end"
+        />
+        <Stat
+          label="Payment failing"
+          value={renewals.summary.failing.toLocaleString()}
+          hint="Card declined · Stripe is retrying"
+        />
+        <Stat
+          label="Ended"
+          value={renewals.summary.ended.toLocaleString()}
+          hint={
+            renewals.summary.total
+              ? `${Math.round(((renewals.summary.cancelled + renewals.summary.ended) / renewals.summary.total) * 100)}% of ${renewals.summary.total} plans cancelled or ended`
+              : undefined
+          }
+        />
+        <Stat
+          label="Renewals charged"
+          value={renewals.summary.renewalsCharged.toLocaleString()}
+          hint={`$${renewals.summary.renewalRevenue.toFixed(2)} · first payments not counted`}
+        />
+        <Stat
+          label="Renewed at least once"
+          value={renewals.summary.everRenewed.toLocaleString()}
+          hint={renewals.summary.total ? `of ${renewals.summary.total} plans` : undefined}
+        />
+      </div>
+
+      <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+        {renewals.plans.length === 0 ? (
+          <p className="p-6 text-sm text-slate-500">No auto-renewing plans sold yet.</p>
+        ) : (
+          <table className="w-full text-sm">
+            <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+              <tr>
+                <th className="px-4 py-3">Member</th>
+                <th className="px-4 py-3">Plan</th>
+                <th className="px-4 py-3">Renewal</th>
+                <th className="px-4 py-3">Started</th>
+                <th className="px-4 py-3 text-right">Times renewed</th>
+                <th className="px-4 py-3 text-right">Renewal $</th>
+                <th className="px-4 py-3">When</th>
+                <th className="px-4 py-3">Cancelled on</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {renewals.plans.slice(0, 50).map((p) => (
+                <tr key={p.id} className={p.test ? "opacity-50" : undefined}>
+                  <td className="px-4 py-3 font-medium text-slate-700">
+                    {p.email ?? p.userId}
+                    {p.test && (
+                      <span className="ml-2 rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600">
+                        TEST
+                      </span>
+                    )}
+                  </td>
+                  <td className="px-4 py-3 text-slate-600">{p.plan ?? "—"}</td>
+                  <td className="px-4 py-3">
+                    <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${RENEWAL_STYLE[p.state]}`}>
+                      {RENEWAL_LABEL[p.state]}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3 whitespace-nowrap text-slate-500">{day(p.startedAt)}</td>
+                  <td className="px-4 py-3 text-right font-medium tabular-nums text-slate-700">{p.renewals}</td>
+                  <td className="px-4 py-3 text-right tabular-nums text-slate-500">
+                    {p.renewals ? `$${p.renewalRevenue.toFixed(2)}` : "—"}
+                  </td>
+                  <td className="px-4 py-3 whitespace-nowrap text-slate-500">{renewalWhen(p)}</td>
+                  <td className="px-4 py-3 whitespace-nowrap text-slate-500">{day(p.cancelledAt)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+      <p className="mt-2 text-xs text-slate-500">
+        {renewals.plans.length > 50 ? `Newest 50 of ${renewals.plans.length} plans. ` : ""}
+        Times renewed counts paid renewal charges after the first payment.
+        &ldquo;Cancelled on&rdquo; is filled for cancels made from the account page; a
+        cancel made in the Stripe portal shows the state without a date.
+      </p>
 
       <h2 className="mt-10 text-lg font-semibold text-slate-900">AI generations</h2>
       <p className="mt-1 text-sm text-slate-500">
