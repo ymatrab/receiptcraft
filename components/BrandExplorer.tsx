@@ -73,7 +73,7 @@ export default function BrandExplorer({ brands }: { brands: BrandListItem[] }) {
         <ul className="mt-4 grid grid-cols-2 gap-2 sm:mt-8 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
           {filtered.map((b) => (
             <li key={b.slug}>
-              <Link
+              <Link prefetch={false}
                 href={`/brands/${b.slug}`}
                 className="group flex h-full items-center gap-2.5 rounded-2xl border border-slate-200 bg-white p-2.5 text-left transition-all sm:flex-col sm:gap-0 sm:p-5 sm:text-center hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md"
               >

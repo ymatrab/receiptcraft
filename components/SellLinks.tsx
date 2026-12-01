@@ -13,7 +13,7 @@ export default function SellLinks({ links }: { links?: readonly SellLink[] }) {
             typeof part === "string" ? (
               <Fragment key={j}>{part}</Fragment>
             ) : (
-              <Link key={j} href={part.href} className="font-medium text-indigo-600 hover:text-indigo-700">
+              <Link prefetch={false} key={j} href={part.href} className="font-medium text-indigo-600 hover:text-indigo-700">
                 {part.anchor}
               </Link>
             ),
