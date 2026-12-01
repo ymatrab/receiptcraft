@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import Link from "next/link";
+import Link from "@/components/HoverPrefetchLink";
 import type { SellLink } from "@/lib/sell-links";
 
 /** Hand-off lines from lib/sell-links.ts, rendered under a sell page's intro. */

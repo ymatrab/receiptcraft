@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Reviewed from "@/components/Reviewed";
 import { templateReviewedAt } from "@/lib/content-dates";
 import Link from "next/link";
+import HoverPrefetchLink from "@/components/HoverPrefetchLink";
 import { notFound } from "next/navigation";
 import { TEMPLATES, getTemplate, sourcedFigure } from "@/lib/templates";
 import { TEMPLATE_IMAGES } from "@/lib/template-images";
@@ -462,9 +463,9 @@ export default async function TemplatePage({ params }: Props) {
             {examples.map((ex, i) => (
               <Fragment key={ex.slug}>
                 {i > 0 && (i === examples.length - 1 ? " and " : ", ")}
-                <Link href={`/examples/${ex.slug}`} className="font-medium text-indigo-600 hover:underline">
+                <HoverPrefetchLink href={`/examples/${ex.slug}`} className="font-medium text-indigo-600 hover:underline">
                   {ex.brand} ({exampleSummary(ex)})
-                </Link>
+                </HoverPrefetchLink>
               </Fragment>
             ))}
             .
@@ -516,13 +517,13 @@ export default async function TemplatePage({ params }: Props) {
                 { href: "/guides/receipt-anatomy", title: "Receipt Field Dictionary", desc: "Every receipt field, defined in plain English." },
               ].map((l) => (
                 <li key={l.href}>
-                  <Link
+                  <HoverPrefetchLink
                     href={l.href}
                     className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-indigo-300 hover:shadow-md"
                   >
                     <span className="text-sm font-semibold text-slate-900 group-hover:text-indigo-700">{l.title}</span>
                     <span className="mt-1 text-sm text-slate-500">{l.desc}</span>
-                  </Link>
+                  </HoverPrefetchLink>
                 </li>
               ))}
             </ul>
@@ -567,12 +568,12 @@ export default async function TemplatePage({ params }: Props) {
             <ul className="mt-5 flex flex-wrap gap-2">
               {brands.map((b) => (
                 <li key={b.slug}>
-                  <Link
+                  <HoverPrefetchLink
                     href={`/brands/${b.slug}`}
                     className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:border-indigo-300 hover:text-indigo-600"
                   >
                     {b.name}
-                  </Link>
+                  </HoverPrefetchLink>
                 </li>
               ))}
             </ul>
@@ -584,9 +585,9 @@ export default async function TemplatePage({ params }: Props) {
                 {moreBrands.map((b, i) => (
                   <Fragment key={b.slug}>
                     {i > 0 && " · "}
-                    <Link href={`/brands/${b.slug}`} className="hover:text-indigo-600 hover:underline">
+                    <HoverPrefetchLink href={`/brands/${b.slug}`} className="hover:text-indigo-600 hover:underline">
                       {b.shortName}
-                    </Link>
+                    </HoverPrefetchLink>
                   </Fragment>
                 ))}
               </p>
@@ -609,7 +610,7 @@ export default async function TemplatePage({ params }: Props) {
           <ul className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {related.map((t) => (
               <li key={t.slug}>
-                <Link
+                <HoverPrefetchLink
                   href={`/templates/${t.slug}`}
                   className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-indigo-300 hover:shadow-md"
                 >
@@ -617,7 +618,7 @@ export default async function TemplatePage({ params }: Props) {
                   <span className="mt-2 text-sm font-semibold text-slate-900 group-hover:text-indigo-700">
                     {t.name}
                   </span>
-                </Link>
+                </HoverPrefetchLink>
               </li>
             ))}
           </ul>

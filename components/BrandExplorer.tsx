@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { SearchIcon } from "@/components/Icons";
-import Link from "next/link";
+import Link from "@/components/HoverPrefetchLink";
 import { BRAND_CATEGORIES, type BrandCategory } from "@/lib/brand-categories";
 import type { BrandListItem } from "@/lib/brands";
 

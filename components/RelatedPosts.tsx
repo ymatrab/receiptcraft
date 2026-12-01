@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/HoverPrefetchLink";
 import { relatedPostsForHub } from "@/lib/related-posts";
 
 /** Renders nothing if this hub has no tracked spokes yet. Async because brand

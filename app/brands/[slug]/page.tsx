@@ -3,6 +3,7 @@ import { PLANS, formatPlanPrice } from "@/lib/plans";
 import Reviewed from "@/components/Reviewed";
 import { brandReviewedAt } from "@/lib/content-dates";
 import Link from "next/link";
+import HoverPrefetchLink from "@/components/HoverPrefetchLink";
 import { notFound } from "next/navigation";
 import { BRAND_TEMPLATES, anBrand, brandCategoryFor } from "@/lib/brands";
 import { BRAND_NOUN, CATEGORY_NOUN } from "@/lib/brand-categories";
@@ -413,9 +414,9 @@ export default async function BrandTemplatePage({ params }: Props) {
               {hubTemplates.map((t, i) => (
                 <span key={t.slug}>
                   {i > 0 && (i === hubTemplates.length - 1 ? " or " : ", ")}
-                  <Link href={`/templates/${t.slug}`} className="font-medium text-indigo-600 hover:text-indigo-700">
+                  <HoverPrefetchLink href={`/templates/${t.slug}`} className="font-medium text-indigo-600 hover:text-indigo-700">
                     {t.name.toLowerCase()}
-                  </Link>
+                  </HoverPrefetchLink>
                 </span>
               ))}{" "}
               {hubTemplates.length > 1 ? "templates" : "template"}, or open a blank page in the{" "}
@@ -434,9 +435,9 @@ export default async function BrandTemplatePage({ params }: Props) {
               {examples.map((ex, i) => (
                 <span key={ex.slug}>
                   {i > 0 && (i === examples.length - 1 ? " and " : ", ")}
-                  <Link href={`/examples/${ex.slug}`} className="font-medium text-indigo-600 hover:text-indigo-700">
+                  <HoverPrefetchLink href={`/examples/${ex.slug}`} className="font-medium text-indigo-600 hover:text-indigo-700">
                     {exampleSummary(ex)}
-                  </Link>
+                  </HoverPrefetchLink>
                 </span>
               ))}
               .
@@ -518,7 +519,7 @@ export default async function BrandTemplatePage({ params }: Props) {
           <ul className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {related.map((t) => (
               <li key={t.slug}>
-                <Link
+                <HoverPrefetchLink
                   href={`/brands/${t.slug}`}
                   className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-indigo-300 hover:shadow-md"
                 >
@@ -538,7 +539,7 @@ export default async function BrandTemplatePage({ params }: Props) {
                   <span className="mt-2 text-sm font-semibold text-slate-900 group-hover:text-indigo-700">
                     {t.name}
                   </span>
-                </Link>
+                </HoverPrefetchLink>
               </li>
             ))}
           </ul>

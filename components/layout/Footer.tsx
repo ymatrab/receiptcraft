@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/HoverPrefetchLink";
 import CookieSettingsButton from "@/components/analytics/CookieSettingsButton";
 import { SITE } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
