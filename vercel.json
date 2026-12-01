@@ -1,6 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "ignoreCommand": "[ \"$VERCEL_ENV\" != \"production\" ]",
+  "git": {
+    "deploymentEnabled": { "claude/**": false, "dev": false }
+  },
   "crons": [
     { "path": "/api/cron/warm", "schedule": "0 10 * * *" },
     { "path": "/api/cron/warm", "schedule": "0 14 * * *" }
