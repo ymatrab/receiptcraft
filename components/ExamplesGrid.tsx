@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/HoverPrefetchLink";
 import {
   examplesForPage,
   exampleTotal,
@@ -41,7 +41,7 @@ export default function ExamplesGrid({ page }: { page: number }) {
           const data = receiptFromExample(ex);
           return (
             <li key={ex.slug}>
-              <Link prefetch={false}
+              <Link
                 href={`/examples/${ex.slug}`}
                 className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white transition-all hover:-translate-y-1 hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-100/50"
               >
@@ -78,7 +78,7 @@ function Pagination({ current, total }: { current: number; total: number }) {
   return (
     <nav className="mt-12 flex flex-wrap items-center justify-center gap-2" aria-label="Examples pages">
       {current > 1 && (
-        <Link prefetch={false}
+        <Link
           href={examplesPageHref(current - 1)}
           className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
           rel="prev"
@@ -87,7 +87,7 @@ function Pagination({ current, total }: { current: number; total: number }) {
         </Link>
       )}
       {pages.map((p) => (
-        <Link prefetch={false}
+        <Link
           key={p}
           href={examplesPageHref(p)}
           aria-current={p === current ? "page" : undefined}
@@ -101,7 +101,7 @@ function Pagination({ current, total }: { current: number; total: number }) {
         </Link>
       ))}
       {current < total && (
-        <Link prefetch={false}
+        <Link
           href={examplesPageHref(current + 1)}
           className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
           rel="next"

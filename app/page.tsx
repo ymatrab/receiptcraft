@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HoverPrefetchLink from "@/components/HoverPrefetchLink";
 import { SITE, absoluteUrl } from "@/lib/site";
 import { BRAND_COUNT, TEMPLATE_COUNT, SITE_DESCRIPTION } from "@/lib/counts";
 import HomeAiGenerator from "@/components/HomeAiGenerator";
@@ -811,7 +812,7 @@ export default function HomePage() {
           <ul className="mt-6 grid grid-cols-2 gap-2 sm:mt-10 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
             {POPULAR_BRANDS.map((brand) => (
               <li key={brand.slug}>
-                <Link prefetch={false}
+                <HoverPrefetchLink
                   href={`/brands/${brand.slug}`}
                   className="group flex h-full flex-col items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white p-3 sm:gap-3 sm:p-5 text-center transition-all hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-100"
                 >
@@ -835,7 +836,7 @@ export default function HomePage() {
                   <span className="text-sm font-semibold text-slate-900 group-hover:text-indigo-700">
                     {brand.name}
                   </span>
-                </Link>
+                </HoverPrefetchLink>
               </li>
             ))}
           </ul>
@@ -885,7 +886,7 @@ export default function HomePage() {
           <ul className="mt-6 grid grid-cols-2 gap-2 sm:mt-10 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {TEMPLATES.map((t) => (
               <li key={t.slug}>
-                <Link prefetch={false}
+                <HoverPrefetchLink
                   href={`/templates/${t.slug}`}
                   className="group flex h-full items-center gap-2.5 rounded-2xl border border-slate-200 bg-white p-2.5 transition-all hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-100 sm:flex-col sm:items-stretch sm:gap-0 sm:p-5"
                 >
@@ -898,7 +899,7 @@ export default function HomePage() {
                   <span className="mt-1 hidden text-sm text-slate-500 sm:block">
                     {t.defaults.items.length} sample items included
                   </span>
-                </Link>
+                </HoverPrefetchLink>
               </li>
             ))}
           </ul>
@@ -924,7 +925,7 @@ export default function HomePage() {
           <ul className="mt-10 grid gap-6 sm:grid-cols-2">
             {USE_CASES.map((useCase) => (
               <li key={useCase.title}>
-                <Link prefetch={false}
+                <HoverPrefetchLink
                   href={useCase.href}
                   className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-100"
                 >
@@ -971,7 +972,7 @@ export default function HomePage() {
                       </svg>
                     </span>
                   </div>
-                </Link>
+                </HoverPrefetchLink>
               </li>
             ))}
           </ul>
@@ -1093,7 +1094,7 @@ export default function HomePage() {
           <ul className="mt-10 grid gap-6 sm:grid-cols-2">
             {TOOLS.map((tool) => (
               <li key={tool.href}>
-                <Link prefetch={false}
+                <HoverPrefetchLink
                   href={tool.href}
                   className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-100"
                 >
@@ -1116,7 +1117,7 @@ export default function HomePage() {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5-5 5M6 12h12" />
                     </svg>
                   </span>
-                </Link>
+                </HoverPrefetchLink>
               </li>
             ))}
           </ul>

@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import Link from "next/link";
+import Link from "@/components/HoverPrefetchLink";
 import type { SellLink } from "@/lib/sell-links";
 
 /** Hand-off lines from lib/sell-links.ts, rendered under a sell page's intro. */
@@ -13,7 +13,7 @@ export default function SellLinks({ links }: { links?: readonly SellLink[] }) {
             typeof part === "string" ? (
               <Fragment key={j}>{part}</Fragment>
             ) : (
-              <Link prefetch={false} key={j} href={part.href} className="font-medium text-indigo-600 hover:text-indigo-700">
+              <Link key={j} href={part.href} className="font-medium text-indigo-600 hover:text-indigo-700">
                 {part.anchor}
               </Link>
             ),

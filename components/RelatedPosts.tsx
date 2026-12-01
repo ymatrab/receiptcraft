@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/HoverPrefetchLink";
 import { relatedPostsForHub } from "@/lib/related-posts";
 
 /** Renders nothing if this hub has no tracked spokes yet. Async because brand
@@ -26,7 +26,7 @@ export default async function RelatedPosts({
       <ul className="mt-3 flex flex-wrap gap-2">
         {posts.map((p) => (
           <li key={p.slug}>
-            <Link prefetch={false}
+            <Link
               href={`/blog/${p.slug}`}
               className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 hover:border-indigo-300 hover:text-indigo-600"
             >

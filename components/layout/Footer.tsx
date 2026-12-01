@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/HoverPrefetchLink";
 import CookieSettingsButton from "@/components/analytics/CookieSettingsButton";
 import { SITE } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
@@ -44,7 +44,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-10 md:grid-cols-5">
           <div className="col-span-2 md:col-span-1">
-            <Link prefetch={false} href="/">
+            <Link href="/">
               <Wordmark />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-500">
@@ -75,7 +75,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5">
               {popularTemplates.map((t) => (
                 <li key={t.slug}>
-                  <Link prefetch={false}
+                  <Link
                     href={`/templates/${t.slug}`}
                     className="text-sm text-slate-500 transition-colors hover:text-indigo-600"
                   >
@@ -91,7 +91,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5">
               {POPULAR_BRANDS.map((b) => (
                 <li key={b.slug}>
-                  <Link prefetch={false}
+                  <Link
                     href={`/brands/${b.slug}`}
                     className="text-sm text-slate-500 transition-colors hover:text-indigo-600"
                   >
@@ -112,72 +112,72 @@ export default function Footer() {
                     generator", so the anchor now carries that term rather than
                     the internal product name. The header CTA keeps "Create
                     Receipt" — action clarity beats anchor text on a button. */}
-                <Link prefetch={false} href="/create" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
+                <Link href="/create" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
                   Receipt Generator
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href="/pricing" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
+                <Link href="/pricing" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
                   Pricing
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href="/templates" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
+                <Link href="/templates" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
                   All Templates
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href="/brands" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
+                <Link href="/brands" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
                   Brand Templates
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href="/examples" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
+                <Link href="/examples" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
                   Receipt Examples
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href="/receipt-help" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
+                <Link href="/receipt-help" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
                   Receipt Help
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href="/tools" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
+                <Link href="/tools" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
                   Free Receipt Tools
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href="/tools/receipt-calculator" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
+                <Link href="/tools/receipt-calculator" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
                   Receipt Calculator
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href="/tools/split-payment-checker" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
+                <Link href="/tools/split-payment-checker" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
                   Split-Payment Checker
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href="/guides/receipt-anatomy" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
+                <Link href="/guides/receipt-anatomy" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
                   Anatomy of a Receipt
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href="/guides/receipt-legality" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
+                <Link href="/guides/receipt-legality" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
                   Is It Legal to Make a Receipt?
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href="/alternatives" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
+                <Link href="/alternatives" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
                   Compare Receipt Makers
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href="/#how-it-works" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
+                <Link href="/#how-it-works" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
                   How It Works
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href="/#faq" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
+                <Link href="/#faq" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
                   FAQ
                 </Link>
               </li>
@@ -188,37 +188,37 @@ export default function Footer() {
             <h3 className="text-sm font-semibold text-slate-900">Company</h3>
             <ul className="mt-4 space-y-2.5">
               <li>
-                <Link prefetch={false} href="/about" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
+                <Link href="/about" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
                   About
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href="/contact" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
+                <Link href="/contact" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
                   Contact
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href="/authors" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
+                <Link href="/authors" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
                   Editorial Team
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href="/editorial-policy" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
+                <Link href="/editorial-policy" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
                   Editorial Policy
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href="/privacy" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
+                <Link href="/privacy" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href="/terms" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
+                <Link href="/terms" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
                   Terms of Use
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href="/cookies" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
+                <Link href="/cookies" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
                   Cookie Policy
                 </Link>
               </li>
