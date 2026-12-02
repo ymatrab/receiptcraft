@@ -1853,14 +1853,14 @@ const HAND_BRANDS: ReceiptTemplate[] = [
     useCases: [
       "Records of your own purchases",
       "A sample pharmacy receipt for a mockup or demo",
-      "FSA/HSA documentation",
+      "Household health spending records",
     ],
     guidance: [
       {
         heading: "Pharmacy items, savings and prescription lines",
         body:
           "Each product is its own line. A sale or coupon price prints as a minus line under the item it reduces, labelled myWalgreens Savings, and the savings are added up near the total. Items your state does not tax can be marked untaxed so the tax line covers only the rest.\n\n" +
-          "To record a prescription, add it as its own line with the Rx number and the copay you paid. Keep FSA- or HSA-eligible items on separate lines too, so they are easy to pick out for your own records. For a receipt without the Walgreens layout, start from the {link:/templates/pharmacy|pharmacy receipt template}.",
+          "To record a prescription, add it as its own line with the Rx number and the copay you paid. Keep health items on separate lines too, so they are easy to pick out in your own records. For a receipt without the Walgreens layout, start from the {link:/templates/pharmacy|pharmacy receipt template}.",
       },
       {
         heading: "Walgreens receipt template vs a blank pharmacy receipt",

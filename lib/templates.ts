@@ -66,7 +66,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       `Grocery receipt generator: list items, weighed produce, coupons and sales tax, then download a PDF or PNG. Free with a watermark; Pro from ${PRO_FROM} a week removes it.`,
     heading: "Grocery Receipt Template & Generator",
     intro:
-      `Use this grocery receipt generator to build an itemized supermarket or grocery store receipt with products, weighed produce, coupons, sales tax and payment details. Use it for expense reports, shared-household and office-supply reimbursements, and bookkeeping records. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro from ${PRO_FROM} a week removes it.`,
+      `Use this grocery receipt generator to build an itemized supermarket or grocery store receipt with products, weighed produce, coupons, sales tax and payment details. Use it to issue receipts for a small food store, keep your own record of a shop, or track a household budget. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro from ${PRO_FROM} a week removes it.`,
     // 2026-11-03: deepened (Notion "Get the 7 templates closest to page 1 into
     // the top 10"): field list, weighed-item maths, taxable vs exempt lines.
     leadAnswer:
@@ -142,8 +142,8 @@ export const TEMPLATES: ReceiptTemplate[] = [
       },
     ],
     useCases: [
-      "Grocery and catering costs on an expense report",
-      "Reimbursement documentation for household or office supplies",
+      "Receipts for a small grocery or market stall",
+      "Your own record of a grocery shop",
       "Bookkeeping and budget tracking records",
       "Props for film, theatre and UI design mockups",
     ],
@@ -201,13 +201,13 @@ export const TEMPLATES: ReceiptTemplate[] = [
       `Make an itemized restaurant receipt with dishes, drinks, tax, tip, server and table. Watermarked PDF or PNG is free; Pro from ${PRO_FROM} a week removes it.`,
     heading: "Restaurant Receipt Template & Generator",
     intro:
-      `Build an itemized restaurant bill with dishes, drinks, sales tax, tip and payment method. Ideal for business meal expense claims, per-diem documentation and replacing lost dinner receipts. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro from ${PRO_FROM} a week removes it.`,
+      `Build an itemized restaurant bill with dishes, drinks, sales tax, tip and payment method. Use it to issue bills if you run a restaurant, or to keep your own record of a meal out. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro from ${PRO_FROM} a week removes it.`,
     leadAnswer:
       "A restaurant receipt shows the restaurant's name and location, the server and table or check number, each dish and drink with its price, the food subtotal, sales tax, an optional tip or service charge, and the final total with the payment method. Large parties often see an automatic gratuity added as its own line.",
     useCases: [
-      "Business meal expense reimbursement",
+      "Bills for a restaurant's own tables",
       "Keep your own record of a meal out",
-      "Per-diem and travel expense documentation",
+      "Dining budget and spending records",
       "Restaurant POS mockups and menu pricing tests",
     ],
     fields: [
@@ -348,11 +348,11 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Create a cafe or coffee shop receipt online for free. Lattes, pastries, tax — live preview and instant PDF/PNG download, no sign-up.",
     heading: "Coffee Shop Receipt Generator",
     intro:
-      "Make a coffee shop receipt with drinks, pastries and snacks in seconds. Great for small daily expense claims, petty cash records and coffee-run reimbursements.",
+      "Make a coffee shop receipt with drinks, pastries and snacks in seconds. Use it to issue receipts for a café, or to keep your own record of what you spent.",
     useCases: [
       "Daily coffee expense and petty cash records",
-      "Office coffee-run reimbursements",
-      "Replace a faded thermal receipt",
+      "Receipts for a café's counter sales",
+      "Receipts for a coffee cart or pop-up",
       "Cafe POS and loyalty app design mockups",
     ],
     faqs: [
@@ -398,10 +398,10 @@ export const TEMPLATES: ReceiptTemplate[] = [
     leadAnswer:
       "A gas station receipt shows the station's name and address, the date and time, the pump number, the fuel grade, the gallons pumped, the price per gallon and the fuel total, which is gallons × price per gallon. Below that come the payment method and the card's last four digits. Pumps price fuel to a tenth of a cent, so the price per gallon has three decimals.",
     useCases: [
-      "Mileage and fuel expense reimbursement",
+      "Your own record of a fill-up",
       "Fleet and company-car fuel logs",
       "Fuel records for rideshare and delivery drivers",
-      "Matching a corporate card charge to a fill-up",
+      "Gas station POS and app mockups",
     ],
     fields: [
       {
@@ -528,10 +528,10 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Make a taxi or rideshare trip receipt with fare, distance and tip. Free cab receipt maker with a watermarked PDF & PNG. No sign-up to start.",
     heading: "Taxi, Cab & Rideshare Receipt Generator",
     intro:
-      "Generate a taxi or private ride receipt with base fare, distance charges, wait time and tip. Perfect for travel expense reports when a driver couldn't provide a printed receipt.",
+      "Generate a taxi or private ride receipt with base fare, distance charges, wait time and tip. Use it to issue receipts if you drive a taxi or private-hire car, or to keep your own record of a ride.",
     useCases: [
-      "Business travel expense claims",
-      "Cash taxi rides with no printed receipt",
+      "Receipts for a taxi or private-hire driver's fares",
+      "Your own record of a cash ride",
       "Airport transfer documentation",
       "Client billing for travel costs",
     ],
@@ -539,7 +539,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       {
         question: "How do I make a receipt for a cash taxi ride?",
         answer:
-          "Enter the taxi company name, the trip date and time, then add line items such as base fare, distance charge and airport surcharge. Add a tip if you gave one, select Cash as the payment method, and download the PDF for your expense report.",
+          "Enter the taxi company name, the trip date and time, then add line items such as base fare, distance charge and airport surcharge. Add a tip if you gave one, select Cash as the payment method, and download the PDF for your own records.",
       },
       {
         question: "Can I make a cab receipt for my own taxi business?",
@@ -593,11 +593,11 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Create a hotel stay receipt with room rate, nights, taxes and fees. Free hotel folio maker — watermarked PDF or PNG download. No sign-up to start.",
     heading: "Hotel Receipt Generator",
     intro:
-      "Build a hotel folio-style receipt with nightly room rate, occupancy taxes, resort fees and incidentals. Useful for travel reimbursements and lodging records when the front desk copy went missing.",
+      "Build a hotel folio-style receipt with nightly room rate, occupancy taxes, resort fees and incidentals. Use it to issue folios for a small hotel or B&B, or to keep your own record of a stay.",
     useCases: [
-      "Travel reimbursement for lodging",
+      "Folios for a guesthouse, B&B or small hotel",
       "Keep your own record of a hotel stay",
-      "Per-diem lodging documentation",
+      "Travel budget records",
       "Booking and travel app mockups",
     ],
     faqs: [
@@ -716,7 +716,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
     useCases: [
       "Receipts for a shop's own sales",
       "Itemized records of a purchase",
-      "Office supply expense reports",
+      "Bookkeeping for a small shop",
       "Retail POS system mockups",
     ],
     faqs: [
@@ -872,10 +872,10 @@ export const TEMPLATES: ReceiptTemplate[] = [
       `Make a bar tab receipt with drinks, tax and tip, with a live preview. Watermarked PDF or PNG is free; Pro from ${PRO_FROM} a week removes it.`,
     heading: "Bar Receipt Template: Pub & Bar Tab Receipts",
     intro:
-      `Recreate a bar tab with drinks, appetizers, tax and gratuity. Useful for client entertainment expense claims and team outing reimbursements. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro from ${PRO_FROM} a week removes it.`,
+      `Make a bar tab receipt with drinks, appetizers, tax and gratuity. Use it to issue tabs if you run a bar, or to keep your own record of a night out. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro from ${PRO_FROM} a week removes it.`,
     useCases: [
-      "Client entertainment expense claims",
-      "Team outing reimbursements",
+      "Tabs for a bar's own customers",
+      "Bookkeeping for a bar or pub",
       "Keep your own record of a night out",
       "Hospitality POS mockups",
     ],
@@ -1638,18 +1638,18 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Generate a parking garage or lot receipt with entry time, duration and rate. Free parking receipt maker with watermarked PDF & PNG download.",
     heading: "Parking Receipt Generator",
     intro:
-      "Create a parking garage or surface lot receipt with duration, rate and location. Perfect for business travel expense claims when the exit machine didn't print a ticket.",
+      "Create a parking garage or surface lot receipt with duration, rate and location. Use it to issue receipts for a lot or garage you run, or to keep your own record of what you paid.",
     useCases: [
-      "Business travel parking expense claims",
+      "Receipts for a lot or garage operator",
       "Airport parking documentation",
       "Monthly parking records",
-      "Replace unprinted machine receipts",
+      "Parking app and kiosk mockups",
     ],
     faqs: [
       {
-        question: "What should a parking receipt include for an expense report?",
+        question: "What does a parking receipt show?",
         answer:
-          "An expense-ready parking receipt should show the facility name and address, date, duration or entry/exit context, the amount paid and the payment method. Most expense systems accept a clear PDF showing these five elements.",
+          "The facility name and address, the date, the time in and out or the duration, the amount paid and the payment method. For an expense claim, use the receipt the lot gave you, or your card statement with your employer's missing-receipt form.",
       },
     ],
     defaults: {
@@ -3676,10 +3676,10 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Create a fully itemized receipt listing every product, quantity and price with tax. Free itemized receipt maker for expenses — watermarked PDF & PNG.",
     heading: "Itemized Receipt Generator",
     intro:
-      "Create a fully itemized receipt that breaks out every product or service with its quantity and price. Expense systems and reimbursement policies often require an itemized receipt rather than just a total.",
+      "Create a fully itemized receipt that breaks out every product or service with its quantity and price. Many expense policies ask for an itemized receipt rather than just a total, so a business that itemizes saves its customers a question.",
     useCases: [
-      "Expense reports that require itemization",
-      "Insurance and reimbursement claims",
+      "Itemized receipts for a business's customers",
+      "Your own record of what each item cost",
       "Detailed bookkeeping records",
       "Splitting shared costs accurately",
     ],
@@ -4073,9 +4073,9 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Create a tutoring receipt showing sessions, hours and rate for academic or test-prep tutoring. Independent tutors use it to bill families professionally; parents use it for education expense records.",
     useCases: [
       "Independent tutors issuing client receipts",
-      "Education expense and reimbursement records",
+      "Parents' own records of lesson payments",
       "Test-prep and lesson payment tracking",
-      "Employer education-benefit claims",
+      "Receipts for lesson packages and terms",
     ],
     faqs: [
       {
@@ -4153,10 +4153,10 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Make an editable fast food receipt online: burgers, combos, fries and drinks with tax. Download as PDF or PNG in seconds. Free, free to build and preview.",
     heading: "Fast Food Receipt Generator",
     intro:
-      "Create an editable fast food or drive-thru receipt with combo meals, add-ons, fountain drinks and sales tax. Great for replacing a lost meal receipt, expense reports or design mockups.",
+      "Create an editable fast food or drive-thru receipt with combo meals, add-ons, fountain drinks and sales tax. Use it for a food truck or small takeaway's own receipts, your own spending records, or design mockups.",
     useCases: [
       "Track drive-thru spending in a budget",
-      "Per-diem and travel meal documentation",
+      "Receipts for a food truck or small takeaway",
       "Bookkeeping for daily meal spending",
       "Props for film, TV and advertising",
     ],
@@ -4191,7 +4191,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Create an editable pizza receipt with pies, toppings, sides and delivery fees. Download as PDF or PNG instantly. Free pizza receipt maker, no sign-up needed.",
     heading: "Pizza Receipt Generator",
     intro:
-      "Make an editable pizzeria or pizza delivery receipt with custom pies, toppings, sides, drinks, delivery fees and tip. Perfect for reimbursements, records or props.",
+      "Make an editable pizzeria or pizza delivery receipt with custom pies, toppings, sides, drinks, delivery fees and tip. Use it for a pizzeria's own receipts, your own records, or props.",
     useCases: [
       "Track takeout and delivery spending",
       "Office party and catering expense records",
@@ -4337,10 +4337,10 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Create an editable electronics store receipt with devices, accessories, warranties and sales tax. Download as PDF or PNG. Free, no sign-up needed.",
     heading: "Electronics Store Receipt Generator",
     intro:
-      "Make an editable electronics or tech store receipt with devices, accessories, protection plans and sales tax. Ideal for warranty claims, insurance documentation, expense reports or props.",
+      "Make an editable electronics or tech store receipt with devices, accessories, protection plans and sales tax. Use it to issue receipts for an electronics or repair shop, for your own records, or for props.",
     useCases: [
       "Issue receipts for an electronics or repair shop's own sales",
-      "Business equipment expense documentation",
+      "Your own record of a device you bought",
       "Records for a repair or resale shop",
       "Design and advertising mockups",
     ],
@@ -4375,10 +4375,10 @@ export const TEMPLATES: ReceiptTemplate[] = [
       `Make a hardware store receipt with tools, lumber, paint and supplies plus tax. Watermarked PDF or PNG is free; Pro from ${PRO_FROM} a week removes it.`,
     heading: "Hardware Receipt Template & Generator",
     intro:
-      `Create an editable hardware or home-improvement store receipt with tools, building materials, paint and supplies. Great for contractor expense tracking, reimbursements and job costing. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro from ${PRO_FROM} a week removes it.`,
+      `Create an editable hardware or home-improvement store receipt with tools, building materials, paint and supplies. Use it for a hardware store's own receipts, contractor job costing and bookkeeping. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro from ${PRO_FROM} a week removes it.`,
     useCases: [
       "Job-costing and contractor expense records",
-      "Reimbursement for materials on a project",
+      "Receipts for a lumber yard or supply counter",
       "Sample receipts for staff training",
       "Bookkeeping for a trades business",
     ],
@@ -4413,10 +4413,10 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Create an editable pet store receipt with food, supplies and grooming plus tax. Download as PDF or PNG instantly. Free pet store receipt maker, free to build and preview.",
     heading: "Pet Store Receipt Generator",
     intro:
-      "Make an editable pet store receipt with pet food, toys, supplies and grooming services. Useful for expense records, reimbursement, bookkeeping or props.",
+      "Make an editable pet store receipt with pet food, toys, supplies and grooming services. Use it for a pet shop's own receipts, your own records, bookkeeping or props.",
     useCases: [
       "Pet-care and supply expense documentation",
-      "Reimbursement for a service animal's supplies",
+      "Grooming and daycare receipts for clients",
       "Bookkeeping for a pet shop or groomer",
       "Issue receipts for a pet shop's own sales",
     ],
@@ -4455,7 +4455,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
     useCases: [
       "Event and hospitality expense documentation",
       "Bookkeeping for a wine shop or bar",
-      "Reimbursement records",
+      "Your own record of a purchase",
       "Film and TV props",
     ],
     faqs: [
@@ -4488,10 +4488,10 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Create an editable car rental receipt with daily rate, insurance, fuel and taxes. Download as PDF or PNG. Free rental car receipt maker, no sign-up needed.",
     heading: "Car Rental Receipt Generator",
     intro:
-      "Make an editable rental car receipt with daily rates, insurance, fuel charges, fees and taxes. Ideal for travel expense reports, reimbursement or records.",
+      "Make an editable rental car receipt with daily rates, insurance, fuel charges, fees and taxes. Use it to issue receipts for a car or equipment rental business, or to keep your own trip records.",
     useCases: [
-      "Business travel expense reports",
-      "Reimbursement for a rental on a trip",
+      "Return receipts for a small rental fleet",
+      "Rental app and booking mockups",
       "Personal travel and trip records",
       "Issue receipts for a car or equipment rental business",
     ],
@@ -4527,9 +4527,9 @@ export const TEMPLATES: ReceiptTemplate[] = [
       `Make an airline ticket receipt with fare, taxes, baggage and seat fees. Watermarked PDF or PNG is free; Pro from ${PRO_FROM} a week removes it.`,
     heading: "Airline Ticket Receipt Template & Generator",
     intro:
-      `Create an editable airline or flight ticket receipt with base fare, taxes, baggage, seat selection and booking fees. Perfect for travel expense reports and reimbursement. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro from ${PRO_FROM} a week removes it.`,
+      `Create an editable airline or flight ticket receipt with base fare, taxes, baggage, seat selection and booking fees. Use it for travel app mockups or your own record of a trip's costs. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro from ${PRO_FROM} a week removes it.`,
     useCases: [
-      "Business travel expense reimbursement",
+      "Fare breakdowns for a travel agent's clients",
       "Sample airline receipts for travel app mockups",
       "Personal trip records and budgeting",
       "Keep your own record of flights and fees",
@@ -4565,10 +4565,10 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Create an editable dry cleaning or laundry receipt with garments, services and tax. Download as PDF or PNG. Free dry cleaning receipt maker, no sign-up needed.",
     heading: "Dry Cleaning Receipt Generator",
     intro:
-      "Make an editable dry cleaning or laundry service receipt with garments, pressing, alterations and pickup details. Useful for expense reports, reimbursement or records.",
+      "Make an editable dry cleaning or laundry service receipt with garments, pressing, alterations and pickup details. Use it for a cleaners' own tickets and receipts, or your own records.",
     useCases: [
       "Business-attire and uniform expense records",
-      "Reimbursement for work-related cleaning",
+      "Receipts for a laundry or alteration service",
       "Bookkeeping for a cleaners or laundromat",
       "Claim tickets for a cleaners' own counter",
     ],
@@ -4602,12 +4602,12 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Make an editable gym or fitness membership receipt with dues, classes and fees. Download as PDF or PNG. Free gym receipt maker, free to build and preview.",
     heading: "Gym Membership Receipt Generator",
     intro:
-      "Create an editable gym or fitness studio membership receipt with monthly dues, class packs, personal training and initiation fees. Useful for HR wellness reimbursement or records.",
+      "Create an editable gym or fitness studio membership receipt with monthly dues, class packs, personal training and initiation fees. Use it for a gym or studio's own receipts, or your own membership records.",
     useCases: [
-      "Wellness and HR reimbursement documentation",
+      "Receipts for a studio's members",
       "Personal budgeting and membership records",
       "Bookkeeping for a gym or studio",
-      "Proof of payment for membership",
+      "Class-pack and drop-in receipts",
     ],
     faqs: [
       { question: "Can I show monthly dues?", answer: "Yes — add the monthly membership as a line item, plus any class packs, training sessions or fees." },
@@ -4795,11 +4795,11 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Create an editable spa or massage receipt with treatments, add-ons and gratuity. Download as PDF or PNG. Free spa receipt maker, no sign-up needed.",
     heading: "Spa Receipt Generator",
     intro:
-      "Make an editable spa, massage or wellness receipt with treatments, add-ons, packages and gratuity. Useful for gift documentation, reimbursement or records.",
+      "Make an editable spa, massage or wellness receipt with treatments, add-ons, packages and gratuity. Use it for a spa's own receipts, gift records or your own records.",
     useCases: [
-      "Wellness reimbursement and gift records",
+      "Gift records for a treatment you paid for",
       "Bookkeeping for a spa or massage studio",
-      "Proof of payment for a treatment",
+      "Your own record of a treatment",
       "Gift and package receipts for clients",
     ],
     faqs: [
@@ -4837,7 +4837,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
     useCases: [
       "Grooming expense records",
       "Bookkeeping for a barbershop or stylist",
-      "Proof of payment for a service",
+      "Receipts for a barber's clients",
       "Tip and gratuity documentation",
     ],
     faqs: [
@@ -4871,12 +4871,12 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Create an editable towing receipt with hook-up, mileage and storage fees. Download as PDF or PNG. Free tow truck receipt maker, free to build and preview.",
     heading: "Towing Receipt Generator",
     intro:
-      "Make an editable towing or roadside-assistance receipt with hook-up fees, mileage, storage and labor. Useful for insurance claims, reimbursement or records.",
+      "Make an editable towing or roadside-assistance receipt with hook-up fees, mileage, storage and labor. Use it for a towing company's own receipts, or your own record of a tow.",
     useCases: [
-      "Insurance and roadside-assistance claims",
-      "Reimbursement for a tow you paid for",
+      "Receipts for a tow operator's customers",
+      "Your own record of a tow you paid for",
       "Bookkeeping for a towing company",
-      "Proof of payment for service",
+      "Storage and impound fee receipts",
     ],
     faqs: [
       { question: "Can I bill mileage?", answer: "Yes — set the quantity to the number of miles and the per-mile rate as the price; the line total multiplies automatically." },
@@ -4909,12 +4909,12 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Make an editable catering receipt with per-person pricing, staffing and gratuity. Download as PDF or PNG. Free catering receipt maker, no sign-up needed.",
     heading: "Catering Receipt Generator",
     intro:
-      "Create an editable catering or event food receipt with per-person packages, staffing, rentals and gratuity. Useful for event expense reports, reimbursement or records.",
+      "Create an editable catering or event food receipt with per-person packages, staffing, rentals and gratuity. Use it for a caterer's own receipts, or your own event records.",
     useCases: [
-      "Corporate event and party expense reports",
-      "Reimbursement for catered meals",
+      "Receipts for a caterer's clients",
+      "Your own record of an event's food costs",
       "Bookkeeping for a caterer or food business",
-      "Proof of payment for an event",
+      "Deposit and final-payment receipts",
     ],
     faqs: [
       { question: "Can I use per-person pricing?", answer: "Yes — set the quantity to the guest count and the per-person price; the line total multiplies for you." },
@@ -4946,12 +4946,12 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Create an editable florist or flower shop receipt with arrangements, delivery and tax. Download as PDF or PNG. Free florist receipt maker, no sign-up needed.",
     heading: "Florist Receipt Generator",
     intro:
-      "Make an editable florist or flower shop receipt with arrangements, bouquets, vases and delivery. Useful for gift and event records, reimbursement or bookkeeping.",
+      "Make an editable florist or flower shop receipt with arrangements, bouquets, vases and delivery. Use it for a flower shop's own receipts, gift and event records, or bookkeeping.",
     useCases: [
       "Gift and event flower expense records",
-      "Reimbursement for office or client flowers",
+      "Delivery receipts for a flower shop",
       "Bookkeeping for a flower shop",
-      "Proof of purchase for a delivery",
+      "Your own record of flowers you sent",
     ],
     faqs: [
       { question: "Can I add a delivery fee and card message?", answer: "Yes — add the delivery fee as a line item and include the gift-card message in a note section if you like." },
@@ -5136,7 +5136,8 @@ export function sourcedFigure(template: ReceiptTemplate): SourcedFigure | null {
     heading: `Using a ${noun} receipt for an expense claim`,
     body:
       `The threshold is a number, not a judgement call. {cite:irs-pub-463|IRS Publication 463} requires documentary evidence — a receipt — for any lodging expense and for any other expense of $75 or more. Below $75, and for non-lodging costs, a written record may be accepted instead, though most employers set a stricter bar than the IRS does.\n\n` +
-      `The same publication sets out what that evidence has to show: the amount, the date, the place, and the nature of the expense. A ${noun} receipt that records a total but not what was bought fails the last of those, which is why itemisation matters more on an expense claim than it does at the till. Check your employer's own policy as well — it binds you whether or not the IRS threshold does.`,
+      `The same publication sets out what that evidence has to show: the amount, the date, the place, and the nature of the expense. A ${noun} receipt that records a total but not what was bought fails the last of those, which is why itemisation matters more on an expense claim than it does at the till. Check your employer's own policy as well — it binds you whether or not the IRS threshold does.\n\n` +
+      `For the claim itself, use the receipt the business gave you, or your card statement with your employer's missing-receipt form. A receipt made here is for your own records, or for issuing receipts if you run the business.`,
     sources: ["irs-pub-463"],
   };
 }
