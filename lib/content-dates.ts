@@ -1117,7 +1117,16 @@ const TEMPLATES_NOV20_BATCH_UPDATED = "2026-11-20";
 // a template is stamped only once its picture exists.
 const TEMPLATES_PICTURE_UPDATED = "2026-11-28";
 
+// 2026-12-02: the HSA/FSA, insurance-claim and "proof of payment" uses are
+// gone from these three (SEO audit 2026-11-27); dental also gained a lead
+// answer, fields, steps, three guidance sections and two FAQs.
+const TEMPLATES_CLAIM_FRAMING: ReadonlySet<string> = new Set([
+  "dental-receipt", "medical-receipt", "veterinary-receipt",
+]);
+const TEMPLATES_CLAIM_FRAMING_UPDATED = "2026-12-02";
+
 export function templateReviewedAt(t: ReceiptTemplate): string {
+  if (TEMPLATES_CLAIM_FRAMING.has(t.slug)) return TEMPLATES_CLAIM_FRAMING_UPDATED;
   if (t.slug in TEMPLATE_IMAGES) return TEMPLATES_PICTURE_UPDATED;
   if (TEMPLATES_PASS_WORDING.has(t.slug)) return PASS_WORDING_UPDATED;
   if (TEMPLATES_KEYWORDS_NOV25.has(t.slug)) return KEYWORDS_NOV25_UPDATED;
