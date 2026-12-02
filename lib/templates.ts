@@ -3713,22 +3713,25 @@ export const TEMPLATES: ReceiptTemplate[] = [
     shortName: "Medical",
     icon: "🩺",
     seoTitle: "Free Medical Receipt Generator — Doctor & Clinic Receipt Maker",
+    // 2026-12-02: HSA/FSA and insurance-claim uses removed (SEO audit
+    // 2026-11-27), as on Pharmacy and Dental: a receipt made here is for a
+    // clinic's own patients or your own records, never a claim document.
     seoDescription:
-      "Create a medical or clinic receipt for services and copays. Free receipt maker for HSA/FSA and insurance records — PDF & PNG, no sign-up needed.",
+      `Create a medical or clinic receipt for visits, copays and lab work. The watermarked PDF or PNG is free; Pro from ${PRO_FROM} a week removes it.`,
     heading: "Medical Receipt Generator",
     intro:
-      "Create a receipt for medical services, copays or treatments, with provider details and itemized charges. Useful for HSA/FSA reimbursement, insurance submissions and personal medical expense records.",
+      "Create a receipt for medical services, copays or treatments, with provider details and itemized charges. It suits a clinic issuing receipts to its patients, or your own record of medical spending.",
     useCases: [
-      "HSA / FSA reimbursement claims",
-      "Insurance reimbursement submissions",
-      "Medical expense tax records",
-      "Copay and treatment documentation",
+      "Receipts for a clinic's patients",
+      "Your own record of a copay or visit you paid",
+      "Household medical spending records",
+      "Bookkeeping for a small practice",
     ],
     faqs: [
       {
-        question: "What should a medical receipt include for reimbursement?",
+        question: "Can I use a receipt made here for an HSA, FSA or insurance claim?",
         answer:
-          "For HSA/FSA or insurance, a medical receipt should show the provider's name, the date of service, a description of the service or item, the amount paid and the payment method. Keep any explanation-of-benefits paperwork with it for the strongest claim.",
+          "Not one you made yourself. FSA administrators and insurers ask for the itemized statement the provider issued, with the date of service, the service and the amount, and for an HSA you keep the provider's own statement with your records. If you lost it, ask the provider for a copy. A clinic can use this template to issue receipts to its own patients.",
       },
     ],
     defaults: {
@@ -4632,21 +4635,95 @@ export const TEMPLATES: ReceiptTemplate[] = [
     name: "Dental Receipt",
     shortName: "Dental",
     icon: "🦷",
-    seoTitle: "Free Dental Receipt Generator — Dentist Invoice & Receipt",
+    // 2026-12-02: the FSA/HSA reimbursement and "proof of payment" uses are
+    // gone (SEO audit 2026-11-27: they contradicted the "your own records"
+    // framing everywhere else, as on Pharmacy). The page now serves a practice
+    // issuing receipts and a patient keeping a record, and gains depth: CDT
+    // codes, the fee → adjustment → patient-paid arithmetic, and an honest
+    // answer for claims (ask the office for its statement). Sample lines are
+    // unchanged, so the page's picture of the sample still matches.
+    seoTitle: "Dental Receipt Template — Dentist Receipt Generator",
     seoDescription:
-      "Create an editable dental receipt with procedures, codes and insurance adjustments. Download as PDF or PNG. Free dental receipt maker, no sign-up needed.",
-    heading: "Dental Receipt Generator",
+      `Make a dental receipt with CDT-coded procedures, the insurance adjustment and what the patient paid. Watermarked PDF free; Pro from ${PRO_FROM} a week removes it.`,
+    heading: "Dental Receipt Template for a Dental Office",
     intro:
-      "Make an editable dental office receipt with cleanings, exams, x-rays, procedures and insurance adjustments. Useful for FSA/HSA reimbursement, tax records or bookkeeping.",
+      "Fill in a dental receipt template with cleanings, exams, x-rays and other procedures, the insurance adjustment and what the patient paid, then download it as a PDF or PNG. It suits a dental practice issuing receipts to its patients, or your own record of a dental bill you paid.",
+    leadAnswer:
+      "A dental receipt shows the practice's name, address and phone, the patient and the date of service, then one line per procedure, often with its CDT code, such as D1110 for an adult cleaning. Below the fees come any insurance payment and adjustment, then the amount the patient paid and any balance left. Dental care is untaxed in most US states.",
+    fields: [
+      {
+        name: "Practice name, address and phone",
+        description:
+          "The dental office as it appears on its sign and letterhead. Group practices often add the treating dentist's name.",
+      },
+      {
+        name: "Patient and date of service",
+        description:
+          "Who was treated and on which day. Put the patient's name in the Cashier field, for example Patient: J. Rivera, so it prints on the receipt.",
+      },
+      {
+        name: "Procedure lines with CDT codes",
+        description:
+          "One line per procedure with the office's fee. Dental offices identify procedures with CDT codes from the American Dental Association: D0120 for a periodic exam, D1110 for an adult cleaning, D0274 for four bitewing x-rays.",
+      },
+      {
+        name: "Insurance payment and adjustment",
+        description:
+          "What the dental plan paid, and the in-network write-off between the office's fee and the plan's allowed fee. Both are entered as negative lines.",
+      },
+      {
+        name: "Amount paid and balance",
+        description:
+          "What the patient paid at the visit and how, and any balance the office will bill later.",
+      },
+    ],
+    howToSteps: [
+      "Open the Dental template: it loads with a practice, a cleaning, an exam, bitewing x-rays and an insurance adjustment.",
+      "Enter the practice's name, address and phone, the date of service, and the patient in the Cashier field.",
+      "Add one line per procedure with its fee. Start the name with the CDT code if the office uses them, for example D1110 Adult Cleaning.",
+      "Add the insurance payment and the in-network adjustment as negative lines, so the total comes out at what the patient owes.",
+      `Choose the payment method, then download a PDF or PNG with no account — free with a small watermark, or watermark-free with Pro from ${PRO_FROM}.`,
+    ],
+    guidance: [
+      {
+        heading: "From the office's fee to what the patient pays",
+        body:
+          "A dental receipt starts from the office's full fee for each procedure and works down. In the sample, an adult cleaning, a periodic exam and bitewing x-rays come to $240.00. The plan's in-network adjustment takes off $110.00, the difference between the office's fees and the fees the plan allows, which leaves $130.00 for the patient.\n\n" +
+          "When the plan pays part of the bill too, add the insurance payment as another negative line. Enter each one as its own line rather than netting them into the fees, so the patient can see what the visit cost, what the plan covered and what they paid.",
+      },
+      {
+        heading: "Dental care and sales tax",
+        body:
+          "Dental services are untaxed in most US states, so a dental receipt normally has no tax line, and the template starts at a 0% rate. If the office also sells retail products, such as an electric toothbrush or whitening kit, those can be taxable where the state taxes merchandise. Set the rate and tick 'Not taxed' on the treatment lines.",
+      },
+      {
+        heading: "A receipt for your records, not for a claim",
+        body:
+          "A dental practice can use this template to issue receipts to its own patients, and a patient can use it to keep a record of a bill they paid. A receipt you make yourself is not a claim document. FSA administrators and dental insurers ask for the itemized statement the dental office issued, with the date of service, each procedure and the amount. If you lost it, ask the office for a copy; they keep a record of every visit.",
+      },
+    ],
     useCases: [
-      "FSA, HSA and insurance reimbursement",
-      "Medical-expense tax documentation",
+      "Receipts for a dental practice's patients",
+      "Walkout receipts after a cleaning or exam",
+      "Your own record of a dental bill you paid",
       "Bookkeeping for a dental practice",
-      "Proof of payment for a procedure",
     ],
     faqs: [
-      { question: "Can I show an insurance adjustment?", answer: "Yes — add a negative-priced line for the insurance adjustment or write-off so the patient balance is accurate." },
-      { question: "Can I add procedure descriptions?", answer: "Yes, put the procedure name (and code, if you like) in each item line for a clear, professional receipt." },
+      {
+        question: "Can I use this receipt for an FSA, HSA or insurance claim?",
+        answer:
+          "Not one you made yourself. FSA administrators and dental insurers ask for the itemized statement the dental office issued, and for an HSA you keep the office's own statement with your records. If you lost it, ask the office for a copy. A dental practice can use this template to issue that receipt to its own patients.",
+      },
+      {
+        question: "How do I show an insurance adjustment?",
+        answer:
+          "Add a line named Insurance Adjustment with a negative price, for example -110.00, and another negative line for any insurance payment. The total then shows what the patient owes.",
+      },
+      {
+        question: "What is a CDT code on a dental receipt?",
+        answer:
+          "A CDT code identifies the procedure, from the Current Dental Terminology code set the American Dental Association maintains: D0120 is a periodic oral evaluation and D1110 an adult cleaning. Put the code at the start of the line's name.",
+      },
     ],
     defaults: {
       businessName: "Bright Smile Dental",
@@ -4658,6 +4735,8 @@ export const TEMPLATES: ReceiptTemplate[] = [
       footerMessage: "Thank you. Your next visit is in 6 months.",
       paymentMethod: "Credit Card",
       paperStyle: "modern",
+      // Unchanged on 2026-12-02: public/template-images/dental-receipt is a
+      // picture of exactly these lines (scripts/template-images.ts).
       items: [
         { id: id(), name: "Adult Cleaning (Prophylaxis)", quantity: 1, price: 120.0 },
         { id: id(), name: "Periodic Exam", quantity: 1, price: 55.0 },
@@ -4675,13 +4754,15 @@ export const TEMPLATES: ReceiptTemplate[] = [
     seoDescription:
       "Make an editable veterinary receipt with exams, vaccines and treatments. Download as PDF or PNG. Free vet receipt maker, no sign-up needed.",
     heading: "Veterinary Receipt Generator",
+    // 2026-12-02: intro and uses now match this page's own insurance FAQ
+    // (SEO audit 2026-11-27): a clinic's receipts or your own records.
     intro:
-      "Create an editable veterinary clinic receipt with wellness exams, vaccines, medications and procedures. Useful for pet insurance claims, reimbursement or records.",
+      "Create an editable veterinary clinic receipt with wellness exams, vaccines, medications and procedures. It suits a clinic issuing receipts to its clients, or your own record of a vet bill you paid.",
     useCases: [
-      "Pet insurance claim documentation",
-      "Reimbursement for a service animal's care",
+      "Receipts for a veterinary clinic's clients",
+      "Your own record of a vet bill you paid",
       "Bookkeeping for a veterinary clinic",
-      "Proof of payment for treatment",
+      "Pet care budgeting",
     ],
     faqs: [
       { question: "Can I use this for a pet insurance claim?", answer: "No. Pet insurers ask for the invoice the vet issued. If you lost it, ask the clinic for a copy; they keep records of every visit. This template is for a clinic's own receipts and for your own records." },
