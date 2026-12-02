@@ -3883,21 +3883,31 @@ export const TEMPLATES: ReceiptTemplate[] = [
     icon: "✅",
     seoTitle: "Free Proof of Purchase Generator — Receipt of Purchase Maker",
     seoDescription:
-      "Create a proof of purchase receipt for warranties, returns and claims. Free template with item, date and payment details — watermarked PDF & PNG.",
+      `Make a proof of purchase receipt showing the item, date, price and payment, for a sale you made or your own records. Watermarked PDF free; Pro from ${PRO_FROM} a week removes it.`,
     heading: "Proof of Purchase Generator",
     intro:
-      "Create a proof-of-purchase receipt documenting what was bought, when, for how much and how it was paid. Commonly needed for warranty registration, returns, exchanges and insurance claims.",
+      `Create a proof-of-purchase receipt showing what was bought, when, for how much and how it was paid. Use it to give a buyer a receipt when you sell something, for a small shop's own sales, or to keep your own record of a purchase. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro from ${PRO_FROM} a week removes it.`,
+    // 2026-12-02: was pitched for warranty, return and insurance claims and for
+    // replacing a lost receipt. A receipt the buyer makes is not the seller's
+    // proof, so the uses are now seller-side or own records (SEO audit
+    // 2026-11-27, same fix as dental). Defaults unchanged: the template
+    // picture is rendered from them, and the footer is what a seller prints.
     useCases: [
-      "Warranty registration and claims",
-      "Returns and exchange documentation",
-      "Insurance claims for purchased items",
-      "Replacing a lost original receipt",
+      "Receipts for an item you sold privately",
+      "Proof of purchase for a small shop's customers",
+      "Sales records for a marketplace seller",
+      "Your own record of a purchase",
     ],
     faqs: [
       {
         question: "What counts as proof of purchase?",
         answer:
-          "Proof of purchase typically shows the seller, the item purchased, the date and the amount paid. Recreate the details of a genuine purchase here and pair the PDF with your bank or card statement, which together form strong proof for most warranty and return policies.",
+          "A record from the seller showing who sold the item, what it was, the date and the amount paid. If you sold the item, a receipt made here is a genuine proof of purchase to give your buyer.",
+      },
+      {
+        question: "Can I use this for a warranty, return or insurance claim on something I bought?",
+        answer:
+          "Not one you made yourself. Manufacturers, stores and insurers ask for the seller's own receipt. Ask the store to look the sale up or reprint it, or send your order confirmation or card statement. This template is for receipts you issue, or for your own records.",
       },
     ],
     defaults: {
