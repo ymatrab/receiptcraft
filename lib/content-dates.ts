@@ -555,8 +555,13 @@ const WALMART_PRINT_UPDATED = "2026-11-27";
 const BRANDS_DEPTH_NOV28: ReadonlySet<string> = new Set(["stockx", "zelle", "doordash", "chick-fil-a", "dollar-tree"]);
 const BRANDS_DEPTH_NOV28_UPDATED = "2026-11-28";
 
+// 2026-12-02: Walgreens lost its "FSA/HSA documentation" use; health items
+// are now kept apart for your own records, not for a claim.
+const WALGREENS_CLAIM_WORDING_UPDATED = "2026-12-02";
+
 export function brandReviewedAt(slug: string): string {
   return newest(
+    slug === "walgreens" ? WALGREENS_CLAIM_WORDING_UPDATED : null,
     slug === "walmart" ? WALMART_PRINT_UPDATED : null,
     BRANDS_DEPTH_NOV28.has(slug) ? BRANDS_DEPTH_NOV28_UPDATED : null,
     BRANDS_PASS_WORDING.has(slug) ? PASS_WORDING_UPDATED : null,
@@ -712,8 +717,16 @@ export function exampleReviewedAt(slug: string): string {
     EXAMPLES_DROPPED.has(slug) ? EXAMPLES_DROPPED_UPDATED : null,
     EXAMPLES_GROCERY_TAX.has(slug) ? EXAMPLES_GROCERY_TAX_UPDATED : null,
     EXAMPLES_KEYWORDS_NOV25.has(slug) ? KEYWORDS_NOV25_UPDATED : null,
+    EXAMPLES_CLAIM_WORDING.has(slug) ? EXAMPLES_CLAIM_WORDING_UPDATED : null,
   );
 }
+
+// 2026-12-02: the Walgreens example no longer says it is kept for an FSA
+// claim, and the childcare example's receipt is now one the daycare issues.
+const EXAMPLES_CLAIM_WORDING: ReadonlySet<string> = new Set([
+  "walgreens-receipt-pharmacy", "childcare-receipt-monthly",
+]);
+const EXAMPLES_CLAIM_WORDING_UPDATED = "2026-12-02";
 
 // 2026-11-16: the Kroger weekly-groceries example took "Template" into its
 // title and H1 (it owns "kroger receipt template"; app/examples/[slug]).
@@ -1125,8 +1138,25 @@ const TEMPLATES_CLAIM_FRAMING: ReadonlySet<string> = new Set([
 ]);
 const TEMPLATES_CLAIM_FRAMING_UPDATED = "2026-12-02";
 
+// 2026-12-02: the same fix on the rest of the templates. Expense-claim,
+// reimbursement and "proof of payment" uses became issuer-side, own-records or
+// mockup uses, and the Pub 463 expense-claim section (sourcedFigure) gained a
+// line saying a claim needs the business's own receipt; its templates are
+// listed here too because that section is on their pages.
+const TEMPLATES_CLAIM_WORDING: ReadonlySet<string> = new Set([
+  "airline-receipt", "bar", "barber-receipt", "car-rental-receipt", "catering-receipt",
+  "coffee-shop", "dry-cleaning-receipt", "electronics-store-receipt", "fast-food-receipt",
+  "florist-receipt", "gas-station", "grocery-store", "gym-membership-receipt",
+  "hardware-store-receipt", "hotel", "itemized-receipt", "liquor-store-receipt", "parking",
+  "pet-store-receipt", "pizza-receipt", "restaurant", "retail-store", "spa-receipt", "taxi",
+  "towing-receipt", "tutoring-receipt",
+  "sales-receipt", "proof-of-purchase", "cash-receipt", "auto-repair", "handyman-receipt",
+  "cleaning-service-receipt",
+]);
+
 export function templateReviewedAt(t: ReceiptTemplate): string {
   if (TEMPLATES_CLAIM_FRAMING.has(t.slug)) return TEMPLATES_CLAIM_FRAMING_UPDATED;
+  if (TEMPLATES_CLAIM_WORDING.has(t.slug)) return TEMPLATES_CLAIM_FRAMING_UPDATED;
   if (t.slug in TEMPLATE_IMAGES) return TEMPLATES_PICTURE_UPDATED;
   if (TEMPLATES_PASS_WORDING.has(t.slug)) return PASS_WORDING_UPDATED;
   if (TEMPLATES_KEYWORDS_NOV25.has(t.slug)) return KEYWORDS_NOV25_UPDATED;
