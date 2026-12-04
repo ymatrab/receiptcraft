@@ -57,7 +57,10 @@ export default function Footer() {
               // old URL 404s (verified 2026-11-16).
               href="https://launchzone.co/tools/makecepeit"
               target="_blank"
-              rel="noopener"
+              // nofollow (2026-12-04): this badge sits on every page of the
+              // site and LaunchZone lists us in return, which makes it a
+              // reciprocal site-wide link. It stays as a badge for visitors.
+              rel="nofollow noopener"
               className="mt-6 inline-block"
             >
               <img

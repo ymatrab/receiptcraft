@@ -191,8 +191,7 @@ export default async function IntentPage({
           and states the download terms before the click. */}
       {/* 2026-11-23, phones: the same offer as one tappable row, and from
           2026-11-24 on desktop too (there the sentence was the first screen's
-          only offer: small grey text with a link). The sentence after it is
-          hidden at every size but stays in the HTML, anchor text and all. */}
+          only offer: small grey text with a link). */}
       <HandoffRow
         href={handoff?.href ?? `/create?template=${encodeURIComponent(page.brandSlug)}`}
         title={`Make ${anBrand(page.brandName)}-style receipt`}
@@ -201,28 +200,11 @@ export default async function IntentPage({
         logo={logo}
         className="mt-4"
       />
-      {handoff ? (
-        <p className="mt-3 hidden text-sm text-slate-600">
-          Need a {page.brandName}-style receipt for your own records? Build one with the{" "}
-          <Link
-            href={handoff.href}
-            className="font-semibold text-indigo-700 underline decoration-indigo-300 underline-offset-2 hover:decoration-indigo-700"
-          >
-            {handoff.anchor}
-          </Link>{" "}
-          — free to build with a watermarked download; a clean download needs Pro, from {passPrice} a week.
-        </p>
-      ) : (
-        <p className="mt-3 hidden text-sm text-slate-500">
-          Can&apos;t get the original back?{" "}
-          <Link
-            href={`/create?template=${encodeURIComponent(page.brandSlug)}`}
-            className="font-semibold text-indigo-700 underline decoration-indigo-300 underline-offset-2 hover:decoration-indigo-700"
-          >
-            Make a {page.brandName} receipt for your records instead →
-          </Link>
-        </p>
-      )}
+      {/* 2026-12-04: the sentence that followed this row was hidden at every
+          screen size and kept in the HTML only for its link text. Text and
+          links a visitor can never see are what Google's hidden-text policy
+          describes, so it is removed; the row above and the card below carry
+          the same links in view. */}
 
       {c.sections.map((s, si) => (
         <Fragment key={s.heading}>
