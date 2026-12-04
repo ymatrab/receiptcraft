@@ -182,4 +182,146 @@ export const STORE_GUIDES: Readonly<Record<string, StoreGuide>> = {
       { title: "Chipotle: Chipotle Rewards Terms and Conditions", url: "https://www.chipotle.com/rewards-terms", checked: "2026-12-04" },
     ],
   },
+  "chick-fil-a": {
+    slug: "chick-fil-a-receipt-copy",
+    updated: "2026-12-04",
+    title: "Chick-fil-A Receipt Copy: Transaction History and Refunds",
+    description:
+      "Where Chick-fil-A keeps a record of your order, how to open up to a year of transaction history, who handles refunds, and what to do if a receipt is lost.",
+    h1: "Chick-fil-A receipts: transaction history, copies and refunds",
+    lead: "Chick-fil-A shows up to one year of order history in your Chick-fil-A One transaction history, online and in the app. Its help pages do not describe a way to reprint a counter or drive-thru receipt.",
+    sections: [
+      {
+        heading: "Where Chick-fil-A keeps your order record",
+        body: "If you ordered with a Chick-fil-A One account, the purchase is in your transaction history, which Chick-fil-A says covers up to one year. Orders placed through third-party providers such as Uber Eats or DoorDash do not appear there, so check the app you ordered with. A counter or drive-thru purchase made without scanning your code is not tied to your account, so the paper receipt is your copy.",
+      },
+      {
+        heading: "Open your Chick-fil-A One transaction history",
+        steps: [
+          "Online: sign in to your Chick-fil-A One profile and select “view transaction history”.",
+          "In the Chick-fil-A App: tap the “For You” icon, then go to Account, then Transactions, then Transaction History.",
+          "Select the order you need.",
+        ],
+      },
+      {
+        heading: "Asking Chick-fil-A for a receipt",
+        body: "Chick-fil-A's contact page lists a “Receipt request” option under catering order problems. It points you to your transaction history first, then to a contact form. The form begins by asking whether you have your receipt (paper or digital), the card you used to pay, or neither. For a counter or drive-thru purchase, you can ask the restaurant you visited, or call Chick-fil-A CARES at 1-866-232-2040, Monday to Saturday, 9:00 AM to 10:00 PM ET.",
+      },
+      {
+        heading: "Refunds go through the restaurant where you ordered",
+        body: "For orders placed with your Chick-fil-A One account in the app or online, Chick-fil-A says refunds must be handled by the restaurant where you ordered, and that recovery options are at the discretion of each restaurant. If you ordered in the past 24 hours, you can sign in, open Transaction History, select the order and report the issue. For a DoorDash order placed through the Chick-fil-A App, Chick-fil-A says to contact DoorDash directly at 1-833-430-1315. How long a refund takes to reach you depends on your financial institution.",
+      },
+      {
+        heading: "Forgot to scan? You need the receipt within 30 days",
+        body: "If you did not scan your Chick-fil-A One QR code, you can request points for a missed transaction. On Chick-fil-A's website, sign in and go to Account, then Transactions, then “Submit missed transaction”. The form asks for the restaurant number, date of transaction, order number and order total. Chick-fil-A says it cannot give credit if you no longer have your receipt or cannot read it, or if 30 days or more have passed. It also limits how many missed transactions an account can claim.",
+      },
+      {
+        heading: "If no copy turns up",
+        body: "Your card or bank statement still shows the date, the merchant name and the amount charged. Ask whoever needs the receipt whether a statement line is acceptable.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How far back does Chick-fil-A transaction history go?",
+        answer: "Chick-fil-A says you can access up to one year of order history online or in the Chick-fil-A App.",
+      },
+      {
+        question: "Can I get Chick-fil-A One points without the receipt?",
+        answer: "No. Chick-fil-A says it cannot provide credit for a missed transaction if you no longer have your receipt or are unable to read it.",
+      },
+    ],
+    sources: [
+      {
+        title: "Chick-fil-A: Can I see my transaction history for my account?",
+        url: "https://www.chick-fil-a.com/customer-support/chick-fil-a-one-membership-program/creating-and-managing-your-account/can-i-see-my-transaction-history-for-my-account",
+        checked: "2026-12-04",
+      },
+      {
+        title: "Chick-fil-A: How do I request a refund for a mobile or online order?",
+        url: "https://www.chick-fil-a.com/customer-support/ordering-and-payment/digital-ordering-and-payment/how-do-i-request-a-refund-for-a-mobile-or-online-order",
+        checked: "2026-12-04",
+      },
+      {
+        title: "Chick-fil-A: How can I add a receipt to my account to receive points for my purchase if I forgot to scan?",
+        url: "https://www.chick-fil-a.com/customer-support/ordering-and-payment/missed-transactions/can-i-receive-points-for-my-purchase-if-i-forgot-to-scan",
+        checked: "2026-12-04",
+      },
+      {
+        title: "Chick-fil-A: Contact Chick-fil-A, catering order problems and receipt request",
+        url: "https://www.chick-fil-a.com/contact-cares?viewId=32&formTopic=order_problem",
+        checked: "2026-12-04",
+      },
+    ],
+  },
+  subway: {
+    slug: "subway-lost-receipt",
+    updated: "2026-12-04",
+    title: "Subway Receipt Copy: Order History and Receipt Requests",
+    description:
+      "Where Subway keeps your order record, how long Order History lasts, how to send a receipt request through Subway's feedback form, and who handles refunds.",
+    h1: "Subway receipts: Order History, receipt requests and refunds",
+    lead: "Subway says past orders in your account are saved under Order History for 3 months. For a restaurant purchase, its feedback form has a receipt request option, and the request is shared with the restaurant owner.",
+    sections: [
+      {
+        heading: "Where a Subway receipt is kept",
+        body: "For an order placed on Subway's website or app while signed in, Subway's Order Terms say the site gives you a transaction confirmation that serves as your receipt. Subway also says it sends order confirmations by email. At an in-restaurant kiosk, its Kiosk Terms list three receipt options: email, print at counter, or no receipt. For a purchase at the register, the paper receipt is the copy you have.",
+      },
+      {
+        heading: "Check Order History and your Sub Club activity",
+        body: "Subway describes the Sub Club page as reward history and does not call it a receipt.",
+        steps: [
+          "Sign in to your Subway account.",
+          "Open “Order History”, where Subway says past orders are saved for 3 months.",
+          "Open “Sub Club” to see points earned and rewards redeemed for up to 18 months.",
+        ],
+      },
+      {
+        heading: "Send a receipt request for a restaurant purchase",
+        body: "Subway says its restaurants are owned and operated by independent franchisees, and its feedback form says your request and contact details are shared with the restaurant owner. Subway's pages do not say whether a restaurant can reprint a receipt.",
+        steps: [
+          "Open the feedback form in Subway's Guest Support Center and choose “In-Restaurant Order or Experience Issue”.",
+          "Choose “Payment, refund, or receipt request”, then “Receipt request”.",
+          "Pick the restaurant and enter the date of your visit.",
+          "Add the optional “Term ID - Trans #” if you have it. Subway says it is printed on your receipt.",
+          "Describe what you need and enter your name and email.",
+        ],
+      },
+      {
+        heading: "Refunds and disputes go to the restaurant",
+        body: "Subway's Order Terms say each restaurant is responsible for issues with what it sold you. For a problem or dispute about an order or payment, they say to contact that restaurant directly or your payment card issuer. If a billing error entitles you to a refund on an online order, the terms say it comes as a credit to the payment method you used. They give no time limit. The terms say Guest Care is only responsible for issues with your Subway account. Orders placed directly in a third-party delivery app fall under that company's terms.",
+      },
+      {
+        heading: "Missed Sub Club points: keep the receipt for 30 days",
+        body: "If you did not use your Sub Club account when you paid, Subway says you have 30 days to claim a missing transaction. Log in, go to your Rewards history and click “Submit Missing Transaction”. Subway says to have your receipt handy because you need details from it, and that your account may take up to 48 hours to update.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "The card or bank statement for the purchase shows the date, the merchant and the amount. Whether that is accepted is up to the person or company asking.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How long does Subway keep my past orders?",
+        answer: "Subway says past orders are saved under Order History for 3 months. Its Order Terms say keeping permanent records of your transactions is your responsibility.",
+      },
+      {
+        question: "Who handles a Subway refund?",
+        answer: "The restaurant. Subway's Order Terms say problems with any order you place with a Subway restaurant are the responsibility of that restaurant.",
+      },
+    ],
+    sources: [
+      { title: "Subway: Order Terms", url: "https://www.subway.com/en-us/legal/order-terms", checked: "2026-12-04" },
+      { title: "Subway: Kiosk Terms of Use", url: "https://www.subway.com/en-us/legal/kiosk-terms", checked: "2026-12-04" },
+      {
+        title: "Subway: Sub Club FAQs in the Guest Support Center",
+        url: "https://subway.service-now.com/guest_csp?id=faq_kb_category&kb_category=89310ce6fbc46a10ca0cff907befdc4e&country=US&lang=en",
+        checked: "2026-12-04",
+      },
+      {
+        title: "Subway: Guest Support Center feedback form",
+        url: "https://subway.service-now.com/guest_csp?id=guest_support_intake&country=US&lang=en",
+        checked: "2026-12-04",
+      },
+    ],
+  },
 };
