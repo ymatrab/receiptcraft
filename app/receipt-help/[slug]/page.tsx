@@ -461,6 +461,9 @@ export default async function IntentPage({
                     year: "numeric",
                     month: "long",
                     day: "numeric",
+                    // The date is a plain day, so it must not shift with the
+                    // time zone of whatever machine renders the page.
+                    timeZone: "UTC",
                   })}
                 </span>
               </li>
