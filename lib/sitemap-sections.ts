@@ -3,7 +3,7 @@ import { SITE } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
 import { BRAND_TEMPLATES } from "@/lib/brands";
 import { EXAMPLES, EXAMPLES_TOTAL_PAGES } from "@/lib/examples";
-import { INTENT_PAGES } from "@/lib/intent-pages";
+import { LIVE_INTENT_PAGES } from "@/lib/intent-pages";
 import { COMPETITORS } from "@/lib/comparisons";
 import * as C from "@/lib/content-dates";
 import { getAllPosts } from "@/lib/sanity/queries";
@@ -132,7 +132,8 @@ export async function sectionUrls(id: SectionId): Promise<MetadataRoute.Sitemap>
       ];
 
     case "receipt-help":
-      return INTENT_PAGES.map((p) => ({
+      // Not the old addresses of a store with one researched guide: they redirect.
+      return LIVE_INTENT_PAGES.map((p) => ({
         url: `${SITE.url}/receipt-help/${p.slug}`,
         lastModified: d(C.intentReviewedAt(p.brandSlug)),
       }));

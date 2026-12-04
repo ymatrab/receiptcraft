@@ -5,6 +5,7 @@ import { BRAND_DEPTH } from "./brand-depth";
 import { BRAND_TEMPLATES, brandCategoryFor } from "./brands";
 import { hubTemplateForBrand } from "./topic-clusters";
 import { hasHandoff, hasOfficialSource, INTENT_PAGES } from "./intent-pages";
+import { STORE_GUIDES } from "./store-guides";
 import { COMPETITORS, LAST_UPDATED } from "./comparisons";
 import { examplesForBrand, examplesForTemplate } from "./example-links";
 import { contextLinksFor } from "./contextual-links";
@@ -641,7 +642,9 @@ export const INTENT_UPDATED = "2026-09-01";
 
 // 2026-11-20: the /receipt-help index intro says "make one for your own records"
 // instead of "recreate one". Only the index moves onto this date.
-export const INTENT_INDEX_UPDATED = "2026-11-20";
+// 2026-12-04: new title, description and intro (no "replace" pitch), and stores
+// with a researched guide (lib/store-guides.ts) list one guide instead of three.
+export const INTENT_INDEX_UPDATED = "2026-12-04";
 // 2026-08-31: the CTA names a Pro template before the click.
 // 2026-09-01: the builder offer moves up under the first answer on every guide
 // — it previously appeared only in the closing CTA, ~650 words down.
@@ -1230,6 +1233,9 @@ export const INTENT_HANDOFF_UPDATED = "2026-11-16";
 /** When a receipt-help guide was last reviewed. */
 export function intentReviewedAt(brandSlug: string): string {
   return newest(
+    // A store's researched guide (lib/store-guides.ts) carries its own date:
+    // the day it went live in that form.
+    STORE_GUIDES[brandSlug]?.updated ?? null,
     hasOfficialSource(brandSlug) ? INTENT_CITED_UPDATED : INTENT_UPDATED,
     INTENT_LINKS_UPDATED,
     INTENT_TOP_LINK_UPDATED,

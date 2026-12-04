@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { INTENT_PAGES, intentContent } from "@/lib/intent-pages";
+import { LIVE_INTENT_PAGES, intentContent } from "@/lib/intent-pages";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Receipt Help — Find & Replace Lost Receipts",
+  // 2026-12-04: "Find & Replace Lost Receipts" and "how to make one … when the
+  // original is gone" pitched replacing a store's receipt. The hub now says what
+  // the guides do: show where each store keeps receipts and who to ask.
+  title: "Receipt Help: How to Get a Copy of a Store Receipt",
   description:
-    "Lost a receipt or need a copy? Step-by-step guides to find, reprint and replace receipts from Walmart, Amazon, Uber, McDonald's, airlines, hotels and more.",
+    "Lost a receipt or need a copy? Guides for Walmart, Amazon, Uber, McDonald's, airlines, hotels and more: where each one keeps receipts and how to ask for a copy.",
   alternates: { canonical: "/receipt-help" },
 };
 
@@ -21,8 +24,10 @@ const breadcrumbLd = {
 
 export default function ReceiptHelpHub() {
   // Group guides by brand for a clean index.
-  const byBrand = new Map<string, { name: string; pages: typeof INTENT_PAGES }>();
-  for (const p of INTENT_PAGES) {
+  // LIVE_INTENT_PAGES leaves out the old addresses of stores that now have one
+  // researched guide, so the hub never links to a redirect.
+  const byBrand = new Map<string, { name: string; pages: typeof LIVE_INTENT_PAGES }>();
+  for (const p of LIVE_INTENT_PAGES) {
     const entry = byBrand.get(p.brandSlug) ?? { name: p.brandName, pages: [] };
     entry.pages.push(p);
     byBrand.set(p.brandSlug, entry);
@@ -37,9 +42,9 @@ export default function ReceiptHelpHub() {
       <header className="max-w-2xl">
         <h1 className="text-4xl font-bold tracking-tight text-slate-900">Receipt help</h1>
         <p className="mt-4 text-lg leading-relaxed text-slate-600">
-          Lost a receipt, need a duplicate, or returning an item? These guides show how to find,
-          reprint and replace receipts from popular brands — and how to make one for your own records
-          when the original is gone.
+          Lost a receipt, need a duplicate, or returning an item? These guides show where each
+          store keeps its receipts, how to ask for a copy, and what the store says about returns
+          and refunds without one.
         </p>
       </header>
 
