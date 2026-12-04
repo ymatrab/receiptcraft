@@ -456,7 +456,7 @@ export default async function IntentPage({
                 </a>
                 <span className="text-slate-500">
                   {" "}
-                  — read{" "}
+                  — as of{" "}
                   {new Date(src.checked).toLocaleDateString("en-US", {
                     year: "numeric",
                     month: "long",

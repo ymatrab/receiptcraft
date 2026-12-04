@@ -15,9 +15,10 @@
  *
  *  - `slug` is one of the store's three old addresses, the one Google showed
  *    most. The other two redirect to it (lib/intent-pages.ts guideRedirect).
- *  - Every factual sentence is backed by a page in `sources` that was opened
- *    and read on the `checked` date. Where a store does not publish something,
- *    the guide says so or leaves it out. Nothing is filled in from memory.
+ *  - Every factual sentence is backed by a page in `sources`, and `checked` is
+ *    the date of the copy that was read. Where a store does not publish
+ *    something, the guide says so or leaves it out. Nothing is filled in from
+ *    memory.
  *  - The text never mentions this site or its builder. The page adds one
  *    plainly worded offer after the guide, and nothing else.
  *  - A guide is indexable by Google; a store without one keeps its templated
@@ -37,7 +38,12 @@ export interface StoreGuideSection {
 export interface StoreGuideSource {
   title: string;
   url: string;
-  /** The day the page was opened and read (ISO date). */
+  /**
+   * The date of the copy that was read (ISO date): the day itself for a page
+   * opened live, or the capture date when the store's site refuses automated
+   * reading and an archived copy of the same official address was read
+   * instead. The page shows it as "as of".
+   */
   checked: string;
 }
 
@@ -448,6 +454,123 @@ export const STORE_GUIDES: Readonly<Record<string, StoreGuide>> = {
       { title: "Panda Express: Panda Rewards Program Terms & Conditions", url: "https://www.pandaexpress.com/legal#panda-rewards", checked: "2026-12-04" },
       { title: "Panda Express: Contact Us", url: "https://www.pandaexpress.com/contact-us", checked: "2026-12-04" },
       { title: "Panda Restaurant Group: Frequently Asked Questions", url: "https://www.pandarg.com/frequently-asked-questions", checked: "2026-12-04" },
+    ],
+  },
+  // Safeway's and Amazon's own sites refuse automated reading, so these two
+  // guides were written from archived copies of the same official pages; each
+  // source carries its copy's date. Amazon's "Print an Invoice" page has no
+  // readable copy newer than July 2025.
+  safeway: {
+    slug: "safeway-lost-receipt",
+    updated: "2026-12-04",
+    title: "Safeway Receipts: App Purchase History and Refund Rules",
+    description:
+      "Where Safeway keeps your purchase history, what its FAQ says a receipt shows, and how refunds work with or without a receipt, in store and online.",
+    h1: "How to Find a Safeway Receipt or Purchase Record",
+    lead: "Safeway points to its Safeway Deals & Delivery app for your purchase history. Its public FAQ pages do not describe a way to reprint a lost paper receipt.",
+    sections: [
+      {
+        heading: "Purchase history in the Safeway app and on the website",
+        body: "Safeway's app page lists quick access to your online and in-store purchase history as an app feature. It also says that with the app's contactless payment you can scan to save, pay and access your receipts. On the Safeway website, the account menu has a Purchases page.",
+      },
+      {
+        heading: "Use your Safeway for U number at checkout",
+        body: "To receive Points on a purchase, Safeway's FAQ says to use your registered mobile number or scan the Member Card in the app at checkout. Safeway's FAQ pages do not describe a way to look up a purchase made without your account, so keep the paper receipt for those.",
+      },
+      {
+        heading: "What a Safeway receipt shows",
+        body: "Safeway says the Safeway for U offer price you received is shown on your receipt. Its FAQ points to the discounted price next to each item and the Safeway for U savings summary at the bottom. Your Points balance can also be viewed on the receipt, Safeway says. If an offer did not apply, the FAQ says to check with the store associate at the Customer Service desk.",
+      },
+      {
+        heading: "Receipts for Safeway delivery and pickup orders",
+        body: "The total at online checkout is an estimate. Safeway says the Estimated Total is pre-authorized on your card, and the actual order amount is finalized on the day of delivery or pickup. Safeway for U savings are reflected on the final receipt.",
+      },
+      {
+        heading: "Safeway refunds with and without a receipt",
+        body: "Safeway's Freshness Guarantee covers produce, meat, seafood, bakery, deli and floral items. If you are not satisfied with their freshness or quality, Safeway says you can request a full refund: bring the items back to the store with a receipt, if you have it, or contact Safeway by phone, web or mail. For delivery and pickup orders, Safeway says to tell the driver or store associate, or contact Customer Service within seven days. Those refunds go to the payment method you used or, if you choose, to a credit on your account. Baby formula, alcohol and tobacco from those orders cannot be returned or refunded once you accept them. Safeway's FAQ pages do not give a time limit or ID rule for in-store returns, or say how a refund without a receipt is paid.",
+      },
+      {
+        heading: "If you cannot get a copy from Safeway",
+        body: "If you have trouble with your online or in-store past purchase history, Safeway's FAQ says to contact Customer Service at (877) 505-4040. If no copy can be had, your card or bank statement still shows the date, the amount and the store.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What if my Safeway order came through Instacart, Uber Eats or DoorDash?",
+        answer: "For items that are not fresh, Safeway says you may request a refund through that service. You will not need to return the item to the store, Safeway says, but may be asked for more details.",
+      },
+      {
+        question: "Do Safeway fuel purchases earn Points?",
+        answer: "No. Safeway's FAQ lists fuel and automotive services among the purchases that do not earn Points. Members can redeem Points as gas rewards. Safeway's FAQ pages do not say where a fuel receipt is stored, so keep the one from the pump.",
+      },
+    ],
+    sources: [
+      { title: "Safeway: Mobile Apps (Safeway Deals & Delivery)", url: "https://www.safeway.com/about-us/mobile-apps.html", checked: "2026-11-21" },
+      { title: "Safeway: Safeway for U FAQ", url: "https://www.safeway.com/faq/foru.html", checked: "2026-10-08" },
+      { title: "Safeway: Online Shopping FAQs", url: "https://www.safeway.com/faq/online-shopping.html", checked: "2026-10-06" },
+      { title: "Safeway: Freshness Guarantee FAQs", url: "https://www.safeway.com/faq/fresh-guarantee.html", checked: "2026-08-15" },
+    ],
+  },
+  amazon: {
+    slug: "amazon-receipt-copy",
+    updated: "2026-12-04",
+    title: "Amazon Receipt: Print an Invoice From Your Orders",
+    description:
+      "Amazon keeps each purchase in Your Orders. How to print the invoice, find archived orders, share a gift receipt, and what Amazon says about returns.",
+    h1: "How to Get an Amazon Receipt or Invoice",
+    lead: "Amazon's record of a purchase is the order in Your Orders. Amazon says you can print an invoice for an order as soon as it has shipped.",
+    sections: [
+      {
+        heading: "Where Amazon keeps your purchase record",
+        body: "Your purchases are listed in Your Orders. If you archived an order in the past, Amazon says it can still be viewed there: search for the order, or filter for the date range in which it was bought. If family members want separate order histories, Amazon suggests linking accounts with Amazon Family.",
+      },
+      {
+        heading: "Print an Amazon invoice",
+        body: "Amazon says the invoice is available once the order has shipped, and that it cannot be modified after that.",
+        steps: [
+          "Go to Your Orders.",
+          "Select Invoice underneath the order number.",
+          "Select Print this page for your records at the top of the order summary.",
+          "Select your browser's print button.",
+        ],
+      },
+      {
+        heading: "Whole Foods Market purchases in Your Orders",
+        body: "Whole Foods Market says an in-store purchase is linked to your Amazon account if you pay with a card saved in that account, scan the designated QR code, enter the phone number on your Amazon account or pay with a linked Amazon One account. A digital receipt for the purchase is then shown on the Your Orders page.",
+      },
+      {
+        heading: "Amazon returns start in Your Orders",
+        body: "Amazon's return policy does not ask for a paper receipt for your own orders. It says to go to Your Orders and select the Return Items button next to the item. Amazon says most items can be returned within 30 days of delivery if they are in original or unused condition. Some categories have shorter or longer windows, and some items, such as perishables, cannot be returned. If a third-party seller shipped the order, the return goes back to that seller. Amazon says it may ask for more documentation, such as a government-issued photo ID, while it processes a return.",
+      },
+      {
+        heading: "Gift receipts and gift returns",
+        body: "The buyer can email a gift receipt from Your Orders by selecting Share Gift Receipt, Amazon says. To return a gift, the recipient enters the 17-digit order number from the packing slip or the digital gift receipt. If you cannot find that number, Amazon says to ask the gift giver. Amazon says refunds to gift recipients are given as an Amazon gift card.",
+      },
+      {
+        heading: "If you cannot get a copy from Amazon",
+        body: "If you cannot reach the order in Your Orders, your card or bank statement still shows the date, the amount and the seller. For warranty questions, Amazon says to contact the manufacturer directly.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can Amazon change the details on an invoice after the order ships?",
+        answer: "No. Amazon says invoices cannot be modified once the order has shipped. It lists adding a VAT number, changing the sender or delivery information, and adding serial numbers or vehicle identification numbers.",
+      },
+      {
+        question: "Can I get a VAT invoice from Amazon?",
+        answer: "Amazon says VAT invoices are only available when a business has given its VAT number on the Manage Tax Registrations page in Your Account and it was validated before the order was placed.",
+      },
+      {
+        question: "How long does an Amazon refund take?",
+        answer: "Amazon says it can take up to 30 days to receive and process a return. Once the refund is issued, Amazon lists 2-3 hours for an Amazon gift card, 3-5 business days for a credit card and up to 10 business days for a debit card.",
+      },
+    ],
+    sources: [
+      { title: "Amazon: Print an Invoice", url: "https://www.amazon.com/gp/help/customer/display.html?nodeId=GRPUHK7RCNVRBURD", checked: "2025-07-13" },
+      { title: "Amazon: Archived Orders", url: "https://www.amazon.com/gp/help/customer/display.html?nodeId=G7882F7JTSV9N5BS", checked: "2026-11-30" },
+      { title: "Amazon: Amazon Return Policy", url: "https://www.amazon.com/gp/help/customer/display.html?nodeId=GKM69DUUYKQWKWX7", checked: "2026-12-02" },
+      { title: "Amazon: How to return a gift to Amazon", url: "https://www.aboutamazon.com/news/retail/amazon-gift-return", checked: "2026-12-04" },
+      { title: "Whole Foods Market: Amazon at Whole Foods Market FAQ", url: "https://www.wholefoodsmarket.com/customer-service/topics/amazon", checked: "2026-09-05" },
     ],
   },
 };
