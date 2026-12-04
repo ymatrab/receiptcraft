@@ -324,4 +324,130 @@ export const STORE_GUIDES: Readonly<Record<string, StoreGuide>> = {
       },
     ],
   },
+  "7-eleven": {
+    slug: "7-eleven-receipt-copy",
+    updated: "2026-12-04",
+    title: "7-Eleven Receipts: App History, Fuel and 7NOW Refunds",
+    description:
+      "Where 7-Eleven keeps a receipt: app Transaction History for fuel paid in the app, paper for counter purchases, and the 7NOW refund deadlines in its terms.",
+    h1: "7-Eleven receipts: where to find them and how refunds work",
+    lead: "7-Eleven says fuel you pay for in its app gets a receipt in the app's Transaction History and by email. For a purchase at the counter, its help pages describe no way to get a copy later, so keep the paper receipt.",
+    sections: [
+      {
+        heading: "Fuel paid in the 7-Eleven app",
+        body: "7-Eleven says you will see your fuel receipt in the Transaction History in your 7-Eleven app. It also says the receipt is emailed to the email address on file.",
+        steps: [
+          "Open the 7-Eleven app and tap the account icon. The help page places it in the top right corner.",
+          "Select Transaction History to view your latest transactions.",
+          "Check the inbox for the email address on your account.",
+        ],
+      },
+      {
+        heading: "Fuel paid at the pump or inside the store",
+        body: "7-Eleven's help pages do not describe a way to get this receipt later, so take the printed one. 7-Eleven's fuel loyalty terms say a pump purchase can start with a preauthorization hold that may exceed the final amount. You are charged the actual amount. The hold may take up to several business days to be refunded, depending on your bank.",
+      },
+      {
+        heading: "Counter purchases and 7-Eleven Wallet",
+        body: "If you scanned your 7REWARDS barcode or gave your phone number at the counter, 7-Eleven says the receipt will state Member Transaction. It also shows the last 4 digits of your member ID near the bottom. If you paid with 7-Eleven Wallet, the terms say you may request a receipt each time, and you can view your Wallet transaction history in the app. 7-Eleven does not mail Wallet statements. For questions, the terms list customer care at 1-800-255-0711.",
+      },
+      {
+        heading: "Refunds on 7NOW delivery and pickup orders",
+        body: "7-Eleven's terms say a defective or incorrect item may be eligible for a refund if you ask within 7 days of the original order and provide a photo. An item that never arrived must be reported to the call center within 24 hours of the expected delivery. Refunds go back to the payment method you used, never as cash.",
+        steps: [
+          "In the 7NOW app, find the order in your past order history.",
+          "Tap the order and select the option that matches your request.",
+          "Keep the confirmation email with its ticket number.",
+          "For an order with items from a local restaurant or vendor, the terms say to call 1-855-711-7669.",
+        ],
+      },
+      {
+        heading: "7REWARDS points that did not post",
+        body: "The 7REWARDS terms say you must identify yourself as a member at the time of purchase, by scanning your barcode or giving your phone number. They do not describe a way to add a purchase afterwards. Points may take longer than 24 hours to show. If the total still looks wrong, the terms give you 60 days from the discrepancy date to notify 7-Eleven.",
+      },
+      {
+        heading: "If no copy exists",
+        body: "Your card or bank statement still shows the date, the place and the amount charged. For a pump purchase, look for the final amount, not the hold.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Does 7-Eleven email receipts?",
+        answer: "For fuel paid in the 7-Eleven app, yes. 7-Eleven says that receipt is emailed to the email address on file. Its help pages do not mention emailed receipts for counter purchases.",
+      },
+      {
+        question: "Can a 7-Eleven store refund a 7NOW order?",
+        answer: "No. 7-Eleven's terms say all refunds for 7NOW orders are processed through 7NOW support and are not available at any store location.",
+      },
+    ],
+    sources: [
+      {
+        title: "7-Eleven Help Center: Will I get a receipt if I pay for fuel with the app?",
+        url: "https://7eleven.zendesk.com/hc/en-us/articles/19204151586839-Will-I-get-a-receipt-if-I-pay-for-fuel-with-the-app",
+        checked: "2026-12-04",
+      },
+      {
+        title: "7-Eleven Help Center: Where can I find my transaction history?",
+        url: "https://7eleven.zendesk.com/hc/en-us/articles/19125056053783-Where-can-I-find-my-transaction-history",
+        checked: "2026-12-04",
+      },
+      { title: "7-Eleven: Terms & Conditions", url: "https://www.7-eleven.com/legal/terms", checked: "2026-12-04" },
+      { title: "7-Eleven: 7REWARDS FAQ", url: "https://www.7-eleven.com/7rewards", checked: "2026-12-04" },
+    ],
+  },
+  "panda-express": {
+    slug: "panda-express-receipt-copy",
+    updated: "2026-12-04",
+    title: "Panda Express Receipts: Points Claim, Survey and Order Help",
+    description:
+      "What a Panda Express receipt is for: the 7-day window to claim Panda Points, the guest survey code, where online orders are listed, and who handles problems.",
+    h1: "Panda Express receipts: points, survey codes and order problems",
+    lead: "Panda Express puts two deadlines on a receipt: 7 days to claim missed Panda Points with it, and 2 days to take the guest survey. Its help pages describe no way to get a reprint, so keep the paper copy.",
+    sections: [
+      {
+        heading: "Restaurant and drive-thru orders",
+        body: "For a problem with a restaurant or drive-thru order, the company FAQ points you to the Panda Express contact form. For a complaint about a restaurant order, the form asks for the restaurant, the purchase date and time and the order number. A photo of the receipt is optional.",
+      },
+      {
+        heading: "Online and app orders",
+        body: "Panda Express's cancellation steps point to a My Orders section on its website and app. It says digital orders should no longer have a paper receipt. A slip that comes with one may be a grill ticket, which it says does not open the guest survey.",
+      },
+      {
+        heading: "Claim missed Panda Points within 7 days",
+        body: "If you forgot to scan your app or give your phone number, Panda Express says you can still earn the points by entering your receipt information in your account. Its rewards terms call this the unique rewards code found on your receipt. Every claim must be submitted within seven days of the purchase date. Orders placed through third-party delivery services do not earn points.",
+        steps: [
+          "Enter the rewards code from your receipt in your account, on the website or in the app.",
+          "Allow a day. Panda Express says points may be delayed up to 24 hours.",
+          "For an online order placed while logged out, contact Guest Care instead.",
+        ],
+      },
+      {
+        heading: "The guest survey code on your receipt",
+        body: "Panda Express asks you to complete the guest survey within 2 days of your visit, using the code on your printed receipt. The offer for finishing is a free small a la carte entree with the purchase of a Plate. The coupon code has its own expiration date. Panda Express notes the survey may not be available at all locations or for some purchases.",
+      },
+      {
+        heading: "Refunds and order problems",
+        body: "Panda Express's rewards terms, rewards FAQ and contact page do not set out a refund policy or a time limit. The contact page says an online order placed for a later time can be canceled under My Orders or by contacting the restaurant. An order placed for immediate pickup or delivery cannot be canceled and must be requested as a refund instead. For a complaint about a website or app order, the contact form asks whether the order was placed within the last 48 hours. For an order placed through a third-party website or app, Panda Express recommends contacting that company directly.",
+      },
+      {
+        heading: "Without the receipt",
+        body: "Your card or bank statement still shows the date, the place and the amount charged. It does not carry the codes printed on the receipt, which the points claim and the survey both ask for.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I join Panda Rewards after paying and still get points for that meal?",
+        answer: "Yes. Panda Express says you can sign up afterwards and earn points for the meal you already ordered by entering your receipt information in your account.",
+      },
+      {
+        question: "Can I take the Panda Express survey without my receipt?",
+        answer: "No. Panda Express says you will not be able to take the survey without your receipt. You can still send feedback through its contact page.",
+      },
+    ],
+    sources: [
+      { title: "Panda Express: Panda Rewards FAQ", url: "https://www.pandaexpress.com/rewards/faq", checked: "2026-12-04" },
+      { title: "Panda Express: Panda Rewards Program Terms & Conditions", url: "https://www.pandaexpress.com/legal#panda-rewards", checked: "2026-12-04" },
+      { title: "Panda Express: Contact Us", url: "https://www.pandaexpress.com/contact-us", checked: "2026-12-04" },
+      { title: "Panda Restaurant Group: Frequently Asked Questions", url: "https://www.pandarg.com/frequently-asked-questions", checked: "2026-12-04" },
+    ],
+  },
 };

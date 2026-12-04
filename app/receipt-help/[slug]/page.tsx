@@ -138,8 +138,10 @@ export default async function IntentPage({
     ? {
         "@context": "https://schema.org",
         "@type": "HowTo",
-        name: c.h1,
-        description: c.lead,
+        // A store guide covers several things, so its HowTo is named after the
+        // section the steps belong to, not after the whole page.
+        name: guide ? stepSection.heading : c.h1,
+        description: guide ? (stepSection.body ?? c.lead) : c.lead,
         url: absoluteUrl(`/receipt-help/${slug}`),
         step: stepSection.steps!.map((text, i) => ({
           "@type": "HowToStep",
