@@ -1,5 +1,6 @@
 import type { BrandCategory } from "./brand-categories";
 import { SITE } from "./site";
+import { STORE_GUIDES, type StoreGuide, type StoreGuideSource } from "./store-guides";
 
 /**
  * High-intent "receipt help" pages: for a curated set of popular brands we
@@ -154,7 +155,35 @@ export function getIntentPage(slug: string): IntentPage | undefined {
   return INTENT_PAGES.find((p) => p.slug === slug);
 }
 
+/**
+ * The researched guide this address shows, if it is the address of its store's
+ * guide (lib/store-guides.ts). Undefined for a store that has no guide yet, and
+ * for the two old addresses of a store that has one: those redirect.
+ */
+export function storeGuideFor(p: IntentPage): StoreGuide | undefined {
+  const guide = STORE_GUIDES[p.brandSlug];
+  return guide && guide.slug === p.slug ? guide : undefined;
+}
+
+/**
+ * Where an old guide address goes once its store has a researched guide: to
+ * that one guide. Undefined for the guide's own address and for stores that
+ * have not been rewritten.
+ */
+export function guideRedirect(p: IntentPage): string | undefined {
+  const guide = STORE_GUIDES[p.brandSlug];
+  return guide && guide.slug !== p.slug ? `/receipt-help/${guide.slug}` : undefined;
+}
+
+/**
+ * The addresses that render a page: everything except the ones that redirect.
+ * The hub and the sitemap list these, so neither links to a redirect.
+ */
+export const LIVE_INTENT_PAGES: IntentPage[] = INTENT_PAGES.filter((p) => !guideRedirect(p));
+
 export function siblingIntents(page: IntentPage): IntentPage[] {
+  // A store with a researched guide has one page; its other addresses redirect.
+  if (STORE_GUIDES[page.brandSlug]) return [];
   return INTENT_PAGES.filter((p) => p.brandSlug === page.brandSlug && p.slug !== page.slug);
 }
 
@@ -706,6 +735,9 @@ export interface IntentContent {
   /** One line under the lead pointing at a sibling guide that answers the
    *  other angle (lost vs. copy), for brands whose two guides split a query. */
   seeAlso?: { text: string; slug: string; anchor: string };
+  /** The pages a researched store guide was written from. Only those guides
+   *  have this; the templated ones cite inside their sections. */
+  sources?: StoreGuideSource[];
 }
 
 /**
@@ -806,6 +838,21 @@ function composeDescription(lead: string, tails: readonly string[]): string {
  * guide still answers what the searcher asked first.
  */
 export function intentContent(p: IntentPage): IntentContent {
+  // A researched store guide is shown as written: no template, no override and
+  // no appended FAQ. The page adds its one offer by itself.
+  const guide = storeGuideFor(p);
+  if (guide) {
+    return {
+      title: guide.title,
+      description: guide.description,
+      h1: guide.h1,
+      lead: guide.lead,
+      sections: guide.sections,
+      faqs: guide.faqs,
+      ctaHeading: "",
+      sources: guide.sources,
+    };
+  }
   const base = baseIntentContent(p);
   const override = CONTENT_OVERRIDES[p.slug];
   const c = override ? override(base, p) : base;

@@ -3,12 +3,14 @@ import type { Metadata } from "next";
 import Reviewed from "@/components/Reviewed";
 import { intentReviewedAt } from "@/lib/content-dates";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import {
   getIntentPage,
+  guideRedirect,
   intentContent,
   intentHandoff,
   siblingIntents,
+  storeGuideFor,
   INTENT_SLUGS,
   type IntentKind,
 } from "@/lib/intent-pages";
@@ -54,14 +56,17 @@ export async function generateMetadata({
     title: c.title,
     description,
     alternates: { canonical: `/receipt-help/${slug}` },
-    // 2026-12-04, after Google demoted the site: every guide here is still one
-    // of four shared texts with the store's name filled in. Two guides of the
+    // 2026-12-04, after Google demoted the site: a templated guide is one of
+    // four shared texts with the store's name filled in. Two guides of the
     // same kind share about 82% of their wording, and the 14 with rewritten
-    // sections still share 49–76%. Google is told not to index them while each
-    // store's guide is rewritten from that store's own help pages. `robots`
-    // itself stays index/follow, so Bing and every other engine keep the
-    // guides, and nothing changes for visitors. A rewritten guide drops this.
-    robots: { index: true, follow: true, googleBot: { index: false, follow: true } },
+    // sections still share 49–76%. Google is told not to index those while
+    // each store's guide is rewritten from that store's own help pages.
+    // `robots` itself stays index/follow, so Bing and every other engine keep
+    // them, and nothing changes for visitors. A store's researched guide
+    // (lib/store-guides.ts) carries no such tag: it inherits the site default.
+    ...(storeGuideFor(page)
+      ? {}
+      : { robots: { index: true, follow: true, googleBot: { index: false, follow: true } } }),
     openGraph: {
       title: c.title,
       description,
@@ -91,6 +96,15 @@ export default async function IntentPage({
   const { slug } = await params;
   const page = getIntentPage(slug);
   if (!page) notFound();
+
+  // An old address of a store that now has one researched guide goes to that
+  // guide, permanently. Deleting the store's entry in lib/store-guides.ts
+  // brings this address back.
+  const moved = guideRedirect(page);
+  if (moved) permanentRedirect(moved);
+  // Set only on the address of a researched store guide. Such a page shows the
+  // guide, its sources and one offer, and none of the templated guides' blocks.
+  const guide = storeGuideFor(page);
 
   const c = intentContent(page);
   const brandTemplate = getTemplate(page.brandSlug);
@@ -154,7 +168,13 @@ export default async function IntentPage({
   return (
     // From xl: the article and a side card (SideOfferCard) in two columns.
     // Below xl it is the same single 768px column as before.
-    <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8 xl:grid xl:max-w-6xl xl:grid-cols-[minmax(0,1fr)_17rem] xl:items-start xl:gap-12">
+    <div
+      className={
+        guide
+          ? "mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8"
+          : "mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8 xl:grid xl:max-w-6xl xl:grid-cols-[minmax(0,1fr)_17rem] xl:items-start xl:gap-12"
+      }
+    >
       <div className="min-w-0">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
@@ -169,13 +189,21 @@ export default async function IntentPage({
       </nav>
 
       <div className="mt-4 flex items-center gap-3">
-        {logo && (
+        {/* No store logo on a researched guide: a help page about a store,
+            under that store's logo, reads as the store's own page. */}
+        {logo && !guide && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={logo} alt={`${page.brandName} logo`} className="h-8 w-auto max-w-[120px] object-contain" />
         )}
       </div>
       <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{c.h1}</h1>
       <p className="mt-4 text-lg leading-relaxed text-slate-600">{c.lead}</p>
+      {guide && (
+        <p className="mt-3 text-sm text-slate-500">
+          An independent guide, written from {page.brandName}&apos;s own help pages and listed
+          under Sources. {SITE.name} is not affiliated with {page.brandName}.
+        </p>
+      )}
       {/* 2026-10-22: one line above the fold. Most visitors here want their own
           receipt back and leave once the answer says they can't have it — the
           box under the first section and the closing CTA are both below the
@@ -200,14 +228,16 @@ export default async function IntentPage({
       {/* 2026-11-23, phones: the same offer as one tappable row, and from
           2026-11-24 on desktop too (there the sentence was the first screen's
           only offer: small grey text with a link). */}
-      <HandoffRow
-        href={handoff?.href ?? `/create?template=${encodeURIComponent(page.brandSlug)}`}
-        title={`Make ${anBrand(page.brandName)}-style receipt`}
-        sub={`For your own records · free with a watermark · ${passPrice} removes it`}
-        brandName={page.brandName}
-        logo={logo}
-        className="mt-4"
-      />
+      {!guide && (
+        <HandoffRow
+          href={handoff?.href ?? `/create?template=${encodeURIComponent(page.brandSlug)}`}
+          title={`Make ${anBrand(page.brandName)}-style receipt`}
+          sub={`For your own records · free with a watermark · ${passPrice} removes it`}
+          brandName={page.brandName}
+          logo={logo}
+          className="mt-4"
+        />
+      )}
       {/* 2026-12-04: the sentence that followed this row was hidden at every
           screen size and kept in the HTML only for its link text. Text and
           links a visitor can never see are what Google's hidden-text policy
@@ -223,7 +253,7 @@ export default async function IntentPage({
             lib/intent-pages.ts settled on 2026-09-01 that these pages answer
             the query first and offer the builder afterwards, not as the lead.
             The closing CTA stays too, as the exit for anyone who reads on. */}
-        {si === 1 && (
+        {si === 1 && !guide && (
           // 2026-11-20: a card with a button. This was a sentence with two
           // text links in it; receipt-help took 688 sessions in the week to
           // 11-19 and 100 of them opened the builder. Both links still go to
@@ -300,27 +330,44 @@ export default async function IntentPage({
         </Fragment>
       ))}
 
-      {/* CTA */}
-      <div
-        data-offer-cta=""
-        className="mt-12 rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-700 px-6 py-10 text-center"
-      >
-        <h2 className="text-2xl font-bold text-white">{c.ctaHeading}</h2>
-        <p className="mt-2 text-indigo-100">Match the items, prices, date and store details — then download as PDF or PNG.</p>
-        <Link
-          href={`/create?template=${encodeURIComponent(page.brandSlug)}`}
-          className="mt-6 inline-block rounded-full bg-white px-7 py-3.5 text-base font-semibold text-indigo-700 shadow-lg hover:scale-105"
+      {/* A researched store guide carries one offer, here, after it has said
+          everything the store offers. The templated guides repeat theirs six
+          times: row, card, banner, closing box, phone bar and side card. */}
+      {guide && (
+        <HandoffCard
+          heading={`No copy from ${page.brandName}?`}
+          href={`/brands/${page.brandSlug}`}
+          label={`Open the ${page.brandName} receipt template`}
+          location="receipt_help_guide"
         >
-          Open the {page.brandName} receipt builder
-        </Link>
-        {/* These pages carry most of the site's traffic and send it straight at
-            a template. What the download costs belongs here, before the click,
-            not in the modal after it. */}
-        <p className="mt-3 text-sm text-indigo-100">
-          Free to build and download with no sign-up. Free downloads carry a small
-          watermark; Pro removes it, from {formatPlanPrice(PLANS.pro_weekly)} for 7 days.
-        </p>
-      </div>
+          You can write up your own record of the purchase. It is not a copy issued by{" "}
+          {page.brandName}, and it won&apos;t work for a return, a refund or an expense claim.
+        </HandoffCard>
+      )}
+
+      {/* CTA */}
+      {!guide && (
+        <div
+          data-offer-cta=""
+          className="mt-12 rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-700 px-6 py-10 text-center"
+        >
+          <h2 className="text-2xl font-bold text-white">{c.ctaHeading}</h2>
+          <p className="mt-2 text-indigo-100">Match the items, prices, date and store details — then download as PDF or PNG.</p>
+          <Link
+            href={`/create?template=${encodeURIComponent(page.brandSlug)}`}
+            className="mt-6 inline-block rounded-full bg-white px-7 py-3.5 text-base font-semibold text-indigo-700 shadow-lg hover:scale-105"
+          >
+            Open the {page.brandName} receipt builder
+          </Link>
+          {/* These pages carry most of the site's traffic and send it straight at
+              a template. What the download costs belongs here, before the click,
+              not in the modal after it. */}
+          <p className="mt-3 text-sm text-indigo-100">
+            Free to build and download with no sign-up. Free downloads carry a small
+            watermark; Pro removes it, from {formatPlanPrice(PLANS.pro_weekly)} for 7 days.
+          </p>
+        </div>
+      )}
 
       {/* FAQ */}
       <section className="mt-12">
@@ -337,7 +384,7 @@ export default async function IntentPage({
 
       {/* The hand-off again, for readers who reached the end without
           getting their original back. */}
-      {handoff && (
+      {handoff && !guide && (
         <div
           data-offer-cta=""
           className="mt-12 rounded-2xl border border-indigo-200 bg-indigo-50/60 px-5 py-4"
@@ -359,33 +406,69 @@ export default async function IntentPage({
       {/* Related. Always rendered: the brand-page chip is this guide's one
           link to the page that should own "{brand} receipt generator", and it
           used to vanish on brands with a single guide. */}
-      <section className="mt-12">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-          More {page.brandName} receipt help
-        </h2>
-        <ul className="mt-3 flex flex-wrap gap-2">
-          {siblings.map((s) => (
-            <li key={s.slug}>
+      {!guide && (
+        <section className="mt-12">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+            More {page.brandName} receipt help
+          </h2>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {siblings.map((s) => (
+              <li key={s.slug}>
+                <Link
+                  href={`/receipt-help/${s.slug}`}
+                  className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 hover:border-indigo-300 hover:text-indigo-600"
+                >
+                  {intentContent(s).h1}
+                </Link>
+              </li>
+            ))}
+            <li>
               <Link
-                href={`/receipt-help/${s.slug}`}
+                href={`/brands/${page.brandSlug}`}
                 className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 hover:border-indigo-300 hover:text-indigo-600"
               >
-                {intentContent(s).h1}
+                {/* When the hand-off sends "receipt template" to another page
+                    (Kroger's example), this chip must not compete for it. */}
+                {page.brandName} receipt {handoff && handoff.href !== `/brands/${page.brandSlug}` ? "generator" : "template"}
               </Link>
             </li>
-          ))}
-          <li>
-            <Link
-              href={`/brands/${page.brandSlug}`}
-              className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 hover:border-indigo-300 hover:text-indigo-600"
-            >
-              {/* When the hand-off sends "receipt template" to another page
-                  (Kroger's example), this chip must not compete for it. */}
-              {page.brandName} receipt {handoff && handoff.href !== `/brands/${page.brandSlug}` ? "generator" : "template"}
-            </Link>
-          </li>
-        </ul>
-      </section>
+          </ul>
+        </section>
+      )}
+
+      {/* What a researched store guide was written from. */}
+      {c.sources && c.sources.length > 0 && (
+        <section className="mt-12">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Sources</h2>
+          <ul className="mt-3 space-y-2 text-sm text-slate-600">
+            {c.sources.map((src) => (
+              <li key={src.url}>
+                <a
+                  href={src.url}
+                  target="_blank"
+                  rel="noopener"
+                  className="font-medium text-indigo-600 underline decoration-indigo-300 underline-offset-2 hover:decoration-indigo-600"
+                >
+                  {src.title}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                <span className="text-slate-500">
+                  {" "}
+                  — read{" "}
+                  {new Date(src.checked).toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                  })}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-sm text-slate-500">
+            Policies change, and {page.brandName}&apos;s own pages are the only authoritative version.
+          </p>
+        </section>
+      )}
 
       {/* Articles about this brand. Keyed off the brand hub so a guide and the
           brand's own template page surface the same reading, with a topical
@@ -396,29 +479,33 @@ export default async function IntentPage({
       />
       <Reviewed date={intentReviewedAt(page.brandSlug)} />
 
-      <OfferBar
-        href={handoff?.href ?? `/brands/${page.brandSlug}`}
-        text={`Need ${anBrand(page.brandName)} receipt for your own records?`}
-        label="Make one"
-        shortLabel={`Make ${anBrand(page.brandName)} receipt`}
-        location="receipt_help"
-        phoneShowAtPercent={0}
-        phonesOnly
-      />
+      {!guide && (
+        <OfferBar
+          href={handoff?.href ?? `/brands/${page.brandSlug}`}
+          text={`Need ${anBrand(page.brandName)} receipt for your own records?`}
+          label="Make one"
+          shortLabel={`Make ${anBrand(page.brandName)} receipt`}
+          location="receipt_help"
+          phoneShowAtPercent={0}
+          phonesOnly
+        />
+      )}
       </div>
 
       {/* Desktop, 1280px and wider: the offer beside the article. Replaces
           the bottom bar there (phonesOnly above), which never showed: an
           offer box was on screen at every scroll depth. */}
-      <SideOfferCard
-        href={handoff?.href ?? `/brands/${page.brandSlug}`}
-        heading="Make one for your own records"
-        sub={`Edit this ${page.brandName} receipt`}
-        label={(handoff?.anchor ?? `${page.brandName} receipt generator`).replace(/^./, (ch) => ch.toUpperCase())}
-        previewSlug={brandTemplate ? page.brandSlug : null}
-        passPrice={passPrice}
-        location="receipt_help_side"
-      />
+      {!guide && (
+        <SideOfferCard
+          href={handoff?.href ?? `/brands/${page.brandSlug}`}
+          heading="Make one for your own records"
+          sub={`Edit this ${page.brandName} receipt`}
+          label={(handoff?.anchor ?? `${page.brandName} receipt generator`).replace(/^./, (ch) => ch.toUpperCase())}
+          previewSlug={brandTemplate ? page.brandSlug : null}
+          passPrice={passPrice}
+          location="receipt_help_side"
+        />
+      )}
     </div>
   );
 }
