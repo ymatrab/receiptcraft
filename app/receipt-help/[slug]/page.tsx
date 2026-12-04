@@ -54,6 +54,14 @@ export async function generateMetadata({
     title: c.title,
     description,
     alternates: { canonical: `/receipt-help/${slug}` },
+    // 2026-12-04, after Google demoted the site: every guide here is still one
+    // of four shared texts with the store's name filled in. Two guides of the
+    // same kind share about 82% of their wording, and the 14 with rewritten
+    // sections still share 49–76%. Google is told not to index them while each
+    // store's guide is rewritten from that store's own help pages. `robots`
+    // itself stays index/follow, so Bing and every other engine keep the
+    // guides, and nothing changes for visitors. A rewritten guide drops this.
+    robots: { index: true, follow: true, googleBot: { index: false, follow: true } },
     openGraph: {
       title: c.title,
       description,
