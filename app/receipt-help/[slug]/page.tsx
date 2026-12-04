@@ -9,6 +9,7 @@ import {
   guideRedirect,
   intentContent,
   intentHandoff,
+  poss,
   siblingIntents,
   storeGuideFor,
   INTENT_SLUGS,
@@ -202,8 +203,8 @@ export default async function IntentPage({
       <p className="mt-4 text-lg leading-relaxed text-slate-600">{c.lead}</p>
       {guide && (
         <p className="mt-3 text-sm text-slate-500">
-          An independent guide, written from {page.brandName}&apos;s own help pages and listed
-          under Sources. {SITE.name} is not affiliated with {page.brandName}.
+          An independent guide, written from {poss(page.brandName)} own help pages, which are
+          listed under Sources. {SITE.name} is not affiliated with {page.brandName}.
         </p>
       )}
       {/* 2026-10-22: one line above the fold. Most visitors here want their own
@@ -470,7 +471,7 @@ export default async function IntentPage({
             ))}
           </ul>
           <p className="mt-3 text-sm text-slate-500">
-            Policies change, and {page.brandName}&apos;s own pages are the only authoritative version.
+            Policies change, and {poss(page.brandName)} own pages are the only authoritative version.
           </p>
         </section>
       )}

@@ -695,7 +695,7 @@ export interface IntentSection {
 /** Possessive form of a brand name. A naive template of name + apostrophe-s
  *  produces "Macy's's", "Dunkin''s" and "Starbucks's" — 17 of the brands in
  *  this file end in an s or an apostrophe. */
-function poss(name: string): string {
+export function poss(name: string): string {
   if (name.endsWith("'s")) return name;        // Macy's, McDonald's
   if (name.endsWith("'")) return `${name}s`;   // Dunkin' -> Dunkin's
   if (name.endsWith("s")) return `${name}'`;   // Starbucks -> Starbucks'
