@@ -799,6 +799,119 @@ export const STORE_GUIDES: Readonly<Record<string, StoreGuide>> = {
       { title: "Zara UK: Store Receipts", url: "https://www.zara.com/uk/en/help-center/StoreReceiptFinder", checked: "2026-12-05" },
     ],
   },
+  "domino-s-pizza": {
+    slug: "domino-s-pizza-lost-receipt",
+    updated: "2026-12-05",
+    title: "Domino's Receipt: Order Email, Store Copies, Points Claim",
+    description:
+      "Where a Domino's receipt is kept, who to ask about a copy, the 30-day limit for claiming Rewards points from a receipt, and what Domino's guarantee says.",
+    h1: "Domino's Receipt: Where It Is Kept, Copies, Points and Refunds",
+    lead: "For an online order, Domino's Customer Support page points to the order confirmation email. It does not describe a way to look up or reprint a receipt, and for help with an order Domino's contact page points you to your local store.",
+    sections: [
+      {
+        heading: "Online orders: start with the order confirmation email",
+        body: "Domino's Customer Support page refers to an order confirmation email for online orders and says it has a Claim Points button, so search your inbox first. It says your account history, when you are logged in to your Domino's Profile, shows pending points. It does not describe a page where you can open or download a receipt.",
+      },
+      {
+        heading: "In-store, carryout and phone orders: ask the store",
+        body: "Domino's says the receipt for an in-store or phone order shows an Order Number and a Rewards Code, and its Rewards terms say both are also on the box label. The Customer Support and contact pages do not say whether a store can reprint a receipt. For immediate help with an order placed with your local store, the contact page says to reach out to that store.",
+      },
+      {
+        heading: "Claim Domino's Rewards points for a past order within 30 days",
+        body: "Domino's says points must be claimed within 30 days of purchase, and only one order per 30 days can be claimed after purchase. The program is open only to US residents.",
+        steps: [
+          "Online order: click the Claim Points button in your order confirmation email.",
+          "No confirmation email: Domino's says to contact its Customer Care team.",
+          "In-store or phone order: open the claim rewards page on Domino's website and enter the Order Number and Rewards Code from your receipt.",
+          "Points take about 48 hours to become available. If they do not arrive, Domino's says to call Customer Care at (734) 930-3030.",
+        ],
+      },
+      {
+        heading: "Order problems: the guarantee and the insurance offers",
+        body: "Domino's site says that if you are not completely satisfied, it will make it right or refund your money. For a delivery problem, Domino's says to call your store. Rewards members can also use the make a claim button on the order confirmation and Domino's Tracker pages, within 16 hours. Carryout Insurance replaces a damaged carryout order if you return it uneaten to the same store, in its original packaging with the order label or receipt, within two hours of purchase. Domino's says it is a limited time offer and store participation may vary.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the place and the amount of the purchase.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I look up a Domino's receipt online?",
+        answer: "Domino's Customer Support page does not describe a receipt lookup or a reprint. For an online order it points to the order confirmation email. For a store order, the contact page says to reach out to that store.",
+      },
+      {
+        question: "How long do I have to claim Domino's Rewards points from a receipt?",
+        answer: "Domino's says 30 days from purchase, and one order per 30 days. You need the Order Number and Rewards Code from the receipt.",
+      },
+      {
+        question: "Does Domino's refund an order that went wrong?",
+        answer: "Domino's site says that if you are not completely satisfied, it will make it right or refund your money. For help with an order, its contact page points you to your local store.",
+      },
+    ],
+    sources: [
+      { title: "Domino's: Customer Support", url: "https://www.dominos.com/content/customer-support", checked: "2026-10-26" },
+      { title: "Domino's: My Deals & Rewards, Rewards FAQ and program terms", url: "https://www.dominos.com/my-deals-and-rewards", checked: "2026-11-30" },
+      { title: "Domino's: Carryout Insurance", url: "https://www.dominos.com/content/carryout-insurance", checked: "2026-11-15" },
+      { title: "Domino's: Contact Us", url: "https://contactus.dominos.com/", checked: "2026-12-05" },
+    ],
+  },
+  kfc: {
+    slug: "kfc-receipt-copy",
+    updated: "2026-12-05",
+    title: "KFC Receipt: Emailed Copy, Refunds and Rewards Points",
+    description:
+      "KFC's terms say website and app orders get an electronic receipt by email or in-app notice. Refund timing, how charges appear, Rewards points and UK help.",
+    h1: "KFC Receipt: Where It Is Sent, Copies, Refunds and Points",
+    lead: "For an order placed through KFC's website or app, KFC's Terms of Use say you get an electronic receipt, by email or as a notification. The terms do not describe a way to download a receipt later or to reprint a counter or drive-thru receipt.",
+    sections: [
+      {
+        heading: "Website and app orders: the receipt is electronic",
+        body: "KFC's Terms of Use apply to its websites and mobile apps, for guests and registered users. For purchases made there, they say KFC will provide an electronic transaction receipt, through a notification in the service, by email, or both. They describe a confirmation email with your order number and details of the items you ordered. So start with your email inbox.",
+      },
+      {
+        heading: "Getting a copy, and counter or drive-thru purchases",
+        body: "KFC's Terms of Use do not describe a download page or a reprint service, and they do not mention a lookup for a counter or drive-thru purchase, so keep the paper receipt. The terms say an online order is placed directly with a participating restaurant, and that many KFC restaurants are owned and operated by franchisees. For questions about your dealings with KFC, the terms give KFC's contact page.",
+      },
+      {
+        heading: "Refunds are decided case by case",
+        body: "KFC's terms say it will not accept returns of goods or services bought through its website or app. You may be entitled to a refund at the sole discretion of KFC or its agents, based on the circumstances of each request. Refunds go to the payment method used for the order. KFC asks you to allow at least four weeks.",
+      },
+      {
+        heading: "KFC Rewards points come from logged-in orders",
+        body: "KFC's Rewards terms say points accrue when a member is logged in to their account in the mobile app or on the website and makes an eligible purchase. Points typically post within 48 hours, which KFC calls an estimate. The terms do not describe a way to add points afterwards from a paper receipt. The program is open only to residents of the United States.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the place and the amount of the purchase. KFC's terms say its charges may appear on your statement with the prefix KFC before the store information.",
+      },
+      {
+        heading: "In the UK",
+        body: "KFC UK's help centre says that if you no longer have your receipt, a bank transaction, an order confirmation email or your app order history is often enough as proof of purchase. For help with a collect order it points you to its Care Squad. It says refunds are processed the next working day and may take up to 10 working days to appear in your bank account. KFC UK also says it cannot add previous visits that were not linked to your KFC Rewards account at the time of purchase.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Does KFC email a receipt?",
+        answer: "For orders through its website or app, KFC's Terms of Use say it will provide an electronic transaction receipt, by email, by a notification in the service, or both.",
+      },
+      {
+        question: "Can I download a KFC receipt or bill online?",
+        answer: "KFC's Terms of Use do not describe a download page. They say the electronic receipt comes by email or as a notification. For questions about your dealings with KFC, the terms give KFC's contact page.",
+      },
+      {
+        question: "Can I add KFC Rewards points from an old receipt?",
+        answer: "KFC's US Rewards terms describe earning points only when you are logged in to your account in the app or on the website. KFC UK says it cannot add previous visits that were not linked to your Rewards account at the time of purchase.",
+      },
+    ],
+    sources: [
+      { title: "KFC: Terms of Use", url: "https://www.kfc.com/terms-of-use", checked: "2026-12-02" },
+      { title: "KFC: KFC Rewards Terms and Conditions", url: "https://www.kfc.com/kfc-rewards-terms-of-use", checked: "2026-12-02" },
+      { title: "KFC UK: Why we ask for a receipt or proof of purchase", url: "https://help.kfc.co.uk/hc/en-gb/articles/31943236493586-WHY-WE-ASK-FOR-A-RECEIPT-OR-PROOF-OF-PURCHASE", checked: "2026-12-05" },
+      { title: "KFC UK: Refund for incorrect collect order", url: "https://help.kfc.co.uk/hc/en-gb/articles/7256689487378-REFUND-FOR-INCORRECT-COLLECT-ORDER", checked: "2026-12-05" },
+      { title: "KFC UK: Adding previous visits to the app", url: "https://help.kfc.co.uk/hc/en-gb/articles/6866029037714-ADDING-PREVIOUS-VISITS-TO-THE-APP", checked: "2026-12-05" },
+    ],
+  },
   dunkin: {
     slug: "dunkin-lost-receipt",
     updated: "2026-12-05",
