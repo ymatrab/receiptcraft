@@ -1704,4 +1704,403 @@ export const STORE_GUIDES: Readonly<Record<string, StoreGuide>> = {
       { title: "Nordstrom: The Nordy Club FAQs", url: "https://www.nordstrom.com/browse/nordy-club/faq", checked: "2026-12-05" },
     ],
   },
+  aldi: {
+    slug: "aldi-lost-receipt",
+    updated: "2026-12-05",
+    title: "ALDI Receipts: Store Copies, Online Orders and Returns",
+    description: "How to get a copy of an ALDI receipt in store or for an aldi.us order, and what ALDI's return policy and Twice as Nice Guarantee say with or without a receipt.",
+    h1: "How to Get a Copy of an ALDI Receipt",
+    lead: "ALDI says to get a copy of an in-store receipt by going back to the store where you shopped, with the card you paid with, and asking for a manager. Receipts for aldi.us pickup and delivery orders are emailed to you and kept in your online account.",
+    sections: [
+      {
+        heading: "Getting a copy of an in-store ALDI receipt",
+        body: "ALDI's help centre describes these steps for a copy of a receipt for products bought in a store. Its help pages do not describe an app or account that stores in-store receipts, or a lookup by phone number.",
+        steps: [
+          "Go back to the ALDI store where you made the purchase.",
+          "Take the card you used to pay.",
+          "Ask to speak with a manager.",
+        ],
+      },
+      {
+        heading: "Receipts for aldi.us pickup and delivery orders",
+        body: "ALDI says a final copy of your receipt is emailed to the address linked to your online account once the order is complete. You can also open the original order in your account: click your name in the upper right corner, select Order history, then choose the order. For more help, ALDI points to the Instacart Help Center, help@instacart.com or (888) 246-7822.",
+      },
+      {
+        heading: "ALDI returns with and without a receipt",
+        body: "ALDI asks you to bring the item, and your receipt if you have it, to the store where you bought it. ALDI says a receipt is required for a refund to your original form of payment. Without one, you receive an ALDI Merchandise Credit gift card equal to the item's current retail price. Alcohol returns depend on local regulations and may not be accepted at every store. ALDI's return page does not give a time limit or mention ID.",
+      },
+      {
+        heading: "How the Twice as Nice Guarantee works",
+        body: "If you are not fully satisfied with the quality of a product, ALDI says it will replace the product and refund your money. Return the packaging and any unused product to your local ALDI store manager. The same receipt rule applies. The guarantee covers in-store purchases only. ALDI says the guarantee does not apply to non-food ALDI Finds items, replacement products from an earlier claim, what it lists as alcohol national brands, or issues not related to quality.",
+      },
+      {
+        heading: "Refunds for online orders: three days, no returns",
+        body: "For aldi.us orders, ALDI says to report missing, damaged or spoiled items within 3 days of pickup or delivery. You can request a refund or a credit toward a future order, up to what you paid for the item. Instacart's customer experience team handles these refunds. ALDI says it does not accept returns or exchanges for items bought online. Online credits work only on aldi.us, not in stores.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "If no copy can be had, your card or bank statement still shows the date, the store and the amount of the purchase.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I return something to ALDI without a receipt?",
+        answer: "Yes, but ALDI's policy says you receive an ALDI Merchandise Credit gift card at the item's current retail price rather than a refund to your original payment.",
+      },
+      {
+        question: "Can I return an aldi.us order to an ALDI store?",
+        answer: "ALDI says it does not accept returns or exchanges for items purchased online, and the Twice as Nice Guarantee covers in-store purchases only. Report a missing or damaged item within 3 days instead.",
+      },
+    ],
+    sources: [
+      { title: "ALDI: Copy Of Receipt", url: "https://help.aldi.us/faqs/article/Copy-Of-Receipt", checked: "2026-12-05" },
+      { title: "ALDI: Obtaining A Copy Of My Online Order Receipt", url: "https://help.aldi.us/faqs/article/Obtaining-A-Copy-Of-My-Online-Order-Receipt", checked: "2026-12-05" },
+      { title: "ALDI: In-Store Refunds and Returns", url: "https://help.aldi.us/faqs/article/ALDI-Return-Policy", checked: "2026-12-05" },
+      { title: "ALDI: Twice As Nice Guarantee", url: "https://help.aldi.us/faqs/article/Twice-As-Nice-Guarantee", checked: "2026-12-05" },
+      { title: "ALDI: Online Orders - Refunds and Returns", url: "https://help.aldi.us/faqs/article/Online-Orders---Refunds-and-Returns", checked: "2026-12-05" },
+    ],
+  },
+  publix: {
+    slug: "publix-receipt-copy",
+    updated: "2026-12-05",
+    title: "Publix Receipts: Purchase History, Lookups and Refunds",
+    description: "Where Publix keeps your purchase history, how long it is stored, when a store can look up a lost receipt, and how Publix refunds work with or without one.",
+    h1: "How to Find a Publix Receipt or Purchase History",
+    lead: "Publix saves a purchase to your Club Publix account when you enter your phone number at checkout, and keeps it for up to 180 days. If you lose the paper receipt, Publix says a store may be able to look it up if you paid by card or entered your phone number.",
+    sections: [
+      {
+        heading: "Purchases in your Club Publix account",
+        body: "Publix says e-receipts are now called Purchases, and only Club Publix members can track purchase history. Publix keeps it for up to six months (180 days) from the purchase date. Online orders appear there like any other Publix purchase.",
+        steps: [
+          "Log in to your Club Publix account.",
+          "Select Account, then Purchases.",
+          "Switch between online orders and in-store purchase history.",
+        ],
+      },
+      {
+        heading: "Enter your phone number before you pay",
+        body: "A purchase is saved only if you enter your phone number on the PIN pad at checkout. Publix says to look for the message Customer ID Accepted on the screen. If you forget, Publix says it cannot add the purchase to your account after payment, and the register defaults to a paper receipt. Under Settings, Receipt Preferences lets you choose a printed copy, an emailed copy or neither.",
+      },
+      {
+        heading: "When a store can look up a lost receipt",
+        body: "Publix's refund policy says that if you paid with a card or entered your phone number at checkout, the store may be able to look up your receipt. Your saved purchase history also works like a paper receipt for a refund: show it to a Customer Service associate on your phone or as a printed copy.",
+      },
+      {
+        heading: "Publix refunds with and without a receipt",
+        body: "Under the Publix Guarantee, the full purchase price is refunded if a purchase does not give you complete satisfaction. To return or exchange an item, Publix says to bring it to the store with a receipt, and it will replace the item or refund you in your original form of payment. The same applies if the store finds your receipt in its system. If it cannot, you may need to identify yourself as a Club Publix member or show government-issued photo ID, and the credit comes as a Publix gift card. Publix says it may limit refunds based on misuse. Its refund policy does not give a time limit.",
+      },
+      {
+        heading: "Delivery and curbside orders run through Instacart",
+        body: "Publix says Instacart shoppers handle questions about these orders, including payment processing and refunds. Contact Instacart's Care Team at help@instacart.com, 1-888-246-7822 or through the Publix Delivery and Curbside app. Publix says you can also return the item at the customer service counter in the store.",
+      },
+      {
+        heading: "If you still cannot find a copy",
+        body: "Publix Customer Care can be reached through the contact form on its website or at 1-800-242-1227. If no copy can be had, your card or bank statement still shows the date, the store and the amount.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I add a purchase to my Club Publix account after paying?",
+        answer: "No. Publix says that if your phone number was not entered on the PIN pad at checkout, it cannot add that purchase to your purchase history afterwards.",
+      },
+      {
+        question: "How do I link my Club Publix account to delivery orders?",
+        answer: "On the Publix delivery website, Publix says to click the profile icon, then Loyalty cards, and add the phone number on your Club Publix account.",
+      },
+    ],
+    sources: [
+      { title: "Publix: Refund Policy", url: "https://www.publix.com/pages/policies/refund-policy", checked: "2026-11-11" },
+      { title: "Publix: Purchase History FAQ", url: "https://www.publix.com/faq/e-receipts", checked: "2026-07-19" },
+      { title: "Publix: Delivery & Curbside Pickup FAQ", url: "https://www.publix.com/faq/instacart", checked: "2026-08-07" },
+      { title: "Publix: Customer Service FAQ", url: "https://www.publix.com/faq/customer-service", checked: "2026-11-11" },
+      { title: "Publix: Publix Guarantee", url: "https://www.publix.com/pages/policies/publix-guarantee", checked: "2026-06-15" },
+    ],
+  },
+  "cvs-pharmacy": {
+    slug: "cvs-pharmacy-return-policy",
+    updated: "2026-12-05",
+    title: "CVS Receipts: Email Receipts, Rx History and Returns",
+    description: "How CVS emails in-store receipts, where CVS.com order and prescription records are kept, the free FSA report, and CVS return rules with or without a receipt.",
+    h1: "How to Get a CVS Receipt or Purchase Record",
+    lead: "CVS lets you choose to have in-store receipts emailed, printed or both, set in the CVS Health app or on CVS.com. Prescription records can be viewed and printed on CVS.com once Prescription Management is added to your account.",
+    sections: [
+      {
+        heading: "Have CVS email your in-store receipts",
+        body: "CVS says you can set your receipt preference to always email, always email and print, or decide at checkout. On CVS.com the same setting is under My Account, Profile and preferences, then Communications preferences. If you cannot find the In-store receipts section, CVS says to call 1-800-746-7287 (TTY 711) or ask a store colleague. CVS's help pages do not describe a way to reprint an old paper receipt, so keep the email or the paper copy.",
+        steps: [
+          "Open the CVS Health app and sign in.",
+          "Select the Account icon in the upper left corner.",
+          "Scroll down to Settings and select Communication preferences.",
+          "In the In-store receipts section, choose your preference.",
+        ],
+      },
+      {
+        heading: "Receipts for CVS.com orders",
+        body: "After you submit an order, CVS shows a confirmation page with your confirmation number, and says you can print that page for your records. CVS says it will also email your order confirmation number and receipt. To check an order later, CVS points to the Orders Status & History section of My Account.",
+      },
+      {
+        heading: "Print your CVS prescription history",
+        body: "Once Prescription Management is added to your CVS.com account, CVS says you can view and print your prescription records at any time. Sign in, go to Pharmacy, open Prescription Center and select the Prescription History tab. CVS says the history includes refills, date of last fill and amount paid, and you can narrow it by patient, month and year before you print.",
+      },
+      {
+        heading: "The free CVS FSA report",
+        body: "For a report of the FSA-eligible purchases made with your ExtraCare card, in store and online, CVS says to call 1-800-SHOP-CVS and press extension 2 for an ExtraCare representative. The report is free and can be sent by mail or email. CVS says it can be used to substantiate FSA-eligible purchases made with your ExtraCare card going back 14 months.",
+      },
+      {
+        heading: "CVS returns with and without a receipt",
+        body: "CVS says most new, unopened items bought at CVS Pharmacy or on CVS.com can be returned to any CVS Pharmacy store within 60 days of purchase. With the original receipt, you may get a refund or store credit for the original price, and a card purchase is refunded to that card. Without a receipt, CVS says the item may be exchanged for the same item or refunded as store credit, possibly limited to the lowest advertised price in the 60 days before the return, and the return may be limited or denied. Except where prohibited, CVS requires a valid photo ID for all returns. To return a CVS.com order by mail, CVS says to call Customer Care at 1-888-607-4287 first.",
+      },
+      {
+        heading: "If you cannot get a copy from CVS",
+        body: "If the receipt is gone and was not emailed, your card or bank statement still shows the date, the amount and the store.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do CVS brand products and beauty products need a receipt to return?",
+        answer: "CVS's Our CVS Brands guarantee covers opened or unopened packages with no time limit, and its beauty guarantee covers opened or unopened beauty products. For both, CVS says to bring the product with your receipt or invoice to any CVS Pharmacy store, subject to a third-party return authorization.",
+      },
+      {
+        question: "Can I see my own CVS return history?",
+        answer: "CVS says you can request a copy of your Return Activity Report by calling 1-855-837-3424.",
+      },
+    ],
+    sources: [
+      { title: "CVS: Return Policy", url: "https://www.cvs.com/retail/help/return_policy", checked: "2026-11-15" },
+      { title: "CVS: Digital Receipts", url: "https://www.cvs.com/content/digital-receipt", checked: "2026-10-11" },
+      { title: "CVS: Checkout help", url: "https://www.cvs.com/retail/help/help-subtopic-checkout", checked: "2026-11-25" },
+      { title: "CVS: View Prescription History", url: "https://www.cvs.com/retail/help/help-subtopic-view-print-prescription-history", checked: "2026-09-29" },
+      { title: "CVS: HSA & FSA Benefits", url: "https://www.cvs.com/content/fsa", checked: "2026-08-11" },
+    ],
+  },
+  autozone: {
+    slug: "autozone-lost-receipt",
+    updated: "2026-12-05",
+    title: "AutoZone Receipts: Lost Receipts, Returns and Warranty",
+    description: "Where AutoZone Rewards tracks purchases, what AutoZone says to do if a receipt is lost, and its return, warranty and core return rules in store and online.",
+    h1: "How to Find an AutoZone Receipt or Purchase Record",
+    lead: "AutoZone says its Rewards program lets you track your purchases and warranties. If you need to return an item and no longer have the receipt, AutoZone's return policy says to call Customer Support at 800-288-6966 for the transaction information.",
+    sections: [
+      {
+        heading: "Track purchases with AutoZone Rewards",
+        body: "AutoZone lists tracking all of your purchases and warranties, and managing your vehicles and service history, among the benefits of AutoZone Rewards. To earn in a store, AutoZone says to give your Rewards ID, phone number or digital card at checkout. On AutoZone.com or in the app, sign in or enter your Rewards ID at checkout. AutoZone's pages do not say a store can reprint a past receipt from your phone number.",
+      },
+      {
+        heading: "If you lose an AutoZone receipt",
+        body: "AutoZone's return policy says that if you are returning items and no longer have the receipt, contact AutoZone Customer Support at 800-288-6966 to request the transaction information for your order. The representative will also explain how to return the items to your nearest store, AutoZone says. Its privacy policy says stores sometimes require government ID for a return without a receipt. AutoZone also reserves the right to limit returns and exchanges regardless of receipt. If no record can be found, your card or bank statement still shows the date, the amount and the store.",
+      },
+      {
+        heading: "AutoZone store returns",
+        body: "AutoZone says to bring the item back in its original condition and packaging, with the receipt, within 90 days of the purchase date to request a refund. Refunds may be denied if the item has been used or installed. AutoZone may require a valid government-issued photo ID for any return, and records it. Refunds normally go back to your original payment method; AutoZone estimates 3 to 5 business days for a credit or debit card. Gift cards and customized items cannot be returned.",
+      },
+      {
+        heading: "Returning an AutoZone.com order",
+        body: "You can take an online order to any AutoZone store with your receipt, in its original packaging, after draining any fluids. AutoZone recommends bringing the credit card you paid with so the store can credit it. If you paid with PayPal or another digital method, AutoZone says to present your receipt and the product, and the store will reimburse your account. To return by mail, fill out the Return Form in Section B of your Shipping Invoice and pack it with the product.",
+      },
+      {
+        heading: "Warranty claims and core returns",
+        body: "When you buy a part covered by an AutoZone warranty, in a store or online, AutoZone says the warranty information is automatically entered into its national warranty database. If the part fails during the warranty period shown on your receipt, AutoZone says to bring it to an AutoZone store for a replacement or refund. Warranties expire when you sell your vehicle. To return a core, take it to a store in the original packaging with your receipt; AutoZone credits you for it only if it passes inspection.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can AutoZone look up my receipt?",
+        answer: "AutoZone's return policy says to call Customer Support at 800-288-6966 to request the transaction information for a purchase whose receipt you no longer have. Its public pages do not describe a receipt reprint at the store counter.",
+      },
+      {
+        question: "I forgot to use my Rewards ID. Can I add the purchase later?",
+        answer: "AutoZone's terms say you can request credit for a qualifying purchase shown on an AutoZone receipt. The purchase must be after you enrolled and no more than 90 days old, you cannot ask within 3 days of buying, and you are limited to two requests a month.",
+      },
+    ],
+    sources: [
+      { title: "AutoZone: Terms and Conditions (Return Policy, Warranties, Rewards Program Rules)", url: "https://www.autozone.com/lp/termsAndConditions", checked: "2026-11-26" },
+      { title: "AutoZone: AutoZone Rewards", url: "https://www.autozone.com/rewards", checked: "2026-07-02" },
+    ],
+  },
+  "wendy-s": {
+    slug: "wendy-s-refund-policy",
+    updated: "2026-12-05",
+    title: "Wendy's Receipt: Refunds, Restaurant Number and Points",
+    description: "Who handles a Wendy's refund, how to find the restaurant number with or without a receipt, and the 24-hour limit for claiming Rewards points from a receipt.",
+    h1: "Wendy's Receipts: Refunds, Restaurant Number and Rewards Points",
+    lead: "Wendy's sends refund requests for in-store orders to the restaurant where you paid, and problems with app or online orders to its Customer Care team. Its help pages do not describe a way to reprint a receipt or look one up online.",
+    sections: [
+      {
+        heading: "App and online orders",
+        body: "Wendy's help pages do not describe an order history screen or a way to download a receipt. For help with an order, Wendy's says to contact its Customer Care team by chat, email or phone at 888-624-8140. If you ordered as a guest, Wendy's terms say your details are kept for 45 days and then anonymized. After that, Customer Care may ask for the order ID, order total, restaurant number, order details or order date, which Wendy's says may be found on your receipt.",
+      },
+      {
+        heading: "Restaurant and drive-thru: keep the paper receipt",
+        body: "Wendy's publishes no way to reprint or look up a restaurant receipt, so keep the paper copy. A sample receipt on Wendy's Customer Care form shows the restaurant number at the top, after the words Wendy's Restaurant, and crosses out a different number printed below the address.",
+      },
+      {
+        heading: "Find the restaurant without the receipt",
+        body: "You do not need the restaurant number to contact Wendy's. The restaurant search on its Customer Care form accepts a street, city, state, ZIP code, country or restaurant number, so you can pick the location by its address.",
+      },
+      {
+        heading: "Refunds and problems with an order",
+        body: "Wendy's terms say an online order cannot be cancelled once you submit it, and that refunds are at Wendy's sole discretion. If an order that earned Rewards points is cancelled or refunded, the points are taken back off your account. Wendy's pages give no time limit for asking.",
+        steps: [
+          "In-store order, not placed in the app: Wendy's says to contact the restaurant where you made the purchase.",
+          "App or online order: use the Contact Customer Care form on Wendy's site, or call 888-624-8140.",
+          "Delivery order: Wendy's terms say the delivery provider handles customer support, refunds and complaints for delivery orders.",
+        ],
+      },
+      {
+        heading: "Claim Rewards points from a receipt within 24 hours",
+        body: "If you forgot to scan your Rewards QR code, Wendy's Rewards terms say the claim must be made within 24 hours of the purchase and late claims are not accepted. They allow one claim every 24 hours and four per calendar month, up to 100 points each, and say to allow up to 14 days for review. On a computer, go to the Offer section, select Claim Receipt Rewards and enter the code. Delivery orders do not earn points.",
+        steps: [
+          "Open the Wendy's app and tap Earn at the bottom.",
+          "Select Claim Receipt Rewards, above Need Help.",
+          "Scan the barcode on the receipt or enter the code.",
+        ],
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the place and the amount of the purchase.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How do I get a refund from Wendy's?",
+        answer: "For an in-store order that was not placed in the app, Wendy's says to contact the restaurant where you made the purchase. For an app or online order, contact Wendy's Customer Care.",
+      },
+      {
+        question: "Can I add a Wendy's receipt to my Rewards account later?",
+        answer: "Only within 24 hours of the purchase, according to Wendy's Rewards terms. In the Wendy's app, tap Earn, select Claim Receipt Rewards, then scan the barcode or enter the code.",
+      },
+      {
+        question: "Where is the store number on a Wendy's receipt?",
+        answer: "Wendy's Customer Care form shows it at the top of the receipt, after the words Wendy's Restaurant. Without a receipt, the same form lets you search for the restaurant by street, city, state or ZIP code.",
+      },
+    ],
+    sources: [
+      { title: "Wendy's: How do I get a refund? (Customer Care)", url: "https://customer-care.wendys.com/csp_us?id=kb_article_view&sysparm_article=KB8000081", checked: "2026-12-05" },
+      { title: "Wendy's: Contact Customer Care form", url: "https://customer-care.wendys.com/csp_us?id=sc_cat_item_w&sys_id=f7e3fb32c309f21061ede815990131a2", checked: "2026-12-05" },
+      { title: "Wendy's: Rewards Terms and Conditions", url: "https://www.wendys.com/rewards-terms-and-conditions", checked: "2026-12-05" },
+      { title: "Wendy's: Rewards and Rewards FAQs", url: "https://www.wendys.com/rewards", checked: "2026-12-05" },
+      { title: "Wendy's: Terms and Conditions", url: "https://www.wendys.com/terms-and-conditions", checked: "2026-12-05" },
+    ],
+  },
+  starbucks: {
+    slug: "starbucks-receipt-copy",
+    updated: "2026-12-05",
+    title: "Starbucks Receipt: Account History, Store Copies and Returns",
+    description: "How to view and print a Starbucks receipt from your account History, get a mobile order receipt in store within 7 days, and what Starbucks' return policy says.",
+    h1: "Starbucks Receipts: Account History, Store Copies and Returns",
+    lead: "Starbucks says you can view and print purchase receipts under History in your Starbucks Rewards account, on Starbucks.com or in the app. For a mobile order, a barista at that store can provide a receipt from the register up to seven days after the order.",
+    sections: [
+      {
+        heading: "Print a receipt from your account History",
+        body: "Starbucks says History lists your purchase transactions, reloads and Star reward redemptions, and lets you add a tip to a purchase. It says the same options are in the Starbucks app.",
+        steps: [
+          "Sign in to your Starbucks Rewards account on Starbucks.com.",
+          "Click Account in the top right of the screen and select History.",
+          "Click the transaction you want. When the receipt appears, print it as you would any other document.",
+        ],
+      },
+      {
+        heading: "Starbucks Card reload receipts come by email",
+        body: "Starbucks says receipts for reloads are not shown in History. They are emailed to the address on file with your Starbucks Rewards account, so search your inbox for them.",
+      },
+      {
+        heading: "Ask the store for a mobile order or Scan & Pay receipt",
+        body: "For Scan & Pay, Starbucks says your barista can provide a receipt after you pay. For a mobile order, a barista at the store you ordered from can provide a receipt from the register up to seven days after the order. Starbucks' help pages say nothing about reprinting a receipt for other counter purchases.",
+      },
+      {
+        heading: "Guest checkout and delivery orders",
+        body: "If you ordered as a guest and need help, Starbucks says to chat with an agent and be prepared to provide a copy of your receipt. Guest orders do not earn Stars, even if you have a Starbucks Rewards account. The Starbucks app has no delivery order history. Starbucks says order information for delivery orders placed in the app is emailed and texted to the email address and phone number you gave at checkout.",
+      },
+      {
+        heading: "Returns, refunds and getting help",
+        body: "Starbucks says that if you are dissatisfied with a food or drink item, it will remake it. Merchandise, packaged coffee and packaged tea can be returned within 60 days with the original receipt. Refunds go to your original payment, except purchases made with PayPal or a Starbucks Card, which are refunded as Starbucks Store Credit. Store Credit works in participating stores but cannot be loaded onto the app. An unused Starbucks Card can be returned with the original receipt by calling 1-800-STARBUC (782-7282); used or partly used cards cannot be returned. Customer care chat is open 4 a.m. to 10 p.m. Pacific and phone 5 a.m. to 8 p.m. Pacific, seven days a week.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the place and the amount of the purchase.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I download a Starbucks receipt as a PDF?",
+        answer: "Starbucks does not describe a download button. It says to click the transaction under History in your account and print the receipt as you would any other document.",
+      },
+      {
+        question: "Where is my Starbucks Card transaction history?",
+        answer: "Under History in your Starbucks Rewards account, on Starbucks.com or in the app. Starbucks says it shows purchases and reloads, and that reload receipts are emailed to you rather than shown there.",
+      },
+      {
+        question: "How long can I get a receipt for a Starbucks mobile order?",
+        answer: "Starbucks says a barista at the store where you ordered can provide a receipt from the register up to seven days after your order.",
+      },
+    ],
+    sources: [
+      { title: "Starbucks: View Transaction History", url: "https://customerservice.starbucks.com/sbux?id=topics&article=KB0013184", checked: "2026-12-05" },
+      { title: "Starbucks: Receipts for Scan & Pay and mobile orders", url: "https://customerservice.starbucks.com/sbux?id=topics&article=KB0011478", checked: "2026-12-05" },
+      { title: "Starbucks: What is Starbucks' return policy?", url: "https://customerservice.starbucks.com/sbux?id=topics&article=KB0011489", checked: "2026-12-05" },
+      { title: "Starbucks: Starbucks Guest Checkout", url: "https://customerservice.starbucks.com/sbux?id=topics&article=KB0013256", checked: "2026-12-05" },
+      { title: "Starbucks: Delivery order history", url: "https://customerservice.starbucks.com/sbux?id=topics&article=KB0013320", checked: "2026-12-05" },
+    ],
+  },
+  "barnes-noble": {
+    slug: "barnes-noble-lost-receipt",
+    updated: "2026-12-05",
+    title: "Barnes & Noble Receipts: Order History and Returns",
+    description:
+      "Where Barnes & Noble keeps bn.com orders, why in-store purchases are not in Order History, how gift receipts work, and its return rules with and without one.",
+    h1: "How to Find a Barnes & Noble Receipt or Order Record",
+    lead: "Barnes & Noble keeps bn.com orders, including Buy Online, Pick Up in Store orders, in your account's Order History for 14 months. It says in-store purchases do not appear there, so for those the store sales receipt is your record.",
+    sections: [
+      {
+        heading: "What bn.com Order History covers",
+        body: "Barnes & Noble says Order History lists all orders placed on bn.com and papersource.com in the past 14 months. Store Reservation orders and in-store purchases do not appear in it. In the Barnes & Noble App, tap the circle icon at the top right of the home page to reach it.",
+      },
+      {
+        heading: "See what you paid for a bn.com order",
+        steps: [
+          "Go to the My Account page and sign in to bn.com.",
+          "Click My Order History in the left column.",
+          "Find the order and click View Order Details.",
+          "The page shows the card brand, the last four digits of the card and the charges applied.",
+        ],
+      },
+      {
+        heading: "In-store purchases and your Membership",
+        body: "For the Member discount in a store, Barnes & Noble says to show your Member Card at the register or the virtual card in the Barnes & Noble App. Stamps from a store purchase appear on your account immediately. Its help pages do not say that a store can look up or reprint a receipt by Member number, card or phone number.",
+      },
+      {
+        heading: "Returning a store purchase: receipt, gift receipt or none",
+        body: "Barnes & Noble gives a full refund in store for new and unread or unopened items returned within 30 days of purchase with a store sales receipt. Refunds generally go to your original form of payment, or to an electronic gift card if that is not available. A return with a gift receipt gets store credit on an electronic gift card within 60 days of purchase. Textbook returns also get store credit. Barnes & Noble says returns and exchanges are not permitted after 30 days or without a receipt. Any Barnes & Noble store can take the return.",
+      },
+      {
+        heading: "Returning a bn.com order",
+        body: "Barnes & Noble refunds bn.com items returned within 30 days after delivery to your original form of payment. In a store, bring the item with your packing slip, Order Confirmation email or Billing Summary email, and your original form of payment. To mail a return without a packing slip, print the Shipping Confirmation email; Barnes & Noble says it cannot process the return without one. A gifted bn.com item is refunded on a Barnes & Noble Gift Card within 60 days of purchase.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Barnes & Noble says its B&N Chat is available 24 hours a day. If no copy can be had, your card or bank statement still shows the date, the amount and the store.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Does Barnes & Noble do gift receipts?",
+        answer: "Yes. On bn.com, click Make it a gift under the item at checkout and tick the box to include a gift receipt. A gift receipt return in a store gets store credit on an electronic gift card within 60 days of purchase.",
+      },
+      {
+        question: "Can Barnes & Noble look up my receipt?",
+        answer: "Only bn.com orders are kept in Order History, for 14 months. Barnes & Noble says in-store purchases do not appear there, and its help pages do not describe a way to reprint a store receipt.",
+      },
+      {
+        question: "What can't be returned to Barnes & Noble?",
+        answer: "Barnes & Noble says magazines, newspapers, used books, opened shrink-wrapped items and digital content such as eBooks cannot be returned.",
+      },
+    ],
+    sources: [
+      { title: "Barnes & Noble: Refund and Return Policies", url: "https://help.barnesandnoble.com/hc/en-us/articles/5324602017691-Refund-and-Return-Policies", checked: "2026-12-05" },
+      { title: "Barnes & Noble: bn.com Account Order History", url: "https://help.barnesandnoble.com/hc/en-us/articles/54683140970395-bn-com-Account-Order-History", checked: "2026-12-05" },
+      { title: "Barnes & Noble: Order Payment Details", url: "https://help.barnesandnoble.com/hc/en-us/articles/5329933731227-Order-Payment-Details", checked: "2026-12-05" },
+      { title: "Barnes & Noble: Gift Options for Physical Items", url: "https://help.barnesandnoble.com/hc/en-us/articles/5337036079899-Gift-Options-for-Physical-Items", checked: "2026-12-05" },
+      { title: "Barnes & Noble: Applying Membership to In-Store Purchases", url: "https://help.barnesandnoble.com/hc/en-us/articles/5232453467419-Applying-Membership-to-In-Store-Purchases", checked: "2026-12-05" },
+    ],
+  },
 };
