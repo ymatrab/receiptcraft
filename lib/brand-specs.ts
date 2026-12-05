@@ -1076,7 +1076,8 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     showTaxRate: false,
   },
   // kfc — was missing-key-details. Sources:
-  //   https://www.mykfcexperience.com/
+  //   (2026-12-05: mykfcexperience.com dropped; it now serves an unofficial
+  //   copy, so the sample receipt no longer prints any survey address)
   //   https://menupedia.us/kfc-menu/
   //   https://www.thedailymeal.com/2094131/major-kfc-changes-coming-2026
   //   https://eathealthy365.com/complete-kfc-menu-price-list/
@@ -1109,7 +1110,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     cardLastFour: "3362",
     showCardAuth: true,
     footerMessage: "Thank you for choosing KFC!",
-    policyText: "Tell us about your visit at\nwww.mykfcexperience.com\nSurvey Code: CN1-0000-1234-5678\nValidation Code: ______________",
+    policyText: "Tell us about your visit\nSurvey Code: CN1-0000-1234-5678\nValidation Code: ______________",
     showBarcode: true,
     paperStyle: "thermal",
     items: [

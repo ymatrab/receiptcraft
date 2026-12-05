@@ -560,9 +560,14 @@ const BRANDS_DEPTH_NOV28_UPDATED = "2026-11-28";
 // are now kept apart for your own records, not for a claim.
 const WALGREENS_CLAIM_WORDING_UPDATED = "2026-12-02";
 
+// 2026-12-05: the KFC sample receipt no longer prints mykfcexperience.com,
+// which now serves an unofficial copy of the survey site. KFC alone.
+const KFC_SURVEY_LINK_UPDATED = "2026-12-05";
+
 export function brandReviewedAt(slug: string): string {
   return newest(
     slug === "walgreens" ? WALGREENS_CLAIM_WORDING_UPDATED : null,
+    slug === "kfc" ? KFC_SURVEY_LINK_UPDATED : null,
     slug === "walmart" ? WALMART_PRINT_UPDATED : null,
     BRANDS_DEPTH_NOV28.has(slug) ? BRANDS_DEPTH_NOV28_UPDATED : null,
     BRANDS_PASS_WORDING.has(slug) ? PASS_WORDING_UPDATED : null,
