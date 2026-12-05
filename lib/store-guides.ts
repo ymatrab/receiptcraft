@@ -573,4 +573,462 @@ export const STORE_GUIDES: Readonly<Record<string, StoreGuide>> = {
       { title: "Whole Foods Market: Amazon at Whole Foods Market FAQ", url: "https://www.wholefoodsmarket.com/customer-service/topics/amazon", checked: "2026-09-05" },
     ],
   },
+  bp: {
+    slug: "bp-lost-receipt",
+    updated: "2026-12-05",
+    title: "BP Fuel Receipt: earnify App Receipts and Lost Receipts",
+    description:
+      "Where a BP fuel receipt is kept in the US: the earnify app for fuel paid in the app, paper for the rest. Pending charges, BP Visa statements and contacting BP.",
+    h1: "BP Fuel Receipts: Where to Find One and What to Do If It Is Lost",
+    lead: "At BP stations in the United States, fuel paid for in BP's earnify app gets a mobile receipt in the app. BP's US pages describe no way to look up or reprint a receipt for a purchase paid any other way, at the pump or inside the store.",
+    sections: [
+      {
+        heading: "Fuel paid in the earnify app: the receipt is in the app",
+        body: "This guide covers BP and Amoco stations in the United States. BP's app there is earnify, which BP says is not accepted at all sites. BP says every transaction completed through earnify has a mobile receipt in the app, and that it shows the savings applied to that fuel purchase. BP does not say how long receipts stay there or how to export one.",
+        steps: [
+          "When fueling is finished, return the nozzle to the pump. BP says you can then view your receipt in the app.",
+          "Check the Rewards section of your earnify account. BP says it lists your transaction history with the amount saved on each fuel purchase.",
+        ],
+      },
+      {
+        heading: "Paid without the app: keep the paper receipt",
+        body: "BP says the app cannot be used to pay in the convenience store at this time. BP's earnify FAQ and contact pages describe no way to look up or reprint a receipt for a purchase made outside the app. They do not say whether a station can reissue one.",
+      },
+      {
+        heading: "Contacting BP about a station visit",
+        body: "BP's US contact form for gas stations, rewards and offers has a Station experience topic. It asks for the station address and the date and time of the incident. BP does not say this form can supply a receipt copy.",
+      },
+      {
+        heading: "Pending charges, the wrong pump and missing rewards",
+        body: "BP says earnify checks with your bank before authorizing the pump, and the check can show up as a pending purchase. It says you are charged only for the fuel you bought, and the pending amount can take up to 7 days to clear, depending on your bank. For questions about a hold or a card transaction, BP sends you to your card issuer. If you selected the wrong pump in the app, BP says it is not responsible for the loss. For missing earnify rewards, BP's terms say to call (800) 333-3991 within 90 days of when they should have been credited. They say to provide any documents BP asks for to verify your purchase.",
+      },
+      {
+        heading: "Paid with the BP rewards Visa: the statement is with FNBO",
+        body: "BP says holders of its rewards Visa card can view transactions and download a statement in their online account with FNBO, the bank that issues the card.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the place and the amount of the purchase. For a pump purchase, look for the final amount, not the pending one.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is there a BP receipt lookup?",
+        answer: "Only in the earnify app, for fuel paid through it. BP's US pages describe no online lookup or reprint for purchases made without the app.",
+      },
+      {
+        question: "What happened to BPme Rewards?",
+        answer: "BP says earnify is its new loyalty rewards program, replacing BPme Rewards, and that BPme Rewards is no longer supported at participating earnify locations.",
+      },
+    ],
+    sources: [
+      { title: "BP: earnify FAQs", url: "https://www.bp.com/en-US/products-and-services/fuel-and-rewards/earnify/faqs", checked: "2026-12-05" },
+      { title: "BP: earnify Terms and Conditions", url: "https://www.bp.com/en-US/products-and-services/fuel-and-rewards/earnify/terms", checked: "2026-12-05" },
+      { title: "BP: Contact form for gas stations, rewards and offers (United States)", url: "https://www.bp.com/en/global/contact-form/united-states/gas-station-rewards-and-offers.html", checked: "2026-12-05" },
+      { title: "BP: bp rewards Visa", url: "https://www.bp.com/en-US/products-and-services/fuel-and-rewards/bp-rewards-visa", checked: "2026-12-05" },
+    ],
+  },
+  shell: {
+    slug: "shell-receipt-copy",
+    updated: "2026-12-05",
+    title: "Shell Gas Receipt: App, Text Receipts and Station Copies",
+    description:
+      "How to get a Shell gas receipt in the US after you leave: Receipts in the Shell App, text receipts from the pump, or the station. Holds and wrong charges too.",
+    h1: "Shell Gas Station Receipts: How to Get a Copy After Leaving",
+    lead: "At Shell stations in the United States, a purchase paid in the Shell App gets a digital receipt under Receipts in the app. For any other purchase, Shell sends you to the station for a copy, and says you can ask for a manual receipt if it cannot retrieve your transaction.",
+    sections: [
+      {
+        heading: "Paid in the Shell App: look under Receipts",
+        body: "This guide covers Shell stations in the United States. Shell says you get a digital receipt in the app straight after paying for fuel with it. It says payment history is available after every transaction on convenience items, fuels or EV charging.",
+        steps: [
+          "Open the Shell App. If you used the Fuel Rewards app, Shell says to log in with the same email and password.",
+          "Return to the home screen and tap Receipts, as Shell's app tutorials show.",
+        ],
+      },
+      {
+        heading: "Entered your phone number at the pump: check your texts",
+        body: "Shell says it offers e-Receipts by SMS. At participating stations, Shell says entering your phone number on the dispenser screen gives consent to digital receipts by text. They cover each transaction made with the same payment method. To stop them, Shell says to send STOP to 26459.",
+      },
+      {
+        heading: "No app and no text: ask the station",
+        body: "Shell's Help Center says the station will help with a request for a copy of your receipt. If the station cannot retrieve your transaction, Shell says you can ask for a manual receipt. Shell points to its station locator for contact details. The Fuel Rewards terms say Shell-branded stations may be owned and run by independent third parties. Shell does not say what details the station needs.",
+      },
+      {
+        heading: "Fuel Rewards purchases are listed in the Shell App",
+        body: "Shell says the Shell App does not support manual entry of receipts or transactions. It says purchases where you entered a Fuel Rewards Alt ID or paid with a linked credit card show up in your transaction history in the app. For missing rewards, the program terms say to contact Shell within 90 days of when they should have been credited. They say to provide any documents Shell asks for to verify your purchase.",
+      },
+      {
+        heading: "Pending holds and wrong charges go to your card issuer",
+        body: "Shell says the card issuer requires a hold before a purchase is authorized, and that the correct amount should replace the hold when the purchase is complete. How long that takes depends on the issuer's hold policy. For a completed charge that looks incorrect, Shell says to file a dispute with your card issuer or bank, and that Shell is unable to assist.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the place and the amount of the purchase. For a pump purchase, look for the final amount, not the hold.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can a Shell gas station print an old receipt?",
+        answer: "Shell says the station will help with a request for a copy of your receipt. It does not say how far back a station can look.",
+      },
+      {
+        question: "Is there a Shell gas receipt lookup?",
+        answer: "Only in the Shell App, under Receipts. Shell's Help Center describes no website for looking up a pump or store receipt, and sends you to the station.",
+      },
+      {
+        question: "Does Shell still have the Fuel Rewards app?",
+        answer: "No. Shell says the Fuel Rewards app is no longer available to members, and that its features are now in the Shell App.",
+      },
+    ],
+    sources: [
+      { title: "Shell Help Center: Station Feedback (Where do I get copy of my receipt?)", url: "https://www.shell.us/help-and-support/help-center.html/help-centre/category/5c0c5edb-4e52-4c04-b85b-e90cb4ec3cbe/Station-Feedback", checked: "2026-12-05" },
+      { title: "Shell: Shell App", url: "https://www.shell.us/rewards-and-savings/shell-app.html", checked: "2026-12-05" },
+      { title: "Shell Help Center: Shell App - Rewards", url: "https://www.shell.us/help-and-support/help-center.html/help-centre/category/380a87e8-56d3-4912-b270-0e206d5bd60f/Shell-App---Rewards", checked: "2026-12-05" },
+      { title: "Shell: Shell App Migration FAQs", url: "https://www.shell.us/rewards-and-savings/shell-app/shell-app-faq/shell-app-migration-faq.html", checked: "2026-12-05" },
+      { title: "Shell: Shell Fuel Rewards Program Terms and Conditions", url: "https://www.shell.us/rewards-and-savings/fuel-rewards/terms.html", checked: "2026-12-05" },
+    ],
+  },
+  "h-m": {
+    slug: "h-m-receipt-copy",
+    updated: "2026-12-05",
+    title: "H&M Receipts: Member Digital Receipts and Return Rules",
+    description:
+      "Where H&M members find digital receipts, why an unscanned store purchase has only a paper one, and what H&M says about returns without a receipt.",
+    h1: "How to Find an H&M Receipt or Digital Copy",
+    lead: "H&M says members get digital receipts in My Account, on its website and in the app, but a store purchase only shows there if the member barcode was scanned at checkout. H&M's customer service pages do not describe a way to look up a store receipt by credit card.",
+    sections: [
+      {
+        heading: "Where H&M keeps digital receipts",
+        body: "H&M's membership terms say members receive digital receipts for all online and in-store purchases, which they can open in My Account on H&M's website and in the app. The loyalty program page says they are there within 45 minutes. Membership is free of charge, the terms say. H&M's contact page notes that its system only saves orders for up to 12 months.",
+      },
+      {
+        heading: "Store purchases need your member barcode scanned",
+        body: "H&M's contact page says store purchases only show in My Account if you logged into the app and had your Member barcode scanned when checking out. If it was not scanned, H&M's pages describe no digital copy of that purchase and no way to look up or reprint the receipt later, so keep the paper one.",
+      },
+      {
+        heading: "Find the receipt for an H&M online order",
+        steps: [
+          "Sign in to My Account and look under My Purchases, where H&M says your online orders are listed.",
+          "Check your email. H&M says it sends an order confirmation within 24 hours, and its returns page refers to the e-receipt attached to your shipping confirmation email.",
+          "If you checked out as a guest and have no confirmation email, H&M says to contact customer service.",
+        ],
+      },
+      {
+        heading: "H&M returns with a receipt, and without one",
+        body: "H&M's return policy gives you 30 days for most items and asks for a valid receipt with tags attached. For a store purchase, H&M says the refund goes to the original payment method, which must be present at the time of return. Without a receipt, the policy says merchandise cannot be exchanged or returned. Returns in a store are free, and H&M deducts $5.99 from mail-in returns of online purchases.",
+      },
+      {
+        heading: "Gift receipts and online orders returned in a store",
+        body: "H&M says you can ask for a gift receipt at the register in a store, and that it does not offer them for online orders. A return with an H&M gift receipt is refunded as a merchandise credit. To return an online order in a store, H&M says to bring the e-receipt from your shipping confirmation email, within 30 days of delivery.",
+      },
+      {
+        heading: "If you cannot get a copy from H&M",
+        body: "H&M's contact page lists a chat and a toll-free phone line, 855-466-7467. If no copy can be had, your card or bank statement still shows the date, the amount and the store.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can H&M look up a receipt with my credit card?",
+        answer: "H&M's customer service pages do not describe a receipt lookup by credit or debit card. The records they describe are the digital receipts in a member's My Account and the emails sent for online orders.",
+      },
+      {
+        question: "Can I return something to H&M without a receipt?",
+        answer: "H&M's return policy says merchandise cannot be exchanged or returned without a receipt. If you are a member and your barcode was scanned at checkout, look in My Account for the digital receipt.",
+      },
+    ],
+    sources: [
+      { title: "H&M: Returns & Refunds", url: "https://www2.hm.com/en_us/customer-service/returns.html", checked: "2026-12-05" },
+      { title: "H&M: H&M Loyalty Program", url: "https://www2.hm.com/en_us/member/info.html", checked: "2026-12-05" },
+      { title: "H&M: H&M Membership Terms & Conditions", url: "https://www2.hm.com/en_us/customer-service/h-m-club/h-m-club-terms-conditions.html", checked: "2026-12-05" },
+      { title: "H&M: Contact us", url: "https://www2.hm.com/en_us/customer-service/contact.html", checked: "2026-12-05" },
+      { title: "H&M: Customer service", url: "https://www2.hm.com/en_us/customer-service.html", checked: "2026-12-05" },
+    ],
+  },
+  zara: {
+    slug: "zara-return-policy",
+    updated: "2026-12-05",
+    title: "Zara Receipt Finder: Recover a Lost Store Receipt",
+    description:
+      "Zara has an official form to recover a lost store receipt. What it asks for, where e-receipts sit in My Purchases, and Zara's rules on returns without one.",
+    h1: "How to Find or Recover a Zara Receipt",
+    lead: "Zara has an official form for finding a misplaced store receipt, linked from its Recover My Store Receipt help page. If you showed your Zara QR when you paid, Zara says the receipt is already linked to your account.",
+    sections: [
+      {
+        heading: "Recover a lost Zara store receipt",
+        steps: [
+          "Open Recover My Store Receipt in Zara's help center and follow the link to the form.",
+          "Have ready what Zara lists: the reference number of some of the items purchased, the credit, debit or gift card number you paid with, and the date of purchase.",
+          "Identify yourself on the form with the phone number or email you gave at purchase, or the last four digits of the payment card.",
+          "If you paid with a phone wallet such as Apple Pay, the form says to check the wallet app for the correct last four digits.",
+          "If you choose Cash or other, the form shows only a Contact customer service button.",
+        ],
+      },
+      {
+        heading: "Where Zara keeps e-receipts",
+        body: "If you show your Zara QR when you pay in a store, Zara says the receipt links directly to your account, in the My Purchases > In-store section. Zara's US terms say you are not issued a paper receipt in that case, though you can request one from Customer Service. Zara says a paper receipt can be scanned into the app: log in to your profile, select In-store Purchases and click Add Receipt. For online orders, the terms say the receipt is electronic only and is stored in the app's My Purchases section.",
+      },
+      {
+        heading: "Zara returns with a receipt, a Zara QR, or neither",
+        body: "Zara gives 30 days to return: from the purchase date for a store purchase, and from the shipment date for an online order. Returns in a Zara store are free for both. Zara says to present the items and your Zara QR or the receipt. Its US terms state that Zara does not accept returns without a receipt, and that refunds are made in the form of original payment. Guests can request a return of an online order through the Manage Your Order link in their order or shipment confirmation emails.",
+      },
+      {
+        heading: "For UK readers: receipts saved by phone number",
+        body: "Zara's UK help page says that if you gave your phone number when you paid in a store, the receipt is saved online automatically: alongside your online purchases if you have a Zara account, or in the E-Ticket section if you have not registered. It also says you do not need to show your receipt for an in-store return or exchange if you gave your phone number at purchase. You give the same number at the till.",
+      },
+      {
+        heading: "If you cannot get a copy from Zara",
+        body: "If the form does not find your purchase, your card or bank statement still shows the date, the amount and the store.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can Zara find my receipt with the card I paid with?",
+        answer: "Zara's help page lists the card number you paid with among the details needed to find a store receipt, with an item reference number and the purchase date.",
+      },
+      {
+        question: "Can I return something to Zara without a receipt?",
+        answer: "Zara's US terms say it does not accept returns without a receipt. In the UK, Zara says you do not need to show one if you gave your phone number when you paid.",
+      },
+    ],
+    sources: [
+      { title: "Zara: Recover My Store Receipt", url: "https://www.zara.com/us/en/help-center/StoreReceiptFinder", checked: "2026-12-05" },
+      { title: "Zara: Receipt Search form", url: "https://www.zara.com/ticket/ticket-search/finder?storeId=11719", checked: "2026-12-05" },
+      { title: "Zara: My In-store Purchases", url: "https://www.zara.com/us/en/help-center/StorePurchases", checked: "2026-12-05" },
+      { title: "Zara: How to Return", url: "https://www.zara.com/us/en/help-center/HowToReturn", checked: "2026-12-05" },
+      { title: "Zara: Terms & Conditions (United States)", url: "https://static.zara.net/static//pdfs/US/terms-and-conditions/terms-and-conditions-en_US-20250829.pdf", checked: "2026-12-05" },
+      { title: "Zara UK: Store Receipts", url: "https://www.zara.com/uk/en/help-center/StoreReceiptFinder", checked: "2026-12-05" },
+    ],
+  },
+  "domino-s-pizza": {
+    slug: "domino-s-pizza-lost-receipt",
+    updated: "2026-12-05",
+    title: "Domino's Receipt: Order Email, Store Copies, Points Claim",
+    description:
+      "Where a Domino's receipt is kept, who to ask about a copy, the 30-day limit for claiming Rewards points from a receipt, and what Domino's guarantee says.",
+    h1: "Domino's Receipt: Where It Is Kept, Copies, Points and Refunds",
+    lead: "For an online order, Domino's Customer Support page points to the order confirmation email. It does not describe a way to look up or reprint a receipt, and for help with an order Domino's contact page points you to your local store.",
+    sections: [
+      {
+        heading: "Online orders: start with the order confirmation email",
+        body: "Domino's Customer Support page refers to an order confirmation email for online orders and says it has a Claim Points button, so search your inbox first. It says your account history, when you are logged in to your Domino's Profile, shows pending points. It does not describe a page where you can open or download a receipt.",
+      },
+      {
+        heading: "In-store, carryout and phone orders: ask the store",
+        body: "Domino's says the receipt for an in-store or phone order shows an Order Number and a Rewards Code, and its Rewards terms say both are also on the box label. The Customer Support and contact pages do not say whether a store can reprint a receipt. For immediate help with an order placed with your local store, the contact page says to reach out to that store.",
+      },
+      {
+        heading: "Claim Domino's Rewards points for a past order within 30 days",
+        body: "Domino's says points must be claimed within 30 days of purchase, and only one order per 30 days can be claimed after purchase. The program is open only to US residents.",
+        steps: [
+          "Online order: click the Claim Points button in your order confirmation email.",
+          "No confirmation email: Domino's says to contact its Customer Care team.",
+          "In-store or phone order: open the claim rewards page on Domino's website and enter the Order Number and Rewards Code from your receipt.",
+          "Points take about 48 hours to become available. If they do not arrive, Domino's says to call Customer Care at (734) 930-3030.",
+        ],
+      },
+      {
+        heading: "Order problems: the guarantee and the insurance offers",
+        body: "Domino's site says that if you are not completely satisfied, it will make it right or refund your money. For a delivery problem, Domino's says to call your store. Rewards members can also use the make a claim button on the order confirmation and Domino's Tracker pages, within 16 hours. Carryout Insurance replaces a damaged carryout order if you return it uneaten to the same store, in its original packaging with the order label or receipt, within two hours of purchase. Domino's says it is a limited time offer and store participation may vary.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the place and the amount of the purchase.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I look up a Domino's receipt online?",
+        answer: "Domino's Customer Support page does not describe a receipt lookup or a reprint. For an online order it points to the order confirmation email. For a store order, the contact page says to reach out to that store.",
+      },
+      {
+        question: "How long do I have to claim Domino's Rewards points from a receipt?",
+        answer: "Domino's says 30 days from purchase, and one order per 30 days. You need the Order Number and Rewards Code from the receipt.",
+      },
+      {
+        question: "Does Domino's refund an order that went wrong?",
+        answer: "Domino's site says that if you are not completely satisfied, it will make it right or refund your money. For help with an order, its contact page points you to your local store.",
+      },
+    ],
+    sources: [
+      { title: "Domino's: Customer Support", url: "https://www.dominos.com/content/customer-support", checked: "2026-10-26" },
+      { title: "Domino's: My Deals & Rewards, Rewards FAQ and program terms", url: "https://www.dominos.com/my-deals-and-rewards", checked: "2026-11-30" },
+      { title: "Domino's: Carryout Insurance", url: "https://www.dominos.com/content/carryout-insurance", checked: "2026-11-15" },
+      { title: "Domino's: Contact Us", url: "https://contactus.dominos.com/", checked: "2026-12-05" },
+    ],
+  },
+  kfc: {
+    slug: "kfc-receipt-copy",
+    updated: "2026-12-05",
+    title: "KFC Receipt: Emailed Copy, Refunds and Rewards Points",
+    description:
+      "KFC's terms say website and app orders get an electronic receipt by email or in-app notice. Refund timing, how charges appear, Rewards points and UK help.",
+    h1: "KFC Receipt: Where It Is Sent, Copies, Refunds and Points",
+    lead: "For an order placed through KFC's website or app, KFC's Terms of Use say you get an electronic receipt, by email or as a notification. The terms do not describe a way to download a receipt later or to reprint a counter or drive-thru receipt.",
+    sections: [
+      {
+        heading: "Website and app orders: the receipt is electronic",
+        body: "KFC's Terms of Use apply to its websites and mobile apps, for guests and registered users. For purchases made there, they say KFC will provide an electronic transaction receipt, through a notification in the service, by email, or both. They describe a confirmation email with your order number and details of the items you ordered. So start with your email inbox.",
+      },
+      {
+        heading: "Getting a copy, and counter or drive-thru purchases",
+        body: "KFC's Terms of Use do not describe a download page or a reprint service, and they do not mention a lookup for a counter or drive-thru purchase, so keep the paper receipt. The terms say an online order is placed directly with a participating restaurant, and that many KFC restaurants are owned and operated by franchisees. For questions about your dealings with KFC, the terms give KFC's contact page.",
+      },
+      {
+        heading: "Refunds are decided case by case",
+        body: "KFC's terms say it will not accept returns of goods or services bought through its website or app. You may be entitled to a refund at the sole discretion of KFC or its agents, based on the circumstances of each request. Refunds go to the payment method used for the order. KFC asks you to allow at least four weeks.",
+      },
+      {
+        heading: "KFC Rewards points come from logged-in orders",
+        body: "KFC's Rewards terms say points accrue when a member is logged in to their account in the mobile app or on the website and makes an eligible purchase. Points typically post within 48 hours, which KFC calls an estimate. The terms do not describe a way to add points afterwards from a paper receipt. The program is open only to residents of the United States.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the place and the amount of the purchase. KFC's terms say its charges may appear on your statement with the prefix KFC before the store information.",
+      },
+      {
+        heading: "In the UK",
+        body: "KFC UK's help centre says that if you no longer have your receipt, a bank transaction, an order confirmation email or your app order history is often enough as proof of purchase. For help with a collect order it points you to its Care Squad. It says refunds are processed the next working day and may take up to 10 working days to appear in your bank account. KFC UK also says it cannot add previous visits that were not linked to your KFC Rewards account at the time of purchase.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Does KFC email a receipt?",
+        answer: "For orders through its website or app, KFC's Terms of Use say it will provide an electronic transaction receipt, by email, by a notification in the service, or both.",
+      },
+      {
+        question: "Can I download a KFC receipt or bill online?",
+        answer: "KFC's Terms of Use do not describe a download page. They say the electronic receipt comes by email or as a notification. For questions about your dealings with KFC, the terms give KFC's contact page.",
+      },
+      {
+        question: "Can I add KFC Rewards points from an old receipt?",
+        answer: "KFC's US Rewards terms describe earning points only when you are logged in to your account in the app or on the website. KFC UK says it cannot add previous visits that were not linked to your Rewards account at the time of purchase.",
+      },
+    ],
+    sources: [
+      { title: "KFC: Terms of Use", url: "https://www.kfc.com/terms-of-use", checked: "2026-12-02" },
+      { title: "KFC: KFC Rewards Terms and Conditions", url: "https://www.kfc.com/kfc-rewards-terms-of-use", checked: "2026-12-02" },
+      { title: "KFC UK: Why we ask for a receipt or proof of purchase", url: "https://help.kfc.co.uk/hc/en-gb/articles/31943236493586-WHY-WE-ASK-FOR-A-RECEIPT-OR-PROOF-OF-PURCHASE", checked: "2026-12-05" },
+      { title: "KFC UK: Refund for incorrect collect order", url: "https://help.kfc.co.uk/hc/en-gb/articles/7256689487378-REFUND-FOR-INCORRECT-COLLECT-ORDER", checked: "2026-12-05" },
+      { title: "KFC UK: Adding previous visits to the app", url: "https://help.kfc.co.uk/hc/en-gb/articles/6866029037714-ADDING-PREVIOUS-VISITS-TO-THE-APP", checked: "2026-12-05" },
+    ],
+  },
+  dunkin: {
+    slug: "dunkin-lost-receipt",
+    updated: "2026-12-05",
+    title: "Dunkin' Receipt: Order History, Refunds and Missing Points",
+    description:
+      "Where a Dunkin' purchase is recorded: order history for Dunkin' Rewards members and Dunkin' card transactions. Who handles refunds and missing points.",
+    h1: "Dunkin' Receipts: Order History, Refunds and Missing Points",
+    lead: "Dunkin' says Dunkin' Rewards members can view their order history in the Dunkin' app or on its website under transaction history. Dunkin's FAQ and contact page do not describe a way to look up or reprint a counter or drive-thru receipt.",
+    sections: [
+      {
+        heading: "Order history for Dunkin' Rewards members",
+        body: "Dunkin's FAQ says your points and order history are available in the Dunkin' app and on your DunkinDonuts.com account when you are signed in. The FAQ does not say what each entry shows or how far back the history goes. If you delete your account, Dunkin' says your order history cannot be recovered.",
+      },
+      {
+        heading: "Dunkin' card and gift card transactions",
+        body: "For a Dunkin' card, Dunkin' says you need the card's PIN to check its balance and transaction history at DunkinDonuts.com. If the balance does not match your receipt, Dunkin' says you can refresh it: in the app, go to Add/Manage Cards, select the card and tap the refresh button.",
+      },
+      {
+        heading: "Counter and drive-thru: keep the paper receipt",
+        body: "Dunkin's FAQ and contact page have nothing on reprinting a restaurant receipt or looking one up online. The Customer Care form linked from that page has no option for requesting a copy, so keep the paper receipt. Dunkin's survey site asks for a survey code and says it is located on your receipt. Dunkin's FAQ says the survey ends with a coupon or offer code for a free classic donut with the purchase of a medium or larger beverage, and that the code expires 14 days from the date of issue.",
+      },
+      {
+        heading: "Refunds and order problems",
+        body: "Dunkin' says its restaurants are individually owned and operated. Under its Terms of Use, if an item in a mobile order is not available when you arrive, the franchisee gives you the chance to choose a substitute, or you may request a refund for that item. The terms also say that if a product is not satisfactory, your sole remedy is to return it unused for a refund. The Customer Care form has an Order Issue category, with options that include Charged Incorrectly and Incorrect/Missing Item(s). For in-store experience or product feedback, Dunkin' lists 1-800-859-5339, Monday to Friday, 7 a.m. to 7 p.m. Eastern time. None of these pages gives a time limit for asking.",
+      },
+      {
+        heading: "Missing Dunkin' Rewards points",
+        body: "Dunkin' says to scan your Dunkin' Rewards ID before paying in store to earn points. Its Rewards terms say points can take 24 hours or more to appear after a purchase. They also say that if a restaurant's system was unavailable and points were not recorded, members can contact Customer Care to ask for the points to be applied manually. The Customer Care form has a Rewards & Loyalty category with a Missing Order Transaction option, and Dunkin' lists 1-800-447-0013 for Rewards questions. The terms give no deadline for this request.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the place and the amount of the purchase.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is there a Dunkin' receipt lookup?",
+        answer: "Dunkin's FAQ and contact page do not describe one. Dunkin' Rewards members can view their order history in the Dunkin' app or on the website under transaction history.",
+      },
+      {
+        question: "Where is the order number on a Dunkin' receipt?",
+        answer: "Dunkin's pages do not show where it is printed. Its Customer Care form asks for the order number together with the order date, order method and total amount, and lets you attach a receipt.",
+      },
+      {
+        question: "What does the Dunkin' receipt survey ask for?",
+        answer: "Dunkin's survey site asks for a survey code and says it is located on your receipt.",
+      },
+    ],
+    sources: [
+      { title: "Dunkin': Frequently Asked Questions and Contact Us", url: "https://www.dunkindonuts.com/contact-us/", checked: "2026-11-17" },
+      { title: "Dunkin': Terms of Use", url: "https://www.dunkindonuts.com/terms-of-use/", checked: "2026-11-18" },
+      { title: "Dunkin': Dunkin' Rewards Terms and Conditions", url: "https://www.dunkindonuts.com/dunkin-rewards-terms-and-conditions/", checked: "2026-10-17" },
+      { title: "Dunkin': Customer Care feedback form", url: "https://inspirecustomer.service-now.com/contact_us_dd?id=sc_cat_item_custom&sys_id=a675808d3bb762904d7372c5e4e45ae6&sysparm_variables=%7B%22brand%22:%22dd%22%7D", checked: "2026-12-05" },
+      { title: "Dunkin': Guest satisfaction survey", url: "https://www.dunkinrunsonyou.com/", checked: "2026-12-05" },
+    ],
+  },
+  marriott: {
+    slug: "marriott-receipt-copy",
+    updated: "2026-12-05",
+    title: "Marriott Receipt Lookup: View Bill and Folio Request Form",
+    description:
+      "Marriott calls the hotel bill a folio. How members download it with View Bill, how anyone can request a copy by form, and who handles billing errors.",
+    h1: "Marriott Receipts: View Your Bill or Request a Folio Copy",
+    lead: "Marriott calls your hotel bill a folio. It says Marriott Bonvoy members can usually download one from their account for United States and Canada stays within the last year. For any other stay, you request a copy through Marriott's online contact form.",
+    sections: [
+      {
+        heading: "Where Marriott keeps your folio",
+        body: "Marriott says members can typically view and download these bills within 24 hours of checkout. If you check out in the Marriott Bonvoy app, the app asks you to confirm the email address your folio is sent to.",
+        steps: [
+          "Sign in to your account on Marriott.com.",
+          "Click your name in the top-right corner and select Activity.",
+          "Find the stay and click View Bill. Marriott says the bill downloads as a PDF.",
+          "In the app, tap Trips, select the Past tab, find the stay and tap Hotel Bill to share or save it.",
+        ],
+      },
+      {
+        heading: "Request a copy with the Copy of Hotel Bill form",
+        body: "Marriott says you must use its online contact form if the stay was outside the United States or Canada, falls outside the limits above, or you are not a member. You can fill it in without signing in, and it does not ask for a card number. Marriott says the folio is sent by email and asks you to allow up to seven days.",
+        steps: [
+          "Open Marriott's contact form and choose Copy of Hotel Bill in the Question/Issue Topic menu.",
+          "Fill in Hotel/Property Name, Check-in Date, Check-out date and Comments. Confirmation Number is marked optional.",
+          "Add your first name, last name and email address, then submit the form.",
+        ],
+      },
+      {
+        heading: "Sheraton, Westin, Courtyard and citizenM stays",
+        body: "Sheraton, Westin and Courtyard are Marriott brands, and their hotels can be picked in the same form's hotel search. For a citizenM stay, Marriott sends you to citizenM's own service portal, where you enter your last name and confirmation number and select download invoice.",
+      },
+      {
+        heading: "Billing errors, holds and refunds",
+        body: "Before check-out, Marriott says to speak to the front desk, and to ask for an updated copy of your bill once a correction is made. After check-out, Marriott says you can call the hotel and ask for the Accounting Department. Or use the contact form: choose Compliment/Concerns About a Stay, select Concern, then the sub-topic Billing Accuracy. Marriott asks you to allow up to 5 business days for a response. It says holds placed on your card at check-in are released by the hotel at check-out, and that a deposit release or a refund may take 7 to 14 days, depending on your bank.",
+      },
+      {
+        heading: "Missing points and bookings made through travel sites",
+        body: "To claim points for a stay missing from your account, Marriott says a copy of your hotel bill is required. The request must be made no later than one year from the date of the stay. Marriott lists stays booked through third-party websites among stays that do not earn points. Its hotel bill pages do not say who issues the receipt for a stay booked that way.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the place and the amount of the charge.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I look up a Marriott receipt by confirmation number?",
+        answer: "Marriott's help pages describe that only for citizenM stays. For other hotels, the Copy of Hotel Bill form has a confirmation number field, and it is marked optional.",
+      },
+      {
+        question: "How far back can I get a Marriott folio?",
+        answer: "Marriott says members can download bills for stays within the last year. For a stay outside that, it says you must request a copy through the contact form, and its page gives no cut-off date.",
+      },
+    ],
+    sources: [
+      { title: "Marriott: How Do I Access My Marriott Hotel Bill?", url: "https://help.marriott.com/s/article/access-marriott-hotel-bill", checked: "2026-12-05" },
+      { title: "Marriott: Contact Us form, Copy of Hotel Bill", url: "https://www.marriott.com/marriott/contact.mi?topic=FBR", checked: "2026-12-05" },
+      { title: "Marriott: What Do I Do if I Have a Billing Issue?", url: "https://help.marriott.com/s/article/billing-issue-help", checked: "2026-12-05" },
+      { title: "Marriott: How Do I Request Credit for a Completed Missing Stay?", url: "https://help.marriott.com/s/article/missing-marriott-stay-credit", checked: "2026-12-05" },
+      { title: "Marriott: How Do I Check Out Using the Marriott Bonvoy Mobile App?", url: "https://help.marriott.com/s/article/check-out-mobile-app", checked: "2026-12-05" },
+    ],
+  },
 };

@@ -644,7 +644,13 @@ export const INTENT_UPDATED = "2026-09-01";
 // instead of "recreate one". Only the index moves onto this date.
 // 2026-12-04: new title, description and intro (no "replace" pitch), and stores
 // with a researched guide (lib/store-guides.ts) list one guide instead of three.
-export const INTENT_INDEX_UPDATED = "2026-12-04";
+// 2026-12-05: the index follows the newest researched guide by itself. Each
+// store that gets one turns its three links on the index into one, under a new
+// title, so the index changes on exactly the day that guide goes live.
+export const INTENT_INDEX_UPDATED = newest(
+  "2026-12-04",
+  ...Object.values(STORE_GUIDES).map((g) => g.updated),
+);
 // 2026-08-31: the CTA names a Pro template before the click.
 // 2026-09-01: the builder offer moves up under the first answer on every guide
 // — it previously appeared only in the closing CTA, ~650 words down.
