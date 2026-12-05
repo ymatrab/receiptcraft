@@ -3364,4 +3364,548 @@ export const STORE_GUIDES: Readonly<Record<string, StoreGuide>> = {
       { title: "Hilton Help Center: How to cancel your reservation", url: "https://www.hilton.com/en/help-center/reservations/how-to-cancel-your-reservation/", checked: "2026-12-05" },
     ],
   },
+  airbnb: {
+    slug: "airbnb-lost-receipt",
+    updated: "2026-12-05",
+    title: "Airbnb Receipts: Find, Print or Email a Trip Receipt",
+    description: "Where Airbnb keeps guest receipts, how to get one from Trips or the Payments page, what a receipt can't change, VAT invoices, and how cancellation refunds work.",
+    h1: "Airbnb Receipts: Where Guests Find Them and How Refunds Work",
+    lead: "Airbnb keeps the receipt for each reservation in your Trips. Airbnb says you can download, print or email it from a computer, a mobile browser or the Airbnb app.",
+    sections: [
+      {
+        heading: "Get a receipt from Trips",
+        body: "Airbnb gives these steps for a completed reservation. The app and mobile browser use the same path: Trips, then Your stay, then Get receipt.",
+        steps: [
+          "Click Menu, then click Trips.",
+          "Select the reservation you want a receipt for.",
+          "Click Your stay.",
+          "Under Payment info, click Get receipt.",
+        ],
+      },
+      {
+        heading: "Find a past payment on the Payments page",
+        body: "Airbnb says this page shows payments you have made for reservations since 2018. For payments made before 2018, Airbnb says to contact Airbnb Community Support.",
+        steps: [
+          "Click Menu, then Account settings, then Payments.",
+          "Under Your payments, click Manage payments.",
+          "Under Completed, click a payment to open its receipt.",
+        ],
+      },
+      {
+        heading: "What an Airbnb receipt can't change",
+        body: "Airbnb says the receipt created when you pay is final and can't be changed. Adding guest names or business travel information after payment does not update it. The currency is the one you paid in, and the language is the one set in your account when the receipt was created. Airbnb issues a new receipt whenever a payment or refund is made, for example when a date change raises or lowers the price. A change that does not affect the price does not create a new receipt.",
+      },
+      {
+        heading: "VAT invoices",
+        body: "Airbnb says it provides a VAT invoice whenever VAT is charged on its service fees, and that VAT invoices may not be available in every country. Where there is no invoice, it points you to your reservation receipt, which shows the VAT charged. As a guest, you will find the VAT invoice link in your email receipt, under the Airbnb service fee, or through Get receipt in Trips. Airbnb says it can't change a VAT invoice once it has been issued.",
+      },
+      {
+        heading: "Cancellations and refunds",
+        body: "Airbnb says the host sets the cancellation policy for a home. You can see it on the listing page, when you confirm and pay, and in your confirmation email. Stays of fewer than 28 nights include a 24-hour cancellation period: you can cancel for a full refund, including taxes, within 24 hours of the reservation being confirmed, as long as it was confirmed at least 7 days before check-in. If you start the cancellation from Trips, Airbnb shows what you will be refunded before you confirm. Airbnb says it processes refunds right away and your bank controls how soon the money posts. If the host cancels, Airbnb says you get a full refund whatever the policy.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date and amount of each Airbnb charge.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I add my company name to an Airbnb receipt after booking?",
+        answer: "Airbnb says a receipt that has already been generated won't update with information you add after paying, and it lists adding business travel information as one such change.",
+      },
+      {
+        question: "How far back can I find Airbnb receipts?",
+        answer: "Airbnb says the Payments page shows payments for reservations since 2018. For anything older, it says to contact Airbnb Community Support.",
+      },
+      {
+        question: "Will I get a new receipt if I change my dates?",
+        answer: "Only if the price changes. Airbnb says a new receipt is issued when you pay the extra cost or receive a refund for a lower one, and not when the change leaves the price the same.",
+      },
+    ],
+    sources: [
+      { title: "Airbnb: Finding receipts from past trips", url: "https://www.airbnb.com/help/article/2491", checked: "2026-12-05" },
+      { title: "Airbnb: Where guests can find their payments", url: "https://www.airbnb.com/help/article/3159", checked: "2026-12-05" },
+      { title: "Airbnb: Managing your reservation receipt", url: "https://www.airbnb.com/help/article/3799", checked: "2026-12-05" },
+      { title: "Airbnb: Locating your VAT invoice", url: "https://www.airbnb.com/help/article/438", checked: "2026-12-05" },
+      { title: "Airbnb: Understanding home cancellation policies as a guest", url: "https://www.airbnb.com/help/article/4052", checked: "2026-12-05" },
+    ],
+  },
+  "hyatt": {
+    slug: "hyatt-receipt-copy",
+    updated: "2026-12-05",
+    title: "Hyatt Hotel Bill: Retrieve a Folio From a Past Stay",
+    description: "How to get a copy of a Hyatt hotel bill: the Retrieve Hotel Bill form, folios in the World of Hyatt app, and what Hyatt says about deposits and cancellations.",
+    h1: "How to Get a Copy of Your Hyatt Hotel Bill",
+    lead: "Hyatt has a Retrieve Hotel Bill form on hyatt.com that finds the bill for a past stay from your name, the hotel, your dates and how you paid. Hyatt's World of Hyatt app also lists viewing and downloading the folio from previous stays among its features.",
+    sections: [
+      {
+        heading: "Use Hyatt's Retrieve Hotel Bill form",
+        body: "The form is on hyatt.com under Contact Hyatt. Hyatt says you can sign in to review past hotel bills more easily, but the form also takes your details without signing in.",
+        steps: [
+          "Enter your first name and last name as they were on the stay.",
+          "Find your hotel, then enter the check-in and checkout dates.",
+          "Under Payment Method, choose Credit Card and enter the last 4 digits of the card, or choose Cash Or Check.",
+          "Confirm that you are the registered guest or someone authorized by whoever is responsible for the charges, then select Retrieve Hotel Bill.",
+        ],
+      },
+      {
+        heading: "Your folio in the World of Hyatt app",
+        body: "Hyatt Corporation's app listings on the App Store and Google Play name View and download folio from previous stays as a feature. The listings also say you can see your room charges in real time and use express checkout, so you can check the bill before you leave. The listings do not say how far back previous stays go.",
+      },
+      {
+        heading: "Deposits and charges before you arrive",
+        body: "Hyatt says that in some cases a deposit is charged before you arrive, and that guarantee policies vary by hotel. The cancellation and deposit policy for your rate is shown when you book. Keep the confirmation: Hyatt says the policies for your reservation are also given in online, email, written and faxed confirmations.",
+      },
+      {
+        heading: "Cancellations and refunds",
+        body: "Hyatt says you can cancel or change a reservation online with your first name, last name and the confirmation number or credit card number, though some reservations may not be retrievable online. Whether you get a refund or pay a fee depends on the hotel and the rate you confirmed, since Hyatt says cancellation and deposit policies vary by both. If you do not arrive on your scheduled date, Hyatt says the cancellation policy applies. For anything else about a reservation, Hyatt asks you to contact it.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the hotel and the amount of the charge.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do I need a World of Hyatt account to get my hotel bill?",
+        answer: "Signing in makes it easier, Hyatt says, but its Retrieve Hotel Bill form asks for your name, hotel, stay dates and payment details, so it can be filled in without signing in.",
+      },
+      {
+        question: "Can I get a Hyatt bill if I paid cash?",
+        answer: "The Retrieve Hotel Bill form has a Cash Or Check option under Payment Method, alongside Credit Card.",
+      },
+      {
+        question: "Can I download a Hyatt folio in the app?",
+        answer: "Yes. Hyatt's App Store and Google Play listings for the World of Hyatt app list View and download folio from previous stays.",
+      },
+    ],
+    sources: [
+      { title: "Hyatt: Retrieve Hotel Bill", url: "https://www.hyatt.com/en-US/contact-hyatt/retrieve-hotel-bill", checked: "2026-12-05" },
+      { title: "Hyatt: Cancelling or Changing Existing Reservations FAQs", url: "https://www.hyatt.com/help/faqs/canceling-changing-an-online-reservation", checked: "2026-12-05" },
+      { title: "Hyatt: Payment and Cancellation FAQs", url: "https://www.hyatt.com/help/faqs/payment-and-cancellation", checked: "2026-12-05" },
+      { title: "Hyatt: World of Hyatt app on the App Store", url: "https://apps.apple.com/us/app/world-of-hyatt-book-hotels/id476639005", checked: "2026-12-05" },
+      { title: "Hyatt: World of Hyatt app on Google Play", url: "https://play.google.com/store/apps/details?id=com.Hyatt.hyt&hl=en_US&gl=US", checked: "2026-12-05" },
+    ],
+  },
+  "exxon": {
+    slug: "exxon-receipt-copy",
+    updated: "2026-12-05",
+    title: "Exxon and Mobil Gas Receipts: App E-Receipts and Help",
+    description: "Where Exxon and Mobil receipts live in the Exxon Mobil Rewards+ app, how to turn on email receipts, who to contact about a station visit, and pump card holds.",
+    h1: "How to Get a Receipt From an Exxon or Mobil Station",
+    lead: "ExxonMobil says a store purchase paid with the Exxon Mobil Rewards+ app comes with an e-receipt on the app, and you can turn on email receipts in the app's settings. ExxonMobil's pages describe no online lookup for a pump or store purchase paid by card outside the app.",
+    sections: [
+      {
+        heading: "Paid in the Exxon Mobil Rewards+ app: e-receipts",
+        body: "This guide covers Exxon and Mobil stations in the United States, which share one app. ExxonMobil says you can use it to pay for fuel, store items and car washes at most Exxon and Mobil locations. After you pay inside with the app's QR code, ExxonMobil says you will get an e-receipt on the app. For fuel paid with Pay at Pump, it reminds you to sign up for e-receipts when you finish.",
+        steps: [
+          "Open the app and tap Account.",
+          "Go to Settings, then Notifications.",
+          "Turn the email receipt toggle on, so it shows blue.",
+        ],
+      },
+      {
+        heading: "Check your rewards activity in the app",
+        body: "ExxonMobil says the app keeps a history of your loyalty transactions made through the app. Open the Rewards section on the lower main menu and pick the activity tab. ExxonMobil says your points balance can take up to 48 hours to update. Not every Exxon or Mobil station takes part in the rewards program, and ExxonMobil says purchases at those stations earn no points.",
+      },
+      {
+        heading: "Paid by card outside the app: contact about the station",
+        body: "ExxonMobil's pages do not describe a way to look up or reprint a receipt for a card purchase made outside the app. Its rewards terms describe participating stations as operated by ExxonMobil branded wholesalers and certain retail companies. For a question about a visit, ExxonMobil's contact page has a station experience form. It asks for the station address and the date and time of your visit, and lets you ask to speak to a Station Operator.",
+      },
+      {
+        heading: "Returns, points and account errors",
+        body: "ExxonMobil's rewards terms say whether an item can be returned depends on the policies of the business that sold it and on applicable law, and that ExxonMobil bears no responsibility for it. If you used points and return the item, the points are generally credited back, though you may get store credit instead. If your points balance looks wrong, ExxonMobil says to call 1-888-739-2730. It says it will review the claim and decide whether to adjust your balance. The line is open 9 a.m. to 7 p.m. EST, Monday to Friday.",
+      },
+      {
+        heading: "Pump holds on your card",
+        body: "ExxonMobil says your bank may place a hold on your account for several days when you pay at the pump with a credit or debit card, and the hold may be in addition to the purchase amount. It says your bank decides the amount and length of the hold, so call the number on the back of your card with questions.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the place and the amount of the purchase. For a pump purchase, look for the final charge, not the hold.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is there an Exxon receipt lookup?",
+        answer: "ExxonMobil's pages describe none for card purchases made outside the app. For app purchases, it says you get e-receipts, and the app keeps a history of loyalty transactions made through it.",
+      },
+      {
+        question: "Do Mobil stations use the same app and receipts?",
+        answer: "Yes. ExxonMobil says the Exxon Mobil Rewards+ app pays for fuel, store items and car washes at most Exxon and Mobil locations.",
+      },
+      {
+        question: "Who do I contact about an app or contactless payment problem?",
+        answer: "ExxonMobil directs questions about contactless payments or the app to customer service at 1-888-739-2730.",
+      },
+    ],
+    sources: [
+      { title: "ExxonMobil: Exxon Mobil Rewards+ App FAQs", url: "https://www.exxonmobilfuels.com/en/rewards/faqs/app-faqs", checked: "2026-12-05" },
+      { title: "ExxonMobil: Exxon Mobil Rewards+ Terms and Conditions", url: "https://www.exxonmobilfuels.com/en/rewards/faqs/terms-conditions", checked: "2026-12-05" },
+      { title: "ExxonMobil: Exxon Gas Station and Fuels FAQs", url: "https://www.exxonmobilfuels.com/en/exxon/exxongas/station-and-fuel-faqs", checked: "2026-12-05" },
+      { title: "ExxonMobil: Contact Exxon Support", url: "https://www.exxonmobilfuels.com/en/exxon/exxongas/contact-us", checked: "2026-12-05" },
+      { title: "ExxonMobil: Exxon Mobil Rewards+ Program FAQs", url: "https://www.exxonmobilfuels.com/en/rewards/faqs", checked: "2026-12-05" },
+    ],
+  },
+  "chevron": {
+    slug: "chevron-lost-receipt",
+    updated: "2026-12-05",
+    title: "Chevron and Texaco Receipts: App History and Email",
+    description: "Where Chevron and Texaco app receipts are kept, how to get email or printed pump receipts, the time limits for missing points, and who handles station refunds.",
+    h1: "How to Get a Chevron or Texaco Gas Receipt",
+    lead: "Chevron says purchases made in the Chevron, Texaco or ExtraMile app come with a mobile receipt you can reopen under Wallet, then History. For purchases made outside the app, Chevron points to the printed receipt.",
+    sections: [
+      {
+        heading: "Paid in the app: Wallet, then History",
+        body: "This guide covers Chevron and Texaco stations in the United States. Chevron says its Chevron, Texaco and ExtraMile apps have the same features and share the same points and rewards balances. After an app purchase, Chevron says you get a mobile receipt in the app. If you select them in the app settings, you also get a printed receipt at the pump and an email receipt.",
+        steps: [
+          "Open the app and go to the Home screen.",
+          "Tap Wallet in the bottom right corner, then tap History.",
+          "Tap the transaction to view its receipt.",
+        ],
+      },
+      {
+        heading: "Keep your app receipts",
+        body: "Chevron's program terms tell you to save receipts from any transaction made with the app to compare against your records. Chevron says it will not send periodic statements of app transactions; they appear on statements from your bank, card issuer or other financial institution. The terms also say that deleting your account deletes all transaction receipts, and you can no longer access them.",
+      },
+      {
+        heading: "Paid at the pump or register without the app",
+        body: "Chevron says that for purchases made outside the app, the printed receipt shows your savings. It also says you can see your account transaction history through Wallet in the app or on the website. Chevron's pages do not describe a way to look up or reprint a receipt for a card purchase. For a question about a station, Chevron's contact page has a feedback form for any of its service stations, with fields for the date of the transaction and the amount purchased.",
+      },
+      {
+        heading: "Missing points: receipts and time limits",
+        body: "Chevron says points can take up to 72 hours to appear. Its program terms give you 15 days to report an inaccuracy in your account, through the app or website or by calling 855-285-9595 from 8:00 a.m. to 5:00 p.m. Central time. Chevron may ask for the receipt showing the purchase. It says inquiries or receipts sent more than 30 days after the purchase may be considered ineligible.",
+      },
+      {
+        heading: "Refunds and station pricing",
+        body: "Chevron's program terms say refunds, exchanges and other issues with in-store purchases are governed by the store's policies and are not Chevron's responsibility. Chevron's app FAQ says independent Chevron or Texaco retailers or marketers may offer a discounted cash or Chevron card price. If you did not get that price with the app, Chevron says to tell the station manager or call 1-855-285-9595. For app, payment or rewards problems, Chevron says to tap Help and then Contact Us in the app or on the website.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the place and the amount of the purchase. For a pump purchase, look for the final charge, not a pre-authorization.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I get an email receipt from Chevron?",
+        answer: "Yes, for app purchases. Chevron says you can choose email receipts, and printed receipts at the pump, in the app settings.",
+      },
+      {
+        question: "Do Texaco stations use the same app and receipts as Chevron?",
+        answer: "Chevron says the Chevron, Texaco and ExtraMile apps have the same features and access the same points and rewards balances.",
+      },
+      {
+        question: "Why do I see a $150 hold after a canceled app purchase?",
+        answer: "Chevron says that if you pay with a debit card in Apple Wallet and the transaction is canceled or times out, you will see a $150 pre-authorization that your bank reverses. Chevron says it does not control this, so contact your bank.",
+      },
+    ],
+    sources: [
+      { title: "Chevron Texaco Rewards: App and Rewards Program FAQs", url: "https://www.chevrontexacorewards.com/en_us/home/mobile-app-faqs.html", checked: "2026-12-05" },
+      { title: "Chevron Texaco Rewards: Policy documentation (program terms)", url: "https://www.chevrontexacorewards.com/en_us/home/policy-documentation.html", checked: "2026-12-05" },
+      { title: "Chevron: Contact Us", url: "https://www.chevronwithtechron.com/en_us/home/contact-us.html", checked: "2026-12-05" },
+    ],
+  },
+  "delta-airlines": {
+    slug: "delta-airlines-receipt-copy",
+    updated: "2026-12-05",
+    title: "Delta Air Lines Receipts: Tickets, Bags, Wi-Fi, Refunds",
+    description: "How to get a Delta Air Lines receipt from My Trips, My Receipts or by email, where bag and Wi-Fi receipts come from, and how Delta handles refunds.",
+    h1: "How to Get a Delta Air Lines Receipt",
+    lead: "Within 24 hours of your last flight, Delta says you can email yourself a receipt from My Trips with your name and confirmation number. After that, receipts from the past 24 months are in My Receipts if you have a delta.com account, or you can ask Delta by email.",
+    sections: [
+      {
+        heading: "Within 24 hours of your last flight: email it from My Trips",
+        steps: [
+          "Go to delta.com and select My Trips at the top of the page.",
+          "Enter your first name, last name and confirmation number, then select Search.",
+          "Scroll down to Payment Details and select Email Receipt.",
+          "Enter an email address and submit.",
+        ],
+      },
+      {
+        heading: "Older receipts: My Receipts in your delta.com account",
+        body: "Delta says ticket receipts, baggage receipts and receipts for other purchases made through delta.com from the past 24 months can be found with the My Receipts feature, if you have a delta.com account.",
+      },
+      {
+        heading: "No delta.com login: ask Delta by email",
+        body: "If your last flight was more than 24 hours ago and you have no delta.com login, Delta says to email ticketreceipt@delta.com. The ticketed passenger or the card holder must send it. For tickets from a travel agency or online site, Delta says to ask them for a copy.",
+        steps: [
+          "Give the passenger name.",
+          "Give the 13-digit ticket number, which starts with 006 and is on your emailed purchase receipt. Bag receipt numbers start with 00682.",
+          "Give the type of card used, but not the card number.",
+          "Without the ticket number, give the date of travel and origin airport instead.",
+        ],
+      },
+      {
+        heading: "Wi-Fi receipts and checked bag fees",
+        body: "Delta emails a Wi-Fi Flight Pass receipt to the address you give when you buy it. For a refund if you were not satisfied, Delta says to check the sender on that receipt: contact Wi-Fi Onboard Customer Care if it is Wi-Fi Onboard, or message Delta if it is Delta Air Lines. If your checked bag is delayed, Delta says the bag fee may be refunded, for example on domestic trips when the bag is not delivered within 12 hours of arriving at the gate. Ask at the Baggage Service Office.",
+      },
+      {
+        heading: "Refunds: what Delta says",
+        body: "Delta says Classic and Basic tickets are non-refundable; if you cancel one before departure, you get an eCredit minus any cancellation fee. Extra and refundable tickets cancelled before the flight are refunded to your original form of payment. If you booked directly with Delta, you can cancel within 24 hours of booking for a full refund; this does not apply to travel agency tickets. If Delta cancels your flight or changes it significantly and you do not want the new flight, you can cancel it for a refund of the unflown part of the ticket, plus prepaid seat and checked bag fees. Card refunds are typically processed within 7 business days; checks, cash and other payments within 20 calendar days. For questions about a refunded amount, Delta lists 800-847-0578.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the merchant and the amount of each charge.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How far back can I get a Delta receipt?",
+        answer: "Delta says receipts for purchases made through delta.com from the past 24 months are in My Receipts if you have a delta.com account. Without an account, use My Trips within 24 hours of your last flight, or email Delta after that.",
+      },
+      {
+        question: "Can Delta find my receipt with my credit card number?",
+        answer: "Delta's help does not describe a lookup by card number. For an email request it asks for the card type only, and says not to include the card number.",
+      },
+    ],
+    sources: [
+      { title: "Delta Air Lines: Other Helpful Information (receipts)", url: "https://www.delta.com/us/en/need-help/support-other-information", checked: "2026-12-05" },
+      { title: "Delta Air Lines: Cancel or Refund Your Flight", url: "https://www.delta.com/us/en/change-cancel/cancel-flight", checked: "2026-12-05" },
+      { title: "Delta Air Lines: Damaged, Delayed or Lost Baggage", url: "https://www.delta.com/us/en/baggage/delayed-lost-damaged-baggage", checked: "2026-12-05" },
+      { title: "Delta Air Lines: Onboard Wi-Fi", url: "https://www.delta.com/us/en/onboard/inflight-entertainment/onboard-wifi", checked: "2026-12-05" },
+      { title: "Delta Air Lines: Travel Planning FAQs", url: "https://www.delta.com/us/en/travel-planning-center/travel-planning-faqs", checked: "2026-12-05" },
+    ],
+  },
+  hertz: {
+    slug: "hertz-lost-receipt",
+    updated: "2026-12-05",
+    title: "Hertz Rental Receipts: Lookup, Tolls, Holds, Refunds",
+    description: "How to find a Hertz rental receipt by reservation, rental agreement or driver's license, when it appears, why tolls are billed apart, and how refunds work.",
+    h1: "How to Find a Hertz Rental Receipt",
+    lead: "Hertz's Find Your Receipt page looks up a rental receipt by reservation or rental agreement number and your last name, or by your driver's license. Hertz says a receipt can take up to 7 days after you return the car to appear there, and stays online for 6 months.",
+    sections: [
+      {
+        heading: "Look up a Hertz receipt online",
+        steps: [
+          "On the Hertz website, select Receipts at the top of the page.",
+          "Choose to search by reservation or rental agreement number, or by driver's license.",
+          "For a number search, enter the number and your last name. Hertz says the confirmation number is in your reservation confirmation email and the rental record number is on your paper rental agreement.",
+          "For a license search, enter the issuing country or region, the license number and your last name.",
+        ],
+      },
+      {
+        heading: "When the receipt is ready, and how long it lasts",
+        body: "Hertz says the final receipt is only available once the car is returned and the rental is closed. It is then emailed to the address you gave when you booked. If the link in your email has expired, Hertz says to use the receipt lookup.",
+      },
+      {
+        heading: "Prepaid rentals, vouchers and Dollar or Thrifty charges",
+        body: "Hertz gives one rental receipt showing the whole rental, including the prepayment and the final charge, though your card may show two transactions. A voucher on the receipt is the amount you prepaid. Fuel and other charges added at return, such as Fuel and Service, can be reviewed on the final receipt. Hertz is the parent company of Dollar and Thrifty, so a charge from one of those rentals may appear as Hertz.",
+      },
+      {
+        heading: "Tolls are billed separately through PlatePass",
+        body: "Hertz says PlatePass toll charges do not appear on your Hertz rental receipt. They show on your card statement as Hertz Toll followed by your rental agreement number, usually 1 to 3 weeks after the rental closes. For a toll receipt, PlatePass lets you search by rental agreement number and last name. PlatePass customer service is at 877-411-4300.",
+      },
+      {
+        heading: "Cancellations, refunds and who to contact",
+        body: "Pay Later reservations can be cancelled free before pickup. Prepaid reservations can be cancelled free within 24 hours of booking. After that, Hertz charges $100 if you cancel more than 24 hours before pickup, or $200 within 24 hours of pickup, or the time and mileage charge if lower, never more than the prepaid amount. Hertz says refunds take about 5 to 7 business days. Unused days on an early-returned pay now rental, and unused prepaid fuel, are not refunded. Hertz's support pages offer chat, an online form for non-urgent questions and Customer Support at (877) 599-8916.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the merchant and the amount of each charge.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I get a Hertz receipt before I return the car?",
+        answer: "No. Hertz says a final rental receipt is available only after the car has been returned and the rental is closed. It is then sent to you automatically by email.",
+      },
+      {
+        question: "How long are Hertz receipts available online?",
+        answer: "Hertz says receipts are available online for 6 months from the date the car was returned, and can take up to 7 days to appear after the return.",
+      },
+      {
+        question: "Why is there still a hold on my card after I returned the car?",
+        answer: "Hertz says it releases the deposit hold within 72 hours of the return. Banks or card companies may take up to 10 business days to release the funds; after that, Hertz suggests contacting your bank or card provider.",
+      },
+    ],
+    sources: [
+      { title: "Hertz: Find Your Receipt", url: "https://www.hertz.com/rentacar/reservation/receipt/search.do", checked: "2026-12-05" },
+      { title: "Hertz: Fees and Surcharges (Support Hub)", url: "https://www.hertz.com/supporthub/topic/fees-and-surcharges", checked: "2026-12-05" },
+      { title: "Hertz: Return Process (Support Hub)", url: "https://www.hertz.com/supporthub/topic/return-process", checked: "2026-12-05" },
+      { title: "Hertz: Support Hub answers about receipts", url: "https://www.hertz.com/supporthub/knowledgearticlesearchresults?searchTerm=receipt", checked: "2026-12-05" },
+      { title: "Hertz: Support Hub answers about refunds", url: "https://www.hertz.com/supporthub/knowledgearticlesearchresults?searchTerm=refund", checked: "2026-12-05" },
+    ],
+  },
+  "panera-bread": {
+    slug: "panera-bread-receipt-copy",
+    updated: "2026-12-05",
+    title: "Panera Bread Receipts: Online Orders, Missed Points, Refunds",
+    description:
+      "Where Panera sends receipts for pickup, delivery and catering orders, how the 22-digit code on a cafe receipt adds missed MyPanera points, and refund rules.",
+    h1: "Panera Bread receipts: online orders, missed points and refunds",
+    lead: "Panera emails a confirmation for each Rapid Pick-Up, Delivery or Catering order you place while signed in to MyPanera. A paper receipt from a cafe cashier carries a 22-digit code that can add missed points to your account.",
+    sections: [
+      {
+        heading: "Receipts for Rapid Pick-Up and Delivery orders",
+        body: "Panera says the best way to get a receipt for an online order is to log in to MyPanera before ordering. You then receive a confirmation email for each order. Without an account, Panera says to enter your email in the field labeled Email Address for Receipt at checkout. Its Guest Care pages also point to the Recent Orders section of the mobile app for order details.",
+      },
+      {
+        heading: "Finding a Panera Catering receipt",
+        body: "Panera keeps catering receipts on its catering website for signed-in orders. Guest Care can also reply with a copy if you send the email or phone number on the order, the cafe, the fulfillment date and the amount. It says it cannot locate receipts for orders fulfilled more than one calendar year ago.",
+        steps: [
+          "If you were signed in when you ordered, log in on the Panera Catering website.",
+          "Go to Past Orders and select the order number, or select See Older Orders.",
+          "If you ordered as a guest, search your email for Final Order Confirmation from an @panerabread.com address, including spam folders.",
+        ],
+      },
+      {
+        heading: "The missed visit code on an in-cafe receipt",
+        body: "In a cafe you earn points by giving the cashier your MyPanera account information. If you forgot, Panera says a 22-digit missed visit code runs across the bottom of your receipt. Its terms say Panera may, but is not obligated to, add points for cashier purchases from the prior 30 days, only with your dated receipt.",
+        steps: [
+          "Sign in to MyPanera and select the Rewards button next to your name.",
+          "Scroll to the Missed a Visit? section.",
+          "Enter the full 22-digit code and select Redeem Code.",
+        ],
+      },
+      {
+        heading: "Refunds and problems with an order",
+        body: "Panera's Terms of Use say charges for completed orders are final and non-refundable, though Panera may grant refunds or credits at its discretion. The cafe named on your order, which may be a franchisee, is responsible for it and for questions about it. Delivery may be handled by a third-party service, and complaints about that service go to the third party. To email Guest Care about an order, have the order number, the date and the cafe. Replies take about 1 to 3 business days; phone support at 855-372-6372 runs Monday to Saturday, 7 AM to 7 PM Central. Panera's help pages give no time limit for reporting a problem.",
+      },
+      {
+        heading: "If you have no receipt",
+        body: "Your card or bank statement still shows the date, the place and the amount. It does not show the missed visit code, and Panera asks for the dated receipt before adding missed points.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I get points for an app order placed without signing in?",
+        answer: "No. Panera says points are not added afterwards for kiosk, web or app orders placed without logging in, or for purchases made before you enrolled.",
+      },
+      {
+        question: "Does a missed visit code add bonus points too?",
+        answer: "No. Panera says it only adds the points from the amount spent, 10 per dollar. Bonus offers and promotions are not applied.",
+      },
+      {
+        question: "How do I get missed credit for a catering order?",
+        answer: "Contact Guest Care by phone or email, Panera says. Its terms allow catering credit for orders from the previous 30 days, with your dated receipt.",
+      },
+    ],
+    sources: [
+      { title: "Panera: How can I get a receipt for an online order?", url: "https://panerabread.my.site.com/custhelp/s/article/How-can-I-get-a-receipt-for-an-online-order", checked: "2026-12-05" },
+      { title: "Panera: How can I get a receipt for my catering order?", url: "https://panerabread.my.site.com/custhelp/s/article/How-can-I-get-a-receipt-for-my-catering-order", checked: "2026-12-05" },
+      { title: "Panera: I forgot to use my MyPanera account for my order", url: "https://panerabread.my.site.com/custhelp/s/article/I-forgot-to-use-my-MyPanera-account-for-my-order---how-can-I-get-points", checked: "2026-12-05" },
+      { title: "Panera: How can I locate order details on my receipt?", url: "https://panerabread.my.site.com/custhelp/s/article/How-can-I-locate-order-details-on-my-receipt", checked: "2026-12-05" },
+      { title: "Panera: Terms of Use", url: "https://www.panerabread.com/en-us/legal/terms-of-use.html", checked: "2026-12-05" },
+    ],
+  },
+  "ebay": {
+    slug: "ebay-receipt-copy",
+    updated: "2026-12-05",
+    title: "eBay Receipt: Order Details, Purchase History and Returns",
+    description:
+      "Where eBay keeps a purchase record: order details in Purchase History, or the Order Confirmed email for guests, plus returns and the Money Back Guarantee.",
+    h1: "How to Find an eBay Receipt and Return an eBay Purchase",
+    lead: "eBay keeps each purchase in your order details, reached from Purchase History, and in the order confirmation email. eBay says purchase history holds your orders from the past 7 years.",
+    sections: [
+      {
+        heading: "Order details in Purchase History",
+        body: "eBay says your order details hold all the information about a purchase, including the shipping address, the 12-digit order number and tracking details. Purchase history first shows items bought in the last 60 days. For older orders, eBay says to use See orders from at the top of your purchase history and choose the year.",
+        steps: [
+          "Go to Purchase History in My eBay.",
+          "Find your item in the list.",
+          "Select View order details.",
+        ],
+      },
+      {
+        heading: "The order confirmation email",
+        body: "eBay sends an order confirmation email for every purchase, with the estimated delivery date, tracking information if available, and the order number. If you cannot find it, eBay says to check your junk folder. eBay says you need your order number if you contact eBay or the seller about a purchase.",
+      },
+      {
+        heading: "Bought as a guest: use the Order Confirmed email",
+        body: "A guest order does not appear in purchase history. eBay sends a guest order confirmation email with the subject line Order Confirmed, and you open your order details from it. If you have lost it, eBay's Retrieve guest order confirmation email option asks for the email address you used or the order number, then sends you a link to your order details.",
+      },
+      {
+        heading: "Returns start with the seller's return policy",
+        body: "eBay says many sellers accept returns if you have changed your mind, and the listing shows the seller's full return policy. To ask, find the item in Purchases, select Return this item, choose a reason and add a comment. The seller has 3 business days to respond. eBay says refunds typically arrive within 3-5 business days of the seller receiving your return, back to your original or selected payment method.",
+      },
+      {
+        heading: "When the eBay Money Back Guarantee applies",
+        body: "eBay says its Money Back Guarantee covers most transactions when an item does not arrive or does not match the listing, for example when it arrives broken, damaged or faulty. In that case you may be able to return it even if the seller's policy says they don't accept returns. If the seller has not responded within 3 business days, you can ask eBay to step in from the return details.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card, bank or PayPal statement shows the date, the amount and the merchant for the payment.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How long do I have to report a problem under the Money Back Guarantee?",
+        answer: "eBay's policy gives 30 calendar days after the estimated or actual delivery date to report an item that has not arrived. For an item that does not match the listing, the limit is 30 calendar days after delivery or the seller's own return window, whichever is longer.",
+      },
+      {
+        question: "Where does an eBay refund go?",
+        answer: "eBay says most buyers are refunded to their original payment method. If that is not possible, it may refund another way, such as PayPal or coupons redeemable on eBay.",
+      },
+      {
+        question: "Does eBay give a separate receipt?",
+        answer: "eBay's buyer help describes the order details page and the order confirmation email as the record of a purchase. It does not describe a separate receipt document for buyers. To ask the seller, use Contact seller in the More actions menu in your purchase history.",
+      },
+    ],
+    sources: [
+      { title: "eBay: Your purchase history", url: "https://www.ebay.com/help/buying/search-tips/purchase-history?id=4047", checked: "2026-12-05" },
+      { title: "eBay: Your eBay order number", url: "https://www.ebay.com/help/buying/search-tips/purchase-history/ebay-item-id?id=4058", checked: "2026-12-05" },
+      { title: "eBay: Buying as a guest", url: "https://www.ebay.com/help/buying/paying-items/buying-guest?id=4035", checked: "2026-12-05" },
+      { title: "eBay: Return an item for a refund", url: "https://www.ebay.com/help/buying/returns-items-not-received-refunds-buyers/return-item-refund?id=4041", checked: "2026-12-05" },
+      { title: "eBay: eBay Money Back Guarantee policy", url: "https://www.ebay.com/help/policies/ebay-money-back-guarantee-policy/ebay-money-back-guarantee-policy?id=4210", checked: "2026-12-05" },
+    ],
+  },
+  "spotify": {
+    slug: "spotify-refund-policy",
+    updated: "2026-12-05",
+    title: "Spotify Receipts: Payment History, Refunds and Tickets",
+    description:
+      "Where Spotify keeps Premium and audiobook receipts, how to download one, who to ask if Google Play or a partner bills you, refunds, and concert ticket orders.",
+    h1: "How to Find Spotify Receipts and Ask for a Refund",
+    lead: "Spotify keeps receipts for plan and audiobook payments in Payment history on your account page, for transactions from the last 2 years. If Google Play or a partner company bills you for Premium, Spotify sends payment and refund questions to that company.",
+    sections: [
+      {
+        heading: "Find and download a receipt in Payment history",
+        body: "Spotify says you can view your plan and audiobook receipts by logging into your account page, and that receipts are available for transactions from the last 2 years. If no payments show up, Spotify says to clear any active filters. Spotify also sends an email receipt when you start a trial offer or make the first payment of a new subscription.",
+        steps: [
+          "Log in to your Spotify account page and go to Payment history.",
+          "Under Your payments, select the payment you want to view.",
+          "Select Manage, then View receipts.",
+          "To keep a copy, select Download at the bottom of the receipt.",
+        ],
+      },
+      {
+        heading: "Paying through Google Play or a partner company",
+        body: "You can pay for Spotify with Google Play billing. Spotify says Payment history shows those receipts only while your Google Play Billing subscription is active. If you no longer use Google Play Billing, Spotify says to contact Google to view or download past receipts, and that Google manages your payments, so payment questions go to Google. If you have Premium through a partner company, Spotify says it cannot refund those payments: contact the partner, whose details are on your account page under Your plan.",
+      },
+      {
+        heading: "Premium refunds: cancel and keep what you paid for",
+        body: "Spotify says you can cancel Premium any time and keep what you paid for: the account stays on Premium until the end of the billing period, then switches to free. If you cancel during a free trial, Spotify says you go back to free immediately. Spotify says it cannot refund gift cards bought from a store, which it suggests returning to the store.",
+      },
+      {
+        heading: "Audiobook and podcast refunds",
+        body: "Spotify lists cases in which you may be eligible for an audiobook refund, including a payment made within the last 7 days and a top-up whose listening hours you have not used. For paid podcast subscriptions, Spotify says you may be eligible for a refund if you have experienced fraud.",
+      },
+      {
+        heading: "Concert tickets and merch offered through Spotify",
+        body: "Spotify says it does not handle purchasing for presale ticket or merch offers. The offer email links to the company that sells the item, which Spotify says can help with cancellations, refunds and returns. Reserved by Spotify tickets are offered through Spotify, but Spotify says the purchase is made on the Ticketmaster website or app, and it says to contact Ticketmaster for help managing your tickets after purchase, including refunds. Spotify's help does not describe a ticket receipt issued by Spotify, so the order record is with the ticketing company.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the merchant and the amount of each Spotify charge.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How far back do Spotify receipts go?",
+        answer: "Spotify says receipts are available for transactions from the last 2 years. Its help does not describe a way to get older ones.",
+      },
+      {
+        question: "Who refunds a concert ticket I found through a Spotify presale email?",
+        answer: "The ticketing company. Spotify says it does not handle purchasing for presale ticket offers, that the email links to the correct ticketing company, and that the company can help with cancellations and refunds.",
+      },
+    ],
+    sources: [
+      { title: "Spotify: Check your receipts", url: "https://support.spotify.com/us/article/check-receipts/", checked: "2026-12-05" },
+      { title: "Spotify: Refund policy", url: "https://support.spotify.com/us/article/refund-policy/", checked: "2026-12-05" },
+      { title: "Spotify: Paying for Spotify with Google Play Billing", url: "https://support.spotify.com/us/article/google-play-help/", checked: "2026-12-05" },
+      { title: "Spotify: Presale and merch emails", url: "https://support.spotify.com/us/article/presale-and-merch-emails/", checked: "2026-12-05" },
+      { title: "Spotify: Reserved by Spotify", url: "https://support.spotify.com/us/article/reserved-by-spotify/", checked: "2026-12-05" },
+    ],
+  },
 };
