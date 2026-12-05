@@ -573,4 +573,119 @@ export const STORE_GUIDES: Readonly<Record<string, StoreGuide>> = {
       { title: "Whole Foods Market: Amazon at Whole Foods Market FAQ", url: "https://www.wholefoodsmarket.com/customer-service/topics/amazon", checked: "2026-09-05" },
     ],
   },
+  bp: {
+    slug: "bp-lost-receipt",
+    updated: "2026-12-05",
+    title: "BP Fuel Receipt: earnify App Receipts and Lost Receipts",
+    description:
+      "Where a BP fuel receipt is kept in the US: the earnify app for fuel paid in the app, paper for the rest. Pending charges, BP Visa statements and contacting BP.",
+    h1: "BP Fuel Receipts: Where to Find One and What to Do If It Is Lost",
+    lead: "At BP stations in the United States, fuel paid for in BP's earnify app gets a mobile receipt in the app. BP's US pages describe no way to look up or reprint a receipt for a purchase paid any other way, at the pump or inside the store.",
+    sections: [
+      {
+        heading: "Fuel paid in the earnify app: the receipt is in the app",
+        body: "This guide covers BP and Amoco stations in the United States. BP's app there is earnify, which BP says is not accepted at all sites. BP says every transaction completed through earnify has a mobile receipt in the app, and that it shows the savings applied to that fuel purchase. BP does not say how long receipts stay there or how to export one.",
+        steps: [
+          "When fueling is finished, return the nozzle to the pump. BP says you can then view your receipt in the app.",
+          "Check the Rewards section of your earnify account. BP says it lists your transaction history with the amount saved on each fuel purchase.",
+        ],
+      },
+      {
+        heading: "Paid without the app: keep the paper receipt",
+        body: "BP says the app cannot be used to pay in the convenience store at this time. BP's earnify FAQ and contact pages describe no way to look up or reprint a receipt for a purchase made outside the app. They do not say whether a station can reissue one.",
+      },
+      {
+        heading: "Contacting BP about a station visit",
+        body: "BP's US contact form for gas stations, rewards and offers has a Station experience topic. It asks for the station address and the date and time of the incident. BP does not say this form can supply a receipt copy.",
+      },
+      {
+        heading: "Pending charges, the wrong pump and missing rewards",
+        body: "BP says earnify checks with your bank before authorizing the pump, and the check can show up as a pending purchase. It says you are charged only for the fuel you bought, and the pending amount can take up to 7 days to clear, depending on your bank. For questions about a hold or a card transaction, BP sends you to your card issuer. If you selected the wrong pump in the app, BP says it is not responsible for the loss. For missing earnify rewards, BP's terms say to call (800) 333-3991 within 90 days of when they should have been credited. They say to provide any documents BP asks for to verify your purchase.",
+      },
+      {
+        heading: "Paid with the BP rewards Visa: the statement is with FNBO",
+        body: "BP says holders of its rewards Visa card can view transactions and download a statement in their online account with FNBO, the bank that issues the card.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the place and the amount of the purchase. For a pump purchase, look for the final amount, not the pending one.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is there a BP receipt lookup?",
+        answer: "Only in the earnify app, for fuel paid through it. BP's US pages describe no online lookup or reprint for purchases made without the app.",
+      },
+      {
+        question: "What happened to BPme Rewards?",
+        answer: "BP says earnify is its new loyalty rewards program, replacing BPme Rewards, and that BPme Rewards is no longer supported at participating earnify locations.",
+      },
+    ],
+    sources: [
+      { title: "BP: earnify FAQs", url: "https://www.bp.com/en-US/products-and-services/fuel-and-rewards/earnify/faqs", checked: "2026-12-05" },
+      { title: "BP: earnify Terms and Conditions", url: "https://www.bp.com/en-US/products-and-services/fuel-and-rewards/earnify/terms", checked: "2026-12-05" },
+      { title: "BP: Contact form for gas stations, rewards and offers (United States)", url: "https://www.bp.com/en/global/contact-form/united-states/gas-station-rewards-and-offers.html", checked: "2026-12-05" },
+      { title: "BP: bp rewards Visa", url: "https://www.bp.com/en-US/products-and-services/fuel-and-rewards/bp-rewards-visa", checked: "2026-12-05" },
+    ],
+  },
+  shell: {
+    slug: "shell-receipt-copy",
+    updated: "2026-12-05",
+    title: "Shell Gas Receipt: App, Text Receipts and Station Copies",
+    description:
+      "How to get a Shell gas receipt in the US after you leave: Receipts in the Shell App, text receipts from the pump, or the station. Holds and wrong charges too.",
+    h1: "Shell Gas Station Receipts: How to Get a Copy After Leaving",
+    lead: "At Shell stations in the United States, a purchase paid in the Shell App gets a digital receipt under Receipts in the app. For any other purchase, Shell sends you to the station for a copy, and says you can ask for a manual receipt if it cannot retrieve your transaction.",
+    sections: [
+      {
+        heading: "Paid in the Shell App: look under Receipts",
+        body: "This guide covers Shell stations in the United States. Shell says you get a digital receipt in the app straight after paying for fuel with it. It says payment history is available after every transaction on convenience items, fuels or EV charging.",
+        steps: [
+          "Open the Shell App. If you used the Fuel Rewards app, Shell says to log in with the same email and password.",
+          "Return to the home screen and tap Receipts, as Shell's app tutorials show.",
+        ],
+      },
+      {
+        heading: "Entered your phone number at the pump: check your texts",
+        body: "Shell says it offers e-Receipts by SMS. At participating stations, Shell says entering your phone number on the dispenser screen gives consent to digital receipts by text. They cover each transaction made with the same payment method. To stop them, Shell says to send STOP to 26459.",
+      },
+      {
+        heading: "No app and no text: ask the station",
+        body: "Shell's Help Center says the station will help with a request for a copy of your receipt. If the station cannot retrieve your transaction, Shell says you can ask for a manual receipt. Shell points to its station locator for contact details. The Fuel Rewards terms say Shell-branded stations may be owned and run by independent third parties. Shell does not say what details the station needs.",
+      },
+      {
+        heading: "Fuel Rewards purchases are listed in the Shell App",
+        body: "Shell says the Shell App does not support manual entry of receipts or transactions. It says purchases where you entered a Fuel Rewards Alt ID or paid with a linked credit card show up in your transaction history in the app. For missing rewards, the program terms say to contact Shell within 90 days of when they should have been credited. They say to provide any documents Shell asks for to verify your purchase.",
+      },
+      {
+        heading: "Pending holds and wrong charges go to your card issuer",
+        body: "Shell says the card issuer requires a hold before a purchase is authorized, and that the correct amount should replace the hold when the purchase is complete. How long that takes depends on the issuer's hold policy. For a completed charge that looks incorrect, Shell says to file a dispute with your card issuer or bank, and that Shell is unable to assist.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the place and the amount of the purchase. For a pump purchase, look for the final amount, not the hold.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can a Shell gas station print an old receipt?",
+        answer: "Shell says the station will help with a request for a copy of your receipt. It does not say how far back a station can look.",
+      },
+      {
+        question: "Is there a Shell gas receipt lookup?",
+        answer: "Only in the Shell App, under Receipts. Shell's Help Center describes no website for looking up a pump or store receipt, and sends you to the station.",
+      },
+      {
+        question: "Does Shell still have the Fuel Rewards app?",
+        answer: "No. Shell says the Fuel Rewards app is no longer available to members, and that its features are now in the Shell App.",
+      },
+    ],
+    sources: [
+      { title: "Shell Help Center: Station Feedback (Where do I get copy of my receipt?)", url: "https://www.shell.us/help-and-support/help-center.html/help-centre/category/5c0c5edb-4e52-4c04-b85b-e90cb4ec3cbe/Station-Feedback", checked: "2026-12-05" },
+      { title: "Shell: Shell App", url: "https://www.shell.us/rewards-and-savings/shell-app.html", checked: "2026-12-05" },
+      { title: "Shell Help Center: Shell App - Rewards", url: "https://www.shell.us/help-and-support/help-center.html/help-centre/category/380a87e8-56d3-4912-b270-0e206d5bd60f/Shell-App---Rewards", checked: "2026-12-05" },
+      { title: "Shell: Shell App Migration FAQs", url: "https://www.shell.us/rewards-and-savings/shell-app/shell-app-faq/shell-app-migration-faq.html", checked: "2026-12-05" },
+      { title: "Shell: Shell Fuel Rewards Program Terms and Conditions", url: "https://www.shell.us/rewards-and-savings/fuel-rewards/terms.html", checked: "2026-12-05" },
+    ],
+  },
 };
