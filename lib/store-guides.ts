@@ -2326,4 +2326,128 @@ export const STORE_GUIDES: Readonly<Record<string, StoreGuide>> = {
       { title: "American Airlines: Request a refund", url: "https://www.aa.com/refunds/", checked: "2026-12-05" },
     ],
   },
+  lyft: {
+    slug: "lyft-receipt-copy",
+    updated: "2026-12-05",
+    title: "Lyft Receipt: Ride History, Emails and Ride Reports",
+    description: "Where Lyft keeps ride receipts: the email after each ride and Ride history in the app. How to export a Ride Report, dispute a charge and use business profiles.",
+    h1: "How to Get a Lyft Ride Receipt",
+    lead: "Lyft emails you a receipt after each ride and keeps it in the Ride history tab of the app, back to October 2014. To get receipts again, you export rides from Ride history and Lyft emails you a Ride Report.",
+    sections: [
+      {
+        heading: "The receipt Lyft emails after each ride",
+        body: "Lyft says it emails you the ride receipt after you pay for a ride. Its Ride history page says this happens after the payment is processed or within 24 hours after the ride. Receipts go to the email address in your app settings. If one is missing, Lyft says to search your inbox for Lyft and check your spam or junk folder. Lyft emails come from addresses ending in @lyftmail.com, @lyft.com or @lyft.zendesk.com.",
+      },
+      {
+        heading: "View a receipt in Ride history",
+        body: "Lyft says Ride history goes back to October 2014, and that a ride only shows there once its payment has been processed. For a receipt from before October 2014, Lyft says to contact its support.",
+        steps: [
+          "Open the app menu and tap Ride history.",
+          "Tap a ride to view its receipt.",
+        ],
+      },
+      {
+        heading: "Get receipts emailed again with a Ride Report",
+        body: "Lyft says you will then receive a Ride Report email with a receipt for each ride you selected. Its help pages do not say whether the report includes a PDF file.",
+        steps: [
+          "In Ride history, tap Export in the top right corner on an iPhone, or the download icon on Android.",
+          "Select the rides you want receipts for.",
+          "Tap Send report at the bottom of the screen.",
+        ],
+      },
+      {
+        heading: "Rides on a Lyft business profile",
+        body: "Lyft says rides taken in a business profile can send receipts directly to your company's administrator email if expense integration is enabled. If you set up auto-expensing, Lyft forwards your ride receipts to the expense management system you choose, such as SAP Concur or Expensify. If you charged a work ride to your personal account, Lyft says you can still switch profile and payment method on the payment screen after the ride ends. Once you have submitted payment, the payment method cannot be changed.",
+      },
+      {
+        heading: "Disputing a charge or asking for a price review",
+        body: "Lyft handles charge problems in the app. To dispute a charge, Lyft says to select your profile, select Ride history under Account, select the ride and tap Dispute ride charge at the bottom of the screen. For a ride issue, Ride history also has Request review for a price review. Lyft says a pending transaction is a temporary authorization, not a charge, and that it disappears or shows as a refund within 5-7 business days once your bank processes it.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date and the amount of each Lyft charge. Lyft says that if you choose to pay once daily, all rides from one day are combined into a single charge, while the receipt still shows each ride's cost.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I download a Lyft receipt as a PDF?",
+        answer: "Lyft's help pages do not describe a PDF download. They describe the receipt Lyft emails after each ride, viewing it in Ride history, and exporting rides from Ride history, which sends you a Ride Report email.",
+      },
+      {
+        question: "Why is my ride not in Ride history?",
+        answer: "Lyft says Ride history only shows a ride once its payment has been processed. Lyft also says cancellation fees do not appear in Ride history.",
+      },
+      {
+        question: "Why does my Lyft receipt show $0.00?",
+        answer: "Lyft says a ride paid entirely with credits shows a total of $0.00. Any tip is still charged to your payment method.",
+      },
+    ],
+    sources: [
+      { title: "Lyft Help: Lyft emails and receipts", url: "https://help.lyft.com/hc/en-us/all/articles/115012925627-Lyft-emails-and-receipts", checked: "2026-12-05" },
+      { title: "Lyft Help: In-app ride history tool", url: "https://help.lyft.com/hc/en-us/all/articles/115012927927-In-app-ride-history-tool", checked: "2026-12-05" },
+      { title: "Lyft Help: Business Profiles & Lyft Business", url: "https://help.lyft.com/hc/en-us/all/articles/115013081308-Business-Profiles-&-Lyft-Business", checked: "2026-12-05" },
+      { title: "Lyft Help: Ride pricing and charges", url: "https://help.lyft.com/hc/en-us/all/articles/115012925707-Ride-pricing-and-charges", checked: "2026-12-05" },
+    ],
+  },
+  uber: {
+    slug: "uber-receipt-copy",
+    updated: "2026-12-05",
+    title: "Uber Ride Receipt: Download a PDF or Resend the Email",
+    description: "Where Uber keeps ride receipts: Activity in the app and the riders website. How to download a PDF, resend the email, fix a fare and change a trip's payment.",
+    h1: "How to Get an Uber Ride Receipt",
+    lead: "Uber keeps a receipt for every completed trip in your account. Uber says you can open it from Activity in the app, then download it as a PDF or have it emailed to you again.",
+    sections: [
+      {
+        heading: "Find the receipt under Activity in the Uber app",
+        body: "This guide covers Uber rides, not Uber Eats orders. Uber says your account holds a history of all the trips you have taken and their receipts.",
+        steps: [
+          "Select Activity from the app menu.",
+          "Select the completed trip. Uber says this shows the route, the pickup location and the destination.",
+          "Tap Receipt to see the full price breakdown.",
+          "Scroll to the bottom and select Download PDF to save a file, or Resend email to have it sent to the email address on your account.",
+        ],
+      },
+      {
+        heading: "On a computer: Uber's riders website",
+        body: "Uber says trip receipts are also available on its website. Sign in to the trips page of Uber's riders website, select the trip, and click View Receipt or Resend Receipt.",
+      },
+      {
+        heading: "If the emailed receipt does not arrive",
+        body: "Uber says to check your spam or junk folders, and to mark Uber emails as not junk so later ones reach your inbox. To check which address receipts go to, Uber says to select Account on the main screen and then Settings, tap your name at the top of the screen, select your email address to change it if needed, and tap Save.",
+      },
+      {
+        heading: "Business rides: receipts at your work email",
+        body: "Uber says a business ride profile lets you charge rides to a business credit card and receive receipts at your work email address. You create one in the app under Account, then Wallet, then Ride Profiles. Uber says you can select your company's expense provider to turn on automatic receipt forwarding. You must select the business profile before or during any ride you want charged to the business card.",
+      },
+      {
+        heading: "Fare problems go through Uber's in-app help",
+        body: "Uber says you may be charged a different amount than the upfront fare if the pickup point or destination changes, if the driver takes a detour, or if heavy traffic makes the trip longer. A wait time charge may be added if the driver waits more than 5 minutes at the pickup. If you believe a fare change was unfair, Uber says to go to I would like a refund, then My driver took a poor route, and select the reason.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date and the amount of each Uber charge.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I download an Uber receipt as a PDF?",
+        answer: "Yes. Uber says that when you view a trip's receipt in the app, you can scroll to the bottom and select Download PDF to generate a file of the receipt.",
+      },
+      {
+        question: "How do I get Uber to resend a receipt?",
+        answer: "In the app, open the trip under Activity, tap Receipt and select Resend email. On Uber's riders website, select the trip and click Resend Receipt. Uber says the receipt goes to your registered email address.",
+      },
+      {
+        question: "Can I change how a finished Uber trip was paid?",
+        answer: "Uber says you can change the payment method for a trip within 30 days, or within 60 days for valid business trips that fall under your company's ride policy. In the app, go to Account, select Help, choose the trip, then select Help with a trip and Other Payment support.",
+      },
+    ],
+    sources: [
+      { title: "Uber Help: How to get a trip receipt", url: "https://help.uber.com/riders/article/getting-a-trip-receipt?nodeId=846f6cad-6f27-492a-9e0b-d2f056e1298e", checked: "2026-12-05" },
+      { title: "Uber Help: I'm not receiving any emails or receipts", url: "https://help.uber.com/riders/article/im-not-receiving-any-emails-or-receipts?nodeId=318d9393-23c6-4db2-bf34-f48cf4a169c5", checked: "2026-12-05" },
+      { title: "Uber Help: Creating a business ride profile", url: "https://help.uber.com/riders/article/creating-a-business-ride-profile?nodeId=ca5a9884-4e4f-4649-82dd-1561c3db7e70", checked: "2026-12-05" },
+      { title: "Uber Help: My upfront fare was not honored", url: "https://help.uber.com/riders/article/my-upfront-fare-was-not-honored?nodeId=ff65490e-2ffb-41cf-a709-4611521c7b24", checked: "2026-12-05" },
+      { title: "Uber Help: Change payment method for this trip", url: "https://help.uber.com/riders/article/change-payment-method-for-this-trip?nodeId=54408a07-87f7-4bed-af44-76cd39835e81", checked: "2026-12-05" },
+    ],
+  },
 };
