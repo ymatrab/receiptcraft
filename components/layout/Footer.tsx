@@ -48,9 +48,8 @@ export default function Footer() {
               <Wordmark />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-500">
-              The fastest free receipt maker online. Build, customize and
-              download professional receipts as PDF or PNG with no
-              sign-up.
+              Build and customize receipts in your browser, then download
+              them as PDF or PNG. Building one needs no account.
             </p>
             <a
               // LaunchZone moved listings from /p/<slug> to /tools/<slug>; the
