@@ -2103,4 +2103,227 @@ export const STORE_GUIDES: Readonly<Record<string, StoreGuide>> = {
       { title: "Barnes & Noble: Applying Membership to In-Store Purchases", url: "https://help.barnesandnoble.com/hc/en-us/articles/5232453467419-Applying-Membership-to-In-Store-Purchases", checked: "2026-12-05" },
     ],
   },
+  "tim-hortons": {
+    slug: "tim-hortons-lost-receipt",
+    updated: "2026-12-05",
+    title: "Tim Hortons Receipt: Tims App Orders, History and Refunds",
+    description: "Where Tim Hortons keeps receipts: the emailed receipt and Recent orders for mobile orders, Scan & Pay and Tims Rewards history, and who handles refunds.",
+    h1: "Tim Hortons Receipts: Mobile Orders, Tims Rewards History and Refunds",
+    lead: "Tim Hortons says it emails you a receipt with a breakdown of every mobile order, and the Tim Hortons app keeps past mobile orders under Recent orders. Its Help Centre does not describe a way to reprint a counter or drive-thru receipt.",
+    sections: [
+      {
+        heading: "Mobile orders: the emailed receipt and Recent orders",
+        body: "Tim Hortons says it emails you a receipt with a breakdown of each mobile order. To find a past mobile order in the app:",
+        steps: [
+          "Open the Tim Hortons app.",
+          "Select the Account icon in the top-right of the screen.",
+          "Select Recent orders and find the order.",
+          "Select View details for a full breakdown of the items you ordered and the cost.",
+        ],
+      },
+      {
+        heading: "Scan & Pay purchases and Tims Rewards history",
+        body: "If you paid at the counter with Scan & Pay, Tim Hortons says you can review those purchases in the app: select the Rewards tile on the Home page, open the History tab and select Transaction history. It lists purchases and the points you earned and redeemed. If you only scanned for points, Transaction history shows your earning history; it is also on timhortons.ca under History when you sign in.",
+      },
+      {
+        heading: "Paper receipts: points and the Tell Tims survey",
+        body: "Tim Hortons says it cannot add points, offers or rewards to an order after you have paid, so scan before you pay; a small beep means the scan worked. If you fill out the Tell Tims survey from a paper receipt, Tim Hortons says you get an offer code to give to the team member at the front counter when you order an eligible item.",
+      },
+      {
+        heading: "Refunds for mobile and delivery orders",
+        body: "Tim Hortons says its restaurants are individually owned, and a refund for an in-store or drive-thru transaction is at the manager or owner's discretion. For a mobile order, take your phone to the restaurant where you placed it, ask for the manager and show the emailed receipt or the order under Recent orders; the manager can refund it through Scan & Pay. If that does not resolve it, contact Guest Care through the support page on timhortons.ca under Mobile, Delivery & Tims Catering Orders. Guest Care can only refund delivery orders placed in the Tim Hortons app, not pickup orders. For Uber Eats, DoorDash or Skip the Dishes orders, contact that delivery service. None of these pages gives a time limit.",
+      },
+      {
+        heading: "Problems during a restaurant visit",
+        body: "For an issue at a restaurant, Tim Hortons recommends speaking with the staff or manager at that location, or sending Guest Care the restaurant location, the date and time of your visit and a description of the issue. Its support page also lists Guest Services toll free at 1-888-601-1616.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the place and the amount of the purchase.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I get a Tim Hortons receipt for an expense claim?",
+        answer: "For a mobile order, use the emailed receipt or View details under Recent orders, which shows the items and the cost. The Help Centre does not describe a separate expense or tax receipt.",
+      },
+      {
+        question: "Is it the same at Tim Hortons in the US?",
+        answer: "These steps come from Tim Hortons' Canadian Help Centre. Its US FAQ says to speak with the restaurant manager about a wrong order or use its Contact Us form, and its US support page lists the same Guest Services number.",
+      },
+    ],
+    sources: [
+      { title: "Tim Hortons: Where can I view my previous mobile orders and receipts in the Tim Hortons app?", url: "https://help.timhortons.ca/hc/en-ca/articles/35659185399835-Where-can-I-view-my-previous-mobile-orders-and-receipts-in-the-Tim-Hortons-app", checked: "2026-12-05" },
+      { title: "Tim Hortons: How do I view my previous Scan & Pay orders?", url: "https://help.timhortons.ca/hc/en-ca/articles/35258960881947-How-do-I-view-my-previous-Scan-Pay-orders", checked: "2026-12-05" },
+      { title: "Tim Hortons: How do I request a refund on a Tim Hortons mobile order?", url: "https://help.timhortons.ca/hc/en-ca/articles/35508390832027-How-do-I-request-a-refund-on-a-Tim-Hortons-mobile-order", checked: "2026-12-05" },
+      { title: "Tim Hortons: What happens if I forgot to scan my Tims Rewards card before paying for my order?", url: "https://help.timhortons.ca/hc/en-ca/articles/33043978262427-What-happens-if-I-forgot-to-scan-my-Tims-Rewards-card-before-paying-for-my-order", checked: "2026-12-05" },
+      { title: "Tim Hortons: Support, In-Restaurant issues", url: "https://www.timhortons.ca/support/categories/c673bd7e-0596-44ba-bc66-3faae676b8ed", checked: "2026-12-05" },
+    ],
+  },
+  "peet-s-coffee": {
+    slug: "peet-s-coffee-refund-policy",
+    updated: "2026-12-05",
+    title: "Peet's Coffee Receipt: App Order History and Refunds",
+    description: "Where Peet's keeps receipts: Order History in the Peet's app and your Peets.com account, Peetnik Rewards activity, the 30-day online return policy and refunds.",
+    h1: "Peet's Coffee Receipts: App Order History, Online Orders and Refunds",
+    lead: "Peet's says Order History in the Peet's app shows past Mobile Order Ahead purchases and receipts, and a Peets.com account keeps current and past online orders. Peet's help centre does not describe a way to reprint a Coffeebar receipt.",
+    sections: [
+      {
+        heading: "App orders: Order History and Account Activity",
+        body: "Peet's says Order History in the Peet's app displays past Mobile Order Ahead purchases and receipts, while Account Activity displays your Rewards transactions. After you place a pickup or delivery order in the app, Peet's sends a confirmation email. If you tip your barista in the app, Peet's sends a confirmation receipt to the email address on your account.",
+      },
+      {
+        heading: "Coffeebar purchases and Peetnik Rewards",
+        body: "Peet's Rewards terms say that to earn points in a Coffeebar you must be logged in and either scan the QR code in the app or give the phone number on your account before you pay. Points are posted within 24 hours. If points are missing, Peet's says to check that you scanned or gave your phone number, then contact Customer Experience. Points are not earned on Peets.com or order.peets.com purchases, at licensed partner locations such as many grocery stores, airports and universities, on DoorDash orders or on guest orders in the app. For the complete transaction history of your Rewards account, the terms say to contact customerservice@peets.com or 1-800-999-2132.",
+      },
+      {
+        heading: "Peets.com orders: Order History and emails",
+        body: "Peet's says customers with a Peet's account can view current and past online orders in the Order History section of their account. Orders placed with Guest Checkout do not appear there. Every order gets a confirmation email, and a second email when it ships. If the confirmation email is missing, Peet's suggests checking whether a confirmation number appeared after checkout, whether there is a charge on your payment method, and whether the order is in Order History.",
+      },
+      {
+        heading: "Returns and refunds",
+        body: "Peet's return policy says you may return any online order within 30 days for a full refund, minus shipping and handling, by emailing customerservice@peets.com or using the live chat on Peets.com. For coffee bought in a Coffeebar, Peet's says to visit the Coffeebar where you bought it for an exchange or refund. Coffee bought at a grocery store or Costco goes back to that retailer, and Amazon purchases are handled through Amazon. Mobile orders cannot be canceled once submitted; for a problem with a pickup or delivery order, contact Customer Experience with your order details. Orders placed in the DoorDash app are supported by DoorDash first.",
+      },
+      {
+        heading: "Contacting Peet's Customer Experience",
+        body: "Peet's lists customerservice@peets.com and 1-800-999-2132, Monday to Friday, 6 a.m. to 6 p.m. Pacific time, plus chat on Peets.com.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the place and the amount of the purchase.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I see a Peet's in-store purchase in the app?",
+        answer: "Peet's describes Order History as showing Mobile Order Ahead purchases and receipts. Account Activity shows your Rewards transactions. Its help centre does not say that Coffeebar purchases appear as receipts in the app.",
+      },
+      {
+        question: "How long do I have to return a Peets.com order?",
+        answer: "Peet's says you may return any order within 30 days for a full refund, minus shipping and handling.",
+      },
+    ],
+    sources: [
+      { title: "Peet's: Managing Your Peetnik Rewards Account", url: "https://faq.peets.com/hc/en-us/articles/53932266971668-Managing-Your-Peetnik-Rewards-Account", checked: "2026-12-05" },
+      { title: "Peet's: Placing & Managing Online Orders", url: "https://faq.peets.com/hc/en-us/articles/53891051233940-Placing-Managing-Online-Orders", checked: "2026-12-05" },
+      { title: "Peet's: Return Policy", url: "https://faq.peets.com/hc/en-us/articles/115002768323-Return-Policy", checked: "2026-12-05" },
+      { title: "Peet's: Coffee Recommendations & Troubleshooting", url: "https://faq.peets.com/hc/en-us/articles/52969338996372-Coffee-Recommendations-Troubleshooting", checked: "2026-12-05" },
+      { title: "Peet's: Peetnik Rewards Terms and Conditions", url: "https://www.peets.com/pages/peetnik-rewards-terms-and-conditions", checked: "2026-12-05" },
+    ],
+  },
+  "united-airlines": {
+    slug: "united-airlines-receipt-copy",
+    updated: "2026-12-05",
+    title: "United Airlines Receipts: Lookup, MileagePlus, Refunds",
+    description: "How to find a United Airlines receipt by confirmation or eTicket number, why it lasts 12 months, travel agency tickets, and how United handles refunds.",
+    h1: "How to Get a United Airlines Receipt or Refund",
+    lead: "United's Search receipt page finds a receipt by confirmation or eTicket number and the traveler's name, or you can sign in to MileagePlus to see your travel receipts. United says receipts are available for up to 12 months after your flight date.",
+    sections: [
+      {
+        heading: "Look up a United receipt without signing in",
+        body: "United's Search receipt page has a lookup by confirmation code that needs no account.",
+        steps: [
+          "Find your confirmation number or eTicket number. United says the 6-character confirmation number and the 13-digit eTicket number are both on your boarding pass or receipt.",
+          "On the Search receipt page, enter that number with your first and last name. United says your name must be entered as it is on your reservation.",
+          "Select Find receipt.",
+        ],
+      },
+      {
+        heading: "Signed up for MileagePlus? Your receipts are in the account",
+        body: "United says that to view your receipts and request a copy, you can log in to your MileagePlus account, and that the account is where you find all your travel receipts. United says signing up keeps all your purchase receipts in one place.",
+      },
+      {
+        heading: "The 12-month limit and travel agency tickets",
+        body: "United says receipts are available for up to 12 months after your flight date. It also says electronic receipts can only be reproduced for purchases issued by United. If you bought through a travel agent or any other outside source, United says to ask that agency or source for the receipt.",
+      },
+      {
+        heading: "Bags, Wi-Fi and other extras",
+        body: "United's refund form says most purchases are linked to your reservation, and you can also add receipt details for a purchase by hand. At the airport, United says to get a claim check from the kiosk for each checked bag, and that a claim check is like a receipt. For inflight Wi-Fi, United says your Wi-Fi receipt shows who provided the service. United's pages do not say whether the receipt lookup lists each extra separately.",
+      },
+      {
+        heading: "Refunds: where to ask and the time limits",
+        body: "United says you can cancel in My Trips within 24 hours of booking directly with United for a full refund. For other refunds it uses a refund request form, which takes up to 15 items, including your ticket, Wi-Fi, food and drinks. United says a qualifying refund goes back to the original form of payment, within 7 business days for credit cards and 20 business days for other payments. For a checked bag fee that is not refunded automatically, United says to apply within 90 days of the later of the payment date or the flight date. Tickets from a travel agency go back to the agency, and tickets from a partner airline to that airline. Expenses or compensation for a disrupted flight go through United's Customer Care form instead.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the merchant and the amount of each charge.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How long does United keep receipts?",
+        answer: "United says receipts are available for up to 12 months after your flight date.",
+      },
+      {
+        question: "Can United give me a receipt for a ticket bought on a travel site?",
+        answer: "No. United says it can only reproduce electronic receipts for purchases issued by United, and asks you to contact your travel agency or other source for the receipt.",
+      },
+      {
+        question: "How do I get a refund for Wi-Fi on a United flight?",
+        answer: "United says to check your Wi-Fi receipt for the provider. If it was Panasonic, Thales or Viasat, you can ask through United's refund form. If it was Intelstat or Gogo, United says to contact them directly.",
+      },
+    ],
+    sources: [
+      { title: "United Airlines: Search receipt", url: "https://www.united.com/en/us/receipts", checked: "2026-12-05" },
+      { title: "United Airlines: Refund policies", url: "https://www.united.com/en/us/fly/travel/refund-policy.html", checked: "2026-12-05" },
+      { title: "United Airlines: Refund form", url: "https://www.united.com/en/us/refunds", checked: "2026-12-05" },
+      { title: "United Airlines: Checked bags", url: "https://www.united.com/en/us/fly/baggage/checked-bags.html", checked: "2026-12-05" },
+    ],
+  },
+  "american-airlines": {
+    slug: "american-airlines-receipt-copy",
+    updated: "2026-12-05",
+    title: "American Airlines Receipts: Tickets, Fees, Wi-Fi, Refunds",
+    description: "How to get an American Airlines receipt with your 13-digit ticket number, where seat, bag and Wi-Fi receipts are, how long they last, and how refunds work.",
+    h1: "How to Find an American Airlines Receipt",
+    lead: "American's Your receipts page finds a receipt for tickets and fees with the 13-digit ticket number and the passenger's last name. American says these receipts are available from 24 hours after a purchase or change for up to 18 months.",
+    sections: [
+      {
+        heading: "Tickets, seats and other fees: use Your receipts",
+        body: "American says this page covers tickets, fees and extras like seats. Its customer service FAQ still says most tickets booked in the past 9 months, so it is safer not to wait.",
+        steps: [
+          "Find your ticket number. American says it is in the email sent when you booked, your cancellation email or your credit card statement. It has 13 digits and starts with 001.",
+          "On aa.com, open Your receipts under Tickets and fees, and enter the ticket number and the passenger's last name.",
+          "Select Find your receipt.",
+        ],
+      },
+      {
+        heading: "Seats and bags have their own ticket numbers",
+        body: "American's refund request page says extras like seats and bags have unique ticket numbers. It lists three places to find a ticket number: the confirmation email, toward the bottom under Receipts; the receipt from an airport or city ticket office; and your credit card statement.",
+      },
+      {
+        heading: "Inflight food, drinks and Wi-Fi",
+        body: "American says receipts for inflight purchases like food, drinks and Wi-Fi are available from 72 hours after your flight for up to 6 months. The Wi-Fi receipts page asks for your last name, the last 4 digits of the card used, and a start and end date. If a receipt does not show yet, American's FAQ says a transaction may take up to 72 hours or more to appear, and to check the purchase date, card digits and last name you entered.",
+      },
+      {
+        heading: "Booked through a travel agency or another website",
+        body: "American says receipts are not available on Your receipts for tickets booked through a travel agency or other third party, and to contact the travel agent or booking source. Refunds for those tickets also go through whoever sold them, American says.",
+      },
+      {
+        heading: "Refunds: what American says",
+        body: "If you bought directly from American, you can request a refund online, with a separate request for each ticket number. American says you have 24 hours from first buying a ticket to cancel for a refund if you booked at least 7 days before departure. Refunds go to the original card within 7 business days, and to other payment methods within 20 days of a complete request. Requests must be made while the ticket is valid, which is 1 year from the issue date. Bag fees paid online are non-refundable. If American does not provide a seat, Wi-Fi or other optional service you paid for, it says you may be eligible for a refund. For Wi-Fi questions, American says to contact the Wi-Fi provider; for food bought with miles, AAdvantage customer service.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the merchant and the amount of each charge.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How far back can American Airlines find a receipt?",
+        answer: "For tickets and fees, American's receipts page says up to 18 months after the purchase or change, though its FAQ still mentions 9 months. Receipts for inflight purchases are available for up to 6 months.",
+      },
+      {
+        question: "Can I look up an American Airlines receipt without the ticket number?",
+        answer: "Not for tickets and fees: that lookup asks for the 13-digit ticket number and last name. American says the number is in your booking email, your cancellation email or your credit card statement. Wi-Fi receipts use your last name, the last 4 digits of the card and a date range instead.",
+      },
+    ],
+    sources: [
+      { title: "American Airlines: Receipts and refunds", url: "https://www.aa.com/web/i18n/customer-service/contact-american/receipts-and-refunds.html", checked: "2026-12-05" },
+      { title: "American Airlines: Your receipts", url: "https://www.aa.com/your-receipts/", checked: "2026-12-05" },
+      { title: "American Airlines: Customer service FAQs", url: "https://www.aa.com/web/i18n/customer-service/faqs/customer-service-faqs.html", checked: "2026-12-05" },
+      { title: "American Airlines: Reservations and tickets FAQs", url: "https://www.aa.com/web/i18n/customer-service/faqs/reservations-tickets-faqs.html", checked: "2026-12-05" },
+      { title: "American Airlines: Request a refund", url: "https://www.aa.com/refunds/", checked: "2026-12-05" },
+    ],
+  },
 };
