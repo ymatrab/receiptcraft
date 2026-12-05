@@ -799,4 +799,123 @@ export const STORE_GUIDES: Readonly<Record<string, StoreGuide>> = {
       { title: "Zara UK: Store Receipts", url: "https://www.zara.com/uk/en/help-center/StoreReceiptFinder", checked: "2026-12-05" },
     ],
   },
+  dunkin: {
+    slug: "dunkin-lost-receipt",
+    updated: "2026-12-05",
+    title: "Dunkin' Receipt: Order History, Refunds and Missing Points",
+    description:
+      "Where a Dunkin' purchase is recorded: order history for Dunkin' Rewards members and Dunkin' card transactions. Who handles refunds and missing points.",
+    h1: "Dunkin' Receipts: Order History, Refunds and Missing Points",
+    lead: "Dunkin' says Dunkin' Rewards members can view their order history in the Dunkin' app or on its website under transaction history. Dunkin's FAQ and contact page do not describe a way to look up or reprint a counter or drive-thru receipt.",
+    sections: [
+      {
+        heading: "Order history for Dunkin' Rewards members",
+        body: "Dunkin's FAQ says your points and order history are available in the Dunkin' app and on your DunkinDonuts.com account when you are signed in. The FAQ does not say what each entry shows or how far back the history goes. If you delete your account, Dunkin' says your order history cannot be recovered.",
+      },
+      {
+        heading: "Dunkin' card and gift card transactions",
+        body: "For a Dunkin' card, Dunkin' says you need the card's PIN to check its balance and transaction history at DunkinDonuts.com. If the balance does not match your receipt, Dunkin' says you can refresh it: in the app, go to Add/Manage Cards, select the card and tap the refresh button.",
+      },
+      {
+        heading: "Counter and drive-thru: keep the paper receipt",
+        body: "Dunkin's FAQ and contact page have nothing on reprinting a restaurant receipt or looking one up online. The Customer Care form linked from that page has no option for requesting a copy, so keep the paper receipt. Dunkin's survey site asks for a survey code and says it is located on your receipt. Dunkin's FAQ says the survey ends with a coupon or offer code for a free classic donut with the purchase of a medium or larger beverage, and that the code expires 14 days from the date of issue.",
+      },
+      {
+        heading: "Refunds and order problems",
+        body: "Dunkin' says its restaurants are individually owned and operated. Under its Terms of Use, if an item in a mobile order is not available when you arrive, the franchisee gives you the chance to choose a substitute, or you may request a refund for that item. The terms also say that if a product is not satisfactory, your sole remedy is to return it unused for a refund. The Customer Care form has an Order Issue category, with options that include Charged Incorrectly and Incorrect/Missing Item(s). For in-store experience or product feedback, Dunkin' lists 1-800-859-5339, Monday to Friday, 7 a.m. to 7 p.m. Eastern time. None of these pages gives a time limit for asking.",
+      },
+      {
+        heading: "Missing Dunkin' Rewards points",
+        body: "Dunkin' says to scan your Dunkin' Rewards ID before paying in store to earn points. Its Rewards terms say points can take 24 hours or more to appear after a purchase. They also say that if a restaurant's system was unavailable and points were not recorded, members can contact Customer Care to ask for the points to be applied manually. The Customer Care form has a Rewards & Loyalty category with a Missing Order Transaction option, and Dunkin' lists 1-800-447-0013 for Rewards questions. The terms give no deadline for this request.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the place and the amount of the purchase.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is there a Dunkin' receipt lookup?",
+        answer: "Dunkin's FAQ and contact page do not describe one. Dunkin' Rewards members can view their order history in the Dunkin' app or on the website under transaction history.",
+      },
+      {
+        question: "Where is the order number on a Dunkin' receipt?",
+        answer: "Dunkin's pages do not show where it is printed. Its Customer Care form asks for the order number together with the order date, order method and total amount, and lets you attach a receipt.",
+      },
+      {
+        question: "What does the Dunkin' receipt survey ask for?",
+        answer: "Dunkin's survey site asks for a survey code and says it is located on your receipt.",
+      },
+    ],
+    sources: [
+      { title: "Dunkin': Frequently Asked Questions and Contact Us", url: "https://www.dunkindonuts.com/contact-us/", checked: "2026-11-17" },
+      { title: "Dunkin': Terms of Use", url: "https://www.dunkindonuts.com/terms-of-use/", checked: "2026-11-18" },
+      { title: "Dunkin': Dunkin' Rewards Terms and Conditions", url: "https://www.dunkindonuts.com/dunkin-rewards-terms-and-conditions/", checked: "2026-10-17" },
+      { title: "Dunkin': Customer Care feedback form", url: "https://inspirecustomer.service-now.com/contact_us_dd?id=sc_cat_item_custom&sys_id=a675808d3bb762904d7372c5e4e45ae6&sysparm_variables=%7B%22brand%22:%22dd%22%7D", checked: "2026-12-05" },
+      { title: "Dunkin': Guest satisfaction survey", url: "https://www.dunkinrunsonyou.com/", checked: "2026-12-05" },
+    ],
+  },
+  marriott: {
+    slug: "marriott-receipt-copy",
+    updated: "2026-12-05",
+    title: "Marriott Receipt Lookup: View Bill and Folio Request Form",
+    description:
+      "Marriott calls the hotel bill a folio. How members download it with View Bill, how anyone can request a copy by form, and who handles billing errors.",
+    h1: "Marriott Receipts: View Your Bill or Request a Folio Copy",
+    lead: "Marriott calls your hotel bill a folio. It says Marriott Bonvoy members can usually download one from their account for United States and Canada stays within the last year. For any other stay, you request a copy through Marriott's online contact form.",
+    sections: [
+      {
+        heading: "Where Marriott keeps your folio",
+        body: "Marriott says members can typically view and download these bills within 24 hours of checkout. If you check out in the Marriott Bonvoy app, the app asks you to confirm the email address your folio is sent to.",
+        steps: [
+          "Sign in to your account on Marriott.com.",
+          "Click your name in the top-right corner and select Activity.",
+          "Find the stay and click View Bill. Marriott says the bill downloads as a PDF.",
+          "In the app, tap Trips, select the Past tab, find the stay and tap Hotel Bill to share or save it.",
+        ],
+      },
+      {
+        heading: "Request a copy with the Copy of Hotel Bill form",
+        body: "Marriott says you must use its online contact form if the stay was outside the United States or Canada, falls outside the limits above, or you are not a member. You can fill it in without signing in, and it does not ask for a card number. Marriott says the folio is sent by email and asks you to allow up to seven days.",
+        steps: [
+          "Open Marriott's contact form and choose Copy of Hotel Bill in the Question/Issue Topic menu.",
+          "Fill in Hotel/Property Name, Check-in Date, Check-out date and Comments. Confirmation Number is marked optional.",
+          "Add your first name, last name and email address, then submit the form.",
+        ],
+      },
+      {
+        heading: "Sheraton, Westin, Courtyard and citizenM stays",
+        body: "Sheraton, Westin and Courtyard are Marriott brands, and their hotels can be picked in the same form's hotel search. For a citizenM stay, Marriott sends you to citizenM's own service portal, where you enter your last name and confirmation number and select download invoice.",
+      },
+      {
+        heading: "Billing errors, holds and refunds",
+        body: "Before check-out, Marriott says to speak to the front desk, and to ask for an updated copy of your bill once a correction is made. After check-out, Marriott says you can call the hotel and ask for the Accounting Department. Or use the contact form: choose Compliment/Concerns About a Stay, select Concern, then the sub-topic Billing Accuracy. Marriott asks you to allow up to 5 business days for a response. It says holds placed on your card at check-in are released by the hotel at check-out, and that a deposit release or a refund may take 7 to 14 days, depending on your bank.",
+      },
+      {
+        heading: "Missing points and bookings made through travel sites",
+        body: "To claim points for a stay missing from your account, Marriott says a copy of your hotel bill is required. The request must be made no later than one year from the date of the stay. Marriott lists stays booked through third-party websites among stays that do not earn points. Its hotel bill pages do not say who issues the receipt for a stay booked that way.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the place and the amount of the charge.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I look up a Marriott receipt by confirmation number?",
+        answer: "Marriott's help pages describe that only for citizenM stays. For other hotels, the Copy of Hotel Bill form has a confirmation number field, and it is marked optional.",
+      },
+      {
+        question: "How far back can I get a Marriott folio?",
+        answer: "Marriott says members can download bills for stays within the last year. For a stay outside that, it says you must request a copy through the contact form, and its page gives no cut-off date.",
+      },
+    ],
+    sources: [
+      { title: "Marriott: How Do I Access My Marriott Hotel Bill?", url: "https://help.marriott.com/s/article/access-marriott-hotel-bill", checked: "2026-12-05" },
+      { title: "Marriott: Contact Us form, Copy of Hotel Bill", url: "https://www.marriott.com/marriott/contact.mi?topic=FBR", checked: "2026-12-05" },
+      { title: "Marriott: What Do I Do if I Have a Billing Issue?", url: "https://help.marriott.com/s/article/billing-issue-help", checked: "2026-12-05" },
+      { title: "Marriott: How Do I Request Credit for a Completed Missing Stay?", url: "https://help.marriott.com/s/article/missing-marriott-stay-credit", checked: "2026-12-05" },
+      { title: "Marriott: How Do I Check Out Using the Marriott Bonvoy Mobile App?", url: "https://help.marriott.com/s/article/check-out-mobile-app", checked: "2026-12-05" },
+    ],
+  },
 };
