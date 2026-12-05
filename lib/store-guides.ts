@@ -688,4 +688,115 @@ export const STORE_GUIDES: Readonly<Record<string, StoreGuide>> = {
       { title: "Shell: Shell Fuel Rewards Program Terms and Conditions", url: "https://www.shell.us/rewards-and-savings/fuel-rewards/terms.html", checked: "2026-12-05" },
     ],
   },
+  "h-m": {
+    slug: "h-m-receipt-copy",
+    updated: "2026-12-05",
+    title: "H&M Receipts: Member Digital Receipts and Return Rules",
+    description:
+      "Where H&M members find digital receipts, why an unscanned store purchase has only a paper one, and what H&M says about returns without a receipt.",
+    h1: "How to Find an H&M Receipt or Digital Copy",
+    lead: "H&M says members get digital receipts in My Account, on its website and in the app, but a store purchase only shows there if the member barcode was scanned at checkout. H&M's customer service pages do not describe a way to look up a store receipt by credit card.",
+    sections: [
+      {
+        heading: "Where H&M keeps digital receipts",
+        body: "H&M's membership terms say members receive digital receipts for all online and in-store purchases, which they can open in My Account on H&M's website and in the app. The loyalty program page says they are there within 45 minutes. Membership is free of charge, the terms say. H&M's contact page notes that its system only saves orders for up to 12 months.",
+      },
+      {
+        heading: "Store purchases need your member barcode scanned",
+        body: "H&M's contact page says store purchases only show in My Account if you logged into the app and had your Member barcode scanned when checking out. If it was not scanned, H&M's pages describe no digital copy of that purchase and no way to look up or reprint the receipt later, so keep the paper one.",
+      },
+      {
+        heading: "Find the receipt for an H&M online order",
+        steps: [
+          "Sign in to My Account and look under My Purchases, where H&M says your online orders are listed.",
+          "Check your email. H&M says it sends an order confirmation within 24 hours, and its returns page refers to the e-receipt attached to your shipping confirmation email.",
+          "If you checked out as a guest and have no confirmation email, H&M says to contact customer service.",
+        ],
+      },
+      {
+        heading: "H&M returns with a receipt, and without one",
+        body: "H&M's return policy gives you 30 days for most items and asks for a valid receipt with tags attached. For a store purchase, H&M says the refund goes to the original payment method, which must be present at the time of return. Without a receipt, the policy says merchandise cannot be exchanged or returned. Returns in a store are free, and H&M deducts $5.99 from mail-in returns of online purchases.",
+      },
+      {
+        heading: "Gift receipts and online orders returned in a store",
+        body: "H&M says you can ask for a gift receipt at the register in a store, and that it does not offer them for online orders. A return with an H&M gift receipt is refunded as a merchandise credit. To return an online order in a store, H&M says to bring the e-receipt from your shipping confirmation email, within 30 days of delivery.",
+      },
+      {
+        heading: "If you cannot get a copy from H&M",
+        body: "H&M's contact page lists a chat and a toll-free phone line, 855-466-7467. If no copy can be had, your card or bank statement still shows the date, the amount and the store.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can H&M look up a receipt with my credit card?",
+        answer: "H&M's customer service pages do not describe a receipt lookup by credit or debit card. The records they describe are the digital receipts in a member's My Account and the emails sent for online orders.",
+      },
+      {
+        question: "Can I return something to H&M without a receipt?",
+        answer: "H&M's return policy says merchandise cannot be exchanged or returned without a receipt. If you are a member and your barcode was scanned at checkout, look in My Account for the digital receipt.",
+      },
+    ],
+    sources: [
+      { title: "H&M: Returns & Refunds", url: "https://www2.hm.com/en_us/customer-service/returns.html", checked: "2026-12-05" },
+      { title: "H&M: H&M Loyalty Program", url: "https://www2.hm.com/en_us/member/info.html", checked: "2026-12-05" },
+      { title: "H&M: H&M Membership Terms & Conditions", url: "https://www2.hm.com/en_us/customer-service/h-m-club/h-m-club-terms-conditions.html", checked: "2026-12-05" },
+      { title: "H&M: Contact us", url: "https://www2.hm.com/en_us/customer-service/contact.html", checked: "2026-12-05" },
+      { title: "H&M: Customer service", url: "https://www2.hm.com/en_us/customer-service.html", checked: "2026-12-05" },
+    ],
+  },
+  zara: {
+    slug: "zara-return-policy",
+    updated: "2026-12-05",
+    title: "Zara Receipt Finder: Recover a Lost Store Receipt",
+    description:
+      "Zara has an official form to recover a lost store receipt. What it asks for, where e-receipts sit in My Purchases, and Zara's rules on returns without one.",
+    h1: "How to Find or Recover a Zara Receipt",
+    lead: "Zara has an official form for finding a misplaced store receipt, linked from its Recover My Store Receipt help page. If you showed your Zara QR when you paid, Zara says the receipt is already linked to your account.",
+    sections: [
+      {
+        heading: "Recover a lost Zara store receipt",
+        steps: [
+          "Open Recover My Store Receipt in Zara's help center and follow the link to the form.",
+          "Have ready what Zara lists: the reference number of some of the items purchased, the credit, debit or gift card number you paid with, and the date of purchase.",
+          "Identify yourself on the form with the phone number or email you gave at purchase, or the last four digits of the payment card.",
+          "If you paid with a phone wallet such as Apple Pay, the form says to check the wallet app for the correct last four digits.",
+          "If you choose Cash or other, the form shows only a Contact customer service button.",
+        ],
+      },
+      {
+        heading: "Where Zara keeps e-receipts",
+        body: "If you show your Zara QR when you pay in a store, Zara says the receipt links directly to your account, in the My Purchases > In-store section. Zara's US terms say you are not issued a paper receipt in that case, though you can request one from Customer Service. Zara says a paper receipt can be scanned into the app: log in to your profile, select In-store Purchases and click Add Receipt. For online orders, the terms say the receipt is electronic only and is stored in the app's My Purchases section.",
+      },
+      {
+        heading: "Zara returns with a receipt, a Zara QR, or neither",
+        body: "Zara gives 30 days to return: from the purchase date for a store purchase, and from the shipment date for an online order. Returns in a Zara store are free for both. Zara says to present the items and your Zara QR or the receipt. Its US terms state that Zara does not accept returns without a receipt, and that refunds are made in the form of original payment. Guests can request a return of an online order through the Manage Your Order link in their order or shipment confirmation emails.",
+      },
+      {
+        heading: "For UK readers: receipts saved by phone number",
+        body: "Zara's UK help page says that if you gave your phone number when you paid in a store, the receipt is saved online automatically: alongside your online purchases if you have a Zara account, or in the E-Ticket section if you have not registered. It also says you do not need to show your receipt for an in-store return or exchange if you gave your phone number at purchase. You give the same number at the till.",
+      },
+      {
+        heading: "If you cannot get a copy from Zara",
+        body: "If the form does not find your purchase, your card or bank statement still shows the date, the amount and the store.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can Zara find my receipt with the card I paid with?",
+        answer: "Zara's help page lists the card number you paid with among the details needed to find a store receipt, with an item reference number and the purchase date.",
+      },
+      {
+        question: "Can I return something to Zara without a receipt?",
+        answer: "Zara's US terms say it does not accept returns without a receipt. In the UK, Zara says you do not need to show one if you gave your phone number when you paid.",
+      },
+    ],
+    sources: [
+      { title: "Zara: Recover My Store Receipt", url: "https://www.zara.com/us/en/help-center/StoreReceiptFinder", checked: "2026-12-05" },
+      { title: "Zara: Receipt Search form", url: "https://www.zara.com/ticket/ticket-search/finder?storeId=11719", checked: "2026-12-05" },
+      { title: "Zara: My In-store Purchases", url: "https://www.zara.com/us/en/help-center/StorePurchases", checked: "2026-12-05" },
+      { title: "Zara: How to Return", url: "https://www.zara.com/us/en/help-center/HowToReturn", checked: "2026-12-05" },
+      { title: "Zara: Terms & Conditions (United States)", url: "https://static.zara.net/static//pdfs/US/terms-and-conditions/terms-and-conditions-en_US-20250829.pdf", checked: "2026-12-05" },
+      { title: "Zara UK: Store Receipts", url: "https://www.zara.com/uk/en/help-center/StoreReceiptFinder", checked: "2026-12-05" },
+    ],
+  },
 };
