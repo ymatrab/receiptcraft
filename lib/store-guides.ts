@@ -1031,4 +1031,677 @@ export const STORE_GUIDES: Readonly<Record<string, StoreGuide>> = {
       { title: "Marriott: How Do I Check Out Using the Marriott Bonvoy Mobile App?", url: "https://help.marriott.com/s/article/check-out-mobile-app", checked: "2026-12-05" },
     ],
   },
+  sephora: {
+    slug: "sephora-lost-receipt",
+    updated: "2026-12-05",
+    title: "Sephora Receipts: Beauty Insider History and Returns",
+    description:
+      "Where Sephora keeps a record of your purchase, what Beauty Insider purchase history shows, and what Sephora's return policy asks for with or without a receipt.",
+    h1: "How to Find a Sephora Receipt or Purchase Record",
+    lead: "Sephora's record of a purchase is your Beauty Insider account: purchases made with it are listed in your purchase history. Sephora says items returned without a receipt can still be processed if they are found in its system.",
+    sections: [
+      {
+        heading: "Your Beauty Insider purchase history",
+        body: "Sephora says your purchase history lists the products, samples and gifts you received, with the date and location of each purchase. Only purchases made with your Beauty Insider account, or Sephora orders placed since you joined, are shown. A store purchase made without your Beauty Insider details is not. Sephora's terms say points are credited only when you give your registered email address, phone number or digital Beauty Insider card.",
+      },
+      {
+        heading: "Sephora.com, pickup and delivery orders",
+        body: "To return a sephora.com order at a store, Sephora accepts the original packing slip, the order or shipping confirmation email, the order on your phone or your Beauty Insider information. Bring the card you paid with too. Pickup orders go back to a store within 30 days after pickup, with your receipt. Sephora items bought on Instacart, DoorDash or Uber Eats are refunded by that marketplace.",
+      },
+      {
+        heading: "Returning to Sephora with a receipt",
+        body: "Sephora says new or gently used products returned within 30 days of purchase get a full refund to your original payment method in most cases, and that you must have a proof of purchase. Sephora may ask for a driver's license or government ID, and the Beauty Insider points and spend linked to the refund are removed.",
+      },
+      {
+        heading: "Returning to Sephora without a receipt",
+        body: "Sephora's policy says items returned without a receipt but found in its system are processed under its normal refund and exchange rules. Products it cannot verify are not eligible for a refund, exchange or merchandise credit.",
+      },
+      {
+        heading: "Gift receipts and gift returns",
+        body: "In-store, pickup and Same-Day Delivery purchases can be returned at a Sephora store within 30 days with a receipt or gift receipt. For a gift received by mail, Sephora says to visit a store for an exchange or merchandise credit, bringing the packing slip, the confirmation email or the Gift Receipt email, and not to return it by mail. Sephora store credit has no expiration date and works only in Sephora stores.",
+      },
+      {
+        heading: "If you cannot get a copy from Sephora",
+        body: "Sephora's help pages do not describe a way to reprint a paper store receipt. Customer Service is at 1-877-SEPHORA (1-877-737-4672), or by chat, from 5am to 9pm PT on weekdays and 6am to 9pm PT on weekends. If no copy can be had, your card or bank statement still shows the date, the amount and the store.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can Sephora look up my purchase if I lost the receipt?",
+        answer: "Only if Sephora can find it in its system. Purchases made with your Beauty Insider account appear in your purchase history; store purchases made without it do not.",
+      },
+      {
+        question: "Can I return a Sephora at Kohl's purchase to a Sephora store?",
+        answer: "No. Sephora says those items go back to a Kohl's store under Kohl's guidelines, and that non-receipted returns are not allowed for them.",
+      },
+    ],
+    sources: [
+      { title: "Sephora: Returns & Exchanges", url: "https://www.sephora.com/beauty/returns-exchanges", checked: "2026-12-05" },
+      { title: "Sephora: Beauty Insider Account Information", url: "https://www.sephora.com/beauty/beauty-insider-account", checked: "2026-12-05" },
+      { title: "Sephora: Beauty Insider Terms & Conditions", url: "https://www.sephora.com/beauty/terms-conditions-beauty-insider", checked: "2026-12-05" },
+      { title: "Sephora: In-Store Pick Up FAQ", url: "https://www.sephora.com/beauty/in-store-pick-up-faq", checked: "2026-12-05" },
+      { title: "Sephora: Contact Customer Service", url: "https://www.sephora.com/beauty/contact-us", checked: "2026-12-05" },
+    ],
+  },
+  gamestop: {
+    slug: "gamestop-lost-receipt",
+    updated: "2026-12-05",
+    title: "GameStop Receipts: Order History and Return Rules",
+    description:
+      "Where GameStop keeps online and app orders, why store purchases are not in order history, what proof GameStop asks for on returns, and its return windows.",
+    h1: "How to Find a GameStop Receipt or Order Record",
+    lead: "GameStop keeps online and app orders in your account's order history, but its help center says in-store purchases do not appear there. For a store purchase, the paper receipt is the record, though GameStop says a store may still be able to locate the purchase if you lose it.",
+    sections: [
+      {
+        heading: "Online orders in your GameStop account",
+        body: "Only orders placed while you were signed in to the same account appear, GameStop says. In the app, select Account, then My Orders and Orders.",
+        steps: [
+          "Sign in to your GameStop account.",
+          "Select the Account icon.",
+          "Choose Orders to see your past online purchases and their details.",
+        ],
+      },
+      {
+        heading: "If you checked out as a guest",
+        body: "GameStop says you do not need an account to track an order: use the link in your shipping confirmation email, or select Track an Order on GameStop.com.",
+      },
+      {
+        heading: "Store purchases and lost receipts",
+        body: "In-store purchases do not appear in online order history. Items bought in a store must be returned to a GameStop store with your receipt. If you lost your receipt, GameStop says the store may still be able to locate your purchase. Its help center does not say what details the store uses to find it.",
+      },
+      {
+        heading: "What GameStop asks for on a return",
+        body: "GameStop says returns generally need a valid proof of purchase: a receipt, order number, email or packing slip. A government-issued ID may be required, and refunds go to the original form of payment. GameStop says it may limit or refuse returns, even with a receipt.",
+      },
+      {
+        heading: "GameStop return windows",
+        body: "Unopened new items can be returned within 15 days of purchase or delivery. Special and collector's editions have 7 days, as do PCs, laptops, monitors, TVs and components. Pre-owned items can be refunded within 7 days and exchanged as defective for up to 15 days. Pro members get 30 days for unopened new software and hardware. Digital products, gift cards, trading cards and items marked clearance or final sale cannot be returned.",
+      },
+      {
+        heading: "Returning an online order, or if no copy can be had",
+        body: "You can return an online order to a store with the packing slip if the total is under $500, with no fee. Returns through the online Returns Portal need your order number and email address and carry a $8.99 to $14.99 shipping fee. Same Day Delivery and pickup orders, and orders that include digital items, cannot use the portal and are returned in store. For order changes it cannot make online, GameStop gives care@gamestop.com. If no copy of a receipt can be had, your card or bank statement still shows the date, the amount and the store.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can GameStop look up a receipt for a store purchase?",
+        answer: "GameStop's help center says that if you lost your receipt, the store may still be able to locate your purchase. It does not say how, and in-store purchases do not show in your online order history.",
+      },
+      {
+        question: "Can I return a new game I opened?",
+        answer: "Generally not for a refund. GameStop lists opened new items among those that cannot be returned, except for defective exchanges.",
+      },
+    ],
+    sources: [
+      { title: "GameStop Help: Managing Your GameStop Account", url: "https://gamestop-cs.freshdesk.com/support/solutions/articles/156000190630-managing-your-gamestop-account", checked: "2026-12-05" },
+      { title: "GameStop Help: How do I start a return?", url: "https://gamestop-cs.freshdesk.com/support/solutions/articles/156000192579-how-do-i-start-a-return-", checked: "2026-12-05" },
+      { title: "GameStop Help: GameStop Return Policy — Quick Answers First", url: "https://gamestop-cs.freshdesk.com/support/solutions/articles/156000384025-gamestop-return-policy-quick-answers-first", checked: "2026-12-05" },
+      { title: "GameStop Help: How Do I Track My Order?", url: "https://gamestop-cs.freshdesk.com/support/solutions/articles/156000190405-how-do-i-track-my-order-", checked: "2026-12-05" },
+      { title: "GameStop Help: How Do I Make Changes to My Order?", url: "https://gamestop-cs.freshdesk.com/support/solutions/articles/156000382653-how-do-i-make-changes-to-my-order-", checked: "2026-12-05" },
+    ],
+  },
+  "kroger": {
+    slug: "kroger-receipt-copy",
+    updated: "2026-12-05",
+    title: "Kroger Receipts: My Purchases, Digital Receipts, Returns",
+    description: "Where Kroger keeps your purchase history, how to request a refund for pickup, delivery or in-store items, and what the return policy says without a receipt.",
+    h1: "How to Find a Kroger Receipt or Purchase Record",
+    lead: "Kroger lists your pickup and delivery orders under My Purchases on its website and app, and its return policy accepts either a paper or a digital receipt. Kroger's help pages do not describe reprinting a lost paper receipt.",
+    sections: [
+      {
+        heading: "Your Kroger purchase history and Shopper's Card",
+        body: "Kroger's help pages send you to My Purchases, on the website or in the Kroger app, to open a past order. Kroger says your digital account, Shopper's Card and Alt ID are connected, and the Alt ID you choose is your card number online and in store. Most customers use their mobile phone number as their Alt ID, Kroger says. If you delete your digital account, Kroger says your purchase history stays with your Kroger Plus Card, and you can reach it by calling Customer Service or at the Customer Service desk in a store.",
+      },
+      {
+        heading: "Digital receipts for Kroger Pay at the pump",
+        body: "Kroger Pay works at checkout and self-checkout lanes in participating Kroger family stores and at Kroger Fuel Centers. For fuel paid with Kroger Pay, Kroger says you can view your digital receipt in the app.",
+      },
+      {
+        heading: "Kroger returns with and without a receipt",
+        body: "Kroger's return policy says any Kroger family store can accept returns of items bought at any Kroger family location within 30 days. Kroger counts a paper receipt or a digital receipt. With one, the refund goes to the payment method you used, and check purchases are refunded as cash. Without a receipt, a return over $10.00 is refunded on a Kroger Co. Family of Stores merchandise gift card and you sign a return slip; under $10.00 you get cash. Baby formula needs a receipt. Items bought with WIC can only be exchanged for the same item, and returns of tobacco, beer, wine and alcohol follow local law.",
+      },
+      {
+        heading: "Refunds for Kroger pickup and delivery orders",
+        steps: [
+          "Go to My Purchases on the Kroger website or app.",
+          "Select the order the item came from.",
+          "Select Request a Refund and follow the options.",
+        ],
+        body: "Kroger says the refund goes back to the payment method used, except for EBT and gift card purchases, and takes 5 to 7 business days once confirmed. Gift cards, taxes and fees are not refundable. Purchases made inside a store can only be refunded in a store, Kroger says.",
+      },
+      {
+        heading: "Kroger's freshness guarantee and price adjustments",
+        body: "For a freshness or quality problem with an item bought in store, Kroger says to bring it back to your store for a replacement, or to ask for a refund by live chat or 1-800-KROGERS. Kroger says the app handles these refunds only for pickup and delivery orders. Kroger says price adjustment refunds cannot be processed online; request one by live chat or 1-800-KROGERS.",
+      },
+      {
+        heading: "If you cannot get a copy from Kroger",
+        body: "Kroger's customer service number is 1-800-KRO-GERS (1-800-576-4377). If no copy can be had, your card or bank statement still shows the date, the store and the amount.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I return a Kroger item at a different store in the Kroger family?",
+        answer: "Yes, within the time limit. Kroger's return policy says all Kroger Co. Family of Stores can accept returns of items bought at any of its locations within 30 days of purchase.",
+      },
+      {
+        question: "Why did my Kroger refund by phone come as store credit?",
+        answer: "Kroger says monetary refunds for in-store purchases cannot be issued online. A refund started through 1-800-KROGERS or live chat is a credit on your Kroger Plus card for your next purchase. To get the money back on your payment method, Kroger says to go to the store.",
+      },
+    ],
+    sources: [
+      { title: "Kroger: Returns and Refunds", url: "https://www.kroger.com/hc/help/returns", checked: "2026-12-05" },
+      { title: "Kroger: Return Policy", url: "https://www.kroger.com/i/terms/return-policy", checked: "2026-09-25" },
+      { title: "Kroger: Our Fresh & Quality Guarantees", url: "https://www.kroger.com/i/guaranteed-fresh", checked: "2026-09-17" },
+      { title: "Kroger: Digital Account FAQs", url: "https://www.kroger.com/hc/help/faqs/account/general", checked: "2026-12-05" },
+      { title: "Kroger: Kroger Pay", url: "https://www.kroger.com/d/kroger-mobile-pay", checked: "2026-11-25" },
+    ],
+  },
+  "trader-joe-s": {
+    slug: "trader-joe-s-return-policy",
+    updated: "2026-12-05",
+    title: "Trader Joe's Receipts and Returns: What the Store Says",
+    description: "Trader Joe's sells only in its stores and has no membership cards. What that means for a lost receipt, and what Trader Joe's says about refunds and recalls.",
+    h1: "How to Find a Trader Joe's Receipt",
+    lead: "Trader Joe's sells only in its own stores and says it has no membership cards, so the receipt from the register is the record of your purchase. Trader Joe's does not publish a way to look up or reprint a past receipt.",
+    sections: [
+      {
+        heading: "Why Trader Joe's has no online order history",
+        body: "Trader Joe's FAQ says it does not sell any products online, gift cards included, and does not offer curbside pickup or delivery. It also says it does not work with third-party delivery services such as Instacart. It lists no coupons and no membership cards, and says its only online channels with customers are its website and its e-newsletter. Its FAQ pages do not describe any account, app or purchase history where a past purchase is stored.",
+      },
+      {
+        heading: "Asking about a lost Trader Joe's receipt",
+        body: "Trader Joe's does not publish a way to reprint a receipt or to find a purchase by card, phone number or date. Its FAQ says the Crew Members at your store are the best place to start with feedback or questions, and that you can reach Trader Joe's through its Contact Us page if the store cannot help. That page offers a Store & Crew Feedback form.",
+      },
+      {
+        heading: "Trader Joe's refunds and exchanges",
+        body: "For its own-label products, Trader Joe's product FAQ says it tastes everything before putting its name on it, and if you don't like it, to bring it back for a refund or exchange. Trader Joe's does not publish a written return policy: its pages give no time limit, no receipt or ID rule, and no statement of how a refund is paid. Ask the store for those details.",
+      },
+      {
+        heading: "Refunds for recalled Trader Joe's products",
+        body: "Trader Joe's October 2026 recall notice tells customers to discard the product or return it to any Trader Joe's for a full refund. It gives Trader Joe's Customer Relations at (626) 599-3817, Monday through Friday, 6:00 am to 5:00 pm Pacific Time, for questions.",
+      },
+      {
+        heading: "Payments and gift cards at Trader Joe's",
+        body: "Trader Joe's accepts mobile payments (Apple Pay, Google Pay, Samsung Pay), credit and debit cards, cash, personal checks up to $150, EBT cards and Trader Joe's gift cards. It issues and accepts only physical gift cards, in its stores, and no printable or digital versions.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "If you paid by card or mobile payment, your card or bank statement still shows the date, the store and the amount.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I get a Trader Joe's receipt by email or in an app?",
+        answer: "Trader Joe's FAQ pages do not mention emailed or digital receipts. Trader Joe's says it has no membership cards and does not sell online, so there is no online order to look up.",
+      },
+      {
+        question: "Do I need a receipt to return something to Trader Joe's?",
+        answer: "Trader Joe's does not say. Its product FAQ invites you to bring back an own-label product you don't like for a refund or exchange, and its October 2026 recall notice offers a full refund at any Trader Joe's. Neither mentions a receipt either way.",
+      },
+      {
+        question: "Can I get a receipt from Trader Joe's for its products bought online?",
+        answer: "No. Trader Joe's says there are no authorized online sales of its products and that it only sells them in its stores. If you see Trader Joe's products for sale online, Trader Joe's says you are not buying from Trader Joe's.",
+      },
+    ],
+    sources: [
+      { title: "Trader Joe's: General FAQs", url: "https://www.traderjoes.com/home/FAQ/general-faqs", checked: "2026-12-05" },
+      { title: "Trader Joe's: Product FAQs", url: "https://www.traderjoes.com/home/FAQ/product-faqs", checked: "2026-12-05" },
+      { title: "Trader Joe's: Recall notice, Organic Mixed Berry Blend (October 2, 2026)", url: "https://www.traderjoes.com/home/announcements?category=recalls&id=29125012", checked: "2026-12-05" },
+      { title: "Trader Joe's: Contact Us", url: "https://www.traderjoes.com/home/contact-us", checked: "2026-12-05" },
+    ],
+  },
+  "pizza-hut": {
+    slug: "pizza-hut-receipt-copy",
+    updated: "2026-12-05",
+    title: "Pizza Hut Receipts: Order Emails, Account History, Refunds",
+    description: "Where a Pizza Hut receipt is kept: the order confirmation email and 12 months of account order history. Who handles order problems and how refunds work.",
+    h1: "How to Find a Pizza Hut Receipt or Order Confirmation",
+    lead: "For an order placed on Pizza Hut's website or app, Pizza Hut emails an order confirmation that itemizes taxes and charges, and says orders are saved in your account for up to 12 consecutive months. For an order placed by phone or in a restaurant, Pizza Hut sends you to the store.",
+    sections: [
+      {
+        heading: "Online and app orders: the confirmation email",
+        body: "Pizza Hut says that once you submit an order, the Order Confirmation page shows the time it was received and an estimated ready time, and a confirmation email goes to the address you gave at registration. Pizza Hut's terms say taxes and charges are itemized in that order confirmation email or in-app notification, and that any service fee appears in your email receipt as a Service Fee.",
+      },
+      {
+        heading: "Your Pizza Hut account keeps 12 months of orders",
+        body: "Pizza Hut's FAQ says orders are saved in your account for up to 12 consecutive months. To manage your account, Pizza Hut says to click My Account at the top of the page. It does not describe a separate invoice download.",
+      },
+      {
+        heading: "Phone and in-restaurant orders: ask the store",
+        body: "Pizza Hut's FAQ does not describe a way to look up or reprint a receipt for an order placed by phone or in the restaurant. For an existing or completed order, it recommends reaching out to your store directly. At participating stores you can earn Hut Rewards points on these orders by giving the phone number on your account, but Pizza Hut does not say they appear in your order history.",
+      },
+      {
+        heading: "Problems with an order",
+        steps: [
+          "Order still in progress: Pizza Hut says to call the restaurant listed in your confirmation email.",
+          "Order not accurate or complete at pickup: Pizza Hut's terms say to tell the restaurant immediately.",
+          "Existing or completed order: Pizza Hut recommends contacting the store first. If you cannot reach it, use the Contact Us form on Pizza Hut's website, or @PizzaHut on X or Instagram.",
+          "Feedback about a restaurant visit: Pizza Hut lists its customer satisfaction hotline, 1-800-948-8488.",
+        ],
+      },
+      {
+        heading: "How Pizza Hut handles refunds",
+        body: "Pizza Hut's terms say it does not accept returns of products bought through its website or app. A refund is at the sole discretion of Pizza Hut or its agents, based on the circumstances of each request. Refunds go back to the payment method used for the order, and Pizza Hut asks you to allow at least four weeks. The terms also say you may be buying from a franchise restaurant rather than from Pizza Hut.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the place and the amount of the purchase.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How far back does Pizza Hut order history go?",
+        answer: "Pizza Hut says orders are saved for up to 12 consecutive months, and that order history from before its recent site changes is no longer available.",
+      },
+      {
+        question: "Can I get Hut Rewards points for an order I already placed?",
+        answer: "Only if you join within 24 hours of the order, Pizza Hut says. Points for transactions older than 24 hours cannot be applied retroactively.",
+      },
+      {
+        question: "Who do I contact about a Pizza Hut order?",
+        answer: "The restaurant first. Pizza Hut says to call the restaurant listed in your confirmation email for an order in progress, and to use its Contact Us form if you cannot reach the store.",
+      },
+    ],
+    sources: [
+      { title: "Pizza Hut: Frequently Asked Questions", url: "https://www.pizzahut.com/faq-help", checked: "2026-12-05" },
+      { title: "Pizza Hut: Contact Us", url: "https://www.pizzahut.com/contact-us", checked: "2026-12-05" },
+      { title: "Pizza Hut: Terms of Use (Returns and Refunds)", url: "https://www.pizzahut.com/terms-of-use", checked: "2026-11-15" },
+    ],
+  },
+  "taco-bell": {
+    slug: "taco-bell-receipt-copy",
+    updated: "2026-12-05",
+    title: "Taco Bell Receipts: My Orders, Email Receipts and Points",
+    description: "Where Taco Bell keeps app and online order receipts, how to scan an in-store receipt for Rewards points within 5 days, and who handles refunds and problems.",
+    h1: "How to Find a Taco Bell Receipt or Order History",
+    lead: "For app and online orders, Taco Bell emails an order receipt, and the app lists your past orders under My Orders. Taco Bell's help centre describes no way to look up or reprint a receipt for an in-store or drive-thru purchase, so keep the paper one.",
+    sections: [
+      {
+        heading: "App and online orders: My Orders and the order email",
+        body: "Taco Bell says you cannot opt out of order email updates, such as your order receipt and order cancellation confirmations. To see past orders in the app, Taco Bell gives these steps.",
+        steps: [
+          "Open the Taco Bell app and tap the circular profile icon at the top of the screen to go to your Profile.",
+          "Select My Orders. Taco Bell says you can see your order history there and get help on an order.",
+        ],
+      },
+      {
+        heading: "In-store and drive-thru purchases",
+        body: "Taco Bell's help centre does not describe a way to look up, email or reprint a receipt for a counter, kiosk or drive-thru purchase. If you checked in with the app at the drive-thru or entered your Rewards email at the kiosk, Taco Bell says your points are added automatically.",
+      },
+      {
+        heading: "Add an in-store receipt to Taco Bell Rewards within 5 days",
+        steps: [
+          "Open the Taco Bell app and go to Rewards.",
+          "Scroll to the bottom of My Rewards and tap Redeem in the Don't miss out on points section. You will need to allow camera access.",
+          "Scan the barcode or enter the numeric code manually within 5 days of purchase.",
+          "Taco Bell says points should appear within 48 hours. If your receipt printed no barcode and you did not use your account, it says to fill out its Contact Us form.",
+        ],
+      },
+      {
+        heading: "Refunds and problems with an order",
+        body: "For an order placed in the Taco Bell app, Taco Bell says to select Need Help on the order in My Orders. For all other orders, it says to send a request through the Contact Us form on its website. Taco Bell also lists 1-800-TACOBELL, Monday to Friday, 8 AM to 4 PM Pacific. Its help pages do not state a time limit for asking.",
+      },
+      {
+        heading: "Delivery orders",
+        body: "For delivery ordered in the Taco Bell app, Taco Bell says to call or text your driver before the order arrives, and to use Need Help in My Orders afterwards. If you ordered as a guest, use the Contact Us form. If you ordered through a third-party app, Taco Bell says to contact that delivery provider directly.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the place and the amount of the purchase.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is there a Taco Bell receipt lookup?",
+        answer: "Only for app and online orders, through My Orders and the emailed order receipt. Taco Bell describes none for in-store purchases.",
+      },
+      {
+        question: "Can I get points for an online order if I forgot to sign in?",
+        answer: "No. Taco Bell says it cannot retroactively apply points to online orders. For in-store qualifying orders, you can scan the receipt in the Rewards tab of the app.",
+      },
+      {
+        question: "Does Taco Bell's help centre explain the survey on a receipt?",
+        answer: "No. Taco Bell's help centre has no article about a receipt survey. The receipt barcode it does describe is for adding Rewards points.",
+      },
+    ],
+    sources: [
+      { title: "Taco Bell Help: How do I check my order history?", url: "https://help.tacobell.com/s/faq/how-do-i-check-my-order-history", checked: "2026-12-05" },
+      { title: "Taco Bell Help: Can I still earn points if I didn't order in the app?", url: "https://help.tacobell.com/s/faq/can-i-still-earn-points-if-i-didnt-order-in-the-app", checked: "2026-12-05" },
+      { title: "Taco Bell Help: How do I request a refund for a mobile or online order?", url: "https://help.tacobell.com/s/faq/how-do-i-request-a-refund-for-a-mobile-or-online-order", checked: "2026-12-05" },
+      { title: "Taco Bell Help: Who do I contact for help with my delivery?", url: "https://help.tacobell.com/s/faq/who-do-i-contact-for-help-with-my-delivery", checked: "2026-12-05" },
+      { title: "Taco Bell Help: How can I stop receiving notifications or marketing emails?", url: "https://help.tacobell.com/s/faq/how-can-i-stop-receiving-notifications-or-marketing-emails", checked: "2026-12-05" },
+    ],
+  },
+  "walgreens": {
+    slug: "walgreens-receipt-copy",
+    updated: "2026-12-05",
+    title: "Walgreens Receipts: Purchase History and Digital Receipts",
+    description: "Where Walgreens keeps receipts: online Purchase History, myWalgreens digital receipts and prescription records, and its return rules with or without a receipt.",
+    h1: "How to Find a Walgreens Receipt or Purchase Record",
+    lead: "Walgreens keeps Walgreens.com orders in Purchase History in your online account, where you can print the receipt. For in-store purchases, it offers myWalgreens digital receipts, which you enroll in.",
+    sections: [
+      { heading: "Print a receipt for a Walgreens.com order", body: "Walgreens says orders placed through your Walgreens.com account can be found on your Account Home page, where you can view and print a copy of the receipt or invoice.", steps: ["Sign in to your account on the Walgreens website.", "Hover over Purchases and select Purchase History.", "Click the order number of the receipt you want.", "On the order details page, click the Print icon, or the PDF icon to save a copy."] },
+      { heading: "Receipts for Walgreens pickup orders", body: "Walgreens says paper receipts may not print automatically for pickup orders. The receipt is in your Walgreens.com account or in the email sent once you pick up. For a paper copy, ask the team member before they process your order." },
+      { heading: "myWalgreens digital receipts for in-store purchases", body: "Walgreens says enrolling in myWalgreens digital receipts lets you view your transaction history online or in the Walgreens app right after a purchase. You can sign up in the app, through your Walgreens.com account, or at checkout in a store, and each receipt then arrives by email or in the app. Walgreens' scam warning page adds that an in-store purchase receipt email only comes if you are opted into digital receipts. Its help pages do not describe looking up an in-store purchase made without them, so keep the paper receipt. Walgreens also says its genuine customer survey invitations are printed at the bottom of in-store receipts." },
+      { heading: "Prescription records and FSA items on a receipt", body: "With an online pharmacy registration, Walgreens says you can print your prescription history: on the Account Home page select Prescriptions, then Records, choose a date range and click Print. Walgreens marks products most likely to be eligible for flexible spending reimbursement with an F on your receipt, and says only your account administrator can tell you which are eligible. If you pay full price for a prescription, Walgreens says you get a detailed receipt to send to your insurer." },
+      { heading: "Walgreens returns with a receipt", body: "Walgreens says eligible items bought in a store or online can be returned or exchanged at any Walgreens store within 30 days of purchase, with the original receipt or the order number. Refunds go to the original form of payment. Walgreens brand products carry a satisfaction guarantee: return the unused portion for a full refund. Walgreens says that by law it cannot accept returns of prescriptions. If you think one was filled in error, contact the store that filled it." },
+      { heading: "If you cannot get a copy from Walgreens", body: "For Walgreens.com questions, Walgreens lists its toll-free number, 1-877-250-5823. If no copy can be had, your card or bank statement still shows the date, the amount and the store." },
+    ],
+    faqs: [
+      { question: "Can I return something to Walgreens without a receipt?", answer: "Walgreens says in-store returns without a receipt are handled at the store manager's discretion and may be refunded as in-store credit on a Walgreens gift card. For an online order, it says to look up the order number under Product Purchase History in your account first." },
+      { question: "How far back can I see my Walgreens prescription history?", answer: "Walgreens says prescriptions are viewable online for 18 months from the last fill date. For older records, it says to complete and sign its Request to Access, Inspect or Obtain Protected Health Information form and mail or fax it to the Custodian of Records, allowing up to 15 business days." },
+    ],
+    sources: [
+      { title: "Walgreens: Returns Help", url: "https://www.walgreens.com/topic/help/shophelp/returns_help_main.jsp", checked: "2026-12-05" },
+      { title: "Walgreens: myWalgreens", url: "https://www.walgreens.com/topic/promotion/mywalgreens.jsp", checked: "2026-12-05" },
+      { title: "Walgreens: Pharmacy Help", url: "https://www.walgreens.com/topic/help/pharmacyhelp/pharmacy_help_main.jsp", checked: "2026-12-05" },
+      { title: "Walgreens: Store Pickup Help", url: "https://www.walgreens.com/topic/help/pickup.jsp", checked: "2026-12-05" },
+      { title: "Walgreens: Scam and Fraud Awareness", url: "https://www.walgreens.com/topic/fraud_information.jsp", checked: "2026-12-05" },
+    ],
+  },
+  "whole-foods": {
+    slug: "whole-foods-lost-receipt",
+    updated: "2026-12-05",
+    title: "Whole Foods Receipt: Find It in Amazon Your Orders",
+    description: "When a Whole Foods in-store receipt shows in Amazon Your Orders, where Dash Cart and delivery receipts are kept, and what the Whole Foods return policy asks.",
+    h1: "How to Find a Whole Foods Market Receipt",
+    lead: "Whole Foods Market says an in-store purchase linked to your Amazon account gets a digital receipt on the Amazon Your Orders page. Its help pages do not describe another online copy for a purchase that was not linked.",
+    sections: [
+      { heading: "When a Whole Foods receipt appears in Your Orders", body: "Whole Foods Market says a store purchase is linked to your Amazon account if you pay with a card saved in that account, scan the designated QR code, enter the phone number on your Amazon account at checkout, or pay with an Amazon One account linked to Amazon.com. A linked purchase gets any Prime savings and a digital receipt on the Amazon Your Orders page. The QR code is the In-Store Code in the Whole Foods Market app or the Amazon shopping app." },
+      { heading: "Purchases that were not linked", body: "Whole Foods Market says you can keep a purchase out of your Amazon account by not scanning the code or entering your phone number, not paying with a linked Amazon One account, and opting out on the checkout screen or paying with a card not saved on Amazon. The checkout opt-out covers only that one transaction, and Prime savings are not applied. For a purchase made this way, keep the paper receipt." },
+      { heading: "Dash Cart receipts", body: "For a Dash Cart trip, Whole Foods Market says you get an email receipt shortly after checkout. Receipts are also in the account section of the Whole Foods Market app, and in Amazon's Your Orders when you filter on Local Store Orders. To return an item, show the barcode on your digital receipt at the Customer Service desk." },
+      { heading: "Delivery, pickup and shipped orders go through Amazon", body: "Whole Foods Market says all online grocery orders are fulfilled by Amazon, and that problems with an order go to Amazon customer service. Replaced items are shown on the order details page in your Amazon account. For shipped orders, Whole Foods says confirmation, tracking and support are managed by Amazon: open the Orders page in your Whole Foods account and choose View or manage on Amazon." },
+      { heading: "Whole Foods Market return policy", body: "Whole Foods Market guarantees satisfaction on every product it sells and offers a full refund or exchange, with exceptions. Its policy says all returns require proof of purchase, no returns are accepted after 30 days, and refunds go to the original form of payment. Returns made with a gift receipt are refunded on a Merchandise Return Card. Apparel and shoes must be unworn with tags attached, and gift cards cannot be returned. The policy does not say what counts as proof of purchase. For questions, it says to ask the shift manager on duty." },
+      { heading: "If you cannot find a copy", body: "Whole Foods lists its Customer Care Team at 1-844-WFM-TALK. If no copy can be had, your card or bank statement still shows the date, the amount and the store." },
+    ],
+    faqs: [
+      { question: "Why is there a Whole Foods receipt in my Amazon account for a purchase I did not make?", answer: "Whole Foods Market says someone has likely linked their purchase to your account, either by paying with a card saved in your Amazon account or by entering your account's phone number at checkout." },
+      { question: "How do I stop my phone number being used at Whole Foods checkout?", answer: "In the Whole Foods Market app, Whole Foods says to tap the Account icon in the top right corner, select Use my mobile number, and switch off Use my mobile number at checkout. You will then no longer get Prime savings by entering that number." },
+    ],
+    sources: [
+      { title: "Whole Foods Market: FAQ: Amazon at Whole Foods Market", url: "https://www.wholefoodsmarket.com/customer-service/topics/amazon", checked: "2026-12-05" },
+      { title: "Whole Foods Market: Dash Carts FAQ", url: "https://www.wholefoodsmarket.com/customer-service/topics/dash-carts", checked: "2026-12-05" },
+      { title: "Whole Foods Market: Grocery Delivery and Pickup FAQ", url: "https://www.wholefoodsmarket.com/customer-service/topics/grocery-delivery-and-pickup", checked: "2026-12-05" },
+      { title: "Whole Foods Market: Return Policy", url: "https://www.wholefoodsmarket.com/company-info/whole-foods-market-return-policy", checked: "2026-12-05" },
+      { title: "Amazon: In-Store Code", url: "https://www.amazon.com/gp/help/customer/display.html?nodeId=GQFQB7U5E75HM3EE", checked: "2026-12-05" },
+    ],
+  },
+  "burger-king": {
+    slug: "burger-king-receipt-copy",
+    updated: "2026-12-05",
+    title: "Burger King Receipt: Recent Orders, Survey Code, Refunds",
+    description: "Where Burger King app and bk.com orders are listed, what the MyBKExperience survey code on a restaurant receipt gives you, and who handles each kind of refund.",
+    h1: "Burger King Receipt: Find an Order and Get a Refund",
+    lead: "Orders placed in the BK app or on bk.com are listed under the Recent Orders tab. Burger King's help pages describe no way to reprint a restaurant receipt, and refunds for restaurant and drive-thru orders are handled by the restaurant where you paid.",
+    sections: [
+      {
+        heading: "App and bk.com orders are under Recent Orders",
+        body: "Burger King's Help Center describes a Recent Orders tab in the BK app and on bk.com. Selecting an order opens its order details, which include any donation you made to the Burger King Foundation. The help pages do not mention downloading or emailing a receipt.",
+        steps: [
+          "Sign in to the BK app or bk.com with the account you ordered with.",
+          "Go to the Recent Orders tab.",
+          "Select the order to see its details.",
+        ],
+      },
+      {
+        heading: "Restaurant and drive-thru purchases: the paper receipt is the record",
+        body: "Burger King's Help Center does not describe a way to reprint a receipt or look up a restaurant purchase. Keep the paper receipt: Burger King says the MyBKExperience survey is printed on in-restaurant receipts.",
+      },
+      {
+        heading: "Refunds: Guest Care, the restaurant or the delivery app",
+        body: "Burger King says its Guest Care team handles refund requests for BK app and bk.com orders; you reach it through Contact Us in the app or on bk.com. For a restaurant or drive-thru order, it says to go back to that restaurant, whose staff must approve in-restaurant refunds. For Uber Eats, DoorDash and other delivery platforms, it says it cannot see the order details and you should contact the platform. Burger King gives no time limit for asking.",
+      },
+      {
+        heading: "The MyBKExperience survey code on your receipt",
+        body: "Burger King says the MyBKExperience survey is found on in-restaurant receipts, and completing it gives you a validation code to redeem at the restaurant. You can get one code every 30 days, each code is valid for 14 days, and it works only at the restaurant you visited. Burger King adds that franchisees decide whether to activate survey codes, and not every receipt has one.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the place and the amount of the purchase.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can Burger King reprint a lost receipt?",
+        answer: "Its help pages describe no reprint or lookup for restaurant receipts. App and bk.com orders are under Recent Orders.",
+      },
+      {
+        question: "Who do I ask for a refund on a Burger King order?",
+        answer: "Guest Care for BK app and bk.com orders, the restaurant for restaurant and drive-thru orders, and the delivery platform for Uber Eats or DoorDash orders.",
+      },
+    ],
+    sources: [
+      { title: "Burger King: How can I request a refund for my order? (Help Center)", url: "https://help.bk.com/hc/en-us/articles/36917526187927-How-can-I-request-a-refund-for-my-Burger-King-order", checked: "2026-12-05" },
+      { title: "Burger King: Delivery orders from Uber Eats, DoorDash and others (Help Center)", url: "https://help.bk.com/hc/en-us/articles/36916992818455-I-had-an-issue-with-my-delivery-order-from-Uber-Eats-DoorDash-SkipTheDishes-etc-How-can-I-get-a-refund", checked: "2026-12-05" },
+      { title: "Burger King: How much was donated with my order? (Help Center)", url: "https://help.bk.com/hc/en-us/articles/36913309862935-How-much-was-donated-with-my-order", checked: "2026-12-05" },
+      { title: "Burger King: How do I complete the MyBKExperience survey on my receipt? (Help Center)", url: "https://help.bk.com/hc/en-us/articles/36913129792535-How-do-I-complete-the-MyBKExperience-survey-on-my-receipt", checked: "2026-12-05" },
+    ],
+  },
+  "best-buy": {
+    slug: "best-buy-receipt-copy",
+    updated: "2026-12-05",
+    title: "Best Buy Receipt Lookup: Store Copies and Online Orders",
+    description: "How to print a Best Buy receipt for an online order, get a store receipt copy by card or My Best Buy membership, and Best Buy's return rules without one.",
+    h1: "How to Look Up or Reprint a Best Buy Receipt",
+    lead: "Best Buy reprints store receipts at the customer service counter of any store: it looks up card purchases with the credit card you paid with, and My Best Buy members by phone number, email address or member ID. Receipts for online orders print from your BestBuy.com account.",
+    sections: [
+      {
+        heading: "How Best Buy links purchases to your account",
+        body: "Best Buy says your purchases are tracked when you sign in to your BestBuy.com account to buy, or give your My Best Buy member ID when you buy in a store. A basic My Best Buy membership is free. Once you sign in, the Orders link at the top of the site lists your recent orders, which you can view by date.",
+      },
+      {
+        heading: "Print a receipt for a BestBuy.com order",
+        steps: [
+          "Sign in to your BestBuy.com account and open Orders.",
+          "Find your order and select See details & receipt.",
+          "Choose Print receipt or Print gift receipt.",
+          "If you checked out as a guest, use Check Order Status instead. Best Buy asks for the order number from your confirmation email, your last name and your phone number.",
+        ],
+      },
+      {
+        heading: "Get a copy of a Best Buy store receipt",
+        steps: [
+          "Go to the customer service counter at any Best Buy store.",
+          "If you paid by credit card, bring that card. Best Buy says it looks up the receipt with it.",
+          "If you are a My Best Buy member, Best Buy can look up the receipt by your phone number, email address or member ID.",
+          "Or call 1-888-BEST BUY (1-888-237-8289) and ask for a copy of your store receipt.",
+        ],
+      },
+      {
+        heading: "What Best Buy cannot look up",
+        body: "Best Buy says it cannot retrieve receipt copies for purchases paid in cash or by check if you are not a My Best Buy member. It also cannot retrieve copies for purchases made more than ten years ago.",
+      },
+      {
+        heading: "Best Buy returns with and without a receipt",
+        body: "Best Buy's standard return window is 15 days for most products, or 60 days for My Best Buy Plus and My Best Buy Total members (not for Marketplace products). Activatable devices such as cell phones have 14 days. The period starts the day you receive the product. You can return an in-store or online purchase at any Best Buy store; Best Buy asks you to bring the packing slip or receipt and the credit card you paid with. Refunds normally go back the way you paid. Cash over $800, and check or some debit card payments over $250, are refunded by check. Without proof of purchase, Best Buy says a refund may require an email address, will be store credit, may be denied or limited, and does not include state sales taxes and fees. For a gift bought at Best Buy and returned in a store, you get store credit for the purchase price.",
+      },
+      {
+        heading: "If Best Buy cannot find the purchase",
+        body: "Your card or bank statement still shows the date, the store and the amount of the purchase.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can Best Buy look up a receipt without the card I paid with?",
+        answer: "Yes, if you are a My Best Buy member: Best Buy says it can find the receipt by your phone number, email address or member ID. Cash and check purchases by non-members cannot be retrieved.",
+      },
+      {
+        question: "Can I return something to Best Buy without a receipt?",
+        answer: "Best Buy's policy says returns lacking proof of purchase may require an email address, are refunded as store credit, may be denied or limited, and do not get state sales taxes and fees back.",
+      },
+    ],
+    sources: [
+      { title: "Best Buy: Receipts for Best Buy Purchases", url: "https://www.bestbuy.com/site/help-topics/getting-receipt-copies/pcmcat204400050026.c?id=pcmcat204400050026", checked: "2026-10-14" },
+      { title: "Best Buy: Return & Exchange Policy", url: "https://www.bestbuy.com/site/help-topics/return-exchange-policy/pcmcat260800050014.c?id=pcmcat260800050014", checked: "2026-12-03" },
+      { title: "Best Buy: View Your Order History", url: "https://www.bestbuy.com/site/help-topics/view-order-history/pcmcat204400050029.c?id=pcmcat204400050029", checked: "2026-07-26" },
+      { title: "Best Buy: My Best Buy Memberships FAQs", url: "https://www.bestbuy.com/site/best-buy-membership-faqs/my-best-buy-faqs/pcmcat312400050004.c?id=pcmcat312400050004", checked: "2026-07-16" },
+    ],
+  },
+  "apple-store": {
+    slug: "apple-store-receipt-copy",
+    updated: "2026-12-05",
+    title: "Apple Receipts: Order Invoices, App Store and Returns",
+    description: "Where to find an Apple invoice for an apple.com or pickup order, how to see App Store purchase history and receipts, and Apple's 14-day US return rule.",
+    h1: "How to Find an Apple Receipt or Invoice",
+    lead: "Apple keeps two separate records. Devices and accessories ordered from Apple have an invoice in your online Order Status, while apps, subscriptions and other media purchases are listed at reportaproblem.apple.com and in the App Store.",
+    sections: [
+      {
+        heading: "Print an invoice for an apple.com or pickup order",
+        steps: [
+          "Go to your Order Listing page and sign in with your Apple Account. Without an account, Apple lets you sign in with the order number and the post code or email address.",
+          "Select an item to open the order details.",
+          "Select View Invoice at the top of the order details page.",
+          "Apple creates the invoice once an item is shipped or picked up. For help viewing or printing it, Apple lists 1-800-MY-APPLE.",
+        ],
+      },
+      {
+        heading: "Emails Apple sends for an order",
+        body: "For a shipped order, Apple sends a shipment notification email, and for a pickup order a Pickup Notification email once the item is at the store. If you did not get an order acknowledgment, pickup or shipment email, Apple says it may have an incorrect email address or the emails may be in your spam or junk mail folder. You can update the email address for an order from its order details.",
+      },
+      {
+        heading: "App Store, subscriptions and other media purchases",
+        steps: [
+          "Go to reportaproblem.apple.com and sign in to see a list of your purchases. If you know the amount but not the item, search for the amount.",
+          "On an iPhone or iPad, open the App Store, tap your photo or initials, tap Apps & Purchase History, then Purchase History. Tap Last 90 days to choose another range.",
+          "If a purchase is missing, you may have used a different Apple Account. Apple suggests searching your email for the words receipt from Apple or invoice from Apple; the receipt shows what was bought and which Apple Account was used.",
+          "To ask for a refund, choose I'd like to, then Request a refund, on reportaproblem.apple.com. Apple says to wait 24 to 48 hours for an update.",
+        ],
+      },
+      {
+        heading: "Apple's US return rules and the receipt",
+        body: "Apple's US sales policy says you can return or exchange a product with a receipt within 14 days of the date you receive it from Apple, in original condition with all its parts, accessories and packaging. Only items bought directly from Apple, online or in an Apple Store, can be returned to Apple, and only in the country of purchase. You can start an online return with Start a Return in your Order Listing, or take the item to any US Apple Store. Card refunds go to the card-issuing bank within five business days of Apple receiving the item. Returns with a gift receipt get an Apple Gift Card. Apple's policy does not say what happens if you have no receipt.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement still shows the date, the merchant and the amount of the charge.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What if I lost my receipt for an Apple return?",
+        answer: "Apple's US policy allows returns and exchanges with a receipt within 14 days and does not publish a rule for returns without one. For an order placed with Apple online, the invoice is in your Order Listing, and you can start the return there.",
+      },
+      {
+        question: "Can I get an Apple invoice without an Apple Account?",
+        answer: "Yes. Apple says you can view your orders by signing in with your order number along with the post code or email address, then select View Invoice in the order details.",
+      },
+    ],
+    sources: [
+      { title: "Apple: Viewing & Changing Orders", url: "https://www.apple.com/shop/help/viewing_changing_orders", checked: "2026-12-05" },
+      { title: "Apple: Returns & Refunds", url: "https://www.apple.com/shop/help/returns_refund", checked: "2026-12-05" },
+      { title: "Apple: Sales and Refund Policy (U.S. Retail)", url: "https://www.apple.com/legal/sales-support/sales-policies/retail_us.html", checked: "2026-12-05" },
+      { title: "Apple Support: View your purchase history for the App Store and other Apple media services", url: "https://support.apple.com/en-us/118212", checked: "2026-12-05" },
+      { title: "Apple Support: Request a refund for apps or content that you bought from Apple", url: "https://support.apple.com/en-us/118223", checked: "2026-12-05" },
+    ],
+  },
+  "ulta-beauty": {
+    slug: "ulta-beauty-receipt-copy",
+    updated: "2026-12-05",
+    title: "Ulta Receipt Lookup: Lost Receipts and Returns",
+    description: "Ulta can look up a lost receipt if you used your Rewards Member ID. Where Ulta orders are kept, and Ulta's return rules with a receipt, a gift receipt or none.",
+    h1: "How to Find a Lost Ulta Beauty Receipt",
+    lead: "Ulta Beauty says that if you lost your receipt and used your Ulta Beauty Rewards Member ID for the purchase, the store can look it up for you. Online orders are kept in your Ulta.com account under My Orders.",
+    sections: [
+      {
+        heading: "Where Ulta Beauty keeps your purchases",
+        body: "For Ulta.com orders, Ulta says Rewards members can check their orders by logging in at ulta.com or in the app and going to My Orders. Without signing in, you can track an order on the Order Status page with your email address and order number. For store purchases, the paper receipt is the record, and Ulta prints your points balance at the bottom of it. To link a store purchase to your Rewards account, Ulta says to give the associate your phone number or show your Member ID barcode in the Ulta Beauty app at checkout.",
+      },
+      {
+        heading: "Find a lost Ulta Beauty receipt",
+        steps: [
+          "For an online order, sign in at ulta.com or in the app and open My Orders, or find the original order confirmation email.",
+          "For a store purchase made with your Member ID, ask the store to look it up. Ulta says the store can do this if you used your Member ID.",
+          "For other help, Ulta lists Guest Services at 1-866-983-8582, 7am to 11pm CT, seven days a week.",
+        ],
+      },
+      {
+        heading: "Ulta returns with and without a receipt",
+        body: "Ulta's policy gives 30 days from the purchase date for a refund to the original form of payment, and 31 to 60 days for a merchandise credit. It says proof of purchase is required for any return unless Ulta can verify the original purchase in its system, and that it requires a government-issued physical ID and either a phone number or email for any return. With a gift receipt, a return within 60 days can only be exchanged for a product of equal or lesser value or returned for a merchandise credit. For an Ulta.com order returned in a store, Ulta asks for the original order confirmation email and all original packaging.",
+      },
+      {
+        heading: "Delivery app and TikTok Shop purchases",
+        body: "Ulta says DoorDash and Instacart purchases can be returned at an Ulta Beauty store within 60 days with the DoorDash or Instacart receipt, for a merchandise credit. Uber Eats purchases go back to a store with the Uber Eats receipt, and the refund goes to your Uber Eats account. Ulta Beauty on TikTok Shop orders can only be returned in the TikTok app, and their purchase history is only in the TikTok app.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "If Ulta cannot find the purchase, your card or bank statement still shows the date, the store and the amount.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can Ulta look up my receipt?",
+        answer: "Ulta says that if you lost your receipt and used your Member ID for the purchase, the store can look it up for you.",
+      },
+      {
+        question: "Can I return to Ulta without a receipt?",
+        answer: "Only if Ulta can verify the original purchase in its system. Its policy says proof of purchase is required unless it can, and it asks for a government-issued physical ID and a phone number or email for any return.",
+      },
+      {
+        question: "Can I add a store purchase to my Rewards account afterwards?",
+        answer: "Ulta says to log in to your Ulta Beauty Rewards account and complete its missing transaction form within 30 days of the purchase, with your receipt handy.",
+      },
+    ],
+    sources: [
+      { title: "Ulta Beauty: Guest Services (Returns, Tracking, Missing Transactions)", url: "https://www.ulta.com/guestservices/all", checked: "2026-12-05" },
+      { title: "Ulta Beauty: Ulta Beauty Rewards FAQs", url: "https://www.ulta.com/rewards/faq", checked: "2026-12-05" },
+      { title: "Ulta Beauty: Order Status", url: "https://www.ulta.com/account/order-status", checked: "2026-12-05" },
+    ],
+  },
+  nordstrom: {
+    slug: "nordstrom-return-policy",
+    updated: "2026-12-05",
+    title: "Nordstrom Receipt Lookup and Returns Without a Receipt",
+    description: "Where Nordstrom keeps your purchase history, how to find a past purchase, and what Nordstrom says about returns with a receipt, a gift receipt or no receipt.",
+    h1: "How to Find a Nordstrom Receipt or Return Without One",
+    lead: "Nordstrom says a receipt or order number finds your purchase fastest, but without one it should be able to find the purchase in other ways. If you are a Nordy Club member, Nordstrom says your in-store and online purchases show up in your purchase history.",
+    sections: [
+      {
+        heading: "Where Nordstrom keeps your purchase record",
+        body: "Signed in to your Nordstrom.com account, Purchase History shows the status, order dates and order numbers of past orders. Nordstrom says that if you are a Nordy Club member, your in-store and online purchase information shows up under your purchase history. To be recognized as a member at checkout in a store, Nordstrom says to use your Nordstrom card or tell the salesperson you are a Nordy Club member.",
+      },
+      {
+        heading: "Find a past Nordstrom purchase",
+        steps: [
+          "Sign in to your Nordstrom.com account and open your purchase history.",
+          "Without an account, use the order number from your confirmation email on the order information page.",
+          "If an older order is no longer in your purchase history, Nordstrom says to check your order confirmation emails or call customer care at 1.888.282.6060.",
+        ],
+      },
+      {
+        heading: "Nordstrom returns with a receipt or gift receipt",
+        body: "Nordstrom says it handles returns on a case-by-case basis and that there are no time limits for returns or exchanges. For a store return, it asks you to bring the item with your receipt and original form of payment. Refunds with a sales receipt go to the original form of payment, including gift cards, so Nordstrom says to keep your gift cards even with a zero balance. With a gift receipt, the refund may go to the original form of payment or a Nordstrom gift card.",
+      },
+      {
+        heading: "Returning to Nordstrom without a receipt",
+        body: "Nordstrom says that without a receipt it should be able to find the purchase in other ways, but may ask for more information. If it chooses to give a refund and no record of sale is available, it asks for personal identification and gives the refund at the current price on a Nordstrom gift card. For a mail return without an account or order information, Nordstrom has a separate guest return form.",
+      },
+      {
+        heading: "Nordstrom Rack and fine jewelry",
+        body: "Nordstrom accepts eligible returns of Nordstrom and Nordstrom.com items at Nordstrom Rack stores, but not fine jewelry or designer items. Nordstrom Rack has its own return policy, published on the Nordstrom Rack site. Fine jewelry bought online cannot be returned by mail: take it to a Nordstrom store with a Fine Jewelry department, with your order confirmation (email or digital receipt) and/or the card you paid with.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "If Nordstrom cannot find the purchase, your card or bank statement still shows the date, the store and the amount.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I return to Nordstrom without a receipt?",
+        answer: "Nordstrom says it should be able to find the purchase in other ways. If no record of sale is available and it chooses to refund, it asks for ID and refunds the current price on a Nordstrom gift card.",
+      },
+      {
+        question: "Does Nordstrom have a time limit for returns?",
+        answer: "Nordstrom says there are no time limits for returns or exchanges and that it handles returns case by case. Nordstrom Rack publishes its own policy.",
+      },
+      {
+        question: "Where is my Nordstrom purchase history?",
+        answer: "In your Nordstrom.com account. Nordstrom says Nordy Club members see in-store and online purchases there.",
+      },
+    ],
+    sources: [
+      { title: "Nordstrom: Returns & Exchanges", url: "https://www.nordstrom.com/browse/customer-service/return-policy", checked: "2026-12-05" },
+      { title: "Nordstrom: Frequently Asked Questions", url: "https://www.nordstrom.com/browse/customer-service/frequently-asked-questions", checked: "2026-12-05" },
+      { title: "Nordstrom: The Nordy Club FAQs", url: "https://www.nordstrom.com/browse/nordy-club/faq", checked: "2026-12-05" },
+    ],
+  },
 };
