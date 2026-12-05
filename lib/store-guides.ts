@@ -2831,4 +2831,537 @@ export const STORE_GUIDES: Readonly<Record<string, StoreGuide>> = {
       { title: "Walmart: Returns", url: "https://www.walmart.com/cp/returns/1231920", checked: "2026-12-05" },
     ],
   },
+  "costco": {
+    slug: "costco-lost-receipt",
+    updated: "2026-12-05",
+    title: "Costco Receipts: Print Online or at the Membership Counter",
+    description: "How to view and print a Costco warehouse receipt in your Costco.com account, get an older copy at the membership counter, and what Costco says about returns.",
+    h1: "How to Get a Copy of a Costco Receipt",
+    lead: "Costco says you can view and print receipts for in-warehouse purchases from the last two years in your Costco.com account. For an older purchase, the membership counter at your local warehouse can print a copy.",
+    sections: [
+      {
+        heading: "Print a warehouse receipt from your Costco.com account",
+        body: "Costco says your membership must be verified before you can view in-warehouse receipts online, and you can only see the purchase history of the membership linked to the account you are signed in to.",
+        steps: [
+          "Sign in to your Costco.com account.",
+          "Select Orders & Returns, then the In-Warehouse tab under Orders & Purchases.",
+          "To go further back, pick another six-month period in the Showing dropdown. Receipts go back up to two years.",
+          "Find the purchase and select View Receipt.",
+          "Select Print Receipt.",
+        ],
+      },
+      {
+        heading: "Costco receipts older than two years",
+        body: "For a warehouse purchase more than two years old, Costco says to visit the membership counter of your local warehouse with your picture ID, your Costco membership number and the date of the purchase. Costco says it can print a copy for you there.",
+      },
+      {
+        heading: "What your Costco purchase history does not show",
+        body: "Costco says new warehouse purchases can take up to 24 hours to appear. Instacart orders, Food Court, Optical and Travel purchases are not in your online warehouse history, and gasoline is shown only for purchases on or after September 30, 2024. For those, Costco says to contact your local warehouse or Customer Service. Pharmacy purchases show as Universal on your transaction receipt, Costco says.",
+      },
+      {
+        heading: "Receipts for Costco.com orders",
+        body: "Costco says receipts for Costco.com orders placed in the last two years are online and ready to print. Select Orders & Returns, choose the date range, select View Order Details next to the order and then Print Invoice. If you cannot print it, or the order is more than two years old, Costco says to contact it and it can email a copy to the Bill To email address you used when placing the order.",
+      },
+      {
+        heading: "Costco returns with or without a receipt",
+        body: "Costco's return policy guarantees your satisfaction on every product it sells and refunds the purchase price, with exceptions. Warehouse purchases go back to the returns counter at any Costco warehouse. Costco.com orders can be returned at any warehouse or started through Costco.com. Costco says it helps to have the receipt or the original packaging, but it may not be necessary to process your return. Electronics such as televisions, major appliances, computers, tablets, cameras and cell phones must be returned within 90 days of the date you received them. Shop Cards, gift cards, tickets, precious metals and airline and live event items are non-refundable. Costco notes that limitations apply.",
+      },
+      {
+        heading: "If you cannot get a copy from Costco",
+        body: "If a purchase is missing from your history, Costco says to reach out to your local warehouse or contact Customer Service. If no copy can be had, your card or bank statement still shows the date, the amount and the warehouse.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I print a Costco receipt from the Costco app?",
+        answer: "No. Costco's app FAQ says there are currently no receipt printing capabilities in the mobile app. You can see your purchases in the app under Orders & Purchases in the Membership section, and print receipts from your Costco.com account instead.",
+      },
+      {
+        question: "How far back can I get a Costco receipt online?",
+        answer: "Two years, for both in-warehouse receipts and Costco.com order receipts. For an older warehouse purchase, go to the membership counter. For an older Costco.com order, Costco says to contact it for an emailed copy.",
+      },
+    ],
+    sources: [
+      { title: "Costco: Can I get a duplicate receipt for my warehouse purchase?", url: "https://customerservice.costco.com/app/answers/answer_view/a_id/696/~/can-i-get-a-duplicate-receipt-for-my-warehouse-purchase", checked: "2026-12-05" },
+      { title: "Costco: How do I view my receipts for in-warehouse purchases?", url: "https://customerservice.costco.com/app/answers/answer_view/a_id/10306/~/how-do-i-view-my-receipts-for-in-warehouse-purchases", checked: "2026-12-05" },
+      { title: "Costco: How can I get a receipt for a Costco.com order?", url: "https://customerservice.costco.com/app/answers/answer_view/a_id/758/~/how-can-i-get-a-receipt-for-a-costco.com-order", checked: "2026-12-05" },
+      { title: "Costco: What is Costco's return policy?", url: "https://customerservice.costco.com/app/answers/answer_view/a_id/1191/~/what-is-costcos-return-policy", checked: "2026-12-05" },
+      { title: "Costco: How can I return an item purchased in a Costco Warehouse?", url: "https://customerservice.costco.com/app/answers/answer_view/a_id/712/~/how-can-i-return-an-item-purchased-in-a-costco-warehouse", checked: "2026-12-05" },
+      { title: "Costco: Costco Mobile App - Shopping FAQs", url: "https://customerservice.costco.com/app/answers/answer_view/a_id/10298/~/costco-mobile-app---shopping-faqs", checked: "2026-12-05" },
+    ],
+  },
+  "nike": {
+    slug: "nike-return-policy",
+    updated: "2026-12-05",
+    title: "Nike Receipts: Order History, Member Pass and Returns",
+    description: "Where Nike keeps your receipts in the Nike App and on nike.com, what Nike accepts as proof of purchase for a return, and how guests and gift recipients return.",
+    h1: "Do Nike Members Need a Receipt to Make a Return?",
+    lead: "Usually not. Nike tells members not to worry about saving a receipt: online orders, and store purchases made after scanning your Member Pass from the Nike App, sit in your order history, which Nike accepts as proof of purchase.",
+    sections: [
+      {
+        heading: "Where your Nike receipts are kept",
+        body: "Sign in on nike.com or open the Nike App and go to your order history. Nike says that if you scanned your Member Pass when you shopped in a Nike store, the store purchase should show there too, and that each order's barcode is in the same place. For online orders, Nike emails an Order Confirmation, then a second email when the products ship. Nike's US Terms of Sale cover nike.com, the Nike App and SNKRS.",
+      },
+      {
+        heading: "Getting a copy of a Nike receipt",
+        steps: [
+          "Online or app order: keep the Order Confirmation email. Nike's terms say the final price with actual tax is recorded there and recommend you print or download it.",
+          "Store purchase with your Member Pass scanned: open the order in your order history.",
+          "Store purchase without the pass: the printed receipt is the record, and Nike's terms recommend you save it.",
+          "Nike's help pages do not say whether a store can reprint a lost receipt, so ask the store where you paid or Nike's customer service.",
+        ],
+      },
+      {
+        heading: "What Nike accepts as proof of purchase",
+        body: "Nike's return policy says proof of purchase is required. In a Nike store, Nike says that can be your order number, the order barcode from your order history, or the original store receipt. To return an online order at a store, bring the items, your original form of payment, and the order barcode or order number. Nike Clearance stores do not accept returns of any kind.",
+      },
+      {
+        heading: "Nike's return window, ID and refunds",
+        body: "Nike gives 60 days from an online order's delivery or a store purchase, with exceptions: SNKRS Reserve orders, gift cards and Custom Jersey By You soccer jerseys cannot be returned, and Apple Watch accessories have 14 days. Nike says it may require and electronically capture information from a valid state or government ID for all returns and exchanges, and may limit returns with or without receipts. Refunds go to the original form of payment. Returns are free for Nike Members; guests who ship a return print a label and pay the shipping.",
+      },
+      {
+        heading: "Gifts and Nike items bought elsewhere",
+        body: "For a gift, Nike says to take the item and the proof of purchase to a Nike store, other than a Clearance store, within 60 days, for a refund on a Nike gift card. Nike items bought at another retailer go back to that retailer.",
+      },
+      {
+        heading: "If no record turns up",
+        body: "If the purchase is not in your order history and the receipt is gone, your card or bank statement still shows the date, the amount and where you paid.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I ship back something I bought in a Nike store?",
+        answer: "Yes, if it is in your order history because you scanned your Member Pass. Nike says to open the order, select Start a Return or Exchange and follow the prompts, though a refund comes faster if you return at a Nike store.",
+      },
+      {
+        question: "Does Nike ask for ID on returns?",
+        answer: "It can. Nike's return policy reserves the right to require and electronically capture information from a valid state or government ID for all returns and exchanges.",
+      },
+    ],
+    sources: [
+      { title: "Nike: What Is Nike's Return Policy?", url: "https://www.nike.com/help/a/returns-policy", checked: "2026-12-05" },
+      { title: "Nike: How Do I Return or Exchange My Nike Order?", url: "https://www.nike.com/help/a/how-to-return", checked: "2026-12-05" },
+      { title: "Nike: How Do I Return My Online Order to a Nike Store?", url: "https://www.nike.com/help/a/store-return", checked: "2026-12-05" },
+      { title: "Nike: What Is Nike Membership?", url: "https://www.nike.com/help/a/member-benefits", checked: "2026-12-05" },
+      { title: "Nike: Terms of Sale (United States)", url: "https://agreementservice.svs.nike.com/us/en_us/rest/agreement?agreementType=termsOfSale&country=US&language=en&requestType=redirect&uxId=com.nike.commerce.nikedotcom.web", checked: "2026-12-05" },
+    ],
+  },
+  "gucci": {
+    slug: "gucci-lost-receipt",
+    updated: "2026-12-05",
+    title: "Gucci Receipts: Online Invoices, Store Proof and Returns",
+    description: "Where a Gucci purchase record is kept: My Orders and the digital invoice for online orders, proof of purchase for store buys, and Gucci's US return rules.",
+    h1: "Gucci Receipts and Proof of Purchase: What Gucci Says",
+    lead: "For a Gucci.com order, the record is in your MY GUCCI account and the digital invoice in your shipment confirmation email. For a store purchase, Gucci asks for a valid proof of purchase, and its FAQ does not describe a way to reissue a lost store receipt.",
+    sections: [
+      {
+        heading: "Gucci.com orders: My Orders and the digital invoice",
+        body: "Gucci says that with a Gucci.com account you can see all order information within your account, under My Orders. The digital invoice comes in your shipment confirmation email. Keep that email: Gucci asks for a printed copy of the digital invoice when you return an online order in a store. If you paid with Amazon Pay, Gucci says the order does not appear under Your Orders on your Amazon account.",
+      },
+      {
+        heading: "Store purchases: keep the proof of purchase",
+        body: "Gucci's FAQ says merchandise bought in a store must come back with a valid proof of purchase, and that items bought at a Gucci store, a Gucci outlet or another retailer can only be returned to the store where they were bought. The FAQ does not say whether a boutique can look up or reissue a lost receipt, so ask the store where you paid or a Gucci Client Advisor, by phone at 1.877.482.2430 or by live chat.",
+      },
+      {
+        heading: "Returning a Gucci.com order",
+        body: "Gucci gives 30 days from delivery. Items must be in original condition with original tags attached, and beauty products only unopened within 10 days. Made to Order, DIY, personalized and lingerie items are final sale.",
+        steps: [
+          "Select Return Item(s) under My Orders in your MY GUCCI account, or select Return in your delivery confirmation email.",
+          "Choose the items. Gucci emails a confirmation with a prepaid shipping label and a QR code.",
+          "Pack the items in the original packaging and send them with the label. Gucci says returns sent this way are complimentary.",
+          "To return in a store instead, go to a Gucci store in the United States, not an outlet or a department store such as Nordstrom or Saks Fifth Avenue, and bring the printed digital invoice.",
+        ],
+      },
+      {
+        heading: "Refunds and in-store purchases",
+        body: "For store purchases, Gucci says merchandise must be unworn, in its original packaging with tags attached, and come with a valid proof of purchase. Refunds are issued in the same form as the original payment, and outlet locations only accept exchanges. Personalized, made to measure and made to order products, and fragrance and beauty products, are not accepted for refund or exchange. For online returns, Gucci says it processes them within 10 business days of reaching the warehouse, that funds can take up to 10 to 15 business days to appear, and that original shipping charges are not refunded.",
+      },
+      {
+        heading: "Bought abroad, or a watch to repair",
+        body: "Gucci says purchases made in another country cannot be returned or refunded, but can be exchanged with proof of purchase. For a timepiece repair, Gucci asks for the warranty card and the original sales receipt.",
+      },
+      {
+        heading: "If you cannot find the receipt",
+        body: "Your card or bank statement still shows the date, the store and the amount of the purchase.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I return a Gucci item bought at Nordstrom or Saks to a Gucci store?",
+        answer: "Gucci's FAQ says items bought at another retailer or distributor may only be returned to the store of the original purchase, so the return goes back to the store where you bought it.",
+      },
+      {
+        question: "What do I bring to return a Gucci.com order in a store?",
+        answer: "The item in its original packaging and a printed copy of the digital invoice from your shipment confirmation email. Gucci outlet stores do not take these returns.",
+      },
+    ],
+    sources: [
+      { title: "Gucci: Frequently Asked Questions (United States)", url: "https://www.gucci.com/us/en/st/faq", checked: "2026-12-05" },
+    ],
+  },
+  "instacart": {
+    slug: "instacart-receipt-copy",
+    updated: "2026-12-05",
+    title: "Instacart Receipt: Where to Find It in Your Orders",
+    description: "Where Instacart keeps your receipt in the app and on the website, why it differs from checkout, PDF exports for Business accounts and how to report a problem.",
+    h1: "How to Find and Read an Instacart Receipt",
+    lead: "Instacart keeps the receipt for each order in your account under Orders, and says it emails you a delivery receipt when the order is complete. The final receipt can differ from the estimated total at checkout.",
+    sections: [
+      {
+        heading: "Open the receipt in the app or on the website",
+        body: "Instacart says taxes are included in the order total on the delivery receipt it emails you when your order is complete.",
+        steps: [
+          "In the app, tap the Account icon, then Orders, then the order you want.",
+          "Tap your delivery address and payment information, then tap Receipt.",
+          "On the website, click Your orders, click the order, then click Receipt on the left of the screen.",
+        ],
+      },
+      {
+        heading: "Why the receipt total differs from checkout",
+        body: "Instacart says your final receipt may differ from the estimated total. Not Charged next to an item means the shopper refunded it before checkout, so you were never billed. The Charges section at the bottom lists the Original Charge, any Additional Charge for items you added, any Adjustment Charge when an item cost more than estimated (such as a heavier weighted item), any Refund for order issue, and the Total Charged. Tips added or changed after delivery may appear as a separate charge on your card statement.",
+      },
+      {
+        heading: "PDF receipts for Instacart Business accounts",
+        body: "For Instacart Business accounts, Instacart says you can export your order receipt history to a PDF and CSVs. Admins can export their team's receipts from the Dashboard and download them from a link sent by email. Instacart's receipt article for personal accounts does not mention a download or print option.",
+      },
+      {
+        heading: "Report a problem or ask for a refund",
+        body: "Instacart says you can report missing, incorrect, damaged or late items within three days of pickup or delivery. It may refund or credit up to the amount you paid for an item. Refunds for PayPal and Klarna go back to those accounts, and only Instacart, not the retailer, can refund EBT SNAP purchases.",
+        steps: [
+          "In the app, tap the Account icon, then Orders, then Get help on the order.",
+          "On the website, go to Your orders and click Report a problem on the order.",
+          "Choose the issue and the items, then select your preferred resolution. Instacart says it emails a confirmation of any credit or refund.",
+        ],
+      },
+      {
+        heading: "Returning an item to the store",
+        body: "Instacart says returns follow each store's own policy, and some retailers do not accept Instacart returns. For an in-store return, show your digital Instacart receipt from Your orders, return within the store's window, pay with the same card as the original order, and bring government-issued ID if the store requires it. Instacart says fresh produce, deli items and beverages cannot be returned in store; for those, contact Instacart Customer Experience. Service fees are generally not refundable.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "If you cannot open the order in your account, your card or bank statement still shows the date, the amount and that the charge came from Instacart.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Why is my Instacart refund not on my bank statement?",
+        answer: "Instacart says a refund requested within 24 hours of receiving your order may be a same-day refund, which changes the original charge instead of appearing as a separate line. It says most refunds appear within 5 to 10 business days, depending on your bank.",
+      },
+      {
+        question: "Can I download or print an Instacart receipt as a PDF?",
+        answer: "Instacart's help describes PDF and CSV exports of receipt history for Instacart Business accounts. For a personal account, its receipt article says to open the receipt from the order and does not describe a download or print button.",
+      },
+    ],
+    sources: [
+      { title: "Instacart: View receipts and charges", url: "https://www.instacart.com/help/section/866017999/3572973670", checked: "2026-12-05" },
+      { title: "Instacart: Report a problem with your order", url: "https://www.instacart.com/help/section/3252458959/3279632311", checked: "2026-12-05" },
+      { title: "Instacart: Retailer return policies", url: "https://www.instacart.com/help/section/3252458959/4243249874", checked: "2026-12-05" },
+      { title: "Instacart: Manage business orders", url: "https://www.instacart.com/help/section/3375565582/3216676979", checked: "2026-12-05" },
+      { title: "Instacart: Instacart fees and taxes", url: "https://www.instacart.com/help/section/866017999/1008673002", checked: "2026-12-05" },
+    ],
+  },
+  "popeyes": {
+    slug: "popeyes-refund-policy",
+    updated: "2026-12-05",
+    title: "Popeyes Receipt: Rewards Points, Refunds and DoorDash Orders",
+    description: "What Popeyes' own terms say about receipts and refunds: claiming Rewards points with a restaurant receipt, app order refunds, and DoorDash order receipts.",
+    h1: "Popeyes Receipts and Refunds: What Popeyes Says",
+    lead: "Popeyes' published pages describe no way to look up or reprint a receipt. Its Rewards terms say a restaurant receipt is needed to claim points you did not scan for, and that lost receipts cannot be replaced.",
+    sections: [
+      {
+        heading: "Keep the paper receipt from a restaurant visit",
+        body: "Popeyes' Rewards terms say you earn points in a restaurant by scanning the QR code in the Popeyes app or by paying with a credit card linked to your account. If you forget to scan, Popeyes says you can claim the points on the Claim Points page of its website within 48 hours of the purchase. You need an account and a valid receipt, only one receipt per day is eligible, and Popeyes says lost, stolen or misplaced receipts cannot be replaced.",
+      },
+      {
+        heading: "Points that did not post",
+        body: "Popeyes says points are added to your account within 48 hours of an eligible purchase. If they have not appeared after 48 hours, the terms say to go to the Popeyes support page, and that requests for missing points must be received within 60 days of the transaction.",
+      },
+      {
+        heading: "App and website orders: what the terms say about refunds",
+        body: "Popeyes app and website orders are covered by its Mobile Order and Payment Terms, a contract with Restaurant Brands International and its companies, including Popeyes. The terms say an order cannot be canceled once confirmed, and an order that is not picked up at the selected time is discarded without a refund. If an order cannot be delivered to your address, the terms say it is cancelled and refunded. Otherwise, any refund is decided case by case at the company's sole discretion. If you are unhappy with the food or service, the terms say to contact the Popeyes restaurant that fulfilled your order directly.",
+      },
+      {
+        heading: "Delivery ordered in the Popeyes app",
+        body: "Popeyes says delivery through its app and website is powered by third-party delivery providers and that prices are higher than in the restaurant. Its delivery terms list a delivery fee, a service fee based on distance and, in some places, a geographical fee.",
+      },
+      {
+        heading: "Popeyes ordered through DoorDash",
+        body: "For Popeyes ordered in the DoorDash app or website, DoorDash keeps the receipt with the order and handles problem reports.",
+        steps: [
+          "In the DoorDash app, go to the Orders tab, select the order and press Receipt in the Order Details section.",
+          "On the DoorDash website, select Orders, select the order, click View Receipt, then Download Receipt.",
+          "For a missing or incorrect item, select the order, tap Help and choose Missing or incorrect items. DoorDash says it may offer a credit, refund or redelivery.",
+        ],
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the place and the amount of the purchase. For an app order, Popeyes' terms say the total may be charged in more than one transaction, so look for every charge from that order.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What is the Popeyes refund policy?",
+        answer: "For app and website orders, Popeyes' Mobile Order and Payment Terms say charges for completed orders may not be cancelled, returned or refunded, and that refund requests are decided case by case at the company's sole discretion.",
+      },
+      {
+        question: "Can I get Popeyes Rewards points without the receipt?",
+        answer: "Points post automatically when you scan the app's QR code or pay with a card linked to your account. If you did neither, Popeyes says a valid receipt is required to claim the points, and lost receipts cannot be replaced.",
+      },
+      {
+        question: "Do Uber Eats orders earn Popeyes Rewards points?",
+        answer: "Yes. Popeyes' Rewards terms list orders placed through Uber Eats, for signed-in members, as eligible for points.",
+      },
+    ],
+    sources: [
+      { title: "Popeyes: Rewards Terms", url: "https://www.popeyes.com/rewards-terms/", checked: "2026-12-05" },
+      { title: "Popeyes: Mobile Order and Payment Terms", url: "https://www.popeyes.com/mobile-order-and-payment-terms/", checked: "2026-12-05" },
+      { title: "Popeyes: Delivery Terms", url: "https://www.popeyes.com/delivery-terms/", checked: "2026-12-05" },
+      { title: "DoorDash: How do I receive a receipt for my order?", url: "https://help.doordash.com/en-us/consumers/article/how-do-i-receive-a-receipt-for-my-order", checked: "2026-12-05" },
+      { title: "DoorDash: How can I report a missing or incorrect item from my order?", url: "https://help.doordash.com/en-us/consumers/article/my-order-was-missing-an-item-incorrect-order", checked: "2026-12-05" },
+    ],
+  },
+  "ikea": {
+    slug: "ikea-receipt-copy",
+    updated: "2026-12-05",
+    title: "IKEA Receipts: Family Purchase History and Lost Receipts",
+    description: "Where IKEA keeps receipts: IKEA Family purchase history, the app and online orders. How IKEA finds a lost receipt by card, and its receipt and ID return rules.",
+    h1: "How to Find a Lost IKEA Receipt",
+    lead: "IKEA says that if you used your IKEA Family card at checkout, a copy of your receipt is in your Family account under your purchase history. If you are not a member and paid by card, IKEA says to contact its US Customer Support Center for help locating a copy.",
+    sections: [
+      {
+        heading: "IKEA Family members: look in your purchase history",
+        body: "IKEA's FAQ says a copy of your receipt and previous purchases can be found in your Family account under your purchase history, if an IKEA Family card was used at checkout. IKEA's Family page says you can use your Family card in the IKEA app to make purchases and check your receipt history.",
+      },
+      {
+        heading: "Paid by card without IKEA Family: call the Customer Support Center",
+        body: "In its answer on warranty claims, IKEA's FAQ says it may be able to locate a copy of a receipt from four details, usually found on a bank statement. Its FAQ does not describe a lookup for purchases paid in cash.",
+        steps: [
+          "Find the last 4 digits of the card you used.",
+          "Note the store location and the approximate date of purchase.",
+          "Find the exact amount of the transaction on your bank or card statement.",
+          "Call the IKEA US Customer Support Center at 1-888-888-4532.",
+        ],
+      },
+      {
+        heading: "Online orders: My orders and the order confirmation",
+        body: "IKEA says you can check an order online with your order number and the email or phone number you used. If you were logged in to IKEA Family when you ordered, you can also see all your previous orders. IKEA says its order tools show order details and let you download the receipt for store orders. IKEA's exchange and warranty rules accept the online order confirmation in place of a receipt.",
+      },
+      {
+        heading: "IKEA returns need a receipt and photo ID",
+        body: "IKEA's return policy gives 365 days for new and unopened products and 180 days for opened products, each with proof of purchase. It says you must have your receipt and a valid government-issued photo ID to return or exchange. Refunds go to the form of payment you used, and only the net price shown on the receipt is refunded. For an exchange, IKEA says to bring the item, photo ID, the receipt or online order confirmation, and the card you used. Returns are not accepted at IKEA Planning Studio or Pick Up Point locations.",
+      },
+      {
+        heading: "Other times IKEA asks for the receipt",
+        body: "IKEA says warranty claims must come with a proof of purchase, either the receipt or the order confirmation. A receipt is also required to claim an item you left behind at checkout. IKEA's FAQ notes that its full return policy is printed on the back of its receipts.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "If IKEA cannot find the purchase, your card or bank statement still shows the date, the store and the amount.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can IKEA look up a receipt with my credit card?",
+        answer: "IKEA's FAQ says it may be able to locate a copy using the last 4 digits of the card, the store location, an approximate date and the exact amount. It says to contact the US Customer Support Center at 1-888-888-4532 with those details.",
+      },
+      {
+        question: "Can I return something to IKEA without a receipt?",
+        answer: "IKEA's return policy says you must have your receipt and a valid government-issued photo ID to return or exchange a product. It says situations outside the policy are handled case by case, with an inspection of the item at your local store.",
+      },
+    ],
+    sources: [
+      { title: "IKEA: Customer service FAQ", url: "https://www.ikea.com/us/en/customer-service/faq/", checked: "2026-12-05" },
+      { title: "IKEA: Return policy", url: "https://www.ikea.com/us/en/customer-service/returns-claims/", checked: "2026-12-05" },
+      { title: "IKEA: How to return or exchange", url: "https://www.ikea.com/us/en/customer-service/returns-claims/return-policy/", checked: "2026-12-05" },
+      { title: "IKEA: Track and manage your order", url: "https://www.ikea.com/us/en/customer-service/track-manage-order/", checked: "2026-12-05" },
+      { title: "IKEA: IKEA Family", url: "https://www.ikea.com/us/en/ikea-family/", checked: "2026-12-05" },
+    ],
+  },
+  "macy-s": {
+    slug: "macy-s-lost-receipt",
+    updated: "2026-12-05",
+    title: "Macy's Receipts: eReceipts, Purchase History and Lookups",
+    description: "Where Macy's keeps receipts: eReceipts, Purchase History for store purchases on a saved card, and online orders. How lookups and no-receipt returns work.",
+    h1: "How to Get a Copy of a Macy's Receipt",
+    lead: "Macy's says receipt information can usually be retrieved for up to two years after purchase, and that a store colleague or Customer Care may be able to locate it. If your card is saved to your Macy's Wallet, eligible store purchases also appear in your Purchase History online.",
+    sections: [
+      {
+        heading: "eReceipts by email",
+        body: "Macy's offers receipts by email, on paper, or both, and says eReceipts are available for most in-store purchases. Some transactions or payment types may not qualify. Only one email address can be linked to eReceipts at a time.",
+        steps: [
+          "On a computer, select the menu in the top-right corner and choose Profile.",
+          "Select Preferences, then Notifications.",
+          "Under In Store Receipts, select Edit and choose email, paper or both.",
+        ],
+      },
+      {
+        heading: "Store purchases in your Purchase History",
+        body: "Macy's says you can view eligible in-store purchases online by saving your credit card to your Macy's Wallet. Purchases made with that card show back to October 12, 2018. Macy's notes that Purchase History is a summary, and the store receipt shows the full transaction details. Most furniture and mattress purchases, and orders placed in store for shipment by a colleague, do not appear.",
+        steps: [
+          "Sign in and save the card you paid with to your Macy's Wallet.",
+          "Open the menu and choose Order History. On a phone, go to My Account, then Order History.",
+          "Select See Store Purchases.",
+        ],
+      },
+      {
+        heading: "Ask Macy's to find a lost receipt",
+        body: "Macy's says a store colleague or Customer Care may be able to locate a purchase using your account number, a return label or a gift registry number. For returns without a receipt, Macy's also lists the credit card used, your order number or email confirmation, and the packing slip or shipping label. For missing or replacement eReceipts, Macy's Customer Care number is 1-866-593-2543 (TTY: 711).",
+      },
+      {
+        heading: "Online orders and orders placed in a store",
+        body: "Macy's says you can view an online order by signing in, or with your order number and the email or phone number you used. A shipping confirmation email is sent when the order ships. For an order placed in a store, Macy's says to have your receipt ready and contact that store, or call 1-800-289-6229 (TTY: 711).",
+      },
+      {
+        heading: "Macy's returns with and without a receipt",
+        body: "Macy's says most items can be returned within 30 days of delivery or purchase, and that an eReceipt or a paper receipt can be used. Store purchases go back to a Macy's store. Online orders can be returned in store or by mail, and mail returns cost non-members of Star Rewards $9.99 plus tax. With proof of purchase, the refund goes to your original form of payment. For registry gifts, a gift receipt or registry number gets you store credit. If your receipt cannot be found, Macy's says a store credit may be issued for the item's lowest selling price within the last 180 days.",
+      },
+      {
+        heading: "If no copy can be found",
+        body: "Your card or bank statement still shows the date, the store and the amount of the purchase.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can Macy's look up a receipt with my credit card?",
+        answer: "Macy's return page lists the credit card used among the details a store may use to look up a purchase without a receipt. If you save that card to your Macy's Wallet, Macy's says eligible store purchases made with it appear in your Purchase History.",
+      },
+      {
+        question: "How far back can Macy's find a purchase?",
+        answer: "Macy's says receipt information can usually be retrieved for up to two years after purchase. Purchase History shows store purchases on a saved card back to October 12, 2018.",
+      },
+    ],
+    sources: [
+      { title: "Macy's: Does Macy's offer eReceipts?", url: "https://www.macys.com/customer-service/articles/does-macys-have-ereceipts", checked: "2026-12-05" },
+      { title: "Macy's: How can I view my in-store purchases online?", url: "https://www.macys.com/customer-service/articles/how-can-i-view-my-in-store-purchases-online", checked: "2026-12-05" },
+      { title: "Macy's: How do I return an item?", url: "https://www.macys.com/customer-service/articles/need-to-make-a-return-its-easy", checked: "2026-12-05" },
+      { title: "Macy's: Return Policy", url: "https://www.macys.com/customer-service/articles/what-is-macys-return-policy/", checked: "2026-12-05" },
+      { title: "Macy's: How can I view and track my order?", url: "https://www.macys.com/customer-service/articles/how-can-i-track-my-order", checked: "2026-12-05" },
+    ],
+  },
+  "netflix": {
+    slug: "netflix-receipt-copy",
+    updated: "2026-12-05",
+    title: "Netflix Receipt: Payment History and Printable Invoices",
+    description: "Where Netflix keeps receipts in the US: Payment History in your account, a printable invoice for each charge, the one-year limit, sales tax and odd charges.",
+    h1: "Netflix Receipts and Invoices: Where to Find and Print Them",
+    lead: "If you pay Netflix directly, your charges from the last year are on the Payment History page of your Netflix account, and each one opens a printable invoice. Netflix shows only one year of billing history.",
+    sections: [
+      {
+        heading: "Paid Netflix directly: open Payment History",
+        body: "This guide covers Netflix accounts in the United States. Netflix says that if you pay it directly, you can view your billing history and print an invoice from your Payment History page.",
+        steps: [
+          "Sign in to Netflix and go to Payment History in your account.",
+          "Find the charge in the list of past charges.",
+          "Select View next to the payment. Netflix says this opens a printable invoice page that includes any applicable taxes.",
+        ],
+      },
+      {
+        heading: "Print one invoice or a full year of charges",
+        body: "The invoice page that opens from View is printable. Netflix says you can also print the Payment History page itself to print all charges from the last year.",
+      },
+      {
+        heading: "Older than a year, or billed by another company",
+        body: "Netflix says it only shows 1 year of billing history. For billing information older than that, it says to contact your financial institution. If you pay for Netflix through a third party, such as your phone, TV or internet provider, or Netflix comes in a package, Netflix says to sign in to your account with that provider to view your billing history.",
+      },
+      {
+        heading: "Sales tax, tax IDs and business expenses",
+        body: "Netflix says its advertised price does not include sales tax, and that any sales tax is listed separately on your monthly invoice. It says tax is determined by your billing zip code. Netflix says it does not collect a personal tax ID at sign-up, so none appears on the invoice. It also says Netflix is for personal use and cannot be claimed as a business expense, as stated in its Terms of Use. To submit tax exemption information, Netflix says US residents should contact it.",
+      },
+      {
+        heading: "A Netflix charge you did not expect",
+        body: "If you never signed up, or think someone is using your payment details for a Netflix account, Netflix says to contact it immediately. If an expired card is still charged, Netflix says your bank may have updated the card number, and you can update payment information from your Account page. Netflix says a higher-priced plan or an extra member slot can cause two charges in one month. If you are charged after canceling, Netflix says you or someone using your account may have restarted it, and suggests canceling again and changing your password. The Netflix billing pages used for this guide do not set out a refund policy.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "For charges older than a year, Netflix itself points you to your financial institution. Your card or bank statement shows the date, the merchant and the amount of each charge.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How far back does Netflix billing history go?",
+        answer: "One year. Netflix says it only shows 1 year of billing history, and that for anything older you should contact your financial institution.",
+      },
+      {
+        question: "Why can't I find Payment History for my Netflix plan?",
+        answer: "If Netflix is billed by your phone, TV or internet provider, or is part of a package, Netflix says you need to sign in to your account with that provider to see your billing history.",
+      },
+      {
+        question: "Can I claim a Netflix invoice as a business expense?",
+        answer: "Netflix says Netflix is for personal use and cannot be claimed as a business expense, as stated in its Terms of Use. It also says no personal tax ID is listed on the invoice.",
+      },
+    ],
+    sources: [
+      { title: "Netflix Help Center: How to see Netflix payment history and invoices", url: "https://help.netflix.com/en/node/23551/us", checked: "2026-12-05" },
+      { title: "Netflix Help Center: Taxes on your Netflix membership", url: "https://help.netflix.com/en/node/50068/us", checked: "2026-12-05" },
+      { title: "Netflix Help Center: Unrecognized or unauthorized charges from Netflix", url: "https://help.netflix.com/en/node/1019/us", checked: "2026-12-05" },
+      { title: "Netflix Help Center: Charged twice by Netflix", url: "https://help.netflix.com/en/node/124410/us", checked: "2026-12-05" },
+      { title: "Netflix Help Center: Charged after canceling Netflix", url: "https://help.netflix.com/en/node/124418/us", checked: "2026-12-05" },
+    ],
+  },
+  "hilton": {
+    slug: "hilton-lost-receipt",
+    updated: "2026-12-05",
+    title: "Hilton Receipt Copy: Folios in Your Honors Account",
+    description: "How to get a copy of a Hilton, Hampton or Hilton Garden Inn receipt or folio: Your Stays online, Stay history in the app, the 12-month limit, and the hotel.",
+    h1: "Hilton Stay Receipts: How to Get a Copy of Your Folio",
+    lead: "Hilton says the receipt or folio for a past stay of up to 12 months is in your Hilton Honors account, on the website or in the Hilton Honors app. If it is not there, or you are not a Hilton Honors member, Hilton says to contact the hotel directly.",
+    sections: [
+      {
+        heading: "On the Hilton website: Your Stays, then View Receipt",
+        body: "Hilton's Help Center gives these steps for a past stay of up to 12 months.",
+        steps: [
+          "Log in to your Hilton Honors account.",
+          "Select Your Stays in the top right corner.",
+          "In the filters on the left, check Previous stays and select Apply Filters.",
+          "Select View Receipt for the stay.",
+        ],
+      },
+      {
+        heading: "In the Hilton Honors app: Stay history",
+        steps: [
+          "Select Account from the bottom menu bar.",
+          "Select Account from the top menu bar.",
+          "Select Stay history.",
+          "Select View receipt for the stay.",
+        ],
+      },
+      {
+        heading: "Receipt not online, or changed after check-out: ask the hotel",
+        body: "Hilton says online receipts are available from most hotels in North America, and where available they can be accessed for 12 months from the check-out date. For a receipt that is not in your account, or if you are not a Hilton Honors member, Hilton says to contact the hotel. If the hotel adjusts a charge after you check out, Hilton says the change does not appear on the online receipt, and to call the hotel. Hampton by Hilton and Hilton Garden Inn are Hilton brands; Hilton's receipt help gives no separate process for them.",
+      },
+      {
+        heading: "Stay missing from your account, or booked on another site",
+        body: "Hilton says a past stay can take up to 5 business days after check-out to appear for hotels in North America, and up to 2 weeks for hotels elsewhere. After that, you can submit a Missing Stay Request once logged in, within 6 months of the stay. Hilton says only reservations made through its own channels, including the hotel directly, can be linked. If you booked through a third-party website such as Expedia, Priceline or Booking.com, Hilton says to contact that site to confirm, modify or cancel and says these bookings earn no Hilton Honors points or stay credit.",
+      },
+      {
+        heading: "Cancellations and refunds go through the hotel",
+        body: "Hilton says cancellation policies vary by rate, dates and hotel, and that a cancellation confirmation is sent to your email. If you paid a deposit in advance, Hilton says the hotel that collected it processes the refund, that refunds can take up to 30 days, and that timing varies by hotel. For the most accurate refund information, Hilton says to contact the hotel directly.",
+      },
+      {
+        heading: "If you cannot get a copy",
+        body: "Your card or bank statement shows the date, the hotel and the amount charged.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I get a Hilton receipt without a Hilton Honors account?",
+        answer: "Hilton's receipt help says that if you are not a Hilton Honors member, you should contact the hotel directly. It does not describe an online receipt lookup for non-members.",
+      },
+      {
+        question: "How long are Hilton receipts available online?",
+        answer: "Hilton says online receipts, where available, can be accessed for 12 months from the check-out date. For anything older or missing, it says to contact the hotel.",
+      },
+      {
+        question: "Why does my Hilton folio show a daily food and beverage credit?",
+        answer: "Hilton offers a Daily F&B Credit to Gold, Diamond and Diamond Reserve members at participating hotels, including Hilton Garden Inn in the United States. Hilton says it is applied automatically and appears as one line item per day on the hotel bill or folio, deducted from the total stay cost.",
+      },
+    ],
+    sources: [
+      { title: "Hilton Help Center: How to get a copy of your stay receipt", url: "https://www.hilton.com/en/help-center/reservations/how-to-get-a-copy-of-your-stay-receipt/", checked: "2026-12-05" },
+      { title: "Hilton Honors: Support FAQ", url: "https://www.hilton.com/en/hilton-honors/support-faq/", checked: "2026-12-05" },
+      { title: "Hilton Help Center: How to add a Hilton Honors number to a stay", url: "https://www.hilton.com/en/help-center/reservations/add-account-number-to-reservation/", checked: "2026-12-05" },
+      { title: "Hilton Help Center: Booking a Hilton property through a third-party website", url: "https://www.hilton.com/en/help-center/reservations/can-i-book-through-a-third-party-site/", checked: "2026-12-05" },
+      { title: "Hilton Help Center: How to cancel your reservation", url: "https://www.hilton.com/en/help-center/reservations/how-to-cancel-your-reservation/", checked: "2026-12-05" },
+    ],
+  },
 };
