@@ -237,56 +237,27 @@ export default async function BrandTemplatePage({ params }: Props) {
             </p>
           </div>
 
-            {/* Non-affiliation / provenance notice, shown next to the CTA where
-                the trademark/misuse risk is highest. Uses the site's standard
-                brand-safety wording — keep in sync with the brands hub + Terms. */}
+            {/* Non-affiliation / honest-use line, next to the CTA where the
+                misuse risk is highest. 2026-12 (Phase 1, Google drop): cut to
+                one short line — the four-sentence version was identical on all
+                355 brand pages. Terms and the brands hub keep the full wording. */}
             <p className="order-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-500 lg:mt-4">
-              Independent, customizable template. {SITE.name} is not affiliated
-              with, endorsed by, or issued by {template.shortName}. Receipts you
-              create are for lawful records, personal mockups and authorized use
-              only — not a proof of purchase.
+              Not affiliated with or issued by {template.shortName}. For your own
+              records and mockups, not a proof of purchase.
             </p>
 
             <div className="order-4">
-            {/* A self-contained answer an AI engine can quote whole. Brand pages
-                had none (the intro is one line), while the receipt-help pages
-                AI Overviews cite do. Facts come from the template and
-                lib/plans.ts, never typed here. */}
-            <h2 className="text-xl font-bold text-slate-900 lg:mt-12">
-              What is the {template.shortName} receipt generator?
-            </h2>
-            <p className="mt-3 leading-relaxed text-slate-600">
-              The {template.shortName} receipt generator is a {SITE.name} template that
-              lays out {anBrand(template.shortName)}-style receipt with{" "}
-              {d.hideItems ? "the payee, amount, date and transaction details" : noun}{" "}
-              already filled in. You edit every field in your browser with a live
-              preview and download a PDF or PNG with no account. Free downloads carry
-              a small watermark; Pro from {formatPlanPrice(PLANS.pro_weekly)} a week{" "}
-              removes it.
-            </p>
-
+            {/* 2026-12 (Phase 1): the "What is the X receipt generator?"
+                answer and the "Common uses" list were removed. Both were the
+                same sentences on every brand page with the name swapped
+                (~50% of a generated page's words were shared). What a page
+                says about its own brand is the receipt below and, where one
+                exists, "How to read" (lib/brand-depth.ts). */}
+            <div className="lg:mt-12">
             {/* Hand-written hand-offs to the closest sell page (lib/contextual-links.ts) */}
             <ContextLinks path={`/brands/${template.slug}`} />
 
-            <h2 className="mt-12 text-xl font-bold text-slate-900">
-              Common uses for {anBrand(template.shortName)} receipt
-            </h2>
-            <ul className="mt-4 space-y-3">
-              {template.useCases.map((useCase) => (
-                <li key={useCase} className="flex items-start gap-3 text-slate-600">
-                  <svg
-                    className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  {useCase}
-                </li>
-              ))}
-            </ul>
+            </div>
             </div>
           </div>
 
@@ -337,9 +308,7 @@ export default async function BrandTemplatePage({ params }: Props) {
             sample {preview.items.length === 1 ? "item" : "items"} totalling{" "}
             {money(totals.total)}. It shows {noun}, with{" "}
             {d.taxLabel ?? "tax"} set to {d.taxRate ?? 0}% on a{" "}
-            {d.paperStyle ?? "thermal"}-style layout. Every field is editable —
-            change the business details, items, prices, tax rate and currency,
-            upload your own logo, then download as a PDF or PNG.
+            {d.paperStyle ?? "thermal"}-style layout.
           </p>
 
           <div className="mt-6 max-w-md rounded-2xl border border-slate-200 bg-white p-6">
@@ -395,21 +364,9 @@ export default async function BrandTemplatePage({ params }: Props) {
             </HandoffCard>
           </div>
 
-          <h3 className="mt-10 text-lg font-bold text-slate-900">
-            How to make {anBrand(template.shortName)} receipt
-          </h3>
-          <ol className="mt-4 max-w-3xl list-decimal space-y-2 pl-5 text-slate-600">
-            <li>Open the {template.shortName} template — it loads with sample items and {d.taxLabel ?? "tax"} already filled in.</li>
-            <li>Edit the business details, line items, prices, date and payment method to match what you need.</li>
-            <li>
-              Download a print-ready PDF or high-resolution PNG with no account. Free
-              downloads carry a small watermark; Pro removes it, from{" "}
-              {formatPlanPrice(PLANS.pro_weekly)} for 7 days.
-            </li>
-          </ol>
 
           {hubTemplates.length > 0 && (
-            <p className="mt-6 max-w-3xl text-slate-600">
+            <p className="mt-10 max-w-3xl text-slate-600">
               Need one without the {template.shortName} branding? Start from the{" "}
               {hubTemplates.map((t, i) => (
                 <span key={t.slug}>

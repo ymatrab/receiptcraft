@@ -28,11 +28,7 @@ export const brandLogo = (domain: string) => {
 let n = 0;
 const id = () => `brand-${++n}`;
 
-/**
- * "$3" — the cheapest watermark-free pass, for the hand-written entries below.
- * PRO_FROM further down holds the same value but is declared after HAND_BRANDS,
- * so referencing it from an entry would throw at module load.
- */
+/** "$3" — the cheapest watermark-free pass, for the hand-written entries below. */
 const PASS_FROM = formatPlanPrice(PLANS.pro_weekly);
 
 const HAND_BRANDS: ReceiptTemplate[] = [
@@ -5630,22 +5626,6 @@ function pick<T>(arr: T[], seed: number): T {
   return arr[Math.abs(seed) % arr.length];
 }
 
-/** Pick `n` distinct entries from `arr`, chosen deterministically from `seed`. */
-function pickDistinct<T>(arr: T[], n: number, seed: number): T[] {
-  const out: T[] = [];
-  const used = new Set<number>();
-  let s = seed || 1;
-  while (out.length < Math.min(n, arr.length)) {
-    s = (Math.imul(s, 1103515245) + 12345) >>> 0;
-    const i = s % arr.length;
-    if (!used.has(i)) {
-      used.add(i);
-      out.push(arr[i]);
-    }
-  }
-  return out;
-}
-
 // `city` is optional (BrandSeed) — every variant either uses it or ignores it,
 // so pages without a city just render the city-free half of the sentence.
 // Every CATEGORY_NOUN but Health & Pharmacy already ends in tax, so no variant
@@ -5758,39 +5738,17 @@ const FOOTER_VARIANTS: ((n: string, city?: string) => string)[] = [
 
 type FaqVariant = (n: string, slug: string) => { question: string; answer: string };
 
-/** "$3" — the cheapest watermark-free route, quoted rather than typed. */
-const PRO_FROM = formatPlanPrice(PLANS.pro_weekly);
-
-// "How do I make…" is the primary search intent, so it always leads; two more
-// are rotated in from the pool below for variety.
+// Used only by the hand-written FAQ lists below that open with it.
 const FAQ_ANCHOR: FaqVariant = (n) => ({
   question: `How do I make ${anBrand(n)} receipt?`,
   answer: `Open the ${n} template, edit the store details, add your items and prices, set the tax rate, then download it as a PDF or PNG — no account needed. It takes about a minute.`,
 });
 
-const FAQ_POOL: FaqVariant[] = [
-  (n) => ({
-    question: `Is the ${n} receipt generator free?`,
-    answer: `Yes. Building and previewing ${anBrand(n)} receipt is free with no account, and so is a download with a small watermark. A watermark-free download needs Pro, from ${PRO_FROM} for 7 days, which also unlocks unlimited AI generation.`,
-  }),
-  (n) => ({ question: `Can I edit the items and prices on ${anBrand(n)} receipt?`, answer: `Every line, quantity, price and the tax rate is fully editable, so your ${n} receipt matches exactly what you need.` }),
-  (n) => ({ question: `Can I download ${anBrand(n)} receipt as a PDF?`, answer: `Yes — export your ${n} receipt as a high-resolution PDF or PNG, ready to print or keep with your own records.` }),
-  (n) => ({ question: `What does the ${n} receipt template include?`, answer: `It opens with ${anBrand(n)}-style layout: a logo, itemized lines, subtotal, tax and total, all editable. It is an independent template for your own records and mockups, not a receipt issued by ${n}.` }),
-  (n) => ({
-    question: `Do I need an account to make ${anBrand(n)} receipt?`,
-    answer: `No. You can build, preview and download ${anBrand(n)} receipt with no account. Free downloads carry a small watermark; Pro removes it, from ${PRO_FROM} for 7 days, and you pay at checkout without creating an account.`,
-  }),
-  (n) => ({ question: `Can I change the date and store details on ${anBrand(n)} receipt?`, answer: `Yes. Set the date, store address, register or order number and cashier so your ${n} receipt reflects the right visit.` }),
-  (n) => ({ question: `What can I use ${anBrand(n)} receipt for?`, answer: `For your own records and budgeting, as a sample layout, or as a prop or mockup for design, film, theatre or app demos. It is an independent template, not a receipt issued by ${n}, so it is not proof of purchase for a return, warranty or claim.` }),
-  (n) => ({ question: `Can I add my own items to ${anBrand(n)} receipt?`, answer: `Yes — add, remove or reorder line items freely. The template starts with sample ${n} items, but every field is yours to change.` }),
-  (n) => ({ question: `What file formats does the ${n} receipt export to?`, answer: `PDF (fitted or print-ready A4), PNG and JPG, all rendered at 3x resolution so they stay sharp when printed or attached to an email.` }),
-  (n) => ({
-    question: `Will my ${n} receipt have a watermark?`,
-    answer: `Free downloads include a small watermark. A watermark-free download needs Pro, from ${PRO_FROM} a week — cancel any time in one click.`,
-  }),
-  (n) => ({ question: `Can I set a different currency or tax rate on ${anBrand(n)} receipt?`, answer: `Yes. Switch between 10 currencies and set any tax label and rate — the totals recalculate instantly.` }),
-  (n) => ({ question: `Is my information saved when I make ${anBrand(n)} receipt?`, answer: `Only if you ask for it. The builder runs in your browser, so what you type stays on your device unless you save the receipt to your account.` }),
-];
+// 2026-12 (Phase 1, Google drop): the rotating FAQ_POOL is gone. Its twelve
+// answers ("Is the X receipt generator free?", "Can I download X receipt as a
+// PDF?"…) were the same text on ~230 generated pages with the name swapped.
+// A generated brand now shows an FAQ only when SEED_COPY gives it one written
+// for that brand.
 
 // Real, brand-appropriate items for seeds that would otherwise fall back to
 // generic category defaults. Gives each of these pages a distinct receipt body.
@@ -6141,10 +6099,6 @@ function makeBrand(s: BrandSeed): ReceiptTemplate {
   const items: LineItem[] = (
     s.items ?? BRAND_ITEMS[s.slug] ?? CATEGORY_DEFAULT_ITEMS[s.category]
   ).map((it) => ({ id: id(), ...it }));
-  const faqs = [
-    FAQ_ANCHOR(s.name),
-    ...pickDistinct(FAQ_POOL, 2, seed).map((f) => f(s.name, s.slug)),
-  ];
   return {
     slug: s.slug,
     name: `${s.name} Receipt`,
@@ -6158,7 +6112,7 @@ function makeBrand(s: BrandSeed): ReceiptTemplate {
     heading: `${s.name} Receipt Generator`,
     intro: pick(INTRO_VARIANTS, seed >>> 4)(s.name, noun, s.city),
     useCases: pick(USECASE_VARIANTS, seed >>> 6)(s.name),
-    faqs,
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo(s.domain),
       businessName: s.name,

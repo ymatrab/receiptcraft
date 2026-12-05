@@ -544,6 +544,13 @@ export const BRANDS_PHONE_LAYOUT_UPDATED = "2026-11-21";
 // cancel in one click" instead of "a one-time pass that never renews".
 const BRANDS_RENEWAL_UPDATED = "2026-11-24";
 
+// 2026-12-05, Phase 1 of the Google recovery plan: every brand page loses the
+// shared "What is the X receipt generator?" answer, the "Common uses" list,
+// the three generic "How to make" steps, a shared "Every field is editable"
+// sentence and the long disclaimer; generated brands lose the rotating FAQ
+// pool. All brand pages change.
+const BRANDS_DISTINCT_UPDATED = "2026-12-05";
+
 // 2026-11-25: second renewal sweep. Pages that still sold "a pass from $3"
 // (a one-off) now say "Pro from $3 a week". Listed from a crawl of the live
 // site, so only pages whose text changed move.
@@ -585,6 +592,7 @@ const BRANDS_PAYMENT_NEIGHBOURS: ReadonlySet<string> = new Set([
 
 export function brandReviewedAt(slug: string): string {
   return newest(
+    BRANDS_DISTINCT_UPDATED,
     BRANDS_PAYMENT_NEIGHBOURS.has(slug) ? PAYMENT_APPS_RETIRED_UPDATED : null,
     slug === "walgreens" ? WALGREENS_CLAIM_WORDING_UPDATED : null,
     slug === "kfc" ? KFC_SURVEY_LINK_UPDATED : null,

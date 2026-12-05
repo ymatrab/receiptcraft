@@ -3908,13 +3908,16 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
   //   https://www.speedway.com/About/FAQ-CreditCard
   //   https://www.speedway.com:443/about/faq/mobileapps
   //   https://corp.7-eleven.com/corp-press-releases/7-eleven-rewards-customers-with-the-chance-to-win-5-000-every-single-day-in-2025
+  // 2026-12-04: Speedway's FAQ says its receipts carry a 7-digit store number,
+  // a transaction number and the date (speedway.com/about/faq, Wayback
+  // 2025-12-04); the sample number was 4 digits and there was no TRAN #.
   "speedway": {
     businessName: "Speedway",
-    addressLine1: "Speedway #9421 - 1250 N Main St",
+    addressLine1: "Speedway #0009421 - 1250 N Main St",
     addressLine2: "Findlay, OH 45840",
     phone: "(419) 555-0173",
     website: "",
-    register: "Pump #06",
+    register: "Pump #06  TRAN# 004817",
     cashier: "",
     paperStyle: "thermal",
     fontFamily: "mono",
@@ -4324,7 +4327,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     ],
     showBarcode: true,
     footerMessage: "THANK YOU FOR SHOPPING AT ASDA",
-    policyText: "Please retain your receipt as proof of purchase. VAT receipts are available from the customer service desk.",
+    policyText: "Sample receipt.",
     taxIncluded: true,
     taxLines: [
       {
@@ -5999,7 +6002,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     cardLastFour: "4417",
     showCardAuth: true,
     footerMessage: "Thank you for shopping at Stop & Shop!",
-    policyText: "Earn GO Rewards points with your Stop & Shop Card on groceries and gas.",
+    policyText: "Earn GO Rewards points with your Stop & Shop Card and redeem them for gas or grocery savings.",
     showBarcode: true,
   },
   // didi — was wrong-format. Sources:
@@ -6612,7 +6615,10 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
         name: "COCA-COLA 12PK CAN",
         quantity: 1,
         price: 8.99,
-        taxFlag: "F",
+        // 2026-12-04: "T", not "F". NC taxes soft drinks at the general rate;
+        // only qualifying food takes the 2% food rate (ncdor.gov, food and
+        // non-qualifying food).
+        taxFlag: "T",
         discount: 2.0,
       },
       {
@@ -7351,7 +7357,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     ],
     showBarcode: true,
     footerMessage: "THANK YOU FOR SHOPPING AT MORRISONS",
-    policyText: "Please keep your receipt as proof of purchase. Sample receipt.",
+    policyText: "Sample receipt.",
   },
   // newegg — was wrong-format. Sources:
   //   https://forums.anandtech.com/threads/does-newegg-com-send-an-email-notice-when-you-order-something.498650
@@ -8468,14 +8474,14 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
             value: "*******8823",
           },
           {
-            value: "Points post to your account within 48 hours",
+            value: "Points can take up to seven weeks to post",
           },
         ],
       },
     ],
     showBarcode: true,
     footerMessage: "Tell us how we did!\nSurvey code: 1187 0427 5521 0420 931",
-    policyText: "Most items may be returned with this receipt. See dickssportinggoods.com for our return policy. Sample receipt.",
+    policyText: "Sample receipt.",
   },
   // delta-airlines — was wrong-format. Sources:
   //   https://htmlscript.auburn.edu/academic/education/ed/documents_uploaded/travelrequests/mjm0055-2026032757034.pdf
@@ -11782,7 +11788,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     ],
     showBarcode: true,
     footerMessage: "Keep this receipt for returns and exchanges.",
-    policyText: "Change of mind? Return new, unopened products within 180 days with proof of purchase.",
+    policyText: "Sample receipt.",
   },
   // costa-coffee — was no-source. Sources:
   //   https://www.accountingweb.co.uk/any-answers/vat-on-subsistence
@@ -18374,7 +18380,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     cardLastFour: "9021",
     showCardAuth: true,
     footerMessage: "Thank you for shopping J.Crew.",
-    policyText: "Store purchases may be returned to any J.Crew store with proof of purchase. See jcrew.com for details.",
+    policyText: "Sample receipt.",
   },
   // little-caesars — was wrong-format. Sources:
   //   https://www.reddit.com/r/mildlyinfuriating/comments/wbaxj1/little_caesars_5_pizza_is_now_749/
@@ -21428,7 +21434,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     ],
     showBarcode: true,
     footerMessage: "THANK YOU FOR SHOPPING AT TESCO\nEvery little helps",
-    policyText: "Please keep your receipt as proof of purchase. VAT receipts are available on request.",
+    policyText: "Sample receipt.",
   },
   // hollister — was no-source. Sources:
   //   https://www.supermoney.com/hollister-return-policy
@@ -24295,7 +24301,9 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
           },
           {
             label: "SURVEY CODE:",
-            value: "917204-451093-618275",
+            // 2026-12-04: 16 digits — mygcexperience.com's code field takes 16
+            // (maxlength="16"); this sample had 18.
+            value: "9172045109361827",
           },
           {
             value: "For complete rules, eligibility,\nsweepstakes and previous winners\nvisit www.MyGCExperience.com\nDisponible En Espanol",
@@ -24379,7 +24387,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
       {
         rows: [
           {
-            value: "** Introducing GOLDEN CORRAL REWARDS! **\n$1 = 1 point, 100 points = $10 Off Reward\nDownload the NEW Golden Corral app and\nstart earning points today!\n*** Enter the code below in the app ***",
+            value: "** GOOD AS GOLD REWARDS **\nScan the code below in the\nGolden Corral app to earn points\nfor this visit",
           },
           {
             value: "2047719305581",
@@ -24494,7 +24502,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     ],
     showBarcode: true,
     footerMessage: "THANK YOU FOR SHOPPING AT WAITROSE",
-    policyText: "Please keep your receipt as proof of purchase. Sample receipt.",
+    policyText: "Sample receipt.",
   },
   // micro-center — was no-source. Sources:
   //   https://community.microcenter.com/kb/articles/4-how-do-i-get-a-copy-of-my-receipt
@@ -28678,7 +28686,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
       },
     ],
     footerMessage: "Thank you for shopping at Boots",
-    policyText: "Please retain your receipt as proof of purchase. Medicines cannot be returned unless faulty.",
+    policyText: "Sample receipt.",
     showBarcode: true,
     paperStyle: "thermal",
     paperFinish: "thermal",

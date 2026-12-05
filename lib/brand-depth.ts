@@ -1121,4 +1121,121 @@ export const BRAND_DEPTH: Record<string, BrandDepth> = {
       { title: "Dollar Tree: return policy", url: "https://www.dollartree.com/company-faq-return-policy" },
     ],
   },
+  // 2026-12-04, Phase 1 of the Google recovery plan: the top brands by past
+  // impressions that had no brand-specific section. Researched from official
+  // or neutral pages only; printed labels nobody could source are described,
+  // not quoted.
+  "food-lion": {
+    lines: [
+      { label: "Item lines", meaning: "Each product prints with its price, in the order it was scanned." },
+      { label: "MVP Card", meaning: "Shoppers scan their Food Lion MVP card at checkout; Shop & Earn offers and rewards are tied to that card." },
+      { label: "Subtotal", meaning: "The basket before tax." },
+      { label: "Two tax amounts (North Carolina)", meaning: "Qualifying groceries carry a 2% local food rate, while soft drinks, candy, prepared food and non-food items pay the full state and local rate, so a North Carolina receipt can show tax at two rates." },
+      { label: "Total + card block", meaning: "The amount due, then the card type and a masked card number from the payment terminal." },
+      { label: "Reward notice", meaning: "When a Shop & Earn reward is earned, Food Lion says so in its app and on the receipt, and loads the reward to the MVP card." },
+    ],
+    note: "A Food Lion receipt is a grocery till slip built around the MVP card: the card is scanned at checkout, and Shop & Earn rewards are announced on the receipt as well as in the app. In North Carolina, where Food Lion is based, groceries are taxed at a lower rate than soft drinks and household goods, so the tax section can show two rates. The template keeps the MVP card block and the separate food and general tax lines.",
+    sources: [
+      { title: "Supermarket News: Food Lion launches MVP Shop & Earn rewards program", url: "https://www.supermarketnews.com/grocery-marketing/food-lion-launches-mvp-shop-earn-rewards-program" },
+      { title: "The Shelby Report: Food Lion MVP customers save with Shop & Earn", url: "https://theshelbyreport.com/2020/02/11/food-lion-mvp-customers-save-millions-with-shop-earn/" },
+      { title: "NC Department of Revenue: food and non-qualifying food", url: "https://www.ncdor.gov/taxes-forms/sales-and-use-tax/taxable-items/food-non-qualifying-food-and-prepaid-meal-plans" },
+    ],
+  },
+  "youtube-premium": {
+    lines: [
+      { label: "Email receipt from YouTube", meaning: "YouTube emails a receipt once a charge is actually processed; a pending authorisation hold does not get one." },
+      { label: "Total", meaning: "The amount billed for the membership." },
+      { label: "Date and time", meaning: "When the charge was made. Members are charged at the start of each billing cycle until they cancel." },
+      { label: "Status", meaning: "Whether the transaction went through." },
+      { label: "Payment method", meaning: "Which card or account was charged." },
+      { label: "Tax", meaning: "Set by the tax law where the member is located, which is why a monthly charge can shift slightly when a local rate changes." },
+    ],
+    note: "A YouTube Premium receipt has no store, register or items. It records one recurring charge; the full history sits in the Google payments center, and the price and next billing date are shown under Manage membership. On a card statement the charge appears as GOOGLE*YouTube. The template lays the receipt out as an email with the amount, tax, total and payment method.",
+    sources: [
+      { title: "YouTube Help: check your YouTube Premium billing details", url: "https://support.google.com/youtube/answer/10217125" },
+      { title: "YouTube Help: understand unexpected billing charges", url: "https://support.google.com/youtube/answer/9971763" },
+      { title: "YouTube Help: fix YouTube Premium billing issues", url: "https://support.google.com/youtube/answer/9972274" },
+    ],
+  },
+  "golden-corral": {
+    lines: [
+      { label: "Buffet lines", meaning: "Golden Corral is an all-you-can-eat buffet, so the main lines charge for each guest's buffet rather than for individual dishes." },
+      { label: "Subtotal, Tax, Total", meaning: "The meal before tax, the tax, then the amount due." },
+      { label: "Card block", meaning: "Card type, a masked card number and the approval details from the payment terminal." },
+      { label: "Rewards code", meaning: "The Golden Corral app scans a code or the receipt itself to add Good as Gold Rewards points for the visit." },
+      { label: "Survey invitation", meaning: "Specially marked receipts carry guest-survey details pointing to mygcexperience.com." },
+      { label: "16-digit survey code", meaning: "The code the survey site asks for; each one can be entered only once." },
+    ],
+    note: "A Golden Corral receipt is mostly about the buffet and what comes after the meal: the lines charge per guest rather than per dish, and a marked receipt carries a 16-digit code for the guest survey at mygcexperience.com, while the app can scan a code for rewards points. The template keeps the buffet lines, the card block and both the rewards and survey blocks.",
+    sources: [
+      { title: "Golden Corral Guest Experience Survey", url: "https://www.mygcexperience.com/" },
+      { title: "Golden Corral app (App Store, Golden Corral Corporation)", url: "https://apps.apple.com/us/app/id1552332865" },
+    ],
+  },
+  morrisons: {
+    lines: [
+      { label: "Store + VAT No.", meaning: "The store's name and address with Morrisons' VAT registration number, which a UK retailer's simplified VAT receipt has to show." },
+      { label: "Item lines", meaning: "Each product with its price in pounds; most food is zero-rated for VAT, while non-food items such as cleaning products carry the standard rate." },
+      { label: "More Card Price", meaning: "A lower member price on selected items, applied only when a More Card or the app was scanned at the till." },
+      { label: "Total", meaning: "The amount paid in pounds; UK shelf prices already include VAT, so no tax is added on top." },
+      { label: "VAT summary", meaning: "The total broken down by VAT rate, so the VAT-inclusive amount at each rate can be read off the slip." },
+      { label: "Card block", meaning: "For a card payment, the card type, a masked card number and the terminal's authorisation details." },
+      { label: "More Points balance", meaning: "Morrisons says the More Points balance prints at the bottom of receipts from its stores; pay-at-pump receipts at its petrol stations leave it off." },
+      { label: "Fiver", meaning: "For customers who don't use the app or website, a £5 voucher prints with the receipt on the shop where they reach 5,000 points, or the next one." },
+    ],
+    note: "A Morrisons receipt is a UK till receipt: prices are in pounds with VAT already included, so instead of a sales-tax line it breaks the total down by VAT rate. The parts that are Morrisons' own are the More Card Price savings and the More Points balance at the foot, which pay-at-pump receipts leave out. The template keeps the VAT number, the More Card Price lines and the points block.",
+    sources: [
+      { title: "Morrisons Help: More Points", url: "https://www.morrisons.com/help/more-card/more-points-and-fivers/more-points" },
+      { title: "Morrisons Help: More Card Prices", url: "https://www.morrisons.com/help/more-card/more-offers-and-promotions/more-card-prices" },
+      { title: "HMRC: retailers' less detailed VAT invoices (VATREC16042)", url: "https://www.gov.uk/hmrc-internal-manuals/vat-trader-records/vatrec16042" },
+    ],
+  },
+  speedway: {
+    lines: [
+      { label: "Speedway + store number", meaning: "The store header; Speedway's FAQ says its receipts carry a 7-digit store number." },
+      { label: "Date + transaction number", meaning: "The date and a transaction number, which together with the store number identify the sale." },
+      { label: "Fuel line", meaning: "The fuel grade, gallons pumped and price per gallon, with the fuel total." },
+      { label: "TOTAL", meaning: "The amount charged for the fuel and any items bought inside." },
+      { label: "Card block", meaning: "For a card payment, the card type, a masked card number and the terminal's approval details." },
+      { label: "Speedy Rewards points", meaning: "Speedway says the member's updated Speedy Rewards points balance prints at the bottom of the receipt." },
+    ],
+    note: "A Speedway pump receipt is short: one fuel line rather than a basket, and it prints only if you answer yes at the pump's RECEIPT YES/NO? prompt. What it adds is the Speedy Rewards points balance at the bottom. Speedway is run by 7-Eleven, Inc. and keeps Speedy Rewards alongside 7Rewards. The template keeps the store and transaction numbers, the fuel line and the rewards block.",
+    sources: [
+      { title: "Speedway: frequently asked questions", url: "https://www.speedway.com/about/faq" },
+      { title: "7-Eleven, Inc. press release, January 8, 2025", url: "https://corp.7-eleven.com/corp-press-releases/7-eleven-rewards-customers-with-the-chance-to-win-5-000-every-single-day-in-2025" },
+    ],
+  },
+  "five-guys": {
+    lines: [
+      { label: "STORE #", meaning: "The store number, a state abbreviation and four digits such as VA-0175, printed under the Five Guys name and address." },
+      { label: "Order number", meaning: "The number for this order; older tills print it in large type near the top." },
+      { label: "Order Id / Chk / Trans Seq No", meaning: "The transaction reference, named differently by till: an alphanumeric Order Id on newer receipts, a check or sequence number on older ones." },
+      { label: "Employee", meaning: "The staff member who rang up the order." },
+      { label: "Burger + toppings", meaning: "Each burger or hot dog prints on one line, with the toppings chosen listed beneath it." },
+      { label: "Sub Total / Tax / Total", meaning: "The food total, the sales tax, then the amount due." },
+      { label: "Payment", meaning: "Cash tendered and change, or the card type with a masked card number." },
+    ],
+    note: "Five Guys receipts vary by till: the chain's own survey page shows an older layout with an Order Number and Trans Seq No and a newer one with an alphanumeric Order Id and the employee's name. All of them print the store number as a state code plus digits and list the toppings under each burger, since all 15 toppings are free. The template follows the newer Order Id layout.",
+    sources: [
+      { title: "Five Guys: frequently asked questions", url: "https://www.fiveguys.com/support-hub/faqs/" },
+      { title: "Five Guys customer experience survey", url: "https://www.fiveguys.com/survey" },
+    ],
+  },
+  "casey-s": {
+    lines: [
+      { label: "Casey's General Store #", meaning: "The store number with the street address beneath it." },
+      { label: "Date / Time", meaning: "The date and time of the sale, each on its own labelled line." },
+      { label: "Masked card number", meaning: "The card used, printed as hash marks with only the last four digits showing." },
+      { label: "Pump / Gallons / Price", meaning: "The pump number, the gallons pumped to three decimals and the price per gallon, in one row." },
+      { label: "Product / Amount", meaning: "The fuel grade code and the dollar amount for that fuel." },
+      { label: "Total Sale", meaning: "The total charged." },
+      { label: "Auth # / Seq #", meaning: "The card authorization code with the card brand, and a sequence number for the transaction." },
+      { label: "Survey invitation", meaning: "An invitation to a short guest survey at caseys.com/survey, which enters a monthly gift-card draw." },
+    ],
+    note: "A Casey's pump receipt reads more like a fuel record than a till slip: there are no item lines, the pump, gallons and price per gallon share one row, and the fuel grade and amount sit below it. Casey's Rewards points are collected by scanning the app at checkout rather than printed as an item. The template follows the pump receipt's order.",
+    sources: [
+      { title: "Casey's: guest satisfaction survey sweepstakes, official rules", url: "https://assets.caseys.com/m/1fda1ae9d6a87058/original/Sweepstakes-Official-Rules-Guest-Satisfaction-Survey.pdf" },
+      { title: "Casey's investor news: Casey's Rewards app", url: "https://investor.caseys.com/news-releases/news-release-details/caseys-enhances-loyalty-program-refreshed-app-and-special" },
+    ],
+  },
 };
