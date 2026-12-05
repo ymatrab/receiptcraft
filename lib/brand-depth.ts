@@ -38,20 +38,6 @@ export const BRAND_DEPTH: Record<string, BrandDepth> = {
       { title: "Ibotta: sending a Walmart receipt", url: "https://help.ibotta.com/hc/en-us/articles/360012110879-How-do-I-send-my-Walmart-receipt-" },
     ],
   },
-  paypal: {
-    lines: [
-      { label: "You sent a payment to…", meaning: "PayPal receipts open with who was paid, because they are emails, not till slips." },
-      { label: "Merchant + email", meaning: "The business name and the email address the payment went to." },
-      { label: "Transaction ID", meaning: "A 17-character code that identifies the payment inside PayPal; it is the reference to quote in a dispute." },
-      { label: "Transaction date", meaning: "The date the payment was sent." },
-      { label: "Purchase details", meaning: "Item lines with amounts, then tax and total." },
-      { label: "Purchase Protection line", meaning: "A footer saying whether the payment is eligible for PayPal Purchase Protection." },
-    ],
-    note: "A PayPal receipt has no store, register or cashier. It is a payment confirmation laid out like an email, and the Transaction ID does the job a receipt number does elsewhere. The template uses that format instead of a till receipt.",
-    sources: [
-      { title: "PayPal Help: confirming a Virtual Terminal transaction", url: "https://www.paypal.com/au/cshelp/article/how-will-i-know-if-virtual-terminal-successfully-processed-a-transaction-ts2230" },
-    ],
-  },
   "home-depot": {
     lines: [
       { label: "Store / register / transaction", meaning: "A number line such as 0121 00034 58210 with the date and cashier, under the store header." },
@@ -1088,21 +1074,6 @@ export const BRAND_DEPTH: Record<string, BrandDepth> = {
     note: "A StockX receipt is an order confirmation for one item bought through a marketplace, so the fees matter as much as the price: the total is the purchase price plus the processing fee, shipping and sales tax. The template keeps each as a separate line.",
     sources: [
       { title: "StockX Help: fees for buyers", url: "https://stockx.com/help/articles/what-are-stockx-fees-for-buyers" },
-    ],
-  },
-  zelle: {
-    lines: [
-      { label: "You sent money with Zelle", meaning: "A payment confirmation shown in a bank's or credit union's app or online banking. Zelle has no paper receipt." },
-      { label: "To", meaning: "The name of the person or business paid." },
-      { label: "Enrolled with Zelle as", meaning: "The email address or U.S. mobile number the money was sent to." },
-      { label: "Sent on", meaning: "The date of the payment." },
-      { label: "Message + Amount", meaning: "The sender's note and the amount. There is no subtotal and no tax." },
-      { label: "From", meaning: "The account the money left, shown by its last four digits." },
-      { label: "Confirmation number + Status", meaning: "The reference for the payment and whether it completed." },
-    ],
-    note: "A Zelle confirmation records a transfer between bank accounts, not a sale, so it has no store, items or tax. Zelle says money sent to an enrolled recipient is typically available within minutes and cannot be cancelled, which is why the confirmation number and the status are the lines worth keeping.",
-    sources: [
-      { title: "Zelle: frequently asked questions", url: "https://www.zelle.com/faq" },
     ],
   },
   doordash: {

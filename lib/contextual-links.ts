@@ -142,9 +142,6 @@ export const CONTEXT_LINKS: Readonly<Record<string, readonly string[]>> = {
   "/brands/dunkin": [
     "Picked up doughnuts at Krispy Kreme instead? Use the {link:/brands/krispy-kreme|Krispy Kreme receipt generator}.",
   ],
-  "/brands/venmo": [
-    "Paid with Cash App instead? Use the {link:/brands/cash-app|Cash App receipt generator}.",
-  ],
   "/brands/cracker-barrel": [
     "Eating at a buffet instead? Use the {link:/brands/golden-corral|Golden Corral receipt generator}.",
   ],

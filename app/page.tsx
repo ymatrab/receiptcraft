@@ -177,10 +177,11 @@ const STEPS = [
 // Resolved against BRAND_LIST rather than hard-coded, so a renamed or removed
 // brand drops out of the row instead of shipping a dead link.
 // 2026-11-03: picked by Search Console clicks for Oct 6–31, the same twelve as
-// the footer (components/layout/Footer.tsx). PayPal, the site's top page, was
-// missing from both.
+// the footer (components/layout/Footer.tsx).
+// 2026-12-05: the payment-app page that led this row is gone (its address
+// redirects to /templates/payment-receipt). Planet Fitness, next in
+// BRANDS_BY_DEMAND (lib/topic-clusters.ts), takes the twelfth slot.
 const POPULAR_BRAND_SLUGS = [
-  "paypal",
   "walmart",
   "amazon",
   "home-depot",
@@ -192,6 +193,7 @@ const POPULAR_BRAND_SLUGS = [
   "chick-fil-a",
   "uber",
   "doordash",
+  "planet-fitness",
 ];
 
 const POPULAR_BRANDS = POPULAR_BRAND_SLUGS.flatMap((slug) => {

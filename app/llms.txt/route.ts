@@ -44,9 +44,8 @@ Typical legitimate uses: your own records of real purchases, small-business rece
 - [Gas Station Receipt Generator](/templates/gas-station): Fuel receipts with gallons and price per gallon
 - [Taxi Receipt Generator](/templates/taxi): Trip receipts with fare breakdown
 - [Hotel Receipt Generator](/templates/hotel): Folio-style receipts with nightly rates and occupancy tax
-- [Payment Receipt Generator](/templates/payment-receipt): Proof of a payment between two parties
+- [Payment Receipt Generator](/templates/payment-receipt): A receipt the payee issues for a payment received, with payer, amount, method and reference
 - [Invoice Generator](/templates/invoice): Itemized invoices with due date and payment terms
-- [PayPal Receipt Generator](/brands/paypal): PayPal-style payment confirmations with payee, amount and transaction ID
 - [Walmart Receipt Generator](/brands/walmart): Itemized Walmart-style receipts with quantities, tax and payment details
 - [Amazon Receipt Generator](/brands/amazon): Amazon-style order receipts with items, shipping and payment details
 - [Home Depot Receipt Generator](/brands/home-depot): Itemized hardware and building-materials receipts

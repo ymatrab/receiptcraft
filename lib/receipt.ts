@@ -282,10 +282,19 @@ const VARIANT_OVERRIDE: Record<string, LayoutVariant> = {
   quiktrip: "classic", // Circle K convenience
 };
 
+// 2026-12-05: four payment-app brands left BRAND_TEMPLATES (lib/brands.ts).
+// They sat just before Gucci and each took a turn in the round-robin below,
+// one "retail" and three "digital". Their turns are still counted, so no
+// other brand's receipt layout moves because they are gone.
+const RETIRED_TURNS_BEFORE: Record<string, ReceiptProfile[]> = {
+  gucci: ["retail", "digital", "digital", "digital"],
+};
+
 const VARIANT_BY_SLUG: Record<string, LayoutVariant> = (() => {
   const seen: Partial<Record<ReceiptProfile, number>> = {};
   const map: Record<string, LayoutVariant> = {};
   for (const t of BRAND_TEMPLATES) {
+    for (const r of RETIRED_TURNS_BEFORE[t.slug] ?? []) seen[r] = (seen[r] ?? 0) + 1;
     const p = inferProfile(t);
     const i = seen[p] ?? 0;
     seen[p] = i + 1;

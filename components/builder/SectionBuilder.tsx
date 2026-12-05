@@ -66,7 +66,6 @@ import AddSectionModal from "./AddSectionModal";
 const POPULAR_STORES: ReadonlyArray<{ slug: string; name: string }> = [
   { slug: "amazon", name: "Amazon" },
   { slug: "walmart", name: "Walmart" },
-  { slug: "paypal", name: "PayPal" },
   { slug: "target", name: "Target" },
   { slug: "home-depot", name: "Home Depot" },
   { slug: "mcdonalds", name: "McDonald's" },

@@ -21,80 +21,6 @@ import type { LineItem, ReceiptData, ReceiptProfile, LayoutVariant } from "./typ
 export type BrandSpec = Partial<Omit<ReceiptData, "items">> & { items: Omit<LineItem, "id">[] };
 
 export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
-  // paypal — was wrong-format. Sources:
-  //   https://root.cern.ch/root/roottalk/roottalk05/1798.html
-  //   https://lists.internet2.edu/sympa/arc/performingarts/2006-11/msg00042.html
-  //   https://www.sparklabs.com/support/kb/article/retrieving-your-receipt-or-transaction-number/
-  //   https://www.paypal.com/au/cshelp/article/how-will-i-know-if-virtual-terminal-successfully-processed-a-transaction-ts2230
-  "paypal": {
-    logoText: "PayPal",
-    businessName: "",
-    addressLine1: "",
-    addressLine2: "",
-    phone: "",
-    fontFamily: "sans",
-    paperStyle: "minimal",
-    ruleStyle: "solid",
-    dividers: "minimal",
-    headerAlign: "left",
-    hideStoreLine: true,
-    greeting: "You sent a payment to Northwind Outfitters",
-    sections: [
-      {
-        rows: [
-          {
-            label: "Merchant",
-            value: "Northwind Outfitters",
-          },
-          {
-            label: "",
-            value: "orders@northwind.example",
-          },
-          {
-            label: "Transaction ID",
-            value: "4KX19203LM7756231",
-          },
-          {
-            label: "Transaction date",
-            value: "Oct 27, 2026",
-          },
-        ],
-      },
-    ],
-    itemStyle: "lined",
-    itemHeader: {
-      left: "Purchase details",
-      right: "Amount",
-    },
-    items: [
-      {
-        name: "Trail Running Socks (3-pack)",
-        quantity: 1,
-        price: 24.0,
-      },
-      {
-        name: "Insulated Water Bottle 24 oz",
-        quantity: 1,
-        price: 32.0,
-      },
-      {
-        name: "Shipping",
-        quantity: 1,
-        price: 6.95,
-      },
-    ],
-    taxLabel: "Tax",
-    taxRate: 0,
-    grandTotalLabel: "Total",
-    paymentMethod: "Credit Card",
-    cardLastFour: "4417",
-    paymentInline: true,
-    showBarcode: false,
-    footerMessage: "This payment is eligible for PayPal Purchase Protection.",
-    policyText: "Help & Contact | Security | Apps\nCopyright © 1999-2026 PayPal, Inc. All rights reserved.\nPayPal is located at 2211 N. First St., San Jose, CA 95131.",
-    paperFinish: "email",
-    showTaxRate: false,
-  },
   // walmart — was wrong-format. Sources:
   //   https://querysprout.com/how-to-read-a-walmart-receipt/
   //   https://help.ibotta.com/hc/en-us/articles/360012110879-How-do-I-send-my-Walmart-receipt-
@@ -8449,84 +8375,6 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     ],
     taxIncluded: true,
   },
-  // venmo — was missing-key-details. Sources:
-  //   https://diswww.mit.edu/nemesis/swaccess/8793
-  //   https://help.venmo.com/hc/en-us/articles/235170748-Payments-FAQ
-  //   https://newsroom.paypal-corp.com/How-to-automatically-label-Venmo-receipts-in-Gmail
-  //   https://joingerald.com/learn/banking--payments/venmo-receipt
-  "venmo": {
-    businessName: "Venmo",
-    logoText: "venmo",
-    addressLine1: "",
-    addressLine2: "",
-    phone: "",
-    website: "",
-    greeting: "You paid Alex Rivera",
-    hideStoreLine: true,
-    fontFamily: "inter",
-    paperStyle: "minimal",
-    headerAlign: "center",
-    ruleStyle: "solid",
-    dividers: "minimal",
-    itemStyle: "lined",
-    itemHeader: {
-      left: "Note",
-      right: "Amount",
-    },
-    items: [
-      {
-        name: "Dinner 🍜",
-        quantity: 1,
-        price: 45.0,
-      },
-    ],
-    hideSubtotal: true,
-    taxLabel: "Tax",
-    taxRate: 0,
-    showTaxRate: false,
-    grandTotalLabel: "Total",
-    paymentMethod: "Mobile Payment",
-    paymentName: "Venmo balance",
-    cardLastFour: "",
-    paymentInline: true,
-    showCardAuth: false,
-    sections: [
-      {
-        title: "Transaction details",
-        rows: [
-          {
-            label: "To",
-            value: "Alex Rivera (@alex-rivera-27)",
-          },
-          {
-            label: "Date",
-            value: "{{date+0}}",
-          },
-          {
-            label: "Transaction ID",
-            value: "4187236095521847302",
-          },
-          {
-            label: "Privacy",
-            value: "Friends",
-          },
-        ],
-      },
-    ],
-    afterPayment: [
-      {
-        rows: [
-          {
-            value: "Status: Complete",
-          },
-        ],
-      },
-    ],
-    footerMessage: "Send money. Transfer to your bank.",
-    policyText: "Make sure you know how to spot payment scams. Venmo is a service of PayPal, Inc., a licensed provider of money transfer services. Sample receipt.",
-    showBarcode: false,
-    paperFinish: "email",
-  },
   // dick-s-sporting-goods — was missing-key-details. Sources:
   //   https://passionatepennypincher.com/?p=330458
   //   https://www.golfgalaxy.com/s/scorecard
@@ -10746,87 +10594,6 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     ],
     footerMessage: "",
     showBarcode: true,
-  },
-  // cash-app — was wrong-format. Sources:
-  //   https://www.lrl.mn.gov/archive/minutes/senate/2022/rulesethical/20220615/rulesethical_20220615_respondentdocuments.pdf
-  //   https://root.packagist.org/packages/ruhulfbr/cashapp-receipt-verifier
-  "cash-app": {
-    businessName: "Cash App",
-    logoText: "Cash App",
-    addressLine1: "",
-    addressLine2: "",
-    phone: "",
-    website: "cash.app",
-    cashier: "",
-    register: "",
-    hideStoreLine: true,
-    greeting: "Jordan Lee\nPayment to $JordanLee",
-    fontFamily: "inter",
-    paperStyle: "minimal",
-    paperFinish: "email",
-    headerAlign: "center",
-    ruleStyle: "solid",
-    dividers: "minimal",
-    itemStyle: "lined",
-    itemHeader: {
-      left: "For",
-      right: "Amount",
-    },
-    sections: [
-      {
-        rows: [
-          {
-            value: "{{date+0}}",
-          },
-          {
-            value: "Completed",
-          },
-        ],
-      },
-    ],
-    items: [
-      {
-        name: "October rent",
-        quantity: 1,
-        price: 850.0,
-      },
-    ],
-    hideSubtotal: true,
-    currency: "USD",
-    taxLabel: "Tax",
-    taxRate: 0,
-    showTaxRate: false,
-    discount: 0,
-    tip: 0,
-    grandTotalLabel: "Amount",
-    paymentMethod: "Mobile Payment",
-    paymentName: "Cash",
-    cardLastFour: "",
-    paymentInline: true,
-    showCardAuth: false,
-    labels: {
-      paymentMethod: "Source",
-    },
-    afterPayment: [
-      {
-        rows: [
-          {
-            label: "Identifier",
-            value: "#D7K2MQ9",
-          },
-          {
-            label: "To",
-            value: "Jordan Lee",
-          },
-          {
-            label: "From",
-            value: "Casey Morgan",
-          },
-        ],
-      },
-    ],
-    footerMessage: "cash.app — Private",
-    showBarcode: false,
   },
   // dior — was no-source. Sources:
   //   https://zapptax.com/en/blog/dior-vat-refund-france-claim-tax-back
@@ -32214,91 +31981,6 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     footerMessage: "THANK YOU FOR SHOPPING AT GNC - LIVE WELL",
     policyText: "Tell us about your visit at gnc.com/survey",
   },
-  // zelle — was missing-key-details. Sources:
-  //   https://info.bankofamerica.com/en/digital-banking/how-to/mobile-banking-send-money-demo.html
-  //   https://imagetotable.ai/blog/zelle-screenshot-transaction-details
-  //   https://info.bankofamerica.com/en/digital-banking/zelle.html
-  "zelle": {
-    businessName: "Zelle",
-    logoText: "Zelle",
-    addressLine1: "",
-    addressLine2: "",
-    phone: "",
-    website: "",
-    cashier: "",
-    register: "",
-    paperFinish: "email",
-    paperStyle: "minimal",
-    fontFamily: "inter",
-    headerAlign: "center",
-    ruleStyle: "solid",
-    itemStyle: "lined",
-    dividers: "minimal",
-    itemHeader: {
-      left: "Message",
-      right: "Amount",
-    },
-    hideStoreLine: true,
-    showBarcode: false,
-    greeting: "You sent money with Zelle",
-    items: [
-      {
-        name: "October rent",
-        quantity: 1,
-        price: 320.0,
-      },
-    ],
-    hideSubtotal: true,
-    currency: "USD",
-    taxLabel: "Tax",
-    taxRate: 0,
-    showTaxRate: false,
-    discount: 0,
-    tip: 0,
-    grandTotalLabel: "Amount",
-    paymentMethod: "Mobile Payment",
-    paymentName: "Checking ••4821",
-    cardLastFour: "",
-    paymentInline: true,
-    showCardAuth: false,
-    labels: {
-      paymentMethod: "From",
-    },
-    sections: [
-      {
-        rows: [
-          {
-            label: "To",
-            value: "Sam Carter",
-          },
-          {
-            label: "Enrolled with Zelle as",
-            value: "sam.carter@email.com",
-          },
-          {
-            label: "Sent on",
-            value: "{{date+0}}",
-          },
-        ],
-      },
-    ],
-    afterPayment: [
-      {
-        rows: [
-          {
-            label: "Confirmation number",
-            value: "Z7K4M2Q9X1",
-          },
-          {
-            label: "Status",
-            value: "Completed",
-          },
-        ],
-      },
-    ],
-    footerMessage: "Keep this confirmation with your records.",
-    policyText: "Zelle and the Zelle related marks are wholly owned by Early Warning Services, LLC. Payments are sent from your bank or credit union account.",
-  },
   // uniqlo — was wrong-format. Sources:
   //   https://commons.wikimedia.org/wiki/File:Taiwan_Uniqlo_Miramar_Store_receipt_2012-05-07.jpg
   //   https://faq-ph.uniqlo.com/articles/en_US/Knowledge/About-Receipts-FAQs
@@ -32727,12 +32409,10 @@ export const BRAND_SPEC_PROFILES: Record<string, ReceiptProfile> = {
   "nintendo-eshop": "digital",
   "epic-games": "digital",
   burberry: "fashion",
-  venmo: "digital",
   "delta-airlines": "airline",
   "quest-diagnostics": "digital",
   sweetgreen: "digital",
   postmates: "delivery",
-  "cash-app": "digital",
   hertz: "rental",
   "booking-com": "hotel",
   steam: "digital",
@@ -32900,7 +32580,6 @@ export const BRAND_SPEC_PROFILES: Record<string, ReceiptProfile> = {
   "forever-21": "fashion",
   "ritz-carlton": "hotel",
   gnc: "pharmacy",
-  zelle: "digital",
   uniqlo: "fashion",
   "holiday-inn": "hotel",
   audible: "digital",
