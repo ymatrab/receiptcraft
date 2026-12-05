@@ -144,15 +144,8 @@ const BRAND_TEMPLATES_OVERRIDE: Record<string, string[]> = {
     ["planet-fitness", "la-fitness", "equinox", "orangetheory", "crunch-fitness", "anytime-fitness"],
     ["gym-membership-receipt"],
   ),
-  // Payment apps record a payment between two parties, so they sit with the
-  // invoice and payment-receipt pages rather than with a kind of shop.
-  // payment-receipt is the hub (2026-10-27): /brands/paypal earns more clicks
-  // than any other page on the site, and as a spoke of /templates/invoice it was
-  // listed by no template page at all.
-  ...each(
-    ["paypal", "venmo", "cash-app", "zelle"],
-    ["payment-receipt", "invoice", "sales-receipt", "proof-of-purchase"],
-  ),
+  // 2026-12-05: the four payment-app brands that sat here as spokes of
+  // payment-receipt are gone; their addresses redirect to that template.
 };
 
 /** The template pages a brand page should link, hub first. */
@@ -171,7 +164,7 @@ export function hubTemplateForBrand(slug: string, category: BrandCategory): stri
  * these go to the front instead of wherever they sit in lib/brands.ts.
  */
 const BRANDS_BY_DEMAND = [
-  "paypal", "walmart", "amazon", "home-depot", "planet-fitness", "starbucks", "uber",
+  "walmart", "amazon", "home-depot", "planet-fitness", "starbucks", "uber",
   "instacart", "mcdonalds", "target", "petsmart", "food-lion", "balenciaga", "chipotle", "kroger",
 ];
 

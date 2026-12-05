@@ -1886,13 +1886,13 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Payment receipt template and generator: payer, payee, amount, method, date and reference. Free to build; PDF or PNG downloads are watermarked until you go Pro.",
     heading: "Payment Receipt Template & Generator",
     intro:
-      "Create a receipt of payment that confirms money changed hands: who paid, who received it, how much, how and when it was paid, the transaction reference and what it paid for. Freelancers send one when an invoice is settled; landlords and small sellers send one when a customer pays by transfer, check or app.",
+      "Create a receipt of payment that confirms money changed hands: who paid, who received it, how much, how and when it was paid, the transaction reference and what it paid for. Freelancers send one when an invoice is settled; landlords and small sellers send one when a customer pays by transfer, check or app. The receipt comes from you, the person who was paid. It is not the bank's or payment app's own confirmation, and must not be passed off as one.",
     leadAnswer:
       "A payment receipt confirms that a payment was received. It shows the payee who received the money and the payer who sent it, a receipt number and the date paid, the amount, the payment method, a reference such as a check number or transaction ID, and what the payment was for, often an invoice number. Any balance still owed goes on it too.",
     useCases: [
       "Freelancers confirming a client's invoice is paid",
       "Landlords and property managers acknowledging a payment",
-      "Small sellers paid by bank transfer, Zelle, PayPal or check",
+      "Small sellers paid by bank transfer, payment app or check",
       "Deposits, installments and final payments",
     ],
     fields: [
@@ -1947,12 +1947,17 @@ export const TEMPLATES: ReceiptTemplate[] = [
       {
         heading: "Payment methods: cash, card, bank transfer or check",
         body:
-          "Pick the method in the payment field and give the receipt the reference that lets both sides find the payment later. For a card, that is the last four digits; for a bank transfer, the transfer or transaction reference; for a check, the check number and bank; for cash, the receipt number on its own is the reference, so number every cash receipt in order. A payment app such as PayPal or Venmo gets its transaction ID.",
+          "Pick the method in the payment field and give the receipt the reference that lets both sides find the payment later. For a card, that is the last four digits; for a bank transfer, the transfer or transaction reference; for a check, the check number and bank; for cash, the receipt number on its own is the reference, so number every cash receipt in order. A payment made through an app gets the app's transaction ID.",
       },
       {
         heading: "Payment receipt, invoice or cash receipt?",
         body:
           "An invoice asks for money; a payment receipt confirms it arrived. Send the invoice first, and the payment receipt once the money is in your account. A cash receipt is the same confirmation for a payment made in notes and coins. Use this template for any method, and put the method and its reference on it, because that is what lets the payer trace the payment.",
+      },
+      {
+        heading: "Your receipt, not the app's confirmation",
+        body:
+          "When a payment arrives through a bank or a payment app, that service keeps its own record of the transfer, and only it can confirm that the money moved. A payment receipt made here is a separate document: your own confirmation, under your own name, that you received the money. Keep it plainly yours. Do not lay it out to look like a bank's or an app's confirmation screen, and do not pass it off as one.",
       },
       {
         heading: "Worked example: a deposit, then the balance",

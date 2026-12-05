@@ -26,6 +26,19 @@ import { TEMPLATE_IMAGES } from "./template-images";
  * cosmetic restamp is what crawlers learn to ignore.
  */
 
+// 2026-12-05: the PayPal, Venmo, Cash App and Zelle brand pages were replaced
+// by the payment receipt template, and their addresses now redirect there
+// (next.config.ts). Pages whose visible content moved with them, and only
+// those: /templates/payment-receipt (app names and their brand cards gone, a
+// line that the receipt is not an app's confirmation), the homepage (its
+// popular-brands row), /create (the "Start from a store" row), the /brands
+// hub (four fewer cards), and the four brand pages whose "related brands"
+// list included one of them (BRANDS_PAYMENT_NEIGHBOURS). The footer link to
+// the old page is gone from every page; that alone restamps nothing.
+// Defined up here because HOME_UPDATED, CREATE_UPDATED and
+// BRANDS_INDEX_UPDATED below are computed from it.
+const PAYMENT_APPS_RETIRED_UPDATED = "2026-12-05";
+
 // 2026-08-31: the free tier changed — one watermark-free download instead of
 // three, 3 AI generations a month instead of 3 a day, 3 fonts and one paper
 // style, and saving your own templates is now Pro. Every page that stated the
@@ -152,7 +165,8 @@ export const BRANDS_UPDATED = "2026-08-31";
 // query each one owns ("Starbucks receipt template", "Chipotle receipt
 // generator"). The hub's title and H1 did not change.
 // 2026-11-24: auto-renewing plans for new buyers — copy no longer says Pro "never renews".
-export const BRANDS_INDEX_UPDATED = "2026-11-24";
+// 2026-12-05: the four payment-app brands leave the list.
+export const BRANDS_INDEX_UPDATED = newest("2026-11-24", PAYMENT_APPS_RETIRED_UPDATED);
 
 /**
  * The 36 brands whose visible copy changed with the article fix on 2026-09-01.
@@ -410,7 +424,7 @@ const INTRO_NOV25: ReadonlySet<string> = new Set([
   // Same day: "What's on … receipt" named no business on brands whose spec
   // leaves businessName empty ("opens pre-filled with and 1 sample item").
   // (StockX, Coles, Shipt, Sprouts, Vons, Amazon Prime and Pandora are above.)
-  "amazon", "fedex", "hobby-lobby", "party-city", "paypal", "priceline",
+  "amazon", "fedex", "hobby-lobby", "party-city", "priceline",
   "total-wine", "walmart", "woolworths-au",
 ]);
 const BRANDS_DEPTH_DROPPED_3: ReadonlySet<string> = new Set([
@@ -453,8 +467,6 @@ const BRANDS_SOURCE_FIXED: ReadonlySet<string> = new Set(["home-depot"]);
 const BRANDS_ADDED: Readonly<Record<string, string>> = {
   stockx: "2026-10-05",
   goat: "2026-10-05",
-  "cash-app": "2026-10-19",
-  zelle: "2026-10-19",
   "ralph-lauren": "2026-10-28",
   "krispy-kreme": "2026-11-03",
 };
@@ -489,7 +501,7 @@ function brandReceiptChanged(slug: string): boolean {
 // use cases removed), Lyft and Planet Fitness gained sections and FAQs, and
 // Sunoco and the three gyms gained a hand-off link (lib/sell-links.ts).
 const BRANDS_SELL_PAGES: ReadonlySet<string> = new Set([
-  "walmart", "paypal", "starbucks", "chipotle", "cvs-pharmacy", "home-depot",
+  "walmart", "starbucks", "chipotle", "cvs-pharmacy", "home-depot",
   "lyft", "planet-fitness", "sunoco", "la-fitness", "crunch-fitness", "anytime-fitness",
   // "Resale authentication" use case replaced (misuse review).
   "gucci", "louis-vuitton",
@@ -538,7 +550,7 @@ const BRANDS_RENEWAL_UPDATED = "2026-11-24";
 const PASS_WORDING_UPDATED = "2026-11-25";
 const BRANDS_PASS_WORDING: ReadonlySet<string> = new Set([
   "apple-store", "balenciaga", "best-buy", "chevron", "chipotle", "deliveroo", "didi", "grab", "little-caesars",
-  "lyft", "paypal", "planet-fitness", "starbucks", "target", "uber", "uber-eats", "walgreens", "walmart",
+  "lyft", "planet-fitness", "starbucks", "target", "uber", "uber-eats", "walgreens", "walmart",
 ]);
 const TEMPLATES_PASS_WORDING: ReadonlySet<string> = new Set([
   "airline-receipt", "auto-repair", "bar", "childcare-receipt", "clothing-store-receipt", "email-receipt", "gas-station",
@@ -553,7 +565,7 @@ const WALMART_PRINT_UPDATED = "2026-11-27";
 // 2026-11-28: "How to read a … receipt" sections for the five brands among the
 // 22 with real buyer-search demand that had none (lib/brand-depth.ts). Named
 // here because BRANDS_DEPTH_UPDATED would give them the 2026-11-03 date.
-const BRANDS_DEPTH_NOV28: ReadonlySet<string> = new Set(["stockx", "zelle", "doordash", "chick-fil-a", "dollar-tree"]);
+const BRANDS_DEPTH_NOV28: ReadonlySet<string> = new Set(["stockx", "doordash", "chick-fil-a", "dollar-tree"]);
 const BRANDS_DEPTH_NOV28_UPDATED = "2026-11-28";
 
 // 2026-12-02: Walgreens lost its "FSA/HSA documentation" use; health items
@@ -564,8 +576,16 @@ const WALGREENS_CLAIM_WORDING_UPDATED = "2026-12-02";
 // which now serves an unofficial copy of the survey site. KFC alone.
 const KFC_SURVEY_LINK_UPDATED = "2026-12-05";
 
+// 2026-12-05: brand pages whose "related brands" (the next four in their
+// category, app/brands/[slug]) included a payment-app page. Computed from the
+// Services & Other order in BRAND_TEMPLATES before and after the removal.
+const BRANDS_PAYMENT_NEIGHBOURS: ReadonlySet<string> = new Set([
+  "fedex", "regal-cinemas", "cinemark", "h-r-block",
+]);
+
 export function brandReviewedAt(slug: string): string {
   return newest(
+    BRANDS_PAYMENT_NEIGHBOURS.has(slug) ? PAYMENT_APPS_RETIRED_UPDATED : null,
     slug === "walgreens" ? WALGREENS_CLAIM_WORDING_UPDATED : null,
     slug === "kfc" ? KFC_SURVEY_LINK_UPDATED : null,
     slug === "walmart" ? WALMART_PRINT_UPDATED : null,
@@ -721,9 +741,18 @@ const EXAMPLES_GROCERY_TAX: ReadonlySet<string> = new Set([
   "costco-receipt-monthly-stockup", "publix-receipt-groceries",
 ]);
 
+// 2026-12-05: every example page's intro, detail and closing text changed. The
+// rotating stock sentences (lib/examples.ts) became one plain version built
+// from each example's own data, and the closing heading and sales line were
+// shortened. The 18 examples with 100+ Google impressions also gained a
+// scenario and notes. Every example moved, so every example takes the date;
+// the /examples index and its pages did not change and keep theirs.
+const EXAMPLES_PLAIN_PROSE_UPDATED = "2026-12-05";
+
 /** When one example page was last reviewed. */
 export function exampleReviewedAt(slug: string): string {
   return newest(
+    EXAMPLES_PLAIN_PROSE_UPDATED,
     EXAMPLES_UPDATED,
     EXAMPLES_NOV16.has(slug) ? LINKS_NOV16_UPDATED : null,
     EXAMPLES_BRAND_LINKED.has(slug) ? EXAMPLES_BRAND_LINKED_UPDATED : null,
@@ -783,7 +812,8 @@ export const POLICY_UPDATED = "2026-08-31";
 // "make a receipt on my phone" FAQ answer rewritten for the new bottom bar.
 // 2026-11-26: the AI box is back above the form on arrivals from a brand or
 // template page, compact on phones, with the badge "Free with an account".
-export const CREATE_UPDATED = "2026-11-26";
+// 2026-12-05: PayPal leaves the "Start from a store" row.
+export const CREATE_UPDATED = newest("2026-11-26", PAYMENT_APPS_RETIRED_UPDATED);
 // 2026-10-13: lists the first-party measurement storage (mkc_* keys).
 // 2026-10-20: analytics section split by region — opt-in in the EEA/UK/CH,
 // on by default with Decline as the opt-out everywhere else.
@@ -869,7 +899,8 @@ export const PRICING_UPDATED = "2026-11-25";
 // store receipt generators; the hero links /create as "receipt maker".
 // 2026-11-20: the expense-report card is now a small-business card, and the export card no longer pitches expense reports.
 // 2026-11-24: two home FAQ answers (free? / watermark?) describe renewing plans instead of one-time passes.
-export const HOME_UPDATED = "2026-11-24";
+// 2026-12-05: PayPal leaves the popular-brands row; Planet Fitness joins it.
+export const HOME_UPDATED = newest("2026-11-24", PAYMENT_APPS_RETIRED_UPDATED);
 // 2026-08-31: free-tier limits changed — see STATIC_UPDATED above.
 // 2026-10-11: links to the new Google Docs templates page from under the intro.
 // 2026-10-18: lists the new pro forma invoice and credit note templates.
@@ -1169,6 +1200,7 @@ const TEMPLATES_CLAIM_WORDING: ReadonlySet<string> = new Set([
 ]);
 
 export function templateReviewedAt(t: ReceiptTemplate): string {
+  if (t.slug === "payment-receipt") return PAYMENT_APPS_RETIRED_UPDATED;
   if (TEMPLATES_CLAIM_FRAMING.has(t.slug)) return TEMPLATES_CLAIM_FRAMING_UPDATED;
   if (TEMPLATES_CLAIM_WORDING.has(t.slug)) return TEMPLATES_CLAIM_FRAMING_UPDATED;
   if (t.slug in TEMPLATE_IMAGES) return TEMPLATES_PICTURE_UPDATED;

@@ -12,12 +12,14 @@ import {
   exampleIntroText,
   exampleDetailText,
   exampleClosingText,
+  exampleDateText,
   EXAMPLE_SLUGS,
   EXAMPLES,
+  EXAMPLES_HIDDEN_FROM_GOOGLE,
 } from "@/lib/examples";
 import { docFromReceiptData } from "@/lib/sections";
 import { fitSeoDescription } from "@/lib/seo-description";
-import { formatMoney, formatDisplayDate } from "@/lib/format";
+import { calcTotals, formatMoney } from "@/lib/format";
 import { SITE, absoluteUrl } from "@/lib/site";
 import { creativeWorkJsonLd } from "@/lib/schema";
 import ReceiptDocPaper from "@/components/receipt/ReceiptDocPaper";
@@ -81,6 +83,14 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: `/examples/${ex.slug}` },
+    // 2026-12-05: examples with no Google impressions in 90 days are kept out
+    // of Google's index only (lib/examples.ts EXAMPLES_HIDDEN_FROM_GOOGLE), the
+    // way the templated receipt-help guides are. `robots` itself stays
+    // index/follow, so Bing and other engines keep them, and visitors see no
+    // difference.
+    ...(EXAMPLES_HIDDEN_FROM_GOOGLE.has(ex.slug)
+      ? { robots: { index: true, follow: true, googleBot: { index: false, follow: true } } }
+      : {}),
     openGraph: {
       title,
       description,
@@ -114,7 +124,9 @@ export default async function ExamplePage({
   const data = receiptFromExample(ex);
   const total = exampleTotal(ex);
   const totalStr = formatMoney(total, data.currency);
-  const location = data.addressLine2 || data.addressLine1;
+  // Subtotal and tax for the sentence under the item table, from the same
+  // calculation the rendered receipt uses.
+  const sums = calcTotals(data);
 
   // Related examples: the next six in the same category, wrapping round. A
   // plain slice(0, 6) sent every page in a category to the same six examples.
@@ -257,15 +269,17 @@ export default async function ExamplePage({
             {exampleDetailText(
               ex,
               data.paymentMethod.toLowerCase(),
-              location,
-              formatDisplayDate(data.date),
-              data.taxLabel.toLowerCase(),
+              exampleDateText(ex, data.date),
+              formatMoney(sums.subtotal, data.currency),
+              formatMoney(sums.tax, data.currency),
+              totalStr,
+              data.taxLabel,
               data.taxRate,
             )}
           </p>
 
-          <h2 className="mt-10 text-xl font-bold text-slate-900">Make your own in under a minute</h2>
-          <p className="mt-2 leading-relaxed text-slate-600">{exampleClosingText(ex, SITE.name)}</p>
+          <h2 className="mt-10 text-xl font-bold text-slate-900">Make one like it</h2>
+          <p className="mt-2 leading-relaxed text-slate-600">{exampleClosingText()}</p>
           {/* Desktop: the section that says "make your own" had no button
               (2026-11-24). Phones keep the bottom bar for this instead. */}
           <Link

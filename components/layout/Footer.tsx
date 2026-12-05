@@ -8,11 +8,11 @@ import Wordmark from "./Wordmark";
 // Sitewide links: every footer slot is a link from all ~1,200 pages, more than
 // any page earns from body links, so the slots go to the pages that earn
 // clicks. 2026-11-03: re-picked by Search Console clicks for Oct 6–31. The old
-// hand-picked list left out PayPal (266 clicks, the site's top page) and Home
-// Depot while Burger King, CVS and Target held slots at 0–2 clicks. Keep in
-// step with POPULAR_BRAND_SLUGS in app/page.tsx; re-pick at each review.
+// hand-picked list left out Home Depot while Burger King, CVS and Target held
+// slots at 0–2 clicks. Keep in step with POPULAR_BRAND_SLUGS in app/page.tsx;
+// re-pick at each review. 2026-12-05: the payment-app slot went with that page
+// (now a redirect); Planet Fitness takes it, as on the homepage.
 const POPULAR_BRANDS = [
-  { slug: "paypal", name: "PayPal Receipt" },
   { slug: "walmart", name: "Walmart Receipt" },
   { slug: "amazon", name: "Amazon Receipt" },
   { slug: "home-depot", name: "Home Depot Receipt" },
@@ -24,6 +24,7 @@ const POPULAR_BRANDS = [
   { slug: "chick-fil-a", name: "Chick-fil-A Receipt" },
   { slug: "uber", name: "Uber Receipt" },
   { slug: "doordash", name: "DoorDash Receipt" },
+  { slug: "planet-fitness", name: "Planet Fitness Receipt" },
 ];
 
 // Same rule for templates. This was TEMPLATES.slice(0, 6), the builder chip
