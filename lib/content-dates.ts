@@ -53,7 +53,9 @@ export const CONTACT_UPDATED = "2026-11-20";
 // not change.
 // 2026-11-20: names the operating company and says templates are reviewed for accurate fields, not "for realism".
 // 2026-11-24: auto-renewing plans for new buyers — copy no longer says Pro "never renews".
-export const ABOUT_UPDATED = "2026-11-24";
+// 2026-12-06: no longer offers "replacing lost or faded receipts" or "expense
+// documentation" as uses; says a made receipt is not proof of purchase.
+export const ABOUT_UPDATED = "2026-12-06";
 // 2026-10-24: the calculator's footer note said an account is needed to
 // download; downloading no longer needs one. /tools/receipt-calculator only —
 // CONTENT_UPDATED also stamps the split-payment checker, which did not change.
