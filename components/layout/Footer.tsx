@@ -12,19 +12,14 @@ import Wordmark from "./Wordmark";
 // slots at 0–2 clicks. Keep in step with POPULAR_BRAND_SLUGS in app/page.tsx;
 // re-pick at each review. 2026-12-05: the payment-app slot went with that page
 // (now a redirect); Planet Fitness takes it, as on the homepage.
+// 2026-12-06 (Google recovery plan): cut from 12 to the top 4 plus the hub.
+// Twelve "<Brand> Receipt" keyword links repeated on every page is the kind of
+// sitewide boilerplate spam reviews discount; the homepage keeps its own list.
 const POPULAR_BRANDS = [
   { slug: "walmart", name: "Walmart Receipt" },
   { slug: "amazon", name: "Amazon Receipt" },
   { slug: "home-depot", name: "Home Depot Receipt" },
   { slug: "grab", name: "Grab Receipt" },
-  { slug: "petsmart", name: "PetSmart Receipt" },
-  { slug: "apple-store", name: "Apple Store Receipt" },
-  { slug: "mcdonalds", name: "McDonald's Receipt" },
-  { slug: "sephora", name: "Sephora Receipt" },
-  { slug: "chick-fil-a", name: "Chick-fil-A Receipt" },
-  { slug: "uber", name: "Uber Receipt" },
-  { slug: "doordash", name: "DoorDash Receipt" },
-  { slug: "planet-fitness", name: "Planet Fitness Receipt" },
 ];
 
 // Same rule for templates. This was TEMPLATES.slice(0, 6), the builder chip
@@ -102,6 +97,11 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/brands" className="text-sm font-medium text-slate-600 transition-colors hover:text-indigo-600">
+                  All brands →
+                </Link>
+              </li>
             </ul>
           </nav>
 

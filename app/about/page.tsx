@@ -5,7 +5,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Makecepeit is a free, privacy-first online receipt maker. Learn why we built it, how the builder works, and the everyday tasks people use it for every day.",
+    "Makecepeit is a free, privacy-first online receipt maker. Learn who builds it, how the builder works, and what it is for.",
   alternates: { canonical: "/about" },
 };
 
@@ -39,12 +39,12 @@ export default function AboutPage() {
           your receipt data stays on your device).
         </p>
         <p>
-          Receipts go missing. Thermal paper fades in months. Pump printers run
-          out of paper. Small businesses without point-of-sale systems still
-          need to hand customers something professional. {SITE.name} exists for
-          exactly these moments: recreating a record of a real transaction or
-          issuing one for a real sale, without installing software — build,
-          preview and download with no account.
+          Small businesses without a point-of-sale system still need to hand
+          customers something clear and professional: a market stall, a
+          freelancer, a tutor. {SITE.name} lets
+          them issue a receipt for their own sale without installing software,
+          and lets designers and filmmakers lay out a receipt for a mockup or a
+          prop — build, preview and download with no account.
         </p>
         <h2 className="pt-4 text-2xl font-bold text-slate-900">How it works</h2>
         <p>
@@ -58,12 +58,13 @@ export default function AboutPage() {
         </p>
         <h2 className="pt-4 text-2xl font-bold text-slate-900">Responsible use</h2>
         <p>
-          {SITE.name} is intended for legitimate purposes: replacing lost or
-          faded receipts for real purchases, expense documentation, small
-          business record keeping, and design or film props. Creating receipts
-          to claim reimbursements for purchases that never happened, to evade
-          taxes, or to deceive anyone is fraud and is illegal. You are
-          responsible for how you use the documents you create.
+          {SITE.name} is for issuing receipts for your own business, keeping
+          your own records, and design mockups or film and theatre props. A
+          receipt made here is not issued by any store, so it is not proof of
+          purchase for a return, refund, warranty or expense claim. Using one
+          to claim money, evade taxes or deceive anyone is fraud and is
+          illegal. You are responsible for how you use the documents you
+          create.
         </p>
         <h2 className="pt-4 text-2xl font-bold text-slate-900">Who&apos;s behind {SITE.name}</h2>
         <div className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-slate-50/60 p-5">
@@ -78,8 +79,7 @@ export default function AboutPage() {
             <p className="text-sm text-slate-500">Product &amp; editorial</p>
             <p className="mt-2 text-sm leading-relaxed">
               {SITE.name} is built and maintained by YUMA TECHNOLOGIES LLC, an
-              independent software business in New Mexico — born out of one too many faded thermal receipts at tax time. We
-              write the guides on our{" "}
+              independent software business in New Mexico. We write the guides on our{" "}
               <Link href="/blog" className="font-medium text-indigo-600 hover:underline">
                 blog
               </Link>
