@@ -843,7 +843,8 @@ export const GUIDES_UPDATED = "2026-08-20";
 export const GUIDES_LEGALITY_UPDATED = "2026-12-07";
 // 2026-08-31: free-tier limits changed — see STATIC_UPDATED above.
 // 2026-12-07: source links are re-checked by a link-checking script; the
-// "monthly" promise is gone.
+// "monthly" promise is gone; "Responsible use" no longer lists replacing lost
+// receipts or expense documentation.
 export const POLICY_UPDATED = "2026-12-07";
 // /create and /cookies both sat on STATIC_UPDATED, which also stamps /login,
 // /blog, /about, /contact, /authors, /privacy and /terms. Both changed on
