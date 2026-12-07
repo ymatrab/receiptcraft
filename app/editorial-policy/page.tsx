@@ -148,11 +148,11 @@ export default function EditorialPolicyPage() {
 
         <H2>Responsible use</H2>
         <p>
-          Our guides and templates are for legitimate purposes — record keeping,
-          replacing lost or faded receipts for real purchases, expense
-          documentation, and design or mockup work. We do not present generated
-          receipts as proof of purchase, and we say so on brand-inspired
-          templates. Creating receipts to deceive anyone is fraud. See our{" "}
+          Our guides and templates are for legitimate purposes — businesses
+          giving receipts to their customers, keeping your own records, and
+          design or mockup work. A receipt made here is not issued by any store,
+          so it is not proof of purchase for a return, refund, warranty or
+          expense claim, and we say so on brand-inspired templates. Creating receipts to deceive anyone is fraud. See our{" "}
           <Link href="/terms" className="font-medium text-indigo-600 hover:underline">
             Terms of Use
           </Link>{" "}

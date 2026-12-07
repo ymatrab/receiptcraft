@@ -298,7 +298,7 @@ export const COMPETITORS: Competitor[] = [
       {
         question: "Are these receipts legal?",
         answer:
-          "Making a receipt is legal for legitimate purposes such as replacing a lost receipt, expense records, bookkeeping and design mockups. Using any receipt maker to defraud a business or person is illegal. Both tools state legitimate-use-only terms.",
+          "Making a receipt is legal for legitimate purposes such as issuing receipts to your own customers, bookkeeping and design mockups. A made receipt is not issued by any store, so it is not proof of purchase. Using any receipt maker to defraud a business or person is illegal. Both tools state legitimate-use-only terms.",
       },
     ],
     updated: RECEIPTFAKER_UPDATED,
