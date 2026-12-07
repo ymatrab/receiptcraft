@@ -170,7 +170,8 @@ export const BRANDS_UPDATED = "2026-08-31";
 // generator"). The hub's title and H1 did not change.
 // 2026-11-24: auto-renewing plans for new buyers — copy no longer says Pro "never renews".
 // 2026-12-05: the four payment-app brands leave the list.
-export const BRANDS_INDEX_UPDATED = newest("2026-11-24", PAYMENT_APPS_RETIRED_UPDATED);
+// 2026-12-07: the "reimbursements?" FAQ answers no, instead of listing "replacements".
+export const BRANDS_INDEX_UPDATED = newest("2026-11-24", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07");
 
 /**
  * The 36 brands whose visible copy changed with the article fix on 2026-09-01.
@@ -877,7 +878,9 @@ export const POLICY_UPDATED = "2026-12-07";
 // 2026-11-26: the AI box is back above the form on arrivals from a brand or
 // template page, compact on phones, with the badge "Free with an account".
 // 2026-12-05: PayPal leaves the "Start from a store" row.
-export const CREATE_UPDATED = newest("2026-11-26", PAYMENT_APPS_RETIRED_UPDATED);
+// 2026-12-07: the "Is it legal to make your own receipt?" FAQ (lib/faqs.ts,
+// shown on / and /create) no longer lists replacing a lost receipt.
+export const CREATE_UPDATED = newest("2026-11-26", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07");
 // 2026-10-13: lists the first-party measurement storage (mkc_* keys).
 // 2026-10-20: analytics section split by region — opt-in in the EEA/UK/CH,
 // on by default with Decline as the opt-out everywhere else.
@@ -964,7 +967,8 @@ export const PRICING_UPDATED = "2026-11-25";
 // 2026-11-20: the expense-report card is now a small-business card, and the export card no longer pitches expense reports.
 // 2026-11-24: two home FAQ answers (free? / watermark?) describe renewing plans instead of one-time passes.
 // 2026-12-05: PayPal leaves the popular-brands row; Planet Fitness joins it.
-export const HOME_UPDATED = newest("2026-11-24", PAYMENT_APPS_RETIRED_UPDATED);
+// 2026-12-07: legality FAQ, as CREATE_UPDATED.
+export const HOME_UPDATED = newest("2026-11-24", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07");
 // 2026-08-31: free-tier limits changed — see STATIC_UPDATED above.
 // 2026-10-11: links to the new Google Docs templates page from under the intro.
 // 2026-10-18: lists the new pro forma invoice and credit note templates.
@@ -1002,6 +1006,9 @@ export function compareReviewedAt(slug: string): string {
     // 2026-11-24: our pricing in the ReceiptFaker and ReceiptBaker answers no
     // longer says Pro never renews.
     slug === "receiptbaker" || slug === "receiptfaker" ? "2026-11-24" : null,
+    // 2026-12-07: the ReceiptFaker "Are these receipts legal?" answer no
+    // longer lists replacing a lost receipt.
+    slug === "receiptfaker" ? "2026-12-07" : null,
   );
 }
 
@@ -1264,11 +1271,14 @@ const TEMPLATES_CLAIM_WORDING: ReadonlySet<string> = new Set([
 ]);
 
 // 2026-12-07 site audit: the coffee-shop FAQ no longer offers to recreate a
-// faded receipt. Coffee shop alone.
+// faded receipt, the hardware-store FAQ no longer sells "recreating lost
+// materials receipts", the fuel bill no longer offers itself for a fuel
+// reimbursement and the oil change drops "proof for a warranty claim".
 const COFFEE_FAQ_UPDATED = "2026-12-07";
+const CLAIM_FAQ_DEC07: ReadonlySet<string> = new Set(["coffee-shop", "hardware-store-receipt", "fuel-bill", "oil-change-receipt"]);
 
 export function templateReviewedAt(t: ReceiptTemplate): string {
-  if (t.slug === "coffee-shop") return COFFEE_FAQ_UPDATED;
+  if (CLAIM_FAQ_DEC07.has(t.slug)) return COFFEE_FAQ_UPDATED;
   if (t.slug === "payment-receipt") return PAYMENT_APPS_RETIRED_UPDATED;
   if (TEMPLATES_CLAIM_FRAMING.has(t.slug)) return TEMPLATES_CLAIM_FRAMING_UPDATED;
   if (TEMPLATES_CLAIM_WORDING.has(t.slug)) return TEMPLATES_CLAIM_FRAMING_UPDATED;

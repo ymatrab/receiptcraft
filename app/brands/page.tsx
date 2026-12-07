@@ -54,7 +54,7 @@ const BRAND_FAQS = [
   {
     question: "Can I use these templates for reimbursements?",
     answer:
-      "Use receipt templates only for legitimate records, replacements, mockups, internal documentation, or design work. Do not create receipts to misrepresent purchases or defraud a person, employer, business, or tax authority.",
+      "No. A receipt made from a brand-styled template is not issued by that store, so it is not proof of purchase for a reimbursement, return, refund or warranty claim. Use them for mockups, design work and your own records. Creating receipts to misrepresent purchases or defraud a person, employer, business or tax authority is fraud.",
   },
   {
     question: "What file formats can I download?",

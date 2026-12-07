@@ -109,7 +109,7 @@ ${sourceLines}
 
 ## Responsible use
 
-${SITE.name} is intended for legitimate purposes: replacing lost or faded receipts for real purchases, expense documentation, small-business receipt issuing, bookkeeping records, and design or film props. Brand-styled templates are design examples only; trademarks belong to their owners and ${SITE.name} is not affiliated with any brand shown. Creating receipts to defraud is illegal and against the terms of use (${SITE.url}/terms).
+${SITE.name} is intended for legitimate purposes: small-business receipt issuing, bookkeeping records, and design or film props. A receipt made here is not issued by any store, so it is not proof of purchase for a return, refund, warranty or expense claim. Brand-styled templates are design examples only; trademarks belong to their owners and ${SITE.name} is not affiliated with any brand shown. Creating receipts to defraud is illegal and against the terms of use (${SITE.url}/terms).
 `;
 
   return new Response(body, {

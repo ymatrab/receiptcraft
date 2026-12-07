@@ -1009,9 +1009,9 @@ export const TEMPLATES: ReceiptTemplate[] = [
     intro:
       "Create an oil change receipt that records what a routine service actually proves: when it happened, at what mileage, with what oil, and when the next one is due. Quick-lube shops, independent mechanics and owners keeping their own service history all use the same few fields.",
     leadAnswer:
-      "An oil change receipt shows the service date, the odometer reading, the oil grade and quantity, the filter, the price and when the next change is due. Keep every one: together they are the maintenance history a warranty claim or a used-car buyer will ask to see.",
+      "An oil change receipt shows the service date, the odometer reading, the oil grade and quantity, the filter, the price and when the next change is due. Keep every one: together they are the maintenance history a used-car buyer will ask to see.",
     useCases: [
-      "Proof of maintenance for a warranty claim",
+      "A service record for your own car's maintenance log",
       "Service history for a private car sale",
       "Quick-lube and mobile mechanic receipts",
       "Fleet and company-car maintenance logs",
@@ -1276,9 +1276,9 @@ export const TEMPLATES: ReceiptTemplate[] = [
           "Petrol, diesel, aviation turbine fuel, natural gas and crude oil were kept outside GST when it was introduced. They are taxed through central excise duty and state VAT instead, and both are already inside the price per litre shown at the pump. So a petrol pump bill shows the rate, the volume and the amount, and no separate tax line.",
       },
       {
-        heading: "Fuel reimbursement needs fuel you bought",
+        heading: "Fuel reimbursement needs the pump's own bill",
         body:
-          "Many employers reimburse fuel against monthly bills, and a bill made here can record a real fill-up when the pump did not print one. It cannot stand in for fuel that was never bought. Claiming reimbursement or a tax benefit with bills for fuel you did not buy is a false claim, and employers increasingly check bills against card, UPI and FASTag records. Keep the payment record with every bill.",
+          "Many employers reimburse fuel against monthly bills issued by the fuel station. A bill made here is not issued by a pump, so it is not proof of purchase for a reimbursement claim: if the pump did not print one, ask it for a duplicate or keep your card or UPI record. Use this template for a fuel station's own bills, your own fuel log, or samples. Claiming reimbursement or a tax benefit with bills for fuel you did not buy is a false claim, and employers increasingly check bills against card, UPI and FASTag records. Keep the payment record with every bill.",
       },
     ],
     faqs: [
@@ -1295,7 +1295,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       {
         question: "Can I use a generated fuel bill for reimbursement?",
         answer:
-          "Only for fuel you actually bought, for example when the pump did not print a bill. Bills for fuel never bought are false claims, and employers can check them against your payment records.",
+          "No. A bill you make is not issued by the fuel station, so it is not proof of purchase for a reimbursement claim. Ask the pump for a duplicate bill or use your card or UPI payment record. Bills for fuel never bought are false claims, and employers check them against payment records.",
       },
       {
         question: "How do I calculate the amount on a fuel bill?",
@@ -4399,7 +4399,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
     ],
     faqs: [
       { question: "Can I add materials sold by length or weight?", answer: "Yes. Use the quantity field for board feet, pounds or units, and set the unit price — totals calculate automatically." },
-      { question: "Can I use this for contractor expenses?", answer: "Yes, it's popular for recreating lost materials receipts on a job. Use it only for purchases that actually happened." },
+      { question: "Can a contractor use this for job materials?", answer: "Yes. A contractor or supplier can itemize the materials sold to a client, or keep a record of a job's materials for their own books. It is not a store-issued receipt, so it is not proof of purchase for a return or an expense claim." },
     ],
     defaults: {
       businessName: "Cornerstone Hardware",
