@@ -103,10 +103,11 @@ export default function TermsPage() {
 
         <H2>6. Permitted use</H2>
         <p>
-          You may use {SITE.name} for legitimate purposes, including: recreating a lost, damaged
-          or faded receipt that documents a real transaction; issuing receipts to customers of a
-          genuine business; personal bookkeeping; and producing props, samples or design mockups
-          clearly not presented as records of real transactions.
+          You may use {SITE.name} for legitimate purposes, including: issuing receipts to
+          customers of a genuine business; keeping your own records; and producing props,
+          samples or design mockups clearly not presented as records of real transactions. A
+          document you create here is not issued by any store or merchant, so it is not proof
+          of purchase for a return, refund, warranty or expense claim.
         </p>
 
         <H2>7. Prohibited use</H2>

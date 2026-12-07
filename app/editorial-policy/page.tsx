@@ -4,7 +4,7 @@ import { SITE, absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Editorial Policy — How We Write & Review",
-  description: `How ${SITE.name} writes and reviews its receipt guides: who authors them, how we cite official rules and re-check those sources monthly, and how we fix mistakes.`,
+  description: `How ${SITE.name} writes and reviews its receipt guides: who authors them, how we cite official rules and re-check those sources, and how we fix mistakes.`,
   alternates: { canonical: "/editorial-policy" },
 };
 
@@ -101,8 +101,8 @@ export default function EditorialPolicyPage() {
         <H2>How often we re-check sources</H2>
         <p>
           Government and standards bodies move documents, and a dead link on a
-          cited rule is worse than no citation at all. Every source link is
-          re-checked monthly — automatically, for link rot and for redirects
+          cited rule is worse than no citation at all. We re-check source links
+          with a link-checking script, which catches link rot and redirects
           that quietly land on an error page while still returning success. A
           few legislature and standards sites refuse automated requests while
           serving readers normally; those we open by hand in a browser and

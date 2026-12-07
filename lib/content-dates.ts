@@ -106,7 +106,9 @@ export const PRIVACY_UPDATED = "2026-11-25";
 // 2026-11-20: names YUMA TECHNOLOGIES LLC as the party, adds a 13+ account age, indemnity, New Mexico governing law and a trademark-notice contact, and says prices are final (no tax added).
 // 2026-11-24: sections 3–4 rewritten for auto-renewing plans: renewal terms, one-click cancel, plan switching, the 48-hour renewal refund and the EU/UK withdrawal waiver.
 // 2026-11-25: "pass" wording replaced now that new buyers get a renewing plan.
-export const TERMS_UPDATED = "2026-11-25";
+// 2026-12-07: section 6 (permitted use) says a document made here is not proof
+// of purchase for a return, refund, warranty or expense claim.
+export const TERMS_UPDATED = "2026-12-07";
 export const TEMPLATES_UPDATED = "2026-07-20";
 export const TEMPLATES_CITED_UPDATED = "2026-08-20";
 export const TEMPLATES_FIGURE_UPDATED = "2026-08-21";
@@ -592,8 +594,37 @@ const BRANDS_PAYMENT_NEIGHBOURS: ReadonlySet<string> = new Set([
   "fedex", "regal-cinemas", "cinemark", "h-r-block",
 ]);
 
+// 2026-12-07 site audit (Google recovery): brand pages that carried the
+// identical "Can I customize the items…" FAQ (97 hand-written brands), the
+// "replace them with the details of a real transaction" line under a "How to
+// read" section, or McDonald's "replacing lost receipts" intro. Only these move.
+const BRANDS_AUDIT_DEC07_UPDATED = "2026-12-07";
+const BRANDS_AUDIT_DEC07: ReadonlySet<string> = new Set([
+  "7-eleven", "academy-sports", "adidas", "adobe", "airbnb", "alamo", "aldi", "amazon", "american-airlines",
+  "apple-services", "apple-store", "applebees", "arby-s", "arco", "autozone", "avis", "banana-republic",
+  "barnes-noble", "best-buy", "blue-bottle-coffee", "boba-guys", "bolt", "booking-com", "bp", "burger-king",
+  "caffe-nero", "canva", "careem", "caribou-coffee", "casey-s", "chick-fil-a", "chipotle",
+  "church-s-chicken", "cinemark", "costco", "cvs-pharmacy", "dairy-queen", "delta-airlines",
+  "dick-s-sporting-goods", "disney", "dollar-tree", "domino-s-pizza", "doordash", "dunkin", "dutch-bros",
+  "ebay", "enterprise", "expedia", "exxon", "five-guys", "food-lion", "gamestop", "gnc", "golden-corral",
+  "google-play", "gopuff", "grubhub", "h-e-b", "h-m", "hertz", "hilton", "holiday-inn", "home-depot", "hulu",
+  "hyatt", "ikea", "in-n-out-burger", "instacart", "j-crew", "jack-in-the-box", "jamba-juice", "jetblue",
+  "jimmy-john-s", "joann", "just-eat", "kay-jewelers", "kfc", "kohls", "kroger", "longhorn-steakhouse",
+  "lowe-s", "lyft", "macy-s", "marriott", "marshalls", "mcdonalds", "mercadona", "michaels",
+  "microsoft-store", "mobil", "morrisons", "netflix", "noodles-company", "nordstrom", "notion",
+  "o-reilly-auto-parts", "panda-express", "panera-bread", "papa-john-s", "patreon", "peet-s-coffee", "petco",
+  "petsmart", "pizza-hut", "playstation-store", "popeyes", "portillos", "postmates", "pret-a-manger",
+  "publix", "quest-diagnostics", "quiktrip", "raising-canes", "red-lobster", "regal-cinemas", "rei",
+  "ritz-carlton", "roblox", "safeway", "sam-s-club", "sephora", "shake-shack", "sheetz", "shell", "sixt",
+  "slack", "sonic-drive-in", "southwest-airlines", "speedway", "spirit-airlines", "spotify", "starbucks",
+  "steam", "stockx", "subway", "taco-bell", "target", "tiffany-co", "tim-hortons", "tj-maxx", "trader-joe-s",
+  "uber", "ulta-beauty", "united-airlines", "ups", "walgreens", "walmart", "wawa", "wendy-s", "white-castle",
+  "whole-foods", "williams-sonoma", "winco-foods", "xbox-store", "youtube-premium", "zara", "zoom",
+]);
+
 export function brandReviewedAt(slug: string): string {
   return newest(
+    BRANDS_AUDIT_DEC07.has(slug) ? BRANDS_AUDIT_DEC07_UPDATED : null,
     BRANDS_DISTINCT_UPDATED,
     BRANDS_PAYMENT_NEIGHBOURS.has(slug) ? PAYMENT_APPS_RETIRED_UPDATED : null,
     slug === "walgreens" ? WALGREENS_CLAIM_WORDING_UPDATED : null,
@@ -760,8 +791,26 @@ const EXAMPLES_GROCERY_TAX: ReadonlySet<string> = new Set([
 const EXAMPLES_PLAIN_PROSE_UPDATED = "2026-12-05";
 
 /** When one example page was last reviewed. */
+// 2026-12-07 site audit: examples whose scenario or note framed the receipt
+// for an expense report, insurance, a warranty, a return or a reimbursement
+// now describe it as a record or a sample. Only these move.
+const EXAMPLES_AUDIT_DEC07_UPDATED = "2026-12-07";
+const EXAMPLES_AUDIT_DEC07: ReadonlySet<string> = new Set([
+  "chick-fil-a-receipt-sandwich-meal", "best-buy-receipt-headphones", "cvs-pharmacy-receipt-essentials",
+  "panera-receipt-soup-sandwich", "in-n-out-receipt-double-double", "texas-roadhouse-receipt-steak",
+  "grubhub-receipt-delivery", "macys-receipt-clothing", "ulta-receipt-beauty", "staples-receipt-office",
+  "hyatt-receipt-hotel-stay", "city-garage-parking-receipt", "nike-receipt-running-gear",
+  "jimmy-johns-receipt-sub", "dennys-receipt-grand-slam", "barnes-noble-receipt-books",
+  "harbor-freight-receipt-tools", "microsoft-store-receipt", "travelodge-receipt-uk", "vet-receipt-checkup",
+  "dominos-receipt-two-pizzas", "panera-receipt-you-pick-two", "tim-hortons-receipt-timbits",
+  "apple-store-receipt-iphone", "sephora-receipt-skincare", "marriott-receipt-weekend",
+  "jetblue-receipt-flight", "expedia-receipt-package", "southwest-receipt-flight",
+  "catering-receipt-office-lunch", "veterinary-receipt-annual-checkup", "bookstore-receipt-summer-reads",
+]);
+
 export function exampleReviewedAt(slug: string): string {
   return newest(
+    EXAMPLES_AUDIT_DEC07.has(slug) ? EXAMPLES_AUDIT_DEC07_UPDATED : null,
     EXAMPLES_PLAIN_PROSE_UPDATED,
     EXAMPLES_UPDATED,
     EXAMPLES_NOV16.has(slug) ? LINKS_NOV16_UPDATED : null,
@@ -789,9 +838,13 @@ export const GUIDES_UPDATED = "2026-08-20";
 // carries a date newer than the IndexNow cron's last run and is actually
 // submitted, without restamping /guides/receipt-anatomy, which did not change.
 // 2026-11-20: recreating a receipt is described as for your own files, no longer for an expense claim.
-export const GUIDES_LEGALITY_UPDATED = "2026-11-20";
+// 2026-12-07: the lost-receipt FAQ and section now send readers to the
+// merchant, a bank statement or a missing-receipt form; no recreating.
+export const GUIDES_LEGALITY_UPDATED = "2026-12-07";
 // 2026-08-31: free-tier limits changed — see STATIC_UPDATED above.
-export const POLICY_UPDATED = "2026-08-31";
+// 2026-12-07: source links are re-checked by a link-checking script; the
+// "monthly" promise is gone.
+export const POLICY_UPDATED = "2026-12-07";
 // /create and /cookies both sat on STATIC_UPDATED, which also stamps /login,
 // /blog, /about, /contact, /authors, /privacy and /terms. Both changed on
 // 2026-08-29 — /create renders the homepage FAQ, and /cookies listed the
@@ -1209,7 +1262,12 @@ const TEMPLATES_CLAIM_WORDING: ReadonlySet<string> = new Set([
   "cleaning-service-receipt",
 ]);
 
+// 2026-12-07 site audit: the coffee-shop FAQ no longer offers to recreate a
+// faded receipt. Coffee shop alone.
+const COFFEE_FAQ_UPDATED = "2026-12-07";
+
 export function templateReviewedAt(t: ReceiptTemplate): string {
+  if (t.slug === "coffee-shop") return COFFEE_FAQ_UPDATED;
   if (t.slug === "payment-receipt") return PAYMENT_APPS_RETIRED_UPDATED;
   if (TEMPLATES_CLAIM_FRAMING.has(t.slug)) return TEMPLATES_CLAIM_FRAMING_UPDATED;
   if (TEMPLATES_CLAIM_WORDING.has(t.slug)) return TEMPLATES_CLAIM_FRAMING_UPDATED;
