@@ -213,6 +213,21 @@ function derivedForCategories(
  * no round-trip. If Sanity is unreachable `getAllPosts` returns an empty list,
  * so the section degrades to curated-only rather than failing the page.
  */
+/**
+ * 2026-12-07 (Google recovery, site audit): "Related reading" sits on brand,
+ * template, example and store-guide pages, next to a "make a receipt" button.
+ * A link from there to "Can You Return Something Without a Receipt?" or "How
+ * Do You Replace a Lost Receipt?" pairs making a receipt with getting money
+ * back — the pattern Google's spam review reads as help to fake one. Those
+ * posts stay on the blog; they are just never offered from these pages.
+ */
+const NOT_FROM_SELL_PAGES =
+  /\b(lost|missing|replace|replacement|recreate|without (a )?receipts?|proof of purchase|fake|faker|receiptfaker|reimburs\w*|expense|warranty|refund|returns?|duplicate)\b/i;
+
+function fitForSellPages(p: RelatedPost): boolean {
+  return !NOT_FROM_SELL_PAGES.test(p.title) && !NOT_FROM_SELL_PAGES.test(p.slug.replace(/-/g, " "));
+}
+
 export async function relatedPostsForHub(
   hub: string,
   categories: readonly string[] = []
@@ -239,7 +254,7 @@ export async function relatedPostsForHub(
   const seen = new Set<string>();
   for (const post of [...curated, ...brandPosts, ...topicPosts]) {
     if (out.length >= MAX_RELATED) break;
-    if (seen.has(post.slug)) continue;
+    if (seen.has(post.slug) || !fitForSellPages(post)) continue;
     seen.add(post.slug);
     out.push(post);
   }

@@ -357,9 +357,9 @@ export const TEMPLATES: ReceiptTemplate[] = [
     ],
     faqs: [
       {
-        question: "Why do thermal coffee receipts fade and how can I replace one?",
+        question: "Why do thermal coffee receipts fade?",
         answer:
-          "Thermal paper uses heat-sensitive coating that degrades with light and time, often becoming unreadable within months. If you need a record of a purchase whose receipt faded, recreate it here with the original items, prices and date, then download a permanent PDF copy.",
+          "Thermal paper uses a heat-sensitive coating that degrades with light and heat, often becoming unreadable within months. A café that gives customers a PDF receipt avoids the problem; for your own records, photograph or scan a paper receipt soon after you get it.",
       },
     ],
     defaults: {

@@ -432,8 +432,7 @@ export default async function BrandTemplatePage({ params }: Props) {
               ))}
             </dl>
             <p className="mt-4 max-w-3xl text-sm text-slate-500">
-              The template follows this layout with invented sample numbers. Replace
-              them with the details of a real transaction.
+              The template follows this layout with invented sample numbers.
             </p>
             {depth.sources && depth.sources.length > 0 && (
               <p className="mt-3 max-w-3xl text-xs text-slate-500">

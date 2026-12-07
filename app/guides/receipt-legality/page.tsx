@@ -70,8 +70,8 @@ const FAQS = [
     a: "Yes. Issuing a receipt is an ordinary business act, and in several US states it is a legal duty rather than an option — California entitles anyone who pays money to a receipt, and Washington requires one for rent paid in cash. What matters is not that a receipt was produced but whether it accurately records a transaction that actually happened.",
   },
   {
-    q: "Is it legal to recreate a receipt I lost?",
-    a: "Recreating a record of a purchase you genuinely made, for your own files, is a bookkeeping exercise rather than a legal problem. The recreated document has to match the real transaction — same merchant, date and amount. If the details do not describe something that happened, it stops being a record of anything.",
+    q: "What should I do if I lost a receipt?",
+    a: "Ask the merchant for a copy: many stores can reprint one or email it, and online orders keep it in your account. Your card or bank statement also shows the date, the merchant and the amount. For a business expense, employers usually accept a missing-receipt form with your signed statement. A receipt you make yourself is not issued by the merchant, so it is not proof of purchase for a return, refund, warranty or expense claim.",
   },
   {
     q: "What makes a receipt valid for taxes?",
@@ -79,7 +79,7 @@ const FAQS = [
   },
   {
     q: "Can I use a template styled after a real store?",
-    a: "Brand-styled templates are design examples. The trademarks belong to their owners, and Makecepeit is not affiliated with any brand shown. Using one to reconstruct your own genuine purchase for your records is different from using it to represent a transaction that never took place.",
+    a: "Brand-styled templates are design examples for mockups, props and your own records. The trademarks belong to their owners, and Makecepeit is not affiliated with any brand shown. A receipt made from one is not issued by that store, so it is never proof of purchase, and using it to represent a transaction that never took place is fraud.",
   },
   {
     q: "When does making a receipt become illegal?",
@@ -227,25 +227,23 @@ export default function ReceiptLegalityPage() {
 
       <section className="mt-12" aria-labelledby="lost-heading">
         <h2 id="lost-heading" className="text-2xl font-bold text-slate-900">
-          Replacing a receipt you lost
+          If you lost a receipt
         </h2>
         <p className="mt-4 leading-relaxed text-slate-600">
-          Receipts fade, wash, and vanish from inboxes. Reconstructing a record of
-          a purchase you genuinely made — for your own files and
-          budgeting — is a bookkeeping exercise, and it is what most people using a
-          receipt maker are doing.
+          Receipts fade, wash, and vanish from inboxes. The copy that counts is
+          the one the merchant issued, so start there: card statements,
+          order-confirmation emails and retailer apps hold more than people
+          expect, and many stores can reprint or email a receipt. For a business
+          expense, employers usually accept a missing-receipt form with your
+          signed statement instead.
         </p>
         <p className="mt-4 leading-relaxed text-slate-600">
-          The requirement is accuracy. The reconstructed document should carry the
-          real merchant, the real date and the real amount, because its entire
-          value is as a record of something that happened. Before rebuilding one,
-          it is worth checking whether the original still exists: card statements,
-          order-confirmation emails and retailer apps hold more than people expect,
-          and our{" "}
+          A receipt you make yourself is not issued by the merchant, so it is not
+          proof of purchase for a return, refund, warranty or expense claim. Our{" "}
           <Link href="/receipt-help" className="font-medium text-indigo-600 hover:underline">
-            lost-receipt guides
+            store receipt guides
           </Link>{" "}
-          cover where each major retailer keeps them.
+          cover where each major retailer keeps them and how to ask for a copy.
         </p>
       </section>
 
@@ -311,10 +309,10 @@ export default function ReceiptLegalityPage() {
       <Reviewed date={GUIDES_LEGALITY_UPDATED} />
 
       <section className="mt-12 rounded-3xl border border-slate-200 bg-white p-8">
-        <h2 className="text-xl font-bold text-slate-900">Rebuilding a receipt you lost?</h2>
+        <h2 className="text-xl font-bold text-slate-900">Giving a customer a receipt?</h2>
         <p className="mt-3 leading-relaxed text-slate-600">
-          Start from the real details — merchant, date, items and amount — so the
-          document records what actually happened.
+          Put in your business details, what you sold, the amount and how it was
+          paid, then download it as a PDF to send or print.
         </p>
         <Link
           href="/create"

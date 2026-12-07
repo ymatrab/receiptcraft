@@ -218,7 +218,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Generate a McDonald's fast food receipt online. Add your meal, combos and tax, edit the store details and order date, then get a free watermarked PDF or PNG.",
     heading: "McDonald's Receipt Generator",
     intro:
-      "Recreate a fast food order from McDonald's. Handy for keeping your own record of a meal.",
+      "A McDonald's-style fast food receipt layout with a sample meal, combos and tax, for your own records and mockups.",
     useCases: [
       "Records of your own purchases",
       "Personal budgeting and bookkeeping",
@@ -338,13 +338,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Replace lost meal receipts",
       "Personal budget tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Burger King receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("bk.com"),
       businessName: "Burger King",
@@ -379,13 +373,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Replacing lost fast food receipts",
       "Personal accounting and budgeting",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Wendy's receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("wendys.com"),
       businessName: "Wendy's",
@@ -420,13 +408,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Replacing a lost Subway receipt",
       "Corporate catering documentation",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Subway receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("subway.com"),
       businessName: "Subway",
@@ -462,13 +444,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of Taco Bell purchases",
       "Records of your own purchases",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Taco Bell receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("tacobell.com"),
       businessName: "Taco Bell",
@@ -504,13 +480,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Lost KFC receipt replacement",
       "Personal food budget tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the KFC receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("kfc.com"),
       businessName: "KFC",
@@ -546,13 +516,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track Chipotle spending in a budget",
       "Catering expense records",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Chipotle receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("chipotle.com"),
       businessName: "Chipotle Mexican Grill",
@@ -593,13 +557,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample delivery receipt for a mockup or demo",
       "Event catering documentation",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Domino's Pizza receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("dominos.com"),
       businessName: "Domino's Pizza",
@@ -635,13 +593,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of Pizza Hut purchases",
       "Office party food documentation",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Pizza Hut receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("pizzahut.com"),
       businessName: "Pizza Hut",
@@ -677,13 +629,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Lost delivery receipt replacement",
       "Records of your own purchases",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Papa John's receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("papajohns.com"),
       businessName: "Papa John's",
@@ -720,13 +666,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track Chick-fil-A spending in a budget",
       "Records of your own purchases",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Chick-fil-A receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("chick-fil-a.com"),
       businessName: "Chick-fil-A",
@@ -764,13 +704,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Replace lost Panera receipt",
       "Corporate catering tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Panera Bread receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("panerabread.com"),
       businessName: "Panera Bread",
@@ -807,13 +741,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample Five Guys receipt for a mockup or demo",
       "Personal budgeting and bookkeeping",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Five Guys receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("fiveguys.com"),
       businessName: "Five Guys",
@@ -849,13 +777,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of In-N-Out purchases",
       "Personal meal budget tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the In-N-Out Burger receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("in-n-out.com"),
       businessName: "In-N-Out Burger",
@@ -892,13 +814,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track Shake Shack spending in a budget",
       "Records of your own purchases",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Shake Shack receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("shakeshack.com"),
       businessName: "Shake Shack",
@@ -935,13 +851,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample Panda Express receipt for a mockup or demo",
       "Personal meal tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Panda Express receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("pandaexpress.com"),
       businessName: "Panda Express",
@@ -979,13 +889,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of Sonic purchases",
       "Personal food budget tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Sonic Drive-In receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("sonicdrivein.com"),
       businessName: "Sonic Drive-In",
@@ -1021,13 +925,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track DQ spending in a budget",
       "Party cake order documentation",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Dairy Queen receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("dairyqueen.com"),
       businessName: "Dairy Queen",
@@ -1062,13 +960,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample Arby's receipt for a mockup or demo",
       "Records of your own purchases",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Arby's receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("arbys.com"),
       businessName: "Arby's",
@@ -1105,13 +997,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of JITB purchases",
       "Food budget tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Jack in the Box receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("jackinthebox.com"),
       businessName: "Jack in the Box",
@@ -1147,13 +1033,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track Popeyes spending in a budget",
       "Personal budgeting and bookkeeping",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Popeyes receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("popeyes.com"),
       businessName: "Popeyes Louisiana Kitchen",
@@ -1189,13 +1069,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample Dunkin' receipt for a mockup or demo",
       "Petty cash documentation",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Dunkin' receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("dunkinbrands.com"),
       businessName: "Dunkin'",
@@ -1233,13 +1107,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of Tim Hortons purchases",
       "Office coffee run documentation",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Tim Hortons receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("timhortons.com"),
       businessName: "Tim Hortons",
@@ -1276,13 +1144,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track Peet's spending in a budget",
       "Personal caffeine budget tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Peet's Coffee receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("peets.com"),
       businessName: "Peet's Coffee",
@@ -1318,13 +1180,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample Caribou receipt for a mockup or demo",
       "Team coffee run tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Caribou Coffee receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("cariboucoffee.com"),
       businessName: "Caribou Coffee",
@@ -1360,13 +1216,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of Dutch Bros purchases",
       "Personal drink budget",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Dutch Bros receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("dutchbros.com"),
       businessName: "Dutch Bros Coffee",
@@ -1402,13 +1252,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track Jamba spending in a budget",
       "Wellness expense tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Jamba Juice receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("jamba.com"),
       businessName: "Jamba",
@@ -1443,13 +1287,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample bubble tea receipt for a mockup or demo",
       "Personal treat tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Boba Guys receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("bobaguys.com"),
       businessName: "Boba Guys",
@@ -1484,13 +1322,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of Costco purchases",
       "Household expense tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Costco receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("costco.com"),
       businessName: "Costco Wholesale",
@@ -1528,13 +1360,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track Sam's Club spending in a budget",
       "Small business inventory tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Sam's Club receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("samsclub.com"),
       businessName: "Sam's Club",
@@ -1571,13 +1397,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample Whole Foods receipt for a mockup or demo",
       "Health-focused budget tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Whole Foods receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("wholefoodsmarket.com"),
       businessName: "Whole Foods Market",
@@ -1615,13 +1435,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of TJ's purchases",
       "Personal grocery budget tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Trader Joe's receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("traderjoes.com"),
       businessName: "Trader Joe's",
@@ -1658,13 +1472,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track Kroger spending in a budget",
       "Household expense tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Kroger receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("kroger.com"),
       businessName: "Kroger",
@@ -1704,13 +1512,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample Publix receipt for a mockup or demo",
       "Household grocery tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Publix receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("publix.com"),
       // Replaced by lib/brand-specs.ts. These lines once copied a real store and
@@ -1756,13 +1558,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of Safeway purchases",
       "Household budget documentation",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Safeway receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("safeway.com"),
       businessName: "Safeway",
@@ -1805,13 +1601,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track Aldi spending in a budget",
       "Personal savings tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Aldi receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("aldi.us"),
       businessName: "Aldi",
@@ -1876,11 +1666,6 @@ const HAND_BRANDS: ReceiptTemplate[] = [
           "Yes. Every field is editable: the store, register and transaction numbers, the items, the tax rate and the payment.",
       },
       {
-        question: "Can I customize the items on the Walgreens receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-      {
         question: "Is this a receipt issued by Walgreens?",
         answer:
           "No. It is an independent template, not affiliated with Walgreens and not a proof of purchase.",
@@ -1922,13 +1707,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Household health and beauty budgeting",
       "Sample receipts for app and design mockups",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the CVS Pharmacy receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("cvs.com"),
       businessName: "CVS Pharmacy",
@@ -1967,13 +1746,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of Home Depot purchases",
       "Home renovation expense tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Home Depot receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("homedepot.com"),
       businessName: "The Home Depot",
@@ -2015,11 +1788,6 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Contractor supply documentation",
     ],
     faqs: [
-      {
-        question: "Can I customize the items on the Lowe's receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
       {
         question: "How do I get a copy of a real Lowe's receipt?",
         answer:
@@ -2067,13 +1835,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample IKEA receipt for a mockup or demo",
       "Moving expense records",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the IKEA receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("ikea.com"),
       businessName: "IKEA",
@@ -2176,13 +1938,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track Macy's spending in a budget",
       "Gift purchase tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Macy's receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("macys.com"),
       businessName: "Macy's",
@@ -2235,13 +1991,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample Nordstrom receipt for a mockup or demo",
       "Gift receipt documentation",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Nordstrom receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("nordstrom.com"),
       businessName: "Nordstrom New York Flagship",
@@ -2284,13 +2034,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of Sephora purchases",
       "Personal beauty budget tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Sephora receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("sephora.com"),
       businessName: "Sephora",
@@ -2327,13 +2071,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track Ulta spending in a budget",
       "Salon service documentation",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Ulta Beauty receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("ulta.com"),
       businessName: "Ulta Beauty",
@@ -2369,13 +2107,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample GameStop receipt for a mockup or demo",
       "Gift purchase tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the GameStop receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("gamestop.com"),
       businessName: "GameStop",
@@ -2479,13 +2211,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track TJ Maxx spending in a budget",
       "Gift purchase documentation",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the TJ Maxx receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("tjmaxx.tjx.com"),
       businessName: "TJ Maxx",
@@ -2520,13 +2246,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample Marshalls receipt for a mockup or demo",
       "Personal fashion budget tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Marshalls receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("marshalls.com"),
       businessName: "Marshalls",
@@ -2562,14 +2282,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of Dick's purchases",
       "Fitness expense tracking",
     ],
-    faqs: [
-      {
-        question:
-          "Can I customize the items on the Dick's Sporting Goods receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("dickssportinggoods.com"),
       businessName: "Dick's Sporting Goods",
@@ -2605,13 +2318,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track Petco spending in a budget",
       "Grooming service documentation",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Petco receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("petco.com"),
       businessName: "Petco",
@@ -2646,13 +2353,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample PetSmart receipt for a mockup or demo",
       "Veterinary expense records",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the PetSmart receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("petsmart.com"),
       businessName: "PetSmart",
@@ -2688,13 +2389,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of AutoZone purchases",
       "Fleet maintenance tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the AutoZone receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("autozone.com"),
       businessName: "AutoZone",
@@ -2730,14 +2425,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track O'Reilly spending in a budget",
       "Company vehicle maintenance docs",
     ],
-    faqs: [
-      {
-        question:
-          "Can I customize the items on the O'Reilly Auto Parts receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("oreillyauto.com"),
       businessName: "O'Reilly Auto Parts",
@@ -2772,13 +2460,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Records of your own purchases",
       "Personal accounting records",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Amazon receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("amazon.com"),
       businessName: "Amazon Logistics",
@@ -2841,13 +2523,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample eBay payment receipt for a mockup or demo",
       "Resale business documentation",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the eBay receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("ebay.com"),
       businessName: "eBay",
@@ -3061,13 +2737,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Subscription billing documentation",
       "Personal finance records",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Netflix receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("netflix.com"),
       businessName: "Netflix",
@@ -3099,13 +2769,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of billing purchases",
       "Personal expense tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Spotify receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("spotify.com"),
       businessName: "Spotify",
@@ -3137,13 +2801,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track Hulu billing spending in a budget",
       "Household budget tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Hulu receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("hulu.com"),
       businessName: "Hulu",
@@ -3175,13 +2833,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample Disney+ billing receipt for a mockup or demo",
       "Subscription tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Disney+ receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("disneyplus.com"),
       businessName: "Disney+",
@@ -3214,13 +2866,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of Apple billing purchases",
       "Subscription expense tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Apple Services receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("apple.com"),
       businessName: "Apple Cash",
@@ -3274,13 +2920,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track Google Play spending in a budget",
       "Digital expense tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Google Play receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("play.google.com"),
       businessName: "Google Pay",
@@ -3336,13 +2976,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample Microsoft receipt for a mockup or demo",
       "Records of your own purchases",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Microsoft Store receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("microsoft.com"),
       businessName: "Microsoft Store",
@@ -3375,13 +3009,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of Steam purchase purchases",
       "Entertainment budget tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Steam receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("store.steampowered.com"),
       businessName: "Steam",
@@ -3415,13 +3043,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track PS Store spending in a budget",
       "Subscription tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the PlayStation Store receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("playstation.com"),
       businessName: "PlayStation Store",
@@ -3455,13 +3077,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample Xbox receipt for a mockup or demo",
       "Subscription budget tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Xbox Store receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("xbox.com"),
       businessName: "Xbox Store",
@@ -3494,13 +3110,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of Adobe billing purchases",
       "Business subscription documentation",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Adobe receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("adobe.com"),
       businessName: "Adobe Inc.",
@@ -3553,13 +3163,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track Zoom billing spending in a budget",
       "Remote work expense records",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Zoom receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("zoom.us"),
       businessName: "Zoom Video Communications",
@@ -3678,13 +3282,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample DoorDash receipt for a mockup or demo",
       "Travel meal documentation",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the DoorDash receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("doordash.com"),
       businessName: "DoorDash",
@@ -3822,13 +3420,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track Grubhub spending in a budget",
       "Personal budgeting and bookkeeping",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Grubhub receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("grubhub.com"),
       businessName: "Grubhub",
@@ -3888,13 +3480,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample Postmates receipt for a mockup or demo",
       "Records of your own purchases",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Postmates receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("postmates.com"),
       businessName: "Postmates",
@@ -3948,13 +3534,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of Instacart purchases",
       "Household grocery tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Instacart receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("instacart.com"),
       businessName: "Instacart",
@@ -3991,13 +3571,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track Airbnb spending in a budget",
       "Rental host income documentation",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Airbnb receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("airbnb.com"),
       businessName: "Airbnb",
@@ -4031,13 +3605,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample Expedia receipt for a mockup or demo",
       "Multi-component trip tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Expedia receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("expedia.com"),
       businessName: "Expedia",
@@ -4071,13 +3639,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of Booking.com purchases",
       "Conference travel documentation",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Booking.com receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("booking.com"),
       businessName: "Booking.com",
@@ -4111,13 +3673,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track Delta boarding spending in a budget",
       "Travel expense records",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Delta Airlines receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("delta.com"),
       businessName: "Delta Air Lines",
@@ -4152,13 +3708,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample AA receipt for a mockup or demo",
       "Travel budget tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the American Airlines receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("aa.com"),
       businessName: "American Airlines",
@@ -4193,13 +3743,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of United purchases",
       "Corporate travel documentation",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the United Airlines receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("united.com"),
       businessName: "United Airlines",
@@ -4234,14 +3778,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track Southwest spending in a budget",
       "Low-cost travel documentation",
     ],
-    faqs: [
-      {
-        question:
-          "Can I customize the items on the Southwest Airlines receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("southwest.com"),
       businessName: "Southwest Airlines",
@@ -4274,13 +3811,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of Marriott stays",
       "Conference travel documentation",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Marriott receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("marriott.com"),
       businessName: "Marriott International",
@@ -4316,13 +3847,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of Hilton stays",
       "Loyalty points documentation",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Hilton receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("hilton.com"),
       businessName: "Hilton Hotels & Resorts",
@@ -4357,13 +3882,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of Hyatt stays",
       "Records of your own purchases",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Hyatt receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("hyatt.com"),
       businessName: "Hyatt Hotels Corporation",
@@ -4398,13 +3917,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample Hertz rental receipt for a mockup or demo",
       "Travel fleet expense tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Hertz receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("hertz.com"),
       businessName: "Hertz",
@@ -4439,13 +3952,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of Enterprise purchases",
       "Fleet rental documentation",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Enterprise receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("enterprise.com"),
       businessName: "Enterprise Rent-A-Car",
@@ -4479,13 +3986,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track Avis spending in a budget",
       "Travel fleet tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Avis receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("avis.com"),
       businessName: "Avis Rent A Car",
@@ -4519,13 +4020,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample 7-Eleven receipt for a mockup or demo",
       "Convenience store expense tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the 7-Eleven receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("7-eleven.com"),
       businessName: "7-Eleven",
@@ -4570,13 +4065,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of Shell gas purchases",
       "Fleet fuel tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Shell receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("shell.com"),
       businessName: "Shell",
@@ -4677,13 +4166,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample Exxon gas receipt for a mockup or demo",
       "Company vehicle fuel tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Exxon receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("exxon.com"),
       businessName: "Exxon",
@@ -4718,13 +4201,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of Mobil gas purchases",
       "Fleet fuel documentation",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Mobil receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("mobil.com"),
       businessName: "Mobil",
@@ -4758,13 +4235,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track BP gas spending in a budget",
       "Commercial fuel tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the BP receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("bp.com"),
       businessName: "BP",
@@ -4809,13 +4280,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample Speedway receipt for a mockup or demo",
       "Rewards points tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Speedway receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("speedway.com"),
       businessName: "Speedway",
@@ -4850,13 +4315,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of Wawa purchases",
       "Records of your own purchases",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Wawa receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("wawa.com"),
       businessName: "Wawa",
@@ -4891,13 +4350,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track QT spending in a budget",
       "Fleet fuel documentation",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the QuikTrip receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("quiktrip.com"),
       businessName: "QuikTrip Service Station",
@@ -4939,13 +4392,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample Sheetz receipt for a mockup or demo",
       "Road trip expense tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Sheetz receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("sheetz.com"),
       businessName: "Sheetz",
@@ -4981,13 +4428,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of B&N purchases",
       "Education expense records",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Barnes & Noble receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("barnesandnoble.com"),
       businessName: "Barnes & Noble",
@@ -5023,13 +4464,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track Michaels spending in a budget",
       "Art project expense tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Michaels receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("michaels.com"),
       businessName: "Michaels",
@@ -5064,13 +4499,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "A sample Joann receipt for a mockup or demo",
       "Records of your own purchases",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Joann receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("joann.com"),
       businessName: "JOANN Fabric and Craft",
@@ -5105,13 +4534,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Keep your own record of Zara purchases",
       "Personal wardrobe budgeting",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the Zara receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("zara.com"),
       logoText: "ZARA",
@@ -5155,13 +4578,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Track H&M spending in a budget",
       "Wardrobe budget tracking",
     ],
-    faqs: [
-      {
-        question: "Can I customize the items on the H&M receipt?",
-        answer:
-          "Yes, you can edit the line items, adjust the tax rate to match your local area, and download a print-ready PDF or image file.",
-      },
-    ],
+    faqs: [],
     defaults: {
       logoDataUrl: brandLogo("hm.com"),
       businessName: "H&M",

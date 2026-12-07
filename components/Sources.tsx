@@ -189,8 +189,8 @@ export function SourceList({
 
       {checked ? (
         <p className="mt-5 border-t border-slate-200 pt-4 text-xs text-slate-500">
-          Sources last checked {checked}. We re-verify every link monthly and update
-          the dates above. Citing these rules is not legal or tax advice — see our{" "}
+          Sources last checked {checked}; the date moves when we re-check them.
+          Citing these rules is not legal or tax advice — see our{" "}
           <a href="/editorial-policy" className="text-indigo-600 hover:underline">
             editorial policy
           </a>
