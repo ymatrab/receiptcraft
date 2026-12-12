@@ -31,19 +31,15 @@ export default function robots(): MetadataRoute.Robots {
   // too. An explicit rule replaces the wildcard for a named agent rather than
   // adding to it, so these must be repeated, not omitted.
   const allow = ["/", "/api/logo"];
-  // `/login?` blocks the parameterised variants only — bare /login has no "?"
-  // and stays crawlable, so the branded "makecepeit login" query is unaffected
-  // (longest match wins, so this beats `Allow: /` for the variants alone).
-  //
-  // The header appends ?next=<current-path> to the log-in link on every page,
-  // which spawns one crawlable login URL per page on the site. Those variants
-  // are already noindex (see app/login/page.tsx), but noindex only takes effect
-  // *after* a crawl, so Googlebot was still spending budget fetching them —
-  // Search Console logged five on 26–27 Aug 2026. rel="nofollow" on the link
-  // does not prevent this: Google has treated nofollow as a hint rather than a
-  // directive since 2019. robots.txt is the only mechanism that actually stops
-  // the fetch, whichever way the URL is discovered.
-  const disallow = ["/admin", "/account", "/api/", "/login?"];
+  // /login?next=… variants are NOT blocked here, on purpose (changed
+  // 2026-12-12). From 2026-09-03 they were disallowed to save crawl budget, but
+  // a blocked URL can't show Google its noindex tag, so links to the variants
+  // left some of them "Indexed, though blocked by robots.txt" in Search Console:
+  // URL-only index entries we can't remove. Letting Googlebot fetch them means
+  // it reads the noindex in app/login/page.tsx and drops them. The crawl cost is
+  // small on a site this size; index noise matters more while Google is
+  // re-judging the site.
+  const disallow = ["/admin", "/account", "/api/"];
 
   return {
     rules: [
@@ -53,9 +49,9 @@ export default function robots(): MetadataRoute.Robots {
         // match wins, so /api/logo stays crawlable while the rest of /api/ and
         // the private routes stay out of the index.
         allow,
-        // Bare /login is deliberately crawlable: it's in the sitemap and
-        // indexable for the branded "makecepeit login" query. Only its
-        // ?next=/?signup= variants are blocked — see the note above.
+        // /login and its ?next=/?signup= variants are crawlable. Bare /login
+        // is indexable for the branded "makecepeit login" query; the variants
+        // carry noindex (see the note above).
         disallow,
       },
       ...AI_RETRIEVAL_AGENTS.map((userAgent) => ({ userAgent, allow, disallow })),
