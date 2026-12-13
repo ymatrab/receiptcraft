@@ -7,6 +7,7 @@ import { LIVE_INTENT_PAGES } from "@/lib/intent-pages";
 import { COMPETITORS } from "@/lib/comparisons";
 import * as C from "@/lib/content-dates";
 import { getAllPosts } from "@/lib/sanity/queries";
+import { POSTS_HIDDEN_FROM_GOOGLE } from "@/lib/hidden-posts";
 
 /**
  * The sitemap, split by content type.
@@ -148,7 +149,10 @@ export async function sectionUrls(id: SectionId): Promise<MetadataRoute.Sitemap>
       }));
 
     case "blog": {
-      const posts = await getAllPosts();
+      // Posts hidden from Google (lib/hidden-posts.ts) are left out, the way
+      // the hidden examples are: a sitemap should not list a page that asks
+      // not to be indexed.
+      const posts = (await getAllPosts()).filter((p) => !POSTS_HIDDEN_FROM_GOOGLE.has(p.slug));
       return posts.map((p) => ({
         url: `${SITE.url}/blog/${p.slug}`,
         // publishedAt alone made a corrected post invisible to search engines:
