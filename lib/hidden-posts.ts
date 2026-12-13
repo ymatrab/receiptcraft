@@ -46,6 +46,13 @@ export const POSTS_HIDDEN_FROM_GOOGLE: ReadonlySet<string> = new Set([
   "recording-receipts-bookkeeping", "return-without-receipt-policies",
   "security-deposit-receipt", "small-business-deductions-receipts",
   "switch-to-digital-receipts", "warranty-claim-without-receipt", "what-is-a-receipt-number",
+  // Added 2026-12-13, after the rewrite pass. Two could not be rewritten from
+  // the store's own pages because louisvuitton.com and homedepot.com refuse
+  // automated reading; bring each back once someone has read those pages and
+  // the post is rewritten from them. The third is a sprint post whose subject
+  // what-counts-as-proof-of-purchase already covers.
+  "louis-vuitton-receipt", "home-depot-lowes-receipt-reprint",
+  "proof-of-purchase-receipt-generator-pdf",
 ]);
 
 export function isHiddenFromGoogle(slug: string): boolean {
