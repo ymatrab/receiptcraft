@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { getPost, getPostSlugs, authorSlug } from "@/lib/sanity/queries";
 import { consolidationTarget } from "@/lib/consolidated-posts";
+import { isHiddenFromGoogle } from "@/lib/hidden-posts";
 import { urlForImage, sanityImageProps, sanityImageDimensions } from "@/lib/sanity/client";
 import { fitSeoDescription } from "@/lib/seo-description";
 import { absoluteUrl, SITE } from "@/lib/site";
@@ -47,6 +48,40 @@ const BUILDER_OFFER_POSTS: ReadonlySet<string> = new Set(["best-free-receipt-gen
  * bait-and-switch, which is a worse trade than a slightly later CTA.
  */
 const OFFER_AFTER_BLOCKS = 2;
+
+/**
+ * Posts that carry one offer instead of four (2026-12-13).
+ *
+ * Every post page added four links to the generator around the article: the
+ * hand-off card, the side card, the closing banner and the bottom bar. The
+ * store guides were cut to one plain offer after the 2026-12-03 demotion; the
+ * blog was not. On a post that explains a term, a tax rule or how to find a
+ * lost receipt, four "make a receipt" boxes are the pattern Google's spam
+ * review reads as a page built to sell the generator, not to answer.
+ *
+ * By category, so a new post follows the rule with no list to maintain. Posts
+ * filed under How-To and Small Business are the ones about making a receipt,
+ * and they keep the full set, which the owner asked to keep on 2026-11-24.
+ * Every other category shows the hand-off card and nothing else.
+ */
+const ONE_OFFER_CATEGORIES: ReadonlySet<string> = new Set([
+  "Lost Receipts",
+  "Basics",
+  "Expenses",
+  "Taxes",
+  "Legal",
+  "Digital",
+]);
+
+/** The category whose posts are about finding a receipt the reader lost. */
+const LOST_RECEIPT_CATEGORY = "Lost Receipts";
+
+/**
+ * The one hub a lost-receipt post may keep its usual card for: the form is
+ * the reader's own signed statement that a receipt is missing, which is what
+ * the post is about.
+ */
+const MISSING_RECEIPT_FORM = "/templates/missing-receipt-form";
 
 // Inline body images (![alt](…) authored in the seeder) preserve their natural
 // aspect ratio — hero crops to 16:9, but in-content visuals can be any shape.
@@ -168,6 +203,13 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: `/blog/${post.slug}` },
+    // 2026-12-13: posts on the blog audit's hide list are kept out of Google's
+    // index only (lib/hidden-posts.ts), the way the templated receipt-help
+    // guides and the zero-impression examples are. `robots` itself stays
+    // index/follow, so Bing and other engines keep them.
+    ...(isHiddenFromGoogle(post.slug)
+      ? { robots: { index: true, follow: true, googleBot: { index: false, follow: true } } }
+      : {}),
     openGraph: {
       title: post.seoTitle ?? post.title,
       description,
@@ -277,11 +319,30 @@ export default async function BlogPostPage({
   // (strategy rule 3). /templates, not /create, which already has 1,600+ links.
   const ownHub = offerBody ? null : hubForPost(slug);
   const hub = offerBody ? null : ownHub ?? { href: "/templates", label: "receipt templates" };
-  const hubSplit = hub && bodyBlocks.length > OFFER_AFTER_BLOCKS ? OFFER_AFTER_BLOCKS : bodyBlocks.length;
+  // One offer, not four (see ONE_OFFER_CATEGORIES): the card below stays, and
+  // the closing banner, the bottom bar and the side card are not rendered.
+  const oneOffer = !offerBody && !!post.category && ONE_OFFER_CATEGORIES.has(post.category);
+  // A lost-receipt post says what a receipt made here is not, in the words the
+  // store guides use (app/receipt-help/[slug]/page.tsx), and says it after the
+  // article has covered every way to get the real one.
+  const lostReceipt =
+    oneOffer && post.category === LOST_RECEIPT_CATEGORY && ownHub?.href !== MISSING_RECEIPT_FORM;
+  const hubSplit =
+    hub && !lostReceipt && bodyBlocks.length > OFFER_AFTER_BLOCKS ? OFFER_AFTER_BLOCKS : bodyBlocks.length;
   // 2026-11-20: a card with a button, not a sentence with a text link in it.
   // The blog took 356 sessions in the week to 11-19 and produced 13 builder
   // opens. The button text keeps the hub's keyword: it is the anchor text.
-  const hubAside = hub && (
+  const hubAside = hub && lostReceipt ? (
+    <HandoffCard
+      heading="No copy from the store?"
+      href={hub.href}
+      label={ownHub ? `Open the ${ownHub.label.replace(/ generator$/, " template")}` : "Browse receipt templates"}
+      location="blog_card"
+    >
+      You can write up your own record of the purchase. It is not a copy issued by the store,
+      and it won&apos;t work for a return, a refund or an expense claim.
+    </HandoffCard>
+  ) : hub && (
     <HandoffCard
       heading={ownHub ? "Making one?" : "Need to make a receipt?"}
       href={hub.href}
@@ -327,7 +388,14 @@ export default async function BlogPostPage({
   return (
     // From xl: the post and a side card in two columns (2026-11-24). Below xl
     // it is the same single 768px column as before.
-    <div className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6 sm:pt-16 xl:grid xl:max-w-6xl xl:grid-cols-[minmax(0,1fr)_17rem] xl:items-start xl:gap-12 xl:px-8">
+    // One-offer posts have no side card, so they stay one column at every width.
+    <div
+      className={
+        oneOffer
+          ? "mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6 sm:pt-16"
+          : "mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6 sm:pt-16 xl:grid xl:max-w-6xl xl:grid-cols-[minmax(0,1fr)_17rem] xl:items-start xl:gap-12 xl:px-8"
+      }
+    >
       <div className="min-w-0">
       <script
         type="application/ld+json"
@@ -464,6 +532,7 @@ export default async function BlogPostPage({
         )}
       </article>
 
+      {!oneOffer && (
       <div
         data-offer-cta=""
         className="mt-16 rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-700 px-6 py-10 text-center"
@@ -477,7 +546,9 @@ export default async function BlogPostPage({
           Open the receipt maker
         </Link>
       </div>
+      )}
 
+      {!oneOffer && (
       <OfferBar
         href={bar.href}
         text="Need a receipt right now?"
@@ -486,11 +557,13 @@ export default async function BlogPostPage({
         location="blog"
         phoneShowAtPercent={15}
       />
+      )}
       </div>
 
       {/* Desktop, 1280px and wider. Nov 6–23: 177 desktop sessions landed on
           a post and 22 opened the builder; the first screen was the title and
           cover image, and the first offer sat at 600–1,040px. */}
+      {!oneOffer && (
       <SideOfferCard
         href={bar.href}
         heading={side.heading}
@@ -500,6 +573,7 @@ export default async function BlogPostPage({
         passPrice={formatPlanPrice(PLANS.pro_weekly)}
         location="blog_side"
       />
+      )}
     </div>
   );
 }

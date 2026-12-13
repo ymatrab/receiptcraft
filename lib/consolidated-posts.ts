@@ -160,6 +160,58 @@ export const CONSOLIDATED_POSTS: ReadonlyMap<string, string> = new Map([
   ["target-receipt-lookup", "/receipt-help/target-receipt-copy"],
   ["costco-receipt-copy", "/receipt-help/costco-lost-receipt"],
   ["costco-receipt-copy-reddit", "/receipt-help/costco-lost-receipt"],
+  // The blog audit of 2026-12-13 (docs/blog-audit-2026-12-13.md): 31 posts
+  // whose subject a template page already sells. Search Console, Sep 4-Dec 2
+  // 2026: 1,665 impressions and 7 clicks between all 31. GA4, Oct 21-Dec 2:
+  // 62 visits, 6 builder opens, no checkout.
+  //
+  // They were written to two outlines. The fourteen "How to make a … receipt"
+  // posts from July all end on "The bottom line"; the August "… receipt
+  // generator" posts all open with "What is a …?" and carry a "Makecepeit"
+  // section. None cites
+  // a source. After the 2026-12-03 demotion that is the scaled, templated
+  // content the recovery plan asks to remove, and each one competes with the
+  // template page for its own search.
+  //
+  // Posts with 3 or more clicks or 300 or more impressions were left live
+  // (how-to-make-a-grocery-receipt, how-to-make-a-mechanic-receipt,
+  // how-to-make-a-tutoring-receipt, veterinary-receipt-generator,
+  // photography-receipt-generator and others). The owner accepted these 31 on
+  // 2026-12-13 as an exception to the no-merge ruling, for these slugs only.
+  // The July "How to make a … receipt" posts.
+  ["how-to-make-a-salon-receipt", "/templates/salon"],
+  ["how-to-make-a-catering-receipt", "/templates/catering-receipt"],
+  ["how-to-make-a-gas-receipt", "/templates/gas-station"],
+  ["how-to-make-a-parking-receipt", "/templates/parking"],
+  ["how-to-make-a-restaurant-receipt", "/templates/restaurant"],
+  ["how-to-make-a-cleaning-receipt", "/templates/cleaning-service-receipt"],
+  ["how-to-make-an-auto-repair-receipt", "/templates/auto-repair"],
+  ["how-to-make-a-contractor-receipt", "/templates/handyman-receipt"],
+  ["how-to-make-a-daycare-receipt", "/templates/childcare-receipt"],
+  ["how-to-make-a-taxi-receipt", "/templates/taxi"],
+  ["how-to-make-a-hotel-receipt", "/templates/hotel"],
+  // The August "… receipt generator" sprint posts.
+  ["airline-ticket-receipt-generator-baggage-fees", "/templates/airline-receipt"],
+  ["dental-payment-receipt-generator", "/templates/dental-receipt"],
+  ["pizza-receipt-generator-delivery-fee", "/templates/pizza-receipt"],
+  ["gym-membership-receipt-generator", "/templates/gym-membership-receipt"],
+  ["towing-service-receipt-generator", "/templates/towing-receipt"],
+  ["dry-cleaning-receipt-generator", "/templates/dry-cleaning-receipt"],
+  ["car-rental-receipt-generator-mileage-fees", "/templates/car-rental-receipt"],
+  ["florist-receipt-generator-custom-logo", "/templates/florist-receipt"],
+  ["sales-receipt-maker-split-payment", "/templates/sales-receipt"],
+  ["hardware-store-receipt-generator-itemized-materials", "/templates/hardware-store-receipt"],
+  ["pet-grooming-receipt-generator", "/templates/pet-store-receipt"],
+  ["coffee-shop-receipt-generator-modifiers", "/templates/coffee-shop"],
+  ["pharmacy-receipt-generator-itemized-products", "/templates/pharmacy"],
+  ["spa-receipt-generator-gratuity", "/templates/spa-receipt"],
+  ["electronics-store-receipt-generator-sku", "/templates/electronics-store-receipt"],
+  ["clothing-store-receipt-generator-discount", "/templates/clothing-store-receipt"],
+  // September and October template posts.
+  ["business-receipt-template", "/create"],
+  ["editable-home-depot-receipt-template", "/brands/home-depot"],
+  ["charity-donation-receipt-template", "/templates/donation-receipt"],
+  ["donation-receipt-template", "/templates/donation-receipt"],
 ]);
 
 /** Where a consolidated post's URL should send readers, or null if it is live. */
