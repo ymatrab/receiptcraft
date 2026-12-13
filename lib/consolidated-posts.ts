@@ -85,6 +85,8 @@ export const CONSOLIDATED_POSTS: ReadonlyMap<string, string> = new Map([
   // slugs only. /blog/cvs-pharmacy-receipt and /blog/stockx-receipt were
   // looked at the same day and left live: their searches are the bare brand
   // name ("cvs receipts", "stockx receipt"), not the generator searches.
+  // (The CVS post was sent to its store guide on 2026-12-13, see the last
+  // group below. That is a different reason, and the StockX post is still live.)
   ["walmart-receipt-generator", "/brands/walmart"],
   ["walmart-receipt-maker", "/brands/walmart"],
   ["walmart-receipt-template", "/brands/walmart"],
@@ -125,6 +127,39 @@ export const CONSOLIDATED_POSTS: ReadonlyMap<string, string> = new Map([
   // page. Prepared 2026-12-13 on the owner's go-ahead, for these two slugs only.
   ["walmart-receipt-lookup", "/receipt-help/walmart-return-policy"],
   ["walmart-receipt-lookup-reddit", "/receipt-help/walmart-return-policy"],
+  // Six more store posts of the same kind, each sent to that store's
+  // researched guide. Search Console, Sep 4-Dec 2 2026:
+  //
+  //                                 impressions  clicks  position
+  //   cvs-pharmacy-receipt                8,791      24       8.6
+  //   doordash-receipt                    1,667       4       8.5
+  //   burger-king-receipt                 1,283       7       7.2
+  //   target-receipt-lookup               1,278       5       8.5
+  //   costco-receipt-copy                 1,126       3       9.2
+  //   costco-receipt-copy-reddit            188       1       9.6
+  //
+  // 14,333 impressions and 44 clicks between them, on searches for the
+  // shopper's own receipt ("cvs pharmacy receipts", "burger king receipt",
+  // "can target look up receipt with credit card"). GA4, Oct 21-Dec 2: 13
+  // builder opens and no checkout from all six. None cites a source, and the
+  // CVS, DoorDash and Burger King posts tell the reader to recreate the
+  // receipt (the CVS title says so). The brand pages for all five stores
+  // linked to them under "Related reading", next to the make-a-receipt button.
+  //
+  // Each target is the store's guide in lib/store-guides.ts (live 2026-12-05),
+  // written from the store's own help pages, and each answers the post's
+  // search: CVS emailed receipts and prescription history, DoorDash's
+  // Download Receipt, Burger King's Recent Orders, Target's Purchase History
+  // and Guest Services lookup, Costco's two years of online receipts and the
+  // membership counter. Checked live on 2026-12-13: all five guides answer
+  // 200 and are open to Google. Prepared 2026-12-13 on the owner's go-ahead,
+  // for these six slugs only.
+  ["cvs-pharmacy-receipt", "/receipt-help/cvs-pharmacy-return-policy"],
+  ["doordash-receipt", "/receipt-help/doordash-receipt-copy"],
+  ["burger-king-receipt", "/receipt-help/burger-king-receipt-copy"],
+  ["target-receipt-lookup", "/receipt-help/target-receipt-copy"],
+  ["costco-receipt-copy", "/receipt-help/costco-lost-receipt"],
+  ["costco-receipt-copy-reddit", "/receipt-help/costco-lost-receipt"],
 ]);
 
 /** Where a consolidated post's URL should send readers, or null if it is live. */
