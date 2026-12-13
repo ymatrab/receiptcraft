@@ -401,7 +401,7 @@ export default async function AccountPage({
             hint={
               isPro
                 ? "Every download exports clean"
-                : `Free downloads carry a watermark · Pro from ${formatPlanPrice(PLANS.pro_weekly)}`
+                : `Free downloads carry a watermark · Pro from ${formatPlanPrice(PLANS.pro_weekly)} a week`
             }
           />
           <Stat
@@ -461,8 +461,8 @@ export default async function AccountPage({
                 ))}
             </ul>
             <p className="mt-4 text-sm text-indigo-900">
-              From <strong>${PLANS.pro_weekly.price} for 7 days</strong>, or $
-              {PLANS.pro_yearly.price} a year.{" "}
+              From <strong>${PLANS.pro_weekly.price} a week</strong>, or $
+              {PLANS.pro_yearly.price} a year. Plans renew until you cancel.{" "}
               <Link href="/pricing" className="font-semibold underline hover:no-underline">
                 See the plans
               </Link>

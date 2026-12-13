@@ -91,7 +91,7 @@ export default function SideOfferCard({
         {label} →
       </Link>
       <p className="mt-2 text-center text-xs text-slate-500">
-        Free with a watermark · {passPrice} removes it
+        Free with a watermark · Pro removes it from {passPrice} a week, renewing until you cancel
       </p>
     </aside>
   );

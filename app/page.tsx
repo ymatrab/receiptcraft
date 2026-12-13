@@ -7,7 +7,7 @@ import OfferBar from "@/components/OfferBar";
 import { TEMPLATES } from "@/lib/templates";
 import { BRAND_LIST } from "@/lib/brands";
 import { HOMEPAGE_FAQS } from "@/lib/faqs";
-import { PLANS, formatPlanPrice } from "@/lib/plans";
+import { proWeeklyTerms } from "@/lib/plans";
 import type { PaperFinish, ReceiptData } from "@/lib/types";
 import { docFromReceiptData } from "@/lib/sections";
 import ReceiptDocPaper from "@/components/receipt/ReceiptDocPaper";
@@ -149,7 +149,7 @@ const FEATURES = [
     tint: "bg-rose-50 ring-rose-100",
     title: "Free to build and download",
     description:
-      `Build, preview and download receipts with no account — free downloads carry a small watermark. Pro removes it, from ${formatPlanPrice(PLANS.pro_weekly)} for 7 days, paid at checkout with no account.`,
+      `Build, preview and download receipts with no account — free downloads carry a small watermark. Pro removes it, from ${proWeeklyTerms()}, paid at checkout with no account.`,
   },
 ];
 
@@ -167,7 +167,7 @@ const STEPS = [
   {
     title: "Download",
     description:
-      `Export your receipt as a PDF or high-resolution PNG with no account. Free downloads carry a small watermark; Pro removes it, from ${formatPlanPrice(PLANS.pro_weekly)} for 7 days.`,
+      `Export your receipt as a PDF or high-resolution PNG with no account. Free downloads carry a small watermark; Pro removes it, from ${proWeeklyTerms()}.`,
   },
 ];
 
@@ -508,7 +508,7 @@ export default function HomePage() {
             <p className="mt-3 text-sm text-slate-500 lg:order-first">
               Free to build, preview and download — no sign-up. Free downloads
               carry a small watermark; Pro removes it, from{" "}
-              {formatPlanPrice(PLANS.pro_weekly)} for 7 days. The AI generator
+              {proWeeklyTerms()}. The AI generator
               needs a free account.{" "}
               <Link
                 href="/pricing"

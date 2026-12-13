@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SITE, absoluteUrl } from "@/lib/site";
 import { fitSeoDescription } from "@/lib/seo-description";
-import { PLANS, formatPlanPrice } from "@/lib/plans";
+import { proWeeklyTerms } from "@/lib/plans";
 import { HOMEPAGE_FAQS, type Faq } from "@/lib/faqs";
 import { CURRENCIES } from "@/lib/format";
 import SectionBuilder from "@/components/builder/SectionBuilder";
@@ -41,7 +41,7 @@ const BUILDER_FAQS: Faq[] = [
   },
   {
     question: "How do I download my receipt as a PDF?",
-    answer: `Press Download PDF under the preview. No account is needed: free downloads carry a small watermark, and Pro removes it, from ${formatPlanPrice(PLANS.pro_weekly)} for 7 days. Choose Print-ready PDF (A4) instead if you are printing on an office printer.`,
+    answer: `Press Download PDF under the preview. No account is needed: free downloads carry a small watermark, and Pro removes it, from ${proWeeklyTerms()}. Choose Print-ready PDF (A4) instead if you are printing on an office printer.`,
   },
   {
     question: "Can I make a receipt on my phone?",
@@ -148,7 +148,7 @@ export default function CreatePage() {
             receipt section by section with a live preview, free and no sign-up to
             start. Pick any template or start from scratch, edit every field, then
             download as a PDF or PNG with no account. Free downloads carry a small
-            watermark; Pro removes it from {formatPlanPrice(PLANS.pro_weekly)}.
+            watermark; Pro removes it from {proWeeklyTerms()}.
           </p>
         </div>
         <SectionBuilder />

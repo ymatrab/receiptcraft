@@ -207,6 +207,17 @@ export function renewalPhrase(plan: Plan): string {
   return `Renews every ${plan.interval} at ${formatPlanPrice(plan)} until you cancel`;
 }
 
+/**
+ * "$3 a week, renewing until you cancel" — how the weekly price reads wherever
+ * a page quotes it away from the buy button. A bare "$3" or "$3 for 7 days"
+ * reads as a one-off payment, which the weekly plan stopped being on
+ * 2026-11-20; the price, the interval and the fact that it continues belong in
+ * the same sentence (owner-accepted SEO recovery plan, 2026-12-13).
+ */
+export function proWeeklyTerms(): string {
+  return `${formatPlanPrice(PLANS.pro_weekly)} a week, renewing until you cancel`;
+}
+
 /** The three plans a buyer can pay for — everything in PLANS except free. */
 export type PaidPlanId = Exclude<PlanId, "free">;
 

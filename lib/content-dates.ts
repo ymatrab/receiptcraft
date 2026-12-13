@@ -39,6 +39,24 @@ import { TEMPLATE_IMAGES } from "./template-images";
 // BRANDS_INDEX_UPDATED below are computed from it.
 const PAYMENT_APPS_RETIRED_UPDATED = "2026-12-05";
 
+// 2026-12-13: price wording (SEO recovery plan: "where a page says $3 removes
+// the watermark, show the renewal frequency and cancellation terms beside the
+// offer"). Every line that quoted the weekly price as a bare "$3" or as "$3 for
+// 7 days" now reads "$3 a week, renewing until you cancel" (proWeeklyTerms in
+// lib/plans.ts). Listed from a crawl of the live site, so only pages whose own
+// text changed move: every brand page (the line under the button), the
+// template pages named below, the store guides that still carry the builder
+// offer, the three comparisons, /alternatives, /brands, /create, /pricing and
+// the home page. Examples, researched store guides and the other template
+// pages quote no price and keep their dates.
+const RENEWAL_TERMS_UPDATED = "2026-12-13";
+const TEMPLATES_RENEWAL_TERMS: ReadonlySet<string> = new Set([
+  "airline-receipt", "auto-repair", "bar", "bill-format", "billing-statement", "childcare-receipt",
+  "clothing-store-receipt", "credit-note", "dental-receipt", "email-receipt", "estimate", "gas-station",
+  "grocery-store", "hardware-store-receipt", "missing-receipt-form", "payment-receipt", "pharmacy",
+  "proforma-invoice", "proof-of-purchase", "rent-receipt", "restaurant", "retail-store", "superbill",
+]);
+
 // 2026-08-31: the free tier changed — one watermark-free download instead of
 // three, 3 AI generations a month instead of 3 a day, 3 fonts and one paper
 // style, and saving your own templates is now Pro. Every page that stated the
@@ -171,7 +189,7 @@ export const BRANDS_UPDATED = "2026-08-31";
 // 2026-11-24: auto-renewing plans for new buyers — copy no longer says Pro "never renews".
 // 2026-12-05: the four payment-app brands leave the list.
 // 2026-12-07: the "reimbursements?" FAQ answers no, instead of listing "replacements".
-export const BRANDS_INDEX_UPDATED = newest("2026-11-24", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07");
+export const BRANDS_INDEX_UPDATED = newest("2026-11-24", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07", RENEWAL_TERMS_UPDATED);
 
 /**
  * The 36 brands whose visible copy changed with the article fix on 2026-09-01.
@@ -635,6 +653,7 @@ const BRANDS_AUDIT_DEC07: ReadonlySet<string> = new Set([
 
 export function brandReviewedAt(slug: string): string {
   return newest(
+    RENEWAL_TERMS_UPDATED,
     BRANDS_AUDIT_DEC07.has(slug) ? BRANDS_AUDIT_DEC07_UPDATED : null,
     BRANDS_DISTINCT_UPDATED,
     BRANDS_PAYMENT_NEIGHBOURS.has(slug) ? PAYMENT_APPS_RETIRED_UPDATED : null,
@@ -891,7 +910,8 @@ export const POLICY_UPDATED = "2026-12-07";
 // 2026-12-05: PayPal leaves the "Start from a store" row.
 // 2026-12-07: the "Is it legal to make your own receipt?" FAQ (lib/faqs.ts,
 // shown on / and /create) no longer lists replacing a lost receipt.
-export const CREATE_UPDATED = newest("2026-11-26", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07");
+// 2026-12-13: price wording, as RENEWAL_TERMS_UPDATED.
+export const CREATE_UPDATED = newest("2026-11-26", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07", RENEWAL_TERMS_UPDATED);
 // 2026-10-13: lists the first-party measurement storage (mkc_* keys).
 // 2026-10-20: analytics section split by region — opt-in in the EEA/UK/CH,
 // on by default with Decline as the opt-out everywhere else.
@@ -949,7 +969,8 @@ export const LOGIN_UPDATED = "2026-11-25";
 // 2026-11-20: a Terms and Privacy line under the plan cards; not-included features readable (contrast).
 // 2026-11-24: auto-renewing plans for new buyers — copy no longer says Pro "never renews".
 // 2026-11-25: "pass" wording replaced now that new buyers get a renewing plan.
-export const PRICING_UPDATED = "2026-11-25";
+// 2026-12-13: the "what do I get" answer and the Pro step say "a week" and that plans renew.
+export const PRICING_UPDATED = newest("2026-11-25", RENEWAL_TERMS_UPDATED);
 // 2026-08-23: the hero grid no longer stretches to the 380px receipt, so the
 // primary CTA is reachable again on phones under 412px — a visible change to
 // the page's most important element.
@@ -979,7 +1000,8 @@ export const PRICING_UPDATED = "2026-11-25";
 // 2026-11-24: two home FAQ answers (free? / watermark?) describe renewing plans instead of one-time passes.
 // 2026-12-05: PayPal leaves the popular-brands row; Planet Fitness joins it.
 // 2026-12-07: legality FAQ, as CREATE_UPDATED.
-export const HOME_UPDATED = newest("2026-11-24", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07");
+// 2026-12-13: price wording, as RENEWAL_TERMS_UPDATED.
+export const HOME_UPDATED = newest("2026-11-24", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07", RENEWAL_TERMS_UPDATED);
 // 2026-08-31: free-tier limits changed — see STATIC_UPDATED above.
 // 2026-10-11: links to the new Google Docs templates page from under the intro.
 // 2026-10-18: lists the new pro forma invoice and credit note templates.
@@ -1009,6 +1031,7 @@ export const COMPARISONS_UPDATED = LAST_UPDATED;
 export function compareReviewedAt(slug: string): string {
   return newest(
     COMPETITORS.find((c) => c.slug === slug)?.updated ?? COMPARISONS_UPDATED,
+    RENEWAL_TERMS_UPDATED,
     COMPARE_COPY_UPDATED,
     COMPARE_PREVIEW_UPDATED,
     linksChangedNov16(`/compare/${slug}`) ? LINKS_NOV16_UPDATED : null,
@@ -1042,6 +1065,7 @@ export function alternativesUpdated(): string {
   const reviewed = COMPETITORS.map((c) => c.updated).sort();
   return newest(
     reviewed[reviewed.length - 1] ?? COMPARISONS_UPDATED,
+    RENEWAL_TERMS_UPDATED,
     ALTERNATIVES_COPY_UPDATED,
     ALTERNATIVES_LINKS_UPDATED,
     // 2026-11-24: our own entry says Pro is a weekly plan cancelled in one
@@ -1289,6 +1313,7 @@ const COFFEE_FAQ_UPDATED = "2026-12-07";
 const CLAIM_FAQ_DEC07: ReadonlySet<string> = new Set(["coffee-shop", "hardware-store-receipt", "fuel-bill", "oil-change-receipt"]);
 
 export function templateReviewedAt(t: ReceiptTemplate): string {
+  if (TEMPLATES_RENEWAL_TERMS.has(t.slug)) return RENEWAL_TERMS_UPDATED;
   if (CLAIM_FAQ_DEC07.has(t.slug)) return COFFEE_FAQ_UPDATED;
   if (t.slug === "payment-receipt") return PAYMENT_APPS_RETIRED_UPDATED;
   if (TEMPLATES_CLAIM_FRAMING.has(t.slug)) return TEMPLATES_CLAIM_FRAMING_UPDATED;
@@ -1381,6 +1406,9 @@ export function intentReviewedAt(brandSlug: string): string {
     INTENT_PHONE_LAYOUT_UPDATED,
     // 2026-11-25: the hand-off says "Pro, from $3 a week", not "a pass from $3".
     hasHandoff(brandSlug) ? PASS_WORDING_UPDATED : null,
+    // 2026-12-13: guides without a researched rewrite still carry the builder
+    // offer, and its price lines now state the renewal terms.
+    STORE_GUIDES[brandSlug] ? null : RENEWAL_TERMS_UPDATED,
   );
 }
 

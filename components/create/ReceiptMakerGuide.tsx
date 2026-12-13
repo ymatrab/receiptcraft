@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FREE_FONTS, PLANS, formatPlanPrice } from "@/lib/plans";
+import { FREE_FONTS, proWeeklyTerms } from "@/lib/plans";
 
 /**
  * The reference copy under the builder on /create.
@@ -147,7 +147,7 @@ export default function ReceiptMakerGuide() {
               Download the receipt as a PDF, PNG or JPG, or as a print-ready A4
               PDF — no account needed. Free downloads carry a small watermark,
               and <Link href="/pricing" className={linkClass}>Pro</Link> removes
-              it, from {formatPlanPrice(PLANS.pro_weekly)} for 7 days.
+              it, from {proWeeklyTerms()}.
             </p>
           </li>
         </ol>
