@@ -588,6 +588,16 @@ const WALGREENS_CLAIM_WORDING_UPDATED = "2026-12-02";
 // which now serves an unofficial copy of the survey site. KFC alone.
 const KFC_SURVEY_LINK_UPDATED = "2026-12-05";
 
+// 2026-12-13: ten sample receipts no longer print the store's own copyright
+// notice in the footer (lib/brand-specs.ts). A sample made here is not the
+// store's document, so it should not carry the store's rights line. Only these
+// ten brand pages show a different receipt; no other page is restamped.
+const BRANDS_COPYRIGHT_LINE_UPDATED = "2026-12-13";
+const BRANDS_COPYRIGHT_LINE: ReadonlySet<string> = new Set([
+  "amazon", "amazon-prime", "alaska-airlines", "delta-airlines", "jetblue", "google-play", "youtube-tv",
+  "youtube-premium", "cinemark", "godaddy",
+]);
+
 // 2026-12-05: brand pages whose "related brands" (the next four in their
 // category, app/brands/[slug]) included a payment-app page. Computed from the
 // Services & Other order in BRAND_TEMPLATES before and after the removal.
@@ -629,6 +639,7 @@ export function brandReviewedAt(slug: string): string {
     BRANDS_DISTINCT_UPDATED,
     BRANDS_PAYMENT_NEIGHBOURS.has(slug) ? PAYMENT_APPS_RETIRED_UPDATED : null,
     slug === "walgreens" ? WALGREENS_CLAIM_WORDING_UPDATED : null,
+    BRANDS_COPYRIGHT_LINE.has(slug) ? BRANDS_COPYRIGHT_LINE_UPDATED : null,
     slug === "kfc" ? KFC_SURVEY_LINK_UPDATED : null,
     slug === "walmart" ? WALMART_PRINT_UPDATED : null,
     BRANDS_DEPTH_NOV28.has(slug) ? BRANDS_DEPTH_NOV28_UPDATED : null,

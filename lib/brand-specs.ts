@@ -390,7 +390,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     paymentInline: true,
     showBarcode: false,
     footerMessage: "",
-    policyText: "Conditions of Use | Privacy Notice\n© 1996-2026, Amazon.com, Inc. or its affiliates",
+    policyText: "Conditions of Use | Privacy Notice",
     paperFinish: "email",
     showTaxRate: false,
   },
@@ -6357,7 +6357,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
       },
     ],
     footerMessage: "Alaska Airlines reservations 1-800-ALASKAAIR (1-800-252-7522)",
-    policyText: "Alaska Airlines, PO Box 68900, Seattle, WA 98168-0900.\n© 2026 Alaska Airlines. All rights reserved.",
+    policyText: "Alaska Airlines, PO Box 68900, Seattle, WA 98168-0900.",
     showBarcode: false,
   },
   // american-airlines — was wrong-format. Sources:
@@ -8598,7 +8598,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     paymentInline: true,
     showCardAuth: false,
     footerMessage: "NON-REFUNDABLE / CHANGE FEE\nThis ticket is non-refundable unless issued at a fully refundable fare. Changes may require a fare difference. Failure to appear for any flight without notice cancels the remaining reservation.",
-    policyText: "You must be checked in and at the gate at least 15 minutes before departure for travel inside the United States, and 45 minutes before for international travel. Air transportation on Delta and Delta Connection carriers is subject to Delta's conditions of carriage.\n© 2026 Delta Air Lines, Inc. All rights reserved.",
+    policyText: "You must be checked in and at the gate at least 15 minutes before departure for travel inside the United States, and 45 minutes before for international travel. Air transportation on Delta and Delta Connection carriers is subject to Delta's conditions of carriage.",
     showBarcode: false,
     paperFinish: "email",
   },
@@ -14992,7 +14992,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
       paymentMethod: "Payment method:",
     },
     footerMessage: "Questions? Visit Lumen Games Studio.\nSee your Google Play Order History.\nView the Google Play Refund Policy and the Terms of Service.",
-    policyText: "Need help? Visit the Google Play help center.\nTo learn more about Google Payments, visit the Google Payments help center.\nPlease do not reply to this message.\n© Google | All Rights Reserved.\nGoogle LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043",
+    policyText: "Need help? Visit the Google Play help center.\nTo learn more about Google Payments, visit the Google Payments help center.\nPlease do not reply to this message.\nGoogle LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043",
     showBarcode: false,
   },
   // budget-car-rental — was wrong-format. Sources:
@@ -15253,7 +15253,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     showCardAuth: false,
     paymentInline: true,
     footerMessage: "Your membership renews automatically each month on your charge date unless you cancel. Manage your membership in Settings > Billing.",
-    policyText: "Please do not reply to this message.\n© Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043",
+    policyText: "Please do not reply to this message.\nGoogle LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043",
     showBarcode: false,
   },
   // del-taco — was wrong-format. Sources:
@@ -20407,7 +20407,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
       },
     ],
     footerMessage: "Your membership renews automatically each month unless you cancel. Manage it at youtube.com/paid_memberships.",
-    policyText: "Please do not reply to this message.\n© Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043",
+    policyText: "Please do not reply to this message.\nGoogle LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043",
     showBarcode: false,
   },
   // albertsons — was wrong-format. Sources:
@@ -24886,7 +24886,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     paymentInline: true,
     showCardAuth: false,
     footerMessage: "",
-    policyText: "Conditions of Use | Privacy Notice\n© 1996-2026, Amazon.com, Inc. or its affiliates",
+    policyText: "Conditions of Use | Privacy Notice",
     showBarcode: false,
   },
   // red-lobster — was no-source. Sources:
@@ -28527,7 +28527,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     ],
     footerMessage: "",
     showBarcode: false,
-    policyText: "©2026 Cinemark USA, Inc. Century Theatres, CinéArts, Rave, Tinseltown, and XD are Cinemark brands.",
+    policyText: "",
   },
   // pandora — was wrong-format. Sources:
   //   https://www.depop.com/products/daniellejadethirlaway-pandora-receipt-for-the-pave/ (photo of a Pandora UK till receipt, Norwich, 2013: item no. / design no. / name blocks, Total:, Paid By: EFT, No Change Due, Items: 1)
@@ -28975,7 +28975,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
       paymentMethod: "Form of payment",
     },
     footerMessage: "Receipt total includes air fare, taxes and fees applicable to air fare, and extras purchased with this booking.",
-    policyText: "Carriage and other services provided by the carrier are subject to conditions of carriage, which are hereby incorporated by reference. ©JetBlue Airways",
+    policyText: "Carriage and other services provided by the carrier are subject to conditions of carriage, which are hereby incorporated by reference.",
     showBarcode: false,
     fontFamily: "sans",
     headerAlign: "left",
@@ -31540,7 +31540,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     showCardAuth: false,
     showBarcode: false,
     footerMessage: "NOTE: Your purchase includes enrollment in our automatic renewal service, which keeps your products running by charging then-current renewal fees to your payment method on file. You can cancel on the Renewals and Billing page in your account.",
-    policyText: "Please do not reply to this email. Emails sent to this address will not be answered.\nCopyright © 1999-2026 GoDaddy Operating Company, LLC. All rights reserved.",
+    policyText: "Please do not reply to this email. Emails sent to this address will not be answered.",
   },
   // careem — was wrong-format. Sources:
   //   https://help.careem.com/hc/en-us/articles/360001592268-How-can-I-get-my-trip-receipt

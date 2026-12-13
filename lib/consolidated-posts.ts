@@ -110,6 +110,21 @@ export const CONSOLIDATED_POSTS: ReadonlyMap<string, string> = new Map([
   // (the tax-requirement searches, a different subject).
   ["cash-receipt-generator", "/templates/cash-receipt"],
   ["free-donation-receipt-template", "/templates/donation-receipt"],
+  // The Walmart receipt-lookup pair. Both are retrieval posts: the searcher
+  // wants their own Walmart receipt, which only Walmart can give. Search
+  // Console, Sep 4-Dec 2 2026: walmart-receipt-lookup took 25,748 impressions
+  // and 25 clicks (10,041 impressions on "walmart receipt lookup" at p9); the
+  // Reddit post took none. Neither cited a source, and each linked the Walmart
+  // generator four times and the builder three or four times. That is the
+  // pattern the receipt-help guides were rewritten to remove after the
+  // 2026-12-03 demotion, and an outside review on 2026-12-13 named this pair.
+  //
+  // The researched Walmart guide (lib/store-guides.ts, live 2026-12-05) answers
+  // the same search from Walmart's own help pages: Purchase History, the
+  // receipt lookup tool and returns. It is a real replacement, not a nearby
+  // page. Prepared 2026-12-13 on the owner's go-ahead, for these two slugs only.
+  ["walmart-receipt-lookup", "/receipt-help/walmart-return-policy"],
+  ["walmart-receipt-lookup-reddit", "/receipt-help/walmart-return-policy"],
 ]);
 
 /** Where a consolidated post's URL should send readers, or null if it is live. */
