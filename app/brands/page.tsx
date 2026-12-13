@@ -44,7 +44,7 @@ const BRAND_FAQS = [
   {
     question: "Are brand receipts downloaded with a watermark?",
     answer:
-      `Free downloads include a small Makecepeit watermark and need no account. Pro removes it, from ${PRO_FROM} a week, paid at checkout with no account needed and cancelled in one click.`,
+      `Free downloads include a small Makecepeit watermark and need no account. Pro removes it, from ${PRO_FROM} a week, paid at checkout with no account needed. It renews until you cancel, which takes one click.`,
   },
   {
     question: "Is my receipt data stored?",
@@ -104,7 +104,7 @@ export default function BrandsPage() {
           grocery, retail, travel, gas and more. Search for a brand or filter by category, then
           customize the items, dates and prices. Building, previewing and a watermarked
           download are free with no sign-up; a watermark-free download is Pro, from{" "}
-          {PRO_FROM} for 7 days.
+          {PRO_FROM} a week, renewing until you cancel.
         </p>
         {/* Named links to the brand pages that own their own queries, so the
             hub hands "[brand] receipt template/generator" on rather than

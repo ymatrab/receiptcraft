@@ -8,7 +8,7 @@ import { isHiddenFromGoogle } from "@/lib/hidden-posts";
 import { urlForImage, sanityImageProps, sanityImageDimensions } from "@/lib/sanity/client";
 import { fitSeoDescription } from "@/lib/seo-description";
 import { absoluteUrl, SITE } from "@/lib/site";
-import { PLANS, formatPlanPrice } from "@/lib/plans";
+import { PLANS, formatPlanPrice, proWeeklyTerms } from "@/lib/plans";
 import { hubForPost } from "@/lib/related-posts";
 import HandoffCard from "@/components/HandoffCard";
 import OfferBar from "@/components/OfferBar";
@@ -496,7 +496,7 @@ export default async function BlogPostPage({
                   {SITE.name} is the generator we build. Fill in the shop, items and totals and
                   watch it build as you type. No sign-up to build, preview or download. Free
                   downloads carry a small watermark; Pro removes it, from{" "}
-                  {formatPlanPrice(PLANS.pro_weekly)} for 7 days. The rest of this guide covers
+                  {proWeeklyTerms()}. The rest of this guide covers
                   the alternatives.
                 </HandoffCard>
                 <PortableText value={offerBody.rest as never} components={portableComponents} />

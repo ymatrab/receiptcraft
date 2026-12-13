@@ -136,7 +136,7 @@ export default async function ComparePage({ params }: Props) {
       "@type": "Offer",
       price: "0",
       priceCurrency: "USD",
-      description: "Free to build and preview; Pro from $3/week.",
+      description: "Free to build and preview; Pro from $3/week, renewing until cancelled.",
     },
   };
 
@@ -246,7 +246,7 @@ export default async function ComparePage({ params }: Props) {
               <p className="mt-3 text-sm leading-relaxed text-slate-600">
                 Free to build, preview and download with no signup; free
                 downloads carry a small watermark. Pro removes it, from{" "}
-                {formatPlanPrice(PLANS.pro_weekly)} for 7 days with no account
+                {formatPlanPrice(PLANS.pro_weekly)} a week with no account
                 needed, and unlocks unlimited AI generation.
               </p>
               <p className="mt-4 text-2xl font-bold text-slate-900">
@@ -256,7 +256,7 @@ export default async function ComparePage({ params }: Props) {
                 </span>
               </p>
               <p className="mt-1 text-sm text-slate-500">
-                $3/week · $7.99/month · $49/year
+                $3/week · $7.99/month · $49/year · renews until you cancel
               </p>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-6">

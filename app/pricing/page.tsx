@@ -231,7 +231,7 @@ const FAQ = [
     // fonts and one paper style, and 50 of the brand templates; the other 298
     // need Pro" — four counts hand-written into one sentence, in the answer
     // that exists specifically to state them accurately.
-    a: `Free gives you the whole receipt builder and all ${BRAND_TEMPLATES.length} brand templates with no sign-up, and you can download as PDF, PNG or JPG with a small watermark. A free account adds ${freeAiPhrase()}; free styling is ${freeStylingPhrase().replace(" · ", " and ")}. Pro removes the watermark on every download and unlocks HD exports, unlimited AI generation, all 32 fonts, all three paper styles, saved receipt history and your own saved templates, from ${formatPlanPrice(PLANS.pro_weekly)} for 7 days.`,
+    a: `Free gives you the whole receipt builder and all ${BRAND_TEMPLATES.length} brand templates with no sign-up, and you can download as PDF, PNG or JPG with a small watermark. A free account adds ${freeAiPhrase()}; free styling is ${freeStylingPhrase().replace(" · ", " and ")}. Pro removes the watermark on every download and unlocks HD exports, unlimited AI generation, all 32 fonts, all three paper styles, saved receipt history and your own saved templates, from ${formatPlanPrice(PLANS.pro_weekly)} a week. Plans renew until you cancel.`,
   },
   {
     q: "Can I cancel anytime?",
@@ -394,7 +394,7 @@ export default function PricingPage() {
           { step: "Free account", detail: freeAiPhrase(), free: true },
           {
             step: "Pro",
-            detail: `Watermark-free HD downloads, from ${formatPlanPrice(PLANS.pro_weekly)}`,
+            detail: `Watermark-free HD downloads, from ${formatPlanPrice(PLANS.pro_weekly)} a week`,
             free: true,
           },
         ].map((row) => (

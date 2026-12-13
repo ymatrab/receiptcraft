@@ -18,7 +18,7 @@ import {
 import { getTemplate } from "@/lib/templates";
 import { anBrand, brandCategoryFor } from "@/lib/brands";
 import { hubTemplateForBrand } from "@/lib/topic-clusters";
-import { PLANS, formatPlanPrice } from "@/lib/plans";
+import { PLANS, formatPlanPrice, proWeeklyTerms } from "@/lib/plans";
 import { fitSeoDescription } from "@/lib/seo-description";
 import { absoluteUrl, SITE } from "@/lib/site";
 import RelatedPosts from "@/components/RelatedPosts";
@@ -235,7 +235,7 @@ export default async function IntentPage({
         <HandoffRow
           href={handoff?.href ?? `/create?template=${encodeURIComponent(page.brandSlug)}`}
           title={`Make ${anBrand(page.brandName)}-style receipt`}
-          sub={`For your own records · free with a watermark · ${passPrice} removes it`}
+          sub={`For your own records · free with a watermark · Pro removes it from ${proWeeklyTerms()}`}
           brandName={page.brandName}
           logo={logo}
           className="mt-4"
@@ -367,7 +367,7 @@ export default async function IntentPage({
               not in the modal after it. */}
           <p className="mt-3 text-sm text-indigo-100">
             Free to build and download with no sign-up. Free downloads carry a small
-            watermark; Pro removes it, from {formatPlanPrice(PLANS.pro_weekly)} for 7 days.
+            watermark; Pro removes it, from {proWeeklyTerms()}.
           </p>
         </div>
       )}
@@ -401,7 +401,7 @@ export default async function IntentPage({
             >
               {handoff.anchor}
             </Link>
-            . Building it and downloading a watermarked copy are free; a clean download needs Pro, from {passPrice} a week.
+            . Building it and downloading a watermarked copy are free; a clean download needs Pro, from {proWeeklyTerms()}.
           </p>
         </div>
       )}

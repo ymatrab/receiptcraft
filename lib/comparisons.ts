@@ -15,7 +15,7 @@
 
 import { SITE } from "./site";
 import { BRAND_COUNT } from "./counts";
-import { FREE_LIMITS, PLANS, formatPlanPrice } from "./plans";
+import { FREE_LIMITS, PLANS, formatPlanPrice, proWeeklyTerms } from "./plans";
 
 // Rivals re-fetched live and the table re-verified on 2026-08-22 — ReceiptBaker's
 // named-brand and no-signup rows were both wrong, and the ExpressExpense price
@@ -108,7 +108,7 @@ export const MAKECEPEIT = {
     // being accurate about who offers what.
     ai_generator: yes(`${FREE_LIMITS.aiGenerationsPerMonth}/month free, unlimited on Pro`),
     saved_history: yes("Pro"),
-    watermark_free: partial(`Pro, from ${formatPlanPrice(PLANS.pro_weekly)} for 7 days`),
+    watermark_free: partial(`Pro, from ${formatPlanPrice(PLANS.pro_weekly)} a week`),
     transparent_pricing: yes(
       `${formatPlanPrice(PLANS.pro_weekly)}/wk · ${formatPlanPrice(PLANS.pro_monthly)}/mo · ${formatPlanPrice(PLANS.pro_yearly)}/yr`
     ),
@@ -217,7 +217,7 @@ export const COMPETITORS: Competitor[] = [
       {
         question: "Is Makecepeit a free alternative to MakeReceipt?",
         answer:
-          `Yes. Building, previewing and downloading a receipt on Makecepeit needs no account at all; free downloads carry a small watermark, and Pro removes it from ${formatPlanPrice(PLANS.pro_weekly)} for 7 days with no account needed. MakeReceipt lets you make free receipts too, but they stay watermarked until you buy a membership.`,
+          `Yes. Building, previewing and downloading a receipt on Makecepeit needs no account at all; free downloads carry a small watermark, and Pro removes it from ${proWeeklyTerms()}, with no account needed. MakeReceipt lets you make free receipts too, but they stay watermarked until you buy a membership.`,
       },
       {
         question: "How much does MakeReceipt cost?",

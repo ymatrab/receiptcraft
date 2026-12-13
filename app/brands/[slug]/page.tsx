@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PLANS, formatPlanPrice } from "@/lib/plans";
+import { proWeeklyTerms } from "@/lib/plans";
 import Reviewed from "@/components/Reviewed";
 import { brandReviewedAt } from "@/lib/content-dates";
 import Link from "next/link";
@@ -233,7 +233,7 @@ export default async function BrandTemplatePage({ params }: Props) {
               </Link>
             </div>
             <p className="mt-2 text-center text-xs text-slate-500 sm:hidden">
-              Free with a small watermark · {formatPlanPrice(PLANS.pro_weekly)} removes it · no account
+              Free with a small watermark, no account · Pro removes it from {proWeeklyTerms()}
             </p>
           </div>
 

@@ -1493,7 +1493,7 @@ export default function SectionBuilder() {
             }}
             className="text-[11px] font-semibold text-indigo-600 hover:text-indigo-700"
           >
-            Unlimited for {formatPlanPrice(PLANS.pro_weekly)}
+            Unlimited for {formatPlanPrice(PLANS.pro_weekly)} a week
           </a>
         )}
       </div>
@@ -1548,7 +1548,7 @@ export default function SectionBuilder() {
               }}
               className="font-semibold underline"
             >
-              Get unlimited AI — {formatPlanPrice(PLANS.pro_weekly)} a week, cancel anytime
+              Get unlimited AI — {formatPlanPrice(PLANS.pro_weekly)} a week, renews until you cancel
             </a>
           ) : null}
         </p>
@@ -1569,9 +1569,9 @@ export default function SectionBuilder() {
             }}
             className="font-semibold underline"
           >
-            watermark-free for {formatPlanPrice(PLANS.pro_weekly)}
+            watermark-free for {formatPlanPrice(PLANS.pro_weekly)} a week
           </a>
-          .
+          , renewing until you cancel.
         </p>
       )}
     </div>
@@ -1861,7 +1861,7 @@ export default function SectionBuilder() {
                     onClick={() => analytics.upgradeClick("builder_download_note")}
                     className="font-semibold text-indigo-600 hover:text-indigo-700"
                   >
-                    Remove it from {formatPlanPrice(PLANS.pro_weekly)}
+                    Remove it from {formatPlanPrice(PLANS.pro_weekly)} a week
                   </Link>
                 </p>
               )}

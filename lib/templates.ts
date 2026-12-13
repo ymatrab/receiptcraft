@@ -2,10 +2,12 @@ import { BUILDER_TEMPLATE_CHIPS } from "./builder-templates";
 import type { ReceiptTemplate } from "./types";
 import type { SourceId } from "./sources";
 import { BRAND_TEMPLATES, BARE_HEAD_TERM } from "./brands";
-import { PLANS, formatPlanPrice } from "./plans";
+import { PLANS, formatPlanPrice, proWeeklyTerms } from "./plans";
 
 /** The cheapest way to a watermark-free download, as the page writes it ("$3"). */
 const PRO_FROM = formatPlanPrice(PLANS.pro_weekly);
+/** "$3 a week, renewing until you cancel" — for every sentence a visitor reads. */
+const PRO_TERMS = proWeeklyTerms();
 
 let n = 0;
 const id = () => `tpl-${++n}`;
@@ -66,7 +68,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       `Grocery receipt generator: list items, weighed produce, coupons and sales tax, then download a PDF or PNG. Free with a watermark; Pro from ${PRO_FROM} a week removes it.`,
     heading: "Grocery Receipt Template & Generator",
     intro:
-      `Use this grocery receipt generator to build an itemized supermarket or grocery store receipt with products, weighed produce, coupons, sales tax and payment details. Use it to issue receipts for a small food store, keep your own record of a shop, or track a household budget. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro from ${PRO_FROM} a week removes it.`,
+      `Use this grocery receipt generator to build an itemized supermarket or grocery store receipt with products, weighed produce, coupons, sales tax and payment details. Use it to issue receipts for a small food store, keep your own record of a shop, or track a household budget. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro removes it from ${PRO_TERMS}.`,
     // 2026-11-03: deepened (Notion "Get the 7 templates closest to page 1 into
     // the top 10"): field list, weighed-item maths, taxable vs exempt lines.
     leadAnswer:
@@ -118,7 +120,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Enter the store's name, address and phone, set the date and time, and put the lane in the Register ID field.",
       "Add each product with its quantity and price. For produce or meat sold by weight, enter the weight as the quantity and the price per pound as the price.",
       "Tick 'Not taxed' on the lines your state exempts, set the sales tax rate, and add any coupons as item discounts.",
-      `Choose the payment method, then download a PDF or PNG with no account — free with a small watermark, or watermark-free with Pro from ${PRO_FROM}.`,
+      `Choose the payment method, then download a PDF or PNG with no account — free with a small watermark, or watermark-free with Pro from ${PRO_TERMS}.`,
     ],
     guidance: [
       {
@@ -201,7 +203,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       `Make an itemized restaurant receipt with dishes, drinks, tax, tip, server and table. Watermarked PDF or PNG is free; Pro from ${PRO_FROM} a week removes it.`,
     heading: "Restaurant Receipt Template & Generator",
     intro:
-      `Build an itemized restaurant bill with dishes, drinks, sales tax, tip and payment method. Use it to issue bills if you run a restaurant, or to keep your own record of a meal out. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro from ${PRO_FROM} a week removes it.`,
+      `Build an itemized restaurant bill with dishes, drinks, sales tax, tip and payment method. Use it to issue bills if you run a restaurant, or to keep your own record of a meal out. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro removes it from ${PRO_TERMS}.`,
     leadAnswer:
       "A restaurant receipt shows the restaurant's name and location, the server and table or check number, each dish and drink with its price, the food subtotal, sales tax, an optional tip or service charge, and the final total with the payment method. Large parties often see an automatic gratuity added as its own line.",
     useCases: [
@@ -252,7 +254,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Set the restaurant name, address and phone; put the server's name in the cashier field and the table number in the register field.",
       "Add each dish and drink as its own line with quantity and price — the subtotal updates as you type.",
       "Set your local sales-tax rate, then enter the tip (or an auto-gratuity amount for a large party).",
-      `Download a print-ready PDF or high-resolution PNG with no account — free with a small watermark, or watermark-free with Pro from ${PRO_FROM}.`,
+      `Download a print-ready PDF or high-resolution PNG with no account — free with a small watermark, or watermark-free with Pro from ${PRO_TERMS}.`,
     ],
     guidance: [
       // 2026-11-18: "restaurant receipt format" and "sample restaurant receipt"
@@ -391,7 +393,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       `Make a gas station receipt with gallons, price per gallon and pump number. Watermarked PDF or PNG is free; Pro from ${PRO_FROM} a week removes it.`,
     heading: "Gas Station Receipt Template & Fuel Receipt Generator",
     intro:
-      `Create a gas station receipt that shows the station, the pump number, the fuel grade, the gallons pumped, the price per gallon and the fuel total, worked out as gallons times price. Use it for mileage and fuel expense records, fleet logs and company-card reconciliation. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro from ${PRO_FROM} a week removes it.`,
+      `Create a gas station receipt that shows the station, the pump number, the fuel grade, the gallons pumped, the price per gallon and the fuel total, worked out as gallons times price. Use it for mileage and fuel expense records, fleet logs and company-card reconciliation. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro removes it from ${PRO_TERMS}.`,
     // 2026-10-19: deepened against makereceipt and makemyreceipt (SEO.md §6):
     // field list, the gallons × price maths, a how-to and a uses list. The
     // "pump didn't print my receipt" FAQ was retrieval intent and is gone.
@@ -450,7 +452,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Enter the station's name, address and phone, then set the date and time of the fill-up.",
       "Put the pump number in the register field, for example Pump 04.",
       "Name the fuel line with the grade, enter the gallons as the quantity and the price per gallon as the price. The fuel total is gallons × price and updates as you type.",
-      `Set the payment method and the card's last four digits, then download a PDF or PNG with no account — free with a small watermark, or watermark-free with Pro from ${PRO_FROM}.`,
+      `Set the payment method and the card's last four digits, then download a PDF or PNG with no account — free with a small watermark, or watermark-free with Pro from ${PRO_TERMS}.`,
     ],
     guidance: [
       {
@@ -687,7 +689,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Enter the store's name, address and phone, the date and time, and the register and cashier.",
       "Add each item with its SKU, quantity and unit price, and any discounts.",
       "Set the tax rate for your store's address, turn on the barcode if you want one, and put your return policy in the footer.",
-      `Choose the payment method, then download a PDF or PNG with no account — free with a small watermark, or watermark-free with Pro from ${PRO_FROM}.`,
+      `Choose the payment method, then download a PDF or PNG with no account — free with a small watermark, or watermark-free with Pro from ${PRO_TERMS}.`,
     ],
     guidance: [
       {
@@ -807,7 +809,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Enter the pharmacy's name, address and phone, the date and time, and the register and cashier.",
       "Add each item with its strength and pack size in the name. For a prescription, name the line with its Rx number, enter the copay as the price and tick 'Not taxed'.",
       "Set the sales tax rate your state charges on over-the-counter items, and tick 'Not taxed' on anything it exempts.",
-      `Choose the payment method, then download a PDF or PNG with no account — free with a small watermark, or watermark-free with Pro from ${PRO_FROM}.`,
+      `Choose the payment method, then download a PDF or PNG with no account — free with a small watermark, or watermark-free with Pro from ${PRO_TERMS}.`,
     ],
     guidance: [
       {
@@ -872,7 +874,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       `Make a bar tab receipt with drinks, tax and tip, with a live preview. Watermarked PDF or PNG is free; Pro from ${PRO_FROM} a week removes it.`,
     heading: "Bar Receipt Template: Pub & Bar Tab Receipts",
     intro:
-      `Make a bar tab receipt with drinks, appetizers, tax and gratuity. Use it to issue tabs if you run a bar, or to keep your own record of a night out. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro from ${PRO_FROM} a week removes it.`,
+      `Make a bar tab receipt with drinks, appetizers, tax and gratuity. Use it to issue tabs if you run a bar, or to keep your own record of a night out. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro removes it from ${PRO_TERMS}.`,
     useCases: [
       "Tabs for a bar's own customers",
       "Bookkeeping for a bar or pub",
@@ -977,7 +979,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
         heading: "What a mechanic receipt includes",
         body:
           "Parts and labor on separate lines: each part with its name and price, and labor as hours times the shop's hourly rate. The vehicle it was done on, by year, make and model with the VIN or plate, so the receipt can only belong to one car. Add the mileage at the time of service if you record it. Then the warranty the shop gives on the work, which on the sample sits in the footer: 12 months or 12,000 miles on parts and labor.\n\n" +
-          `Put the vehicle details in a line of their own, and the warranty in the footer. The free download carries a small watermark; a clean copy needs Pro from ${PRO_FROM} a week.`,
+          `Put the vehicle details in a line of their own, and the warranty in the footer. The free download carries a small watermark; a clean copy needs Pro from ${PRO_TERMS}.`,
       },
     ],
     defaults: {
@@ -1737,7 +1739,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Enter the landlord or management company and its contact details, and put the name of whoever took the payment on the 'Received by' line.",
       "Under Tenant, enter the tenant's name and the rental unit's full address.",
       "Name the rent line with the period it covers, such as Rent — June 2026, and enter the amount paid. Add late fees or utilities as separate lines.",
-      `Set the payment method, the check number or transfer reference and the balance due, then download a PDF or PNG with no account — free with a small watermark, or watermark-free with Pro from ${PRO_FROM}.`,
+      `Set the payment method, the check number or transfer reference and the balance due, then download a PDF or PNG with no account — free with a small watermark, or watermark-free with Pro from ${PRO_TERMS}.`,
     ],
     guidance: [
       {
@@ -1941,7 +1943,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Enter your name or business as the payee, with your contact details.",
       "Under Received from, enter the payer's name or company.",
       "Add a line for what the payment was for, such as the invoice number, with the amount received.",
-      `Fill in the payment method, the reference and the balance remaining, then download a PDF or PNG with no account — free with a small watermark, or watermark-free with Pro from ${PRO_FROM}.`,
+      `Fill in the payment method, the reference and the balance remaining, then download a PDF or PNG with no account — free with a small watermark, or watermark-free with Pro from ${PRO_TERMS}.`,
     ],
     guidance: [
       {
@@ -2291,7 +2293,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Enter your business details and the customer under Prepared for.",
       "List each part of the work with a quantity and rate: labor by area or hour, then materials.",
       "Set the valid-until date, the deposit and the start terms under Terms.",
-      `Download the PDF and send it, no account needed — free with a small watermark, or watermark-free with Pro from ${PRO_FROM}. When the job is done, send an invoice with the same lines and quote the estimate number.`,
+      `Download the PDF and send it, no account needed — free with a small watermark, or watermark-free with Pro from ${PRO_TERMS}. When the job is done, send an invoice with the same lines and quote the estimate number.`,
     ],
     guidance: [
       {
@@ -2414,7 +2416,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Set the bill number and date, then enter the customer, their GSTIN if they have one, and the place of supply under Bill to.",
       "Add each item with its HSN or SAC code in the name, the quantity and the rate before tax.",
       "Set the GST rate and name the tax line with the split you charge, such as CGST 9% + SGST 9%. The tax and total calculate themselves.",
-      `Download the PDF or PNG with no account — free with a small watermark, or watermark-free with Pro from ${PRO_FROM}. Print it and sign it, or send the PDF.`,
+      `Download the PDF or PNG with no account — free with a small watermark, or watermark-free with Pro from ${PRO_TERMS}. Print it and sign it, or send the PDF.`,
     ],
     guidance: [
       {
@@ -2874,7 +2876,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Enter your business details and the buyer under Bill to.",
       "List each item with quantity and unit price, then freight, packing or insurance as separate lines.",
       "Set the pro forma number, the validity date, the delivery terms and the payment terms.",
-      `Download the PDF and send it, no account needed — free with a small watermark, or watermark-free with Pro from ${PRO_FROM}. When the order ships or the buyer pays, send a final invoice with the same figures.`,
+      `Download the PDF and send it, no account needed — free with a small watermark, or watermark-free with Pro from ${PRO_TERMS}. When the order ships or the buyer pays, send a final invoice with the same figures.`,
     ],
     guidance: [
       {
@@ -3038,7 +3040,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Enter your business details and the customer under Credit to, as they appear on the original invoice.",
       "Add the original invoice number and date, and the reason for the credit.",
       "List only the items being credited, with quantity and price, and set the same tax rate the invoice used.",
-      `Download the PDF and send it, no account needed — free with a small watermark, or watermark-free with Pro from ${PRO_FROM}.`,
+      `Download the PDF and send it, no account needed — free with a small watermark, or watermark-free with Pro from ${PRO_TERMS}.`,
     ],
     guidance: [
       {
@@ -3200,7 +3202,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Enter your business details, then the customer and the statement period in the Statement for block.",
       "Add the balance brought forward as the first line, then one line per invoice issued in the period.",
       "Enter payments received in the Payments received line, and update the aging summary to match the open invoices.",
-      `Download the PDF and send it, no account needed — free with a small watermark, or watermark-free with Pro from ${PRO_FROM}.`,
+      `Download the PDF and send it, no account needed — free with a small watermark, or watermark-free with Pro from ${PRO_TERMS}.`,
     ],
     guidance: [
       {
@@ -3364,7 +3366,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Put your employer's name at the top, then your name, department and employee ID in the Employee block.",
       "Enter the expense as the line item: what was bought, from which vendor, and the exact amount.",
       "Fill in the date, business purpose, payment method and reason the receipt is missing, then print it to sign.",
-      `Download the PDF, no account needed — free with a small watermark, or watermark-free with Pro from ${PRO_FROM}. Attach any card statement or booking email you have.`,
+      `Download the PDF, no account needed — free with a small watermark, or watermark-free with Pro from ${PRO_TERMS}. Attach any card statement or booking email you have.`,
     ],
     guidance: [
       {
@@ -3532,7 +3534,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Enter the practice name and address, then the NPI and tax ID in the Provider block.",
       "Fill in the patient's name, date of birth and insurance member ID, and the date and place of service.",
       "Add the ICD-10 diagnosis codes, then one line per CPT procedure with its fee, and the amount the patient paid.",
-      `Download the PDF and give it to the patient, no account needed — free with a small watermark, or watermark-free with Pro from ${PRO_FROM}.`,
+      `Download the PDF and give it to the patient, no account needed — free with a small watermark, or watermark-free with Pro from ${PRO_TERMS}.`,
     ],
     guidance: [
       {
@@ -3813,7 +3815,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Enter your business name, address and website, and set the order number and date.",
       "Fill in the customer's name and email in the Billed to block.",
       "Add each item with its quantity and price, then shipping as its own line, and set the sales tax rate if you charge one.",
-      `Choose the payment method, then download a PDF to attach to your email or a PNG to paste into it. The free download carries a small watermark; Pro from ${PRO_FROM} a week removes it.`,
+      `Choose the payment method, then download a PDF to attach to your email or a PNG to paste into it. The free download carries a small watermark; Pro removes it from ${PRO_TERMS}.`,
     ],
     guidance: [
       {
@@ -3824,7 +3826,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       {
         heading: "Download as a PDF or image",
         body:
-          `Download a PDF to attach to your email, or a PNG to paste into the body of the message. Both are rendered at 3x resolution, so they stay sharp on a phone and when printed. The free download carries a small watermark; Pro from ${PRO_FROM} a week removes it.`,
+          `Download a PDF to attach to your email, or a PNG to paste into the body of the message. Both are rendered at 3x resolution, so they stay sharp on a phone and when printed. The free download carries a small watermark; Pro removes it from ${PRO_TERMS}.`,
       },
     ],
     faqs: [
@@ -3846,7 +3848,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       {
         question: "Is the email receipt generator free?",
         answer:
-          `Building and a watermarked download are free with no account; a clean download needs Pro from ${PRO_FROM} a week.`,
+          `Building and a watermarked download are free with no account; a clean download needs Pro from ${PRO_TERMS}.`,
       },
     ],
     defaults: {
@@ -3891,7 +3893,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       `Make a proof of purchase receipt showing the item, date, price and payment, for a sale you made or your own records. Watermarked PDF free; Pro from ${PRO_FROM} a week removes it.`,
     heading: "Proof of Purchase Generator",
     intro:
-      `Create a proof-of-purchase receipt showing what was bought, when, for how much and how it was paid. Use it to give a buyer a receipt when you sell something, for a small shop's own sales, or to keep your own record of a purchase. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro from ${PRO_FROM} a week removes it.`,
+      `Create a proof-of-purchase receipt showing what was bought, when, for how much and how it was paid. Use it to give a buyer a receipt when you sell something, for a small shop's own sales, or to keep your own record of a purchase. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro removes it from ${PRO_TERMS}.`,
     // 2026-12-02: was pitched for warranty, return and insurance claims and for
     // replacing a lost receipt. A receipt the buyer makes is not the seller's
     // proof, so the uses are now seller-side or own records (SEO audit
@@ -3940,7 +3942,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       `Create a childcare, daycare or babysitting receipt with dates, hours and rate. Watermarked PDF or PNG is free; Pro from ${PRO_FROM} a week removes it.`,
     heading: "Childcare Receipt Template for Daycare & Babysitting",
     intro:
-      `Create a childcare or babysitting receipt showing the provider, dates, hours and rate. Parents use it for childcare tax credits and employer benefits; providers use it to give families a professional record. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro from ${PRO_FROM} a week removes it.`,
+      `Create a childcare or babysitting receipt showing the provider, dates, hours and rate. Parents use it for childcare tax credits and employer benefits; providers use it to give families a professional record. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro removes it from ${PRO_TERMS}.`,
     // 2026-11-03: deepened (Notion "Get the 7 templates closest to page 1 into
     // the top 10") around IRS Pub 503's provider identification test. Citing
     // it replaces the Pub 463 business-expense figure, which never fitted
@@ -3984,7 +3986,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Enter the provider's name and address, and put the provider's EIN, SSN or ITIN, or Tax-Exempt, in the footer.",
       "Name the line with the child and the period of care, then enter days, weeks or hours as the quantity and the rate as the price.",
       "Set the date paid and the payment method.",
-      `Download a PDF or PNG with no account — free with a small watermark, or watermark-free with Pro from ${PRO_FROM}.`,
+      `Download a PDF or PNG with no account — free with a small watermark, or watermark-free with Pro from ${PRO_TERMS}.`,
     ],
     guidance: [
       {
@@ -4245,10 +4247,10 @@ export const TEMPLATES: ReceiptTemplate[] = [
     // colour, SKU) the template has; title and H1 unchanged (pos 10.9 for
     // "clothing receipt template", re-read Search Console 2026-12-09).
     seoDescription:
-      `Clothing receipt template with sizes, colors, SKUs, markdowns and sales tax. Edit every line, preview live, get a watermarked PDF free; ${PRO_FROM} removes it.`,
+      `Clothing receipt template with sizes, colors, SKUs, markdowns and sales tax. Edit every line; watermarked PDF is free and Pro from ${PRO_FROM} a week removes it.`,
     heading: "Clothing Receipt Template & Generator",
     intro:
-      `Make a clothing store receipt with each garment's size, color and SKU, markdowns as minus lines and sales tax worked out after discounts. Build it free in the editor and download a watermarked PDF or PNG; Pro from ${PRO_FROM} a week removes the watermark.`,
+      `Make a clothing store receipt with each garment's size, color and SKU, markdowns as minus lines and sales tax worked out after discounts. Build it free in the editor and download a watermarked PDF or PNG; Pro removes the watermark from ${PRO_TERMS}.`,
     // 2026-11-03: deepened (Notion "Get the 7 templates closest to page 1 into
     // the top 10"): garment lines, markdowns before tax, clothing-exempt states.
     leadAnswer:
@@ -4295,7 +4297,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Enter the store's name, address and phone, the date and time, the register and the sales associate.",
       "Add each garment with its size and colour in the name and its style number in the SKU field.",
       "Add markdowns as item discounts and any whole-basket coupon as the order discount, then check the tax rate.",
-      `Set the payment method and the return policy in the footer, then download a PDF or PNG with no account — free with a small watermark, or watermark-free with Pro from ${PRO_FROM}.`,
+      `Set the payment method and the return policy in the footer, then download a PDF or PNG with no account — free with a small watermark, or watermark-free with Pro from ${PRO_TERMS}.`,
     ],
     guidance: [
       {
@@ -4390,7 +4392,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       `Make a hardware store receipt with tools, lumber, paint and supplies plus tax. Watermarked PDF or PNG is free; Pro from ${PRO_FROM} a week removes it.`,
     heading: "Hardware Receipt Template & Generator",
     intro:
-      `Create an editable hardware or home-improvement store receipt with tools, building materials, paint and supplies. Use it for a hardware store's own receipts, contractor job costing and bookkeeping. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro from ${PRO_FROM} a week removes it.`,
+      `Create an editable hardware or home-improvement store receipt with tools, building materials, paint and supplies. Use it for a hardware store's own receipts, contractor job costing and bookkeeping. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro removes it from ${PRO_TERMS}.`,
     useCases: [
       "Job-costing and contractor expense records",
       "Receipts for a lumber yard or supply counter",
@@ -4542,7 +4544,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       `Make an airline ticket receipt with fare, taxes, baggage and seat fees. Watermarked PDF or PNG is free; Pro from ${PRO_FROM} a week removes it.`,
     heading: "Airline Ticket Receipt Template & Generator",
     intro:
-      `Create an editable airline or flight ticket receipt with base fare, taxes, baggage, seat selection and booking fees. Use it for travel app mockups or your own record of a trip's costs. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro from ${PRO_FROM} a week removes it.`,
+      `Create an editable airline or flight ticket receipt with base fare, taxes, baggage, seat selection and booking fees. Use it for travel app mockups or your own record of a trip's costs. Fill it in on the editor; the PDF or PNG download is free with a small watermark, and Pro removes it from ${PRO_TERMS}.`,
     useCases: [
       "Fare breakdowns for a travel agent's clients",
       "Sample airline receipts for travel app mockups",
@@ -4697,7 +4699,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       "Enter the practice's name, address and phone, the date of service, and the patient in the Cashier field.",
       "Add one line per procedure with its fee. Start the name with the CDT code if the office uses them, for example D1110 Adult Cleaning.",
       "Add the insurance payment and the in-network adjustment as negative lines, so the total comes out at what the patient owes.",
-      `Choose the payment method, then download a PDF or PNG with no account — free with a small watermark, or watermark-free with Pro from ${PRO_FROM}.`,
+      `Choose the payment method, then download a PDF or PNG with no account — free with a small watermark, or watermark-free with Pro from ${PRO_TERMS}.`,
     ],
     guidance: [
       {

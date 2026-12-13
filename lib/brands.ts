@@ -1,4 +1,4 @@
-import { PLANS, formatPlanPrice } from "@/lib/plans";
+import { PLANS, formatPlanPrice, proWeeklyTerms } from "@/lib/plans";
 import type { LineItem, ReceiptTemplate } from "./types";
 import { WIKIMEDIA_LOGOS } from "./brand-logos";
 import type { BrandCategory } from "./brand-categories";
@@ -30,6 +30,8 @@ const id = () => `brand-${++n}`;
 
 /** "$3" — the cheapest watermark-free pass, for the hand-written entries below. */
 const PASS_FROM = formatPlanPrice(PLANS.pro_weekly);
+/** "$3 a week, renewing until you cancel" — for every sentence a visitor reads. */
+const PRO_TERMS = proWeeklyTerms();
 
 const HAND_BRANDS: ReceiptTemplate[] = [
   {
@@ -46,7 +48,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       `Fill in an editable Walmart receipt template with items, prices, tax, store details and date. Free watermarked PDF or PNG; Pro from ${PASS_FROM} a week removes it.`,
     heading: "Walmart Receipt Generator & Template",
     intro:
-      `Fill in a Walmart receipt template with itemized products, quantities, tax and payment details, then download it as a PDF or PNG. Building it and a watermarked download are free; Pro from ${PASS_FROM} a week removes the watermark.`,
+      `Fill in a Walmart receipt template with itemized products, quantities, tax and payment details, then download it as a PDF or PNG. Building it and a watermarked download are free; Pro removes the watermark from ${PRO_TERMS}.`,
     useCases: [
       "Records of your own Walmart purchases",
       "Personal bookkeeping and budgeting",
@@ -113,7 +115,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       {
         question: "Is the Uber receipt generator free?",
         answer:
-          `Building and a watermarked download are free with no account; a clean download needs Pro from ${PASS_FROM} a week.`,
+          `Building and a watermarked download are free with no account; a clean download needs Pro from ${PRO_TERMS}.`,
       },
       {
         question: "Is this an official Uber receipt?",
@@ -178,7 +180,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       {
         question: "Is the Target receipt generator free?",
         answer:
-          `Building and a watermarked download are free with no account; a clean download needs Pro from ${PASS_FROM} a week.`,
+          `Building and a watermarked download are free with no account; a clean download needs Pro from ${PRO_TERMS}.`,
       },
       {
         question: "Can I change the tax rate and item numbers?",
@@ -285,7 +287,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       `Fill in a Starbucks receipt template with your drinks, food, tax, store details and order date. Free watermarked PDF or PNG; Pro from ${PASS_FROM} a week removes it.`,
     heading: "Starbucks Receipt Template & Generator",
     intro:
-      `Fill in a Starbucks receipt template with your lattes, cold brews and pastries, then download it as a PDF or PNG. Building it and a watermarked download are free; Pro from ${PASS_FROM} a week removes the watermark.`,
+      `Fill in a Starbucks receipt template with your lattes, cold brews and pastries, then download it as a PDF or PNG. Building it and a watermarked download are free; Pro removes the watermark from ${PRO_TERMS}.`,
     useCases: [
       "Records of your own purchases",
       "Petty cash documentation",
@@ -510,7 +512,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       `Chipotle receipt generator: add burritos, bowls, chips and guac, edit prices, tax and date. Free watermarked PDF; Pro from ${PASS_FROM} a week removes the watermark.`,
     heading: "Chipotle Receipt Generator",
     intro:
-      `Build a Chipotle Mexican Grill receipt with burritos, bowls and sides in the Chipotle receipt generator. Building it and a watermarked download are free; a clean download needs Pro from ${PASS_FROM} a week.`,
+      `Build a Chipotle Mexican Grill receipt with burritos, bowls and sides in the Chipotle receipt generator. Building it and a watermarked download are free; a clean download needs Pro from ${PRO_TERMS}.`,
     useCases: [
       "Records of your own purchases",
       "Track Chipotle spending in a budget",
@@ -1635,7 +1637,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       "Walgreens receipt template with pharmacy items, myWalgreens savings, sales tax and card line. Edit every field, download a watermarked PDF or PNG free.",
     heading: "Walgreens Receipt Template & Generator",
     intro:
-      `Make a Walgreens-style pharmacy receipt with health and convenience items, a myWalgreens savings line, sales tax and the card's last four digits. Edit every field with a live preview and download a PDF or PNG; the free download is watermarked and Pro from ${PASS_FROM} a week removes it.`,
+      `Make a Walgreens-style pharmacy receipt with health and convenience items, a myWalgreens savings line, sales tax and the card's last four digits. Edit every field with a live preview and download a PDF or PNG; the free download is watermarked and Pro removes it from ${PRO_TERMS}.`,
     useCases: [
       "Records of your own purchases",
       "A sample pharmacy receipt for a mockup or demo",
@@ -1658,7 +1660,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       {
         question: "Is the Walgreens receipt template free?",
         answer:
-          `Building it and a watermarked PDF or PNG are free with no account; Pro from ${PASS_FROM} a week removes the watermark.`,
+          `Building it and a watermarked PDF or PNG are free with no account; Pro removes the watermark from ${PRO_TERMS}.`,
       },
       {
         question: "Can I change the store number and address?",
@@ -1888,7 +1890,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       {
         question: "Is the Best Buy receipt generator free?",
         answer:
-          `Building and a watermarked download are free with no account; a clean download needs Pro from ${PASS_FROM} a week.`,
+          `Building and a watermarked download are free with no account; a clean download needs Pro from ${PRO_TERMS}.`,
       },
       {
         question: "Can I edit the SKUs and the protection plan?",
@@ -2164,7 +2166,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       {
         question: "Is the Apple receipt generator free?",
         answer:
-          `Building and a watermarked PDF or PNG are free with no account; Pro from ${PASS_FROM} a week removes the watermark.`,
+          `Building and a watermarked PDF or PNG are free with no account; Pro removes the watermark from ${PRO_TERMS}.`,
       },
       {
         question: "Can I add AppleCare to the receipt?",
@@ -3203,7 +3205,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       {
         heading: "Download your Lyft receipt template as a PDF or PNG",
         body:
-          `The editor exports a print-ready PDF or a high-resolution PNG, with no account needed. The free download carries a small watermark, and Pro from ${PASS_FROM} a week removes it. Print the PDF or attach the PNG wherever you keep your records.`,
+          `The editor exports a print-ready PDF or a high-resolution PNG, with no account needed. The free download carries a small watermark, and Pro removes it from ${PRO_TERMS}. Print the PDF or attach the PNG wherever you keep your records.`,
       },
       {
         heading: "Add the fare, service fee, ride type and tip",
@@ -3216,7 +3218,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       {
         question: "Can I download the Lyft receipt as a PDF?",
         answer:
-          `Yes. Download a PDF or PNG with no account; free downloads carry a small watermark, and Pro from ${PASS_FROM} a week removes it.`,
+          `Yes. Download a PDF or PNG with no account; free downloads carry a small watermark, and Pro removes it from ${PRO_TERMS}.`,
       },
       {
         question: "Can I add a tip to the Lyft receipt?",
@@ -3354,7 +3356,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       {
         heading: "Download an Uber Eats receipt as a PDF",
         body:
-          `The order layout downloads as a print-ready PDF or a PNG with no account. The free download carries a small watermark, and Pro from ${PASS_FROM} a week removes it.`,
+          `The order layout downloads as a print-ready PDF or a PNG with no account. The free download carries a small watermark, and Pro removes it from ${PRO_TERMS}.`,
       },
       {
         heading: "Uber Eats order receipt example",
@@ -3371,7 +3373,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       {
         question: "Can I download the Uber Eats receipt as a PDF?",
         answer:
-          `Yes. Download a print-ready PDF or PNG; free downloads carry a watermark, and Pro from ${PASS_FROM} a week removes it.`,
+          `Yes. Download a print-ready PDF or PNG; free downloads carry a watermark, and Pro removes it from ${PRO_TERMS}.`,
       },
       {
         question: "Can I edit the delivery fee, service fee and tip?",
@@ -4130,7 +4132,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       {
         question: "Is the download free?",
         answer:
-          `A watermarked PDF or PNG is free with no account; Pro from ${PASS_FROM} a week removes the watermark.`,
+          `A watermarked PDF or PNG is free with no account; Pro removes the watermark from ${PRO_TERMS}.`,
       },
     ],
     defaults: {
@@ -4845,7 +4847,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       `Make a Planet Fitness membership receipt or invoice with plan, club, billing date and dues. Watermarked download is free; Pro from ${PASS_FROM} a week removes it.`,
     heading: "Planet Fitness Receipt Generator for Membership Dues",
     intro:
-      `Make a Planet Fitness membership receipt or invoice with your plan, home club, billing date and dues. Building it and a watermarked download are free; Pro from ${PASS_FROM} a week removes the watermark.`,
+      `Make a Planet Fitness membership receipt or invoice with your plan, home club, billing date and dues. Building it and a watermarked download are free; Pro removes the watermark from ${PRO_TERMS}.`,
     useCases: [
       "Records of your own membership payments",
       "Household budgeting for gym dues",
@@ -5333,7 +5335,7 @@ const SEED_COPY: Record<string, Partial<Pick<ReceiptTemplate, "seoTitle" | "seoD
     seoDescription:
       "Deliveroo receipt generator: dishes, service fee, delivery fee, rider tip and total in £. Edit every line, then download a customer receipt PDF or PNG.",
     intro:
-      `Make a Deliveroo-style order receipt with the restaurant, each dish, the service fee, delivery fee, rider tip and total in pounds. Edit every field with a live preview and download a PDF or PNG; the free download carries a small watermark and Pro from ${PASS_FROM} a week removes it.`,
+      `Make a Deliveroo-style order receipt with the restaurant, each dish, the service fee, delivery fee, rider tip and total in pounds. Edit every field with a live preview and download a PDF or PNG; the free download carries a small watermark and Pro removes it from ${PRO_TERMS}.`,
     guidance: [
       {
         heading: "Deliveroo receipt sample: a London food order",
@@ -5343,7 +5345,7 @@ const SEED_COPY: Record<string, Partial<Pick<ReceiptTemplate, "seoTitle" | "seoD
       {
         heading: "Save your Deliveroo receipt as a PDF",
         body:
-          `Download the receipt as a print-ready PDF or a PNG for your own records or expense notes. The free download carries a small watermark; Pro from ${PASS_FROM} a week removes it. It is an independent template, not issued by Deliveroo and not proof of purchase.`,
+          `Download the receipt as a print-ready PDF or a PNG for your own records or expense notes. The free download carries a small watermark; Pro removes it from ${PRO_TERMS}. It is an independent template, not issued by Deliveroo and not proof of purchase.`,
       },
       {
         heading: "VAT on a Deliveroo receipt",
@@ -5356,7 +5358,7 @@ const SEED_COPY: Record<string, Partial<Pick<ReceiptTemplate, "seoTitle" | "seoD
       {
         question: "Can I download the Deliveroo receipt as a PDF?",
         answer:
-          `Yes, as a PDF or PNG. The free download carries a small watermark, and Pro from ${PASS_FROM} a week removes it.`,
+          `Yes, as a PDF or PNG. The free download carries a small watermark, and Pro removes it from ${PRO_TERMS}.`,
       },
       {
         question: "Can I change the fees, tip and currency?",
@@ -5379,7 +5381,7 @@ const SEED_COPY: Record<string, Partial<Pick<ReceiptTemplate, "seoTitle" | "seoD
     seoDescription:
       "DiDi receipt generator for a ride: base fare, per-km and per-minute charges, request fee and total in pesos or any currency. Watermarked PDF or PNG free.",
     intro:
-      `Make a DiDi-style trip receipt with the base fare, per-kilometre and per-minute charges, request fee and total, in Mexican pesos or any currency you set. Edit every field with a live preview and download a PDF or PNG; the free download is watermarked and Pro from ${PASS_FROM} a week removes it.`,
+      `Make a DiDi-style trip receipt with the base fare, per-kilometre and per-minute charges, request fee and total, in Mexican pesos or any currency you set. Edit every field with a live preview and download a PDF or PNG; the free download is watermarked and Pro removes it from ${PRO_TERMS}.`,
     guidance: [
       {
         heading: "DiDi receipt sample: a DiDi Express ride in Mexico City",
@@ -5402,7 +5404,7 @@ const SEED_COPY: Record<string, Partial<Pick<ReceiptTemplate, "seoTitle" | "seoD
       {
         question: "Is the DiDi receipt generator free?",
         answer:
-          `Building a receipt and a watermarked download are free; Pro from ${PASS_FROM} a week removes the watermark.`,
+          `Building a receipt and a watermarked download are free; Pro removes the watermark from ${PRO_TERMS}.`,
       },
       {
         question: "Is this an official DiDi receipt or factura?",
@@ -5419,7 +5421,7 @@ const SEED_COPY: Record<string, Partial<Pick<ReceiptTemplate, "seoTitle" | "seoD
     seoTitle: "Little Caesars Receipt Generator & Maker",
     heading: "Little Caesars Receipt Generator & Maker",
     seoDescription:
-      `Little Caesars receipt generator and maker: pizzas, Crazy Bread, order number, sales tax and total. Edit every line, get a watermarked PDF free; ${PASS_FROM} removes it.`,
+      `Little Caesars receipt generator and maker: pizzas, Crazy Bread, order number, sales tax and total. Watermarked PDF is free; Pro from ${PASS_FROM} a week removes it.`,
     guidance: [
       {
         heading: "How to make a Little Caesars receipt",
@@ -5427,7 +5429,7 @@ const SEED_COPY: Record<string, Partial<Pick<ReceiptTemplate, "seoTitle" | "seoD
           "1. Open the generator: it starts with a Little Caesars-style carry-out order, two pizzas and Crazy Bread.\n\n" +
           "2. Edit the store, the order number, the cashier and the items, with the price of each pizza on its own line.\n\n" +
           "3. Set the sales tax rate for the store's address. The receipt works out the tax and the total from it.\n\n" +
-          `4. Download it as a PDF or PNG. The free download carries a small watermark; Pro from ${PASS_FROM} a week removes it.`,
+          `4. Download it as a PDF or PNG. The free download carries a small watermark; Pro removes it from ${PRO_TERMS}.`,
       },
     ],
   },
@@ -5445,7 +5447,7 @@ const SEED_COPY: Record<string, Partial<Pick<ReceiptTemplate, "seoTitle" | "seoD
       {
         heading: "Export your Grab receipt as a PDF, PNG or JPG",
         body:
-          `Download a fitted or A4 print-ready PDF, a PNG or a JPG, all at 3x resolution. The free download carries a small watermark, and Pro from ${PASS_FROM} a week removes it.`,
+          `Download a fitted or A4 print-ready PDF, a PNG or a JPG, all at 3x resolution. The free download carries a small watermark, and Pro removes it from ${PRO_TERMS}.`,
       },
       {
         heading: "Grab food and delivery orders",
@@ -5458,7 +5460,7 @@ const SEED_COPY: Record<string, Partial<Pick<ReceiptTemplate, "seoTitle" | "seoD
       {
         question: "Can I download the Grab receipt as a PDF?",
         answer:
-          `Yes. Export a fitted or A4 print-ready PDF, a PNG or a JPG. The free download carries a small watermark, which Pro from ${PASS_FROM} a week removes.`,
+          `Yes. Export a fitted or A4 print-ready PDF, a PNG or a JPG. The free download carries a small watermark, which Pro removes from ${PRO_TERMS}.`,
       },
       {
         question: "Can I change the currency from SGD?",
@@ -5494,7 +5496,7 @@ const SEED_COPY: Record<string, Partial<Pick<ReceiptTemplate, "seoTitle" | "seoD
       {
         question: "Is the Balenciaga receipt generator free?",
         answer:
-          `Building and a watermarked PDF or PNG are free with no account; Pro from ${PASS_FROM} a week removes the watermark.`,
+          `Building and a watermarked PDF or PNG are free with no account; Pro removes the watermark from ${PRO_TERMS}.`,
       },
       {
         question: "Can I change the boutique and the items?",
