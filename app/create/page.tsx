@@ -147,7 +147,7 @@ export default function CreatePage() {
             {SITE.name}&apos;s free receipt maker and generator — build your
             receipt section by section with a live preview, free and no sign-up to
             start. Pick any template or start from scratch, edit every field, then
-            download as a PDF or PNG with no account. Free downloads carry a small
+            download as a PDF or PNG with no account. Free downloads carry a
             watermark; Pro removes it from {proWeeklyTerms()}.
           </p>
         </div>
