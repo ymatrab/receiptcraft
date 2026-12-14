@@ -15,7 +15,7 @@ export default function PrivacyPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
       <h1 className="text-4xl font-bold tracking-tight text-slate-900">Privacy Policy</h1>
-      <p className="mt-3 text-sm text-slate-500">Last updated: November 25, 2026</p>
+      <p className="mt-3 text-sm text-slate-500">Last updated: December 14, 2026</p>
 
       <div className="mt-8 space-y-5 leading-relaxed text-slate-600">
         <H2>The short version</H2>
@@ -92,8 +92,10 @@ export default function PrivacyPage() {
           and Switzerland, analytics cookies are set <strong>only if you accept them</strong> in
           the cookie banner: until then Google Analytics runs in cookieless consent mode. Elsewhere
           Google Analytics sets its cookies by default, and Decline in the banner turns them off.
-          Microsoft Clarity loads only after you accept, wherever you are.
-          We do not use advertising or cross-site tracking cookies. The full
+          Microsoft Clarity loads only after you accept, wherever you are. The Microsoft
+          Advertising tag, which tells us whether our Bing ads lead to a purchase, follows the
+          same rule as Google Analytics: only after you accept in the EEA, the UK and
+          Switzerland, and on until you decline everywhere else. The full
           list is on our{" "}
           <a href="/cookies" className="text-indigo-600 underline">Cookie Policy</a> page.
         </p>

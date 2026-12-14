@@ -920,7 +920,9 @@ export const CREATE_UPDATED = newest("2026-11-26", PAYMENT_APPS_RETIRED_UPDATED,
 // 2026-10-20: analytics section split by region — opt-in in the EEA/UK/CH,
 // on by default with Decline as the opt-out everywhere else.
 // 2026-11-20: lists every storage key in use (drafts, pending download, AI hand-off, guest chat, offer bar, visit counters) and points to Cookie settings in the footer.
-export const COOKIES_UPDATED = "2026-11-20";
+// 2026-12-14: lists the Microsoft Advertising (UET) cookies and drops the
+// "no advertising cookies" claim, since the site now runs Bing ads.
+export const COOKIES_UPDATED = "2026-12-14";
 // 2026-08-29: /login now leads with the log-in form instead of "Create your
 // free account" — the heading, the sub-heading and the form itself all change
 // for anyone arriving with a ?next=. Its own constant for the same reason as

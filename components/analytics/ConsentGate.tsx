@@ -35,6 +35,40 @@ function clearGaCookies(): void {
 }
 
 /**
+ * Whether this browser's clock is set to a European time zone — the client-side
+ * stand-in for "in the EEA, the UK or Switzerland" for the Microsoft Advertising
+ * tag. Unlike gtag, UET cannot resolve the region itself, and reading the IP
+ * country on the server would make every page dynamic. Over-inclusive on
+ * purpose (it also catches e.g. Turkey and Ukraine): there the tag simply waits
+ * for Accept, which is the safe side to err on.
+ */
+function inOptInTimezone(): boolean {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
+    return (
+      tz.startsWith("Europe/") ||
+      /^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)$/.test(tz) ||
+      tz === "Arctic/Longyearbyen"
+    );
+  } catch {
+    return true;
+  }
+}
+
+/** Remove the Microsoft Advertising (UET) cookies, like clearGaCookies. */
+function clearUetCookies(): void {
+  const host = window.location.hostname;
+  const domains = ["", host, `.${host.split(".").slice(-2).join(".")}`];
+  for (const part of document.cookie.split(";")) {
+    const name = part.split("=")[0].trim();
+    if (!name.startsWith("_uet")) continue;
+    for (const domain of domains) {
+      document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ""}`;
+    }
+  }
+}
+
+/**
  * Cookie consent banner + analytics loader, using Google Consent Mode v2.
  *
  * GA4's default depends on where the visitor is. In the EEA, the UK and
@@ -47,6 +81,11 @@ function clearGaCookies(): void {
  * Decline turns analytics off anywhere and clears the cookies GA already set.
  *
  * Microsoft Clarity records sessions, so it loads only after explicit accept.
+ *
+ * The Microsoft Advertising tag (UET, for Bing ads conversions) follows the GA4
+ * rule: on by default outside Europe, only after Accept inside it (judged by
+ * time zone, see inOptInTimezone). Decline switches its consent to denied and
+ * deletes its cookies.
  * Vercel Analytics is cookieless by design and lives in the layout.
  *
  * /admin is never measured in GA or Clarity: the owner's own dashboard
@@ -85,7 +124,11 @@ export default function ConsentGate() {
   const decide = (value: "granted" | "denied") => {
     writeConsent(value);
     window.gtag?.("consent", "update", { analytics_storage: value });
-    if (value === "denied") clearGaCookies();
+    window.uetq?.push("consent", "update", { ad_storage: value });
+    if (value === "denied") {
+      clearGaCookies();
+      clearUetCookies();
+    }
   };
 
   return (
@@ -130,6 +173,28 @@ gtag('config', '${SITE.gaId}');`}
         </>
       ) : null}
 
+      {SITE.uetId &&
+      !isAdmin &&
+      (consent === "granted" || (consent === "unset" && !inOptInTimezone())) ? (
+        <Script id="uet-init" strategy="lazyOnload">
+          {`window.uetq = window.uetq || [];
+window.uetq.push('consent', 'default', { ad_storage: 'granted' });
+(function(w, d, t, u, o) {
+  w[u] = w[u] || [], o.ts = (new Date).getTime();
+  var n = d.createElement(t);
+  n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),
+  n.async = 1, n.onload = n.onreadystatechange = function() {
+    var s = this.readyState;
+    s && "loaded" !== s && "complete" !== s ||
+    (o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),
+    n.onload = n.onreadystatechange = null)
+  };
+  var i = d.getElementsByTagName(t)[0];
+  i.parentNode.insertBefore(n, i);
+})(window, document, "script", "uetq", { ti: "${SITE.uetId}", enableAutoSpaTracking: true });`}
+        </Script>
+      ) : null}
+
       {consent === "granted" && SITE.clarityId && !isAdmin ? (
         <Script id="clarity-init" strategy="lazyOnload">
           {`(function(c,l,a,r,i,t,y){
@@ -158,8 +223,9 @@ gtag('config', '${SITE.gaId}');`}
         >
           <p className="text-sm leading-relaxed text-slate-600">
             🍪 We use Google Analytics and, if you accept, Microsoft Clarity
-            session recordings to understand what to improve — no ads, no
-            cross-site tracking. Decline turns them off. Essential storage
+            session recordings to understand what to improve, plus Microsoft
+            Advertising&apos;s tag to see which of our Bing ads lead to a
+            purchase. Decline turns them off. Essential storage
             (login, drafts) is always on. Change this anytime from Cookie
             settings in the footer.{" "}
             <Link href="/cookies" className="font-medium text-indigo-600 underline">

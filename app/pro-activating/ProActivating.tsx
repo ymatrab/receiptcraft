@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { AccountStatus } from "@/lib/auth";
 import { hasKeptAiPrompt } from "@/lib/ai-prompt-keep";
-import { analytics } from "@/lib/analytics";
+import { analytics, reportAdPurchase } from "@/lib/analytics";
 import { AI_RESUME_PATH } from "@/lib/new-account";
 import { SITE } from "@/lib/site";
 import { createClient } from "@/lib/supabase/client";
@@ -44,9 +44,19 @@ const planLabel = (plan: string | null) =>
 
 /**
  * `sessionId` is set when Stripe sent the buyer here; `guest` when that
- * checkout was opened without an account.
+ * checkout was opened without an account; `purchase` when Stripe reports it
+ * paid, which is what Microsoft Advertising is told about.
  */
-export default function ProActivating({ sessionId, guest = false }: { sessionId?: string; guest?: boolean }) {
+export default function ProActivating({
+  sessionId,
+  guest = false,
+  purchase,
+}: {
+  sessionId?: string;
+  guest?: boolean;
+  /** Set by the server only when Stripe reports this checkout as paid. */
+  purchase?: { value: number; currency: string };
+}) {
   const automatic = Boolean(sessionId);
   const [phase, setPhase] = useState<Phase>("waiting");
   const [plan, setPlan] = useState<string | null>(null);
@@ -75,6 +85,7 @@ export default function ProActivating({ sessionId, guest = false }: { sessionId?
 
   useEffect(() => {
     analytics.purchaseLanded();
+    if (sessionId && purchase) reportAdPurchase(sessionId, purchase.value, purchase.currency);
     try {
       setPromptWaiting(hasKeptAiPrompt() && !localStorage.getItem("rc_pending_export"));
     } catch {

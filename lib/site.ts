@@ -31,6 +31,8 @@ export const SITE = {
   },
   gaId: process.env.NEXT_PUBLIC_GA_ID ?? "G-LD43YK0L5B",
   clarityId: process.env.NEXT_PUBLIC_CLARITY_ID ?? "xd2t5uav4n",
+  /** Microsoft Advertising UET tag (Bing ads conversion tracking). */
+  uetId: process.env.NEXT_PUBLIC_UET_ID ?? "343293001",
   /**
    * Where the post-download review prompt sends people. Empty means the prompt
    * never renders, which is the state this ships in — nothing is visible until
