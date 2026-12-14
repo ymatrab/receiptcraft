@@ -47,25 +47,6 @@ export default function Footer() {
               Build and customize receipts in your browser, then download
               them as PDF or PNG. Building one needs no account.
             </p>
-            <a
-              // LaunchZone moved listings from /p/<slug> to /tools/<slug>; the
-              // old URL 404s (verified 2026-11-16).
-              href="https://launchzone.co/tools/makecepeit"
-              target="_blank"
-              // nofollow (2026-12-04): this badge sits on every page of the
-              // site and LaunchZone lists us in return, which makes it a
-              // reciprocal site-wide link. It stays as a badge for visitors.
-              rel="nofollow noopener"
-              className="mt-6 inline-block"
-            >
-              <img
-                src="https://launchzone.co/badge.svg"
-                alt="Find us on LaunchZone"
-                width={154}
-                height={54}
-                loading="lazy"
-              />
-            </a>
           </div>
 
           <nav aria-label="Popular templates">

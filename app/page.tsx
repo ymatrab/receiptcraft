@@ -269,74 +269,6 @@ const TOOLS = [
   },
 ];
 
-// Directory listings that carry a badge on our homepage. Add a new object here
-// to display its badge — `width` is optional (omit for auto-width badges).
-const DIRECTORIES: {
-  name: string;
-  href: string;
-  badge: string;
-  width?: number;
-  height: number;
-}[] = [
-  {
-    name: "Fazier",
-    href: "https://fazier.com/launches/www.makecepeit.com",
-    badge:
-      "https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=neutral",
-    width: 120,
-    height: 51,
-  },
-  {
-    name: "Findly.tools",
-    href: "https://findly.tools/makecepeit?utm_source=makecepeit",
-    // Self-hosted copy. The upstream badge is a 139x44 SVG whose 20x20 logo is
-    // a 4000x4000 PNG embedded as base64 — 195 KB, more than every other badge
-    // and every JS chunk on the page combined. This is the same markup with the
-    // logo resized to 60x60 (3x its display size): 3 KB, visually identical.
-    // The badge is static artwork, so a local copy cannot go stale — unlike
-    // Fazier and FrogDR below, which render live launch/DR values and are
-    // therefore deliberately still hotlinked.
-    badge: "/badges/findly-tools.svg",
-    width: 175,
-    height: 55,
-  },
-  {
-    name: "Turbo0",
-    href: "https://turbo0.com/item/makecepeit",
-    badge: "https://img.turbo0.com/badge-listed-light.svg",
-    width: 162,
-    height: 54,
-  },
-  {
-    name: "Startup Fame",
-    href: "https://startupfa.me/s/makecepeit?utm_source=www.makecepeit.com",
-    badge: "https://startupfa.me/images/logo-dark.webp",
-    width: 208,
-    height: 36,
-  },
-  {
-    name: "FrogDR",
-    href: "https://frogdr.com/makecepeit.com?utm_source=makecepeit.com",
-    badge: "https://frogdr.com/makecepeit.com/badge-white.svg",
-    width: 250,
-    height: 54,
-  },
-  {
-    name: "Twelve Tools",
-    href: "https://twelve.tools",
-    badge: "https://twelve.tools/badge2-light.svg",
-    width: 200,
-    height: 54,
-  },
-  {
-    name: "Wired Business",
-    href: "https://wired.business",
-    badge: "https://wired.business/badge2-light.svg",
-    width: 200,
-    height: 54,
-  },
-];
-
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -1125,57 +1057,6 @@ export default function HomePage() {
           </ul>
         </div>
       </section>
-
-      {/* ===== FEATURED ON / DIRECTORIES ===== */}
-      {DIRECTORIES.length > 0 && (
-        <section
-          className="border-t border-slate-100 py-14 sm:py-16"
-          aria-labelledby="directories-heading"
-        >
-          <h2
-            id="directories-heading"
-            className="text-center text-sm font-semibold uppercase tracking-wide text-slate-500"
-          >
-            Featured on
-          </h2>
-          {/* Single auto-scrolling row. The list is rendered twice so the
-              animation can loop seamlessly; the second copy is decorative
-              (hidden from assistive tech). Pauses on hover; wraps statically
-              under prefers-reduced-motion. */}
-          <div className="marquee mt-8">
-            <ul className="marquee-track">
-              {[...DIRECTORIES, ...DIRECTORIES].map((d, i) => {
-                const dup = i >= DIRECTORIES.length;
-                return (
-                  <li key={`${d.name}-${i}`} className={`marquee-item ${dup ? "marquee-dup" : ""}`}>
-                    <a
-                      href={d.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={`${SITE.name} on ${d.name}`}
-                      aria-hidden={dup || undefined}
-                      tabIndex={dup ? -1 : undefined}
-                      className="inline-block opacity-90 transition-opacity hover:opacity-100"
-                    >
-                      {/* Third-party badges from many domains — plain img avoids
-                          whitelisting every directory in next.config. */}
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={d.badge}
-                        alt={`${SITE.name} featured on ${d.name}`}
-                        width={d.width}
-                        height={d.height}
-                        loading="lazy"
-                        style={{ height: d.height, width: d.width ?? "auto", maxWidth: "none" }}
-                      />
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </section>
-      )}
 
       {/* ===== FAQ ===== */}
       <section id="faq" className="py-14 sm:py-20" aria-labelledby="faq-heading">
