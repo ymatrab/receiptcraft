@@ -3,7 +3,7 @@ import { SITE } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
 import { BRAND_TEMPLATES } from "@/lib/brands";
 import { EXAMPLES, EXAMPLES_HIDDEN_FROM_GOOGLE, EXAMPLES_TOTAL_PAGES } from "@/lib/examples";
-import { LIVE_INTENT_PAGES } from "@/lib/intent-pages";
+import { LIVE_INTENT_PAGES, storeGuideFor } from "@/lib/intent-pages";
 import { COMPETITORS } from "@/lib/comparisons";
 import * as C from "@/lib/content-dates";
 import { getAllPosts } from "@/lib/sanity/queries";
@@ -136,7 +136,13 @@ export async function sectionUrls(id: SectionId): Promise<MetadataRoute.Sitemap>
 
     case "receipt-help":
       // Not the old addresses of a store with one researched guide: they redirect.
-      return LIVE_INTENT_PAGES.map((p) => ({
+      // 2026-12-14: and not a templated guide still waiting for its store's
+      // rewrite. Those carry a Google-only noindex (app/receipt-help/[slug]), and
+      // listing a noindexed URL in the sitemap asks Google to crawl a page it is
+      // told to drop: 21 such URLs were listed. Hidden blog posts and examples
+      // already leave the sitemap the same way. A store's page comes back here
+      // on its own once lib/store-guides.ts gains its guide.
+      return LIVE_INTENT_PAGES.filter((p) => storeGuideFor(p)).map((p) => ({
         url: `${SITE.url}/receipt-help/${p.slug}`,
         lastModified: d(C.intentReviewedAt(p.brandSlug)),
       }));

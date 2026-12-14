@@ -1,4 +1,6 @@
-export const runtime = "edge";
+// Node, not edge: the Data Cache below is what makes repeat logos fast, and it
+// is the documented path for fetch caching in route handlers.
+export const runtime = "nodejs";
 
 // Only allow plain domains (incl. subdomains) like "walmart.com" or
 // "store.steampowered.com" — never arbitrary URLs.
@@ -29,9 +31,21 @@ const SHARED_HEADERS = {
   "X-Robots-Tag": "noindex",
 };
 
+// 2026-12-14: keep each upstream logo in the Data Cache for 30 days. The CDN
+// cache alone missed on ~90% of logo requests (it is per region and starts
+// empty after every deploy, and each logo gets few visits), so nine in ten
+// logos waited on Wikimedia or Google: p75 about 1 s for this route. The Data
+// Cache survives deploys and only keeps 200 responses, so a Wikimedia 403 or
+// 429 is never stored; it still falls through to the next upstream or the badge.
+const LOGO_CACHE_SECONDS = 60 * 60 * 24 * 30;
+
 async function fetchImage(url: string): Promise<Response | null> {
   try {
-    const res = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
+    const res = await fetch(url, {
+      headers: { "User-Agent": USER_AGENT },
+      cache: "force-cache",
+      next: { revalidate: LOGO_CACHE_SECONDS },
+    });
     const type = res.headers.get("Content-Type") ?? "";
     if (!res.ok || !type.startsWith("image/")) return null;
     return res;
