@@ -350,8 +350,8 @@ export default async function BlogPostPage({
       location="blog_card"
     >
       {ownHub
-        ? "The fields this guide covers are already laid out. Building and previewing are free; the free download carries a small watermark."
-        : "Pick a template, fill in the details and watch it build. Building and previewing are free; the free download carries a small watermark."}
+        ? "The fields this guide covers are already laid out. Building and previewing are free; the free download carries a watermark."
+        : "Pick a template, fill in the details and watch it build. Building and previewing are free; the free download carries a watermark."}
     </HandoffCard>
   );
   // The same destination for the bottom bar (components/OfferBar.tsx).
@@ -495,7 +495,7 @@ export default async function BlogPostPage({
                 >
                   {SITE.name} is the generator we build. Fill in the shop, items and totals and
                   watch it build as you type. No sign-up to build, preview or download. Free
-                  downloads carry a small watermark; Pro removes it, from{" "}
+                  downloads carry a watermark; Pro removes it, from{" "}
                   {proWeeklyTerms()}. The rest of this guide covers
                   the alternatives.
                 </HandoffCard>

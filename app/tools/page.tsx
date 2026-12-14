@@ -313,7 +313,7 @@ export default function ToolsPage() {
           id="tools-faq-heading"
           className="text-3xl font-bold tracking-tight text-slate-900"
         >
-          Receipt maths, answered
+          Receipt math, answered
         </h2>
         <dl className="mt-8 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white px-6">
           {FAQ.map((item) => (

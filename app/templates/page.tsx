@@ -48,7 +48,7 @@ export default function TemplatesPage() {
           Every template is pre-filled with sample items, prices and tax
           rates for its business type. Pick one, customize what you need, and
           download your receipt in seconds. Building, previewing and downloading
-          are free with no sign-up; free downloads carry a small watermark, and
+          are free with no sign-up; free downloads carry a watermark, and
           Pro removes it.
         </p>
         <p className="mt-3 text-slate-600">

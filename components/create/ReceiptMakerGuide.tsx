@@ -145,7 +145,7 @@ export default function ReceiptMakerGuide() {
             <p className="font-semibold text-slate-900">3. Download it</p>
             <p className="mt-1 text-sm leading-relaxed">
               Download the receipt as a PDF, PNG or JPG, or as a print-ready A4
-              PDF — no account needed. Free downloads carry a small watermark,
+              PDF — no account needed. Free downloads carry a watermark,
               and <Link href="/pricing" className={linkClass}>Pro</Link> removes
               it, from {proWeeklyTerms()}.
             </p>

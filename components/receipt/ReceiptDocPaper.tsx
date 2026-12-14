@@ -87,7 +87,7 @@ export default function ReceiptDocPaper({ doc }: Props) {
             ) : null}
             {s.title && (
               <p
-                className="mb-1 text-[10px] font-bold uppercase tracking-[0.22em] text-slate-400"
+                className="mb-1 text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500"
                 style={card ? { color: accent } : undefined}
               >
                 {s.title}

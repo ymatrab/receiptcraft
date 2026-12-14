@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
 import { BRAND_TEMPLATES } from "@/lib/brands";
-import { EXAMPLES, EXAMPLES_HIDDEN_FROM_GOOGLE, EXAMPLES_TOTAL_PAGES } from "@/lib/examples";
+import { EXAMPLES, EXAMPLES_HIDDEN_FROM_GOOGLE } from "@/lib/examples";
 import { LIVE_INTENT_PAGES, storeGuideFor } from "@/lib/intent-pages";
 import { COMPETITORS } from "@/lib/comparisons";
 import * as C from "@/lib/content-dates";
@@ -127,11 +127,11 @@ export async function sectionUrls(id: SectionId): Promise<MetadataRoute.Sitemap>
           // their own date without restamping the other ~280.
           lastModified: d(C.exampleReviewedAt(e.slug)),
         })),
-        // Paginated index pages; page 1 is /examples, which lives in core.
-        ...Array.from({ length: Math.max(0, EXAMPLES_TOTAL_PAGES - 1) }, (_, i) => ({
-          url: `${SITE.url}/examples/page/${i + 2}`,
-          lastModified: d(C.EXAMPLES_UPDATED),
-        })),
+        // The paginated index pages (/examples/page/2 onward) are left out on
+        // purpose (audit, 2026-12-14): they repeat the /examples H1 and hold
+        // only links, so they are not pages meant to rank. They stay live,
+        // linked from /examples and self-canonical (Google's advice for
+        // pagination), so crawlers still reach every example through them.
       ];
 
     case "receipt-help":

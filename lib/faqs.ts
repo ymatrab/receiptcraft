@@ -19,7 +19,7 @@ export const HOMEPAGE_FAQS: Faq[] = [
   {
     question: "Do I need to create an account to make a receipt?",
     answer:
-      `No. You can build, preview and download a receipt with no sign-up; free downloads include a small watermark. A watermark-free download needs Pro, from ${WEEK} a week, renewing until you cancel, and you can pay at checkout without an account. A free account is only needed for the AI generator (${FREE_LIMITS.aiGenerationsPerMonth} receipts a month) and to save receipts to reopen later.`,
+      `No. You can build, preview and download a receipt with no sign-up; free downloads include a watermark. A watermark-free download needs Pro, from ${WEEK} a week, renewing until you cancel, and you can pay at checkout without an account. A free account is only needed for the AI generator (${FREE_LIMITS.aiGenerationsPerMonth} receipts a month) and to save receipts to reopen later.`,
   },
   {
     question: "What file formats can I download my receipt in?",

@@ -67,7 +67,7 @@ export async function GET() {
 
   const body = `# ${SITE.name} — Full Reference
 
-> ${SITE.name} is a free online receipt maker at ${SITE.url}. Users build professional receipts with a live preview — free, with no sign-up. Downloading needs no account either: free downloads (PDF, PNG or JPG) carry a small watermark. A watermark-free download needs Pro, from ${formatPlanPrice(PLANS.pro_weekly)} a week, bought at checkout with no account needed and renewing until cancelled; Pro also unlocks unlimited AI generation. Manual receipt building is processed entirely in the browser; only the optional AI generator and account features send data to a server.
+> ${SITE.name} is a free online receipt maker at ${SITE.url}. Users build professional receipts with a live preview — free, with no sign-up. Downloading needs no account either: free downloads (PDF, PNG or JPG) carry a watermark. A watermark-free download needs Pro, from ${formatPlanPrice(PLANS.pro_weekly)} a week, bought at checkout with no account needed and renewing until cancelled; Pro also unlocks unlimited AI generation. Manual receipt building is processed entirely in the browser; only the optional AI generator and account features send data to a server.
 
 Written and reviewed by the ${SITE.name} team (${SITE.url}/authors); editorial standards at ${SITE.url}/editorial-policy. Contact: ${SITE.email}.
 

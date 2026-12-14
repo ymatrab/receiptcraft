@@ -53,6 +53,14 @@ export const FREE_FONTS = ["mono", "sans", "courier"] as const;
 export const FREE_PAPER_STYLE = "thermal" as const;
 
 /**
+ * How many paper styles the builder offers (PAPER_FINISHES in
+ * components/builder/SectionBuilder.tsx: thermal, clean white, invoice,
+ * digital/email). Pages quote this instead of typing a number: the home page
+ * said 4 while /pricing said 3 in eight places (audit, 2026-12-14).
+ */
+export const PAPER_STYLE_COUNT = 4;
+
+/**
  * "3 AI receipt generations a month" / "1 AI receipt generation a month".
  *
  * The allowance was 3 *a day* until it became 3 a month, and pages went on

@@ -7,6 +7,7 @@ import {
   freeAiPhrase,
   freeStylingPhrase,
   renewalPhrase,
+  PAPER_STYLE_COUNT,
   type PaidPlanId,
 } from "@/lib/plans";
 import { BRAND_TEMPLATES } from "@/lib/brands";
@@ -168,7 +169,7 @@ const PLAN_ROWS: PlanRow[] = [
     clean: "Unlimited",
     ai: "Unlimited",
     brands: BRANDS_LABEL,
-    styling: "All 32 fonts · 3 paper styles",
+    styling: `All 32 fonts · ${PAPER_STYLE_COUNT} paper styles`,
     saveTemplates: true,
     support: false,
   },
@@ -183,7 +184,7 @@ const PLAN_ROWS: PlanRow[] = [
     clean: "Unlimited",
     ai: "Unlimited",
     brands: BRANDS_LABEL,
-    styling: "All 32 fonts · 3 paper styles",
+    styling: `All 32 fonts · ${PAPER_STYLE_COUNT} paper styles`,
     saveTemplates: true,
     support: true,
   },
@@ -198,7 +199,7 @@ const PLAN_ROWS: PlanRow[] = [
     clean: "Unlimited",
     ai: "Unlimited",
     brands: BRANDS_LABEL,
-    styling: "All 32 fonts · 3 paper styles",
+    styling: `All 32 fonts · ${PAPER_STYLE_COUNT} paper styles`,
     saveTemplates: true,
     support: true,
   },
@@ -231,7 +232,7 @@ const FAQ = [
     // fonts and one paper style, and 50 of the brand templates; the other 298
     // need Pro" — four counts hand-written into one sentence, in the answer
     // that exists specifically to state them accurately.
-    a: `Free gives you the whole receipt builder and all ${BRAND_TEMPLATES.length} brand templates with no sign-up, and you can download as PDF, PNG or JPG with a small watermark. A free account adds ${freeAiPhrase()}; free styling is ${freeStylingPhrase().replace(" · ", " and ")}. Pro removes the watermark on every download and unlocks HD exports, unlimited AI generation, all 32 fonts, all three paper styles, saved receipt history and your own saved templates, from ${formatPlanPrice(PLANS.pro_weekly)} a week. Plans renew until you cancel.`,
+    a: `Free gives you the whole receipt builder and all ${BRAND_TEMPLATES.length} brand templates with no sign-up, and you can download as PDF, PNG or JPG with a watermark. A free account adds ${freeAiPhrase()}; free styling is ${freeStylingPhrase().replace(" · ", " and ")}. Pro removes the watermark on every download and unlocks HD exports, unlimited AI generation, all 32 fonts, all ${PAPER_STYLE_COUNT} paper styles, saved receipt history and your own saved templates, from ${formatPlanPrice(PLANS.pro_weekly)} a week. Plans renew until you cancel.`,
   },
   {
     q: "Can I cancel anytime?",
@@ -369,7 +370,7 @@ export default function PricingPage() {
             for AI engines, which quote prose and skip the cards below. Prices
             come from lib/plans.ts. */}
         <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-500">
-          {SITE.name} is free to build, preview and download with a small watermark, with no
+          {SITE.name} is free to build, preview and download with a watermark, with no
           account. A watermark-free download needs Pro: {formatPlanPrice(PLANS.pro_weekly)} a week,{" "}
           {formatPlanPrice(PLANS.pro_monthly)} a month or {formatPlanPrice(PLANS.pro_yearly)} a year. Plans
           renew automatically until you cancel, which takes one click on your account page.
@@ -390,7 +391,7 @@ export default function PricingPage() {
       <ol className="order-last mx-auto mt-6 w-full max-w-2xl divide-y sm:mt-10 divide-slate-200 rounded-2xl border border-slate-200 bg-white">
         {[
           { step: "Build and preview", detail: "No account needed", free: true },
-          { step: "Download", detail: "Free with a small watermark, no account", free: false },
+          { step: "Download", detail: "Free with a watermark, no account", free: false },
           { step: "Free account", detail: freeAiPhrase(), free: true },
           {
             step: "Pro",

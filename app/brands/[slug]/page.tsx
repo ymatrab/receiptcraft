@@ -233,7 +233,7 @@ export default async function BrandTemplatePage({ params }: Props) {
               </Link>
             </div>
             <p className="mt-2 text-center text-xs text-slate-500 sm:hidden">
-              Free with a small watermark, no account · Pro removes it from {proWeeklyTerms()}
+              Free with a watermark, no account · Pro removes it from {proWeeklyTerms()}
             </p>
           </div>
 

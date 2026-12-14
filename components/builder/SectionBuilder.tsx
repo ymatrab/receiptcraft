@@ -1855,7 +1855,7 @@ export default function SectionBuilder() {
                 </p>
               ) : (
                 <p className="mt-3 text-center text-[11px] leading-relaxed text-slate-500">
-                  Free downloads include a small watermark · no account needed ·{" "}
+                  Free downloads include a watermark · no account needed ·{" "}
                   <Link
                     href="/pricing"
                     onClick={() => analytics.upgradeClick("builder_download_note")}

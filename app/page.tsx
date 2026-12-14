@@ -7,13 +7,13 @@ import OfferBar from "@/components/OfferBar";
 import { TEMPLATES } from "@/lib/templates";
 import { BRAND_LIST } from "@/lib/brands";
 import { HOMEPAGE_FAQS } from "@/lib/faqs";
-import { proWeeklyTerms } from "@/lib/plans";
+import { proWeeklyTerms, PAPER_STYLE_COUNT } from "@/lib/plans";
 import type { PaperFinish, ReceiptData } from "@/lib/types";
 import { docFromReceiptData } from "@/lib/sections";
 import ReceiptDocPaper from "@/components/receipt/ReceiptDocPaper";
 import ReceiptAnatomy from "@/components/home/ReceiptAnatomy";
 import ComparisonTable from "@/components/comparison/ComparisonTable";
-import { MAKECEPEIT, COMPETITORS, PRICING_AS_OF } from "@/lib/comparisons";
+import { MAKECEPEIT, COMPETITORS, PRICING_AS_OF, ALTERNATIVE_COUNT } from "@/lib/comparisons";
 
 const DEMO_RECEIPT: ReceiptData = {
   businessName: "Daily Grind Coffee Co.",
@@ -126,7 +126,7 @@ const FEATURES = [
   {
     icon: "🎨",
     tint: "bg-sky-50 ring-sky-100",
-    title: "4 paper styles",
+    title: `${PAPER_STYLE_COUNT} paper styles`,
     description:
       "Thermal paper, clean white, invoice or digital email look — switch styles with one click to match any business.",
   },
@@ -149,7 +149,7 @@ const FEATURES = [
     tint: "bg-rose-50 ring-rose-100",
     title: "Free to build and download",
     description:
-      `Build, preview and download receipts with no account — free downloads carry a small watermark. Pro removes it, from ${proWeeklyTerms()}, paid at checkout with no account.`,
+      `Build, preview and download receipts with no account — free downloads carry a watermark. Pro removes it, from ${proWeeklyTerms()}, paid at checkout with no account.`,
   },
 ];
 
@@ -167,7 +167,7 @@ const STEPS = [
   {
     title: "Download",
     description:
-      `Export your receipt as a PDF or high-resolution PNG with no account. Free downloads carry a small watermark; Pro removes it, from ${proWeeklyTerms()}.`,
+      `Export your receipt as a PDF or high-resolution PNG with no account. Free downloads carry a watermark; Pro removes it, from ${proWeeklyTerms()}.`,
   },
 ];
 
@@ -439,7 +439,7 @@ export default function HomePage() {
             </div>
             <p className="mt-3 text-sm text-slate-500 lg:order-first">
               Free to build, preview and download — no sign-up. Free downloads
-              carry a small watermark; Pro removes it, from{" "}
+              carry a watermark; Pro removes it, from{" "}
               {proWeeklyTerms()}. The AI generator
               needs a free account.{" "}
               <Link
@@ -952,7 +952,7 @@ export default function HomePage() {
               href="/alternatives"
               className="group inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 transition-colors hover:text-indigo-700"
             >
-              See the full comparison of 7 receipt generators
+              See the full comparison of {ALTERNATIVE_COUNT} receipt generators
               <svg
                 aria-hidden="true"
                 className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
@@ -1017,7 +1017,7 @@ export default function HomePage() {
               Free receipt tools
             </h2>
             <p className="mt-3 text-lg text-slate-600">
-              Two calculators for the maths that comes before the receipt — no
+              Two calculators for the math that comes before the receipt — no
               account, nothing to install. The{" "}
               <Link href="/tools" className="font-medium text-indigo-600 hover:underline">
                 tools hub

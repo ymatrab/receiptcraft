@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BRAND_COUNT } from "@/lib/counts";
 import {
   COMPETITORS,
+  ALTERNATIVE_COUNT,
   OTHER_ALTERNATIVES,
   MAKECEPEIT,
   PRICING_AS_OF,
@@ -16,8 +17,6 @@ import ComparisonTable from "@/components/comparison/ComparisonTable";
 // on a page whose whole promise is that every figure is checkable. Counting the
 // same arrays the page renders means the headline can never drift from the body
 // again — the same reason BRAND_COUNT is derived rather than typed.
-const ALTERNATIVE_COUNT =
-  1 + COMPETITORS.length + OTHER_ALTERNATIVES.length; // Makecepeit + tracked + other
 const TITLE = `${ALTERNATIVE_COUNT} Best Receipt Generators in 2026 (Free & Paid), Compared`;
 const DESCRIPTION =
   "The best receipt makers and Makecepeit alternatives in 2026, compared on price, templates, AI generation and export — including MakeReceipt and ReceiptFaker.";
@@ -199,7 +198,7 @@ export default function AlternativesPage() {
               </Link>
               , live preview, and PDF plus high-resolution PNG export.
               You can build, preview and download with no signup; free
-              downloads carry a small watermark, and Pro removes it — with
+              downloads carry a watermark, and Pro removes it — with
               unlimited AI generation — from a weekly plan you can cancel in one click.
             </p>
             <p className="mt-3 text-sm font-medium text-slate-500">

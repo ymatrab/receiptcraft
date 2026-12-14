@@ -53,7 +53,7 @@ const FAQS = [
   {
     question: "Can I make a receipt without editing a document?",
     answer:
-      "Yes. The Makecepeit receipt maker fills in the totals for you as you type and exports a PDF or PNG. Building, previewing and downloading need no account; free downloads carry a small watermark, and Pro removes it.",
+      "Yes. The Makecepeit receipt maker fills in the totals for you as you type and exports a PDF or PNG. Building, previewing and downloading need no account; free downloads carry a watermark, and Pro removes it.",
   },
 ];
 
@@ -205,7 +205,7 @@ export default function GoogleDocsTemplatesPage() {
           adds up line items, tax and tips as you type, offers thermal,
           clean-white and invoice paper styles, and exports a PDF or PNG.
           Building, previewing and downloading need no account; free
-          downloads carry a small watermark, and Pro removes it.
+          downloads carry a watermark, and Pro removes it.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
