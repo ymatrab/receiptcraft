@@ -1151,7 +1151,11 @@ export default function HomePage() {
                     <a
                       href={d.href}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      // 2026-12-14: nofollow. Each directory listed us in
+                      // return for this badge, which Google's link-spam policy
+                      // counts as a link exchange unless the link is nofollow
+                      // (the LaunchZone footer badge has been since 12-04).
+                      rel="nofollow noopener noreferrer"
                       title={`${SITE.name} on ${d.name}`}
                       aria-hidden={dup || undefined}
                       tabIndex={dup ? -1 : undefined}
