@@ -15,7 +15,7 @@ import {
   exampleDateText,
   EXAMPLE_SLUGS,
   EXAMPLES,
-  EXAMPLES_HIDDEN_FROM_GOOGLE,
+  exampleHiddenFromGoogle,
 } from "@/lib/examples";
 import { docFromReceiptData } from "@/lib/sections";
 import { fitSeoDescription } from "@/lib/seo-description";
@@ -83,12 +83,13 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: `/examples/${ex.slug}` },
-    // 2026-12-05: examples with no Google impressions in 90 days are kept out
-    // of Google's index only (lib/examples.ts EXAMPLES_HIDDEN_FROM_GOOGLE), the
-    // way the templated receipt-help guides are. `robots` itself stays
+    // Examples with no Google impressions in 90 days (2026-12-05) and, since
+    // 2026-12-14, examples with no text written for them are kept out of
+    // Google's index only (lib/examples.ts exampleHiddenFromGoogle), the way
+    // the templated receipt-help guides are. `robots` itself stays
     // index/follow, so Bing and other engines keep them, and visitors see no
     // difference.
-    ...(EXAMPLES_HIDDEN_FROM_GOOGLE.has(ex.slug)
+    ...(exampleHiddenFromGoogle(ex)
       ? { robots: { index: true, follow: true, googleBot: { index: false, follow: true } } }
       : {}),
     openGraph: {

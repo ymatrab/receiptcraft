@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
 import { BRAND_TEMPLATES } from "@/lib/brands";
-import { EXAMPLES, EXAMPLES_HIDDEN_FROM_GOOGLE } from "@/lib/examples";
+import { EXAMPLES, exampleHiddenFromGoogle } from "@/lib/examples";
 import { LIVE_INTENT_PAGES, storeGuideFor } from "@/lib/intent-pages";
 import { COMPETITORS } from "@/lib/comparisons";
 import * as C from "@/lib/content-dates";
@@ -120,8 +120,9 @@ export async function sectionUrls(id: SectionId): Promise<MetadataRoute.Sitemap>
     case "examples":
       return [
         // Not the examples Google is asked not to index (no impressions in 90
-        // days, 2026-12-05): a sitemap should list only pages meant to rank.
-        ...EXAMPLES.filter((e) => !EXAMPLES_HIDDEN_FROM_GOOGLE.has(e.slug)).map((e) => ({
+        // days, 2026-12-05; no text written for them, 2026-12-14): a sitemap
+        // should list only pages meant to rank.
+        ...EXAMPLES.filter((e) => !exampleHiddenFromGoogle(e)).map((e) => ({
           url: `${SITE.url}/examples/${e.slug}`,
           // Per-example, so the pages that gained notes or a brand link carry
           // their own date without restamping the other ~280.

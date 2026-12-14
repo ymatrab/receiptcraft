@@ -662,3 +662,21 @@ export const EXAMPLES_HIDDEN_FROM_GOOGLE: ReadonlySet<string> = new Set([
   "veterinary-receipt-annual-checkup", "handyman-receipt-fence-repair", "bakery-receipt-birthday-cake",
   "tutoring-receipt-sat-prep", "cleaning-receipt-move-out",
 ]);
+
+/**
+ * Whether Google is asked not to index this example: one of the 38 above, or
+ * (since 2026-12-14) an example with no text written for it. Without a
+ * `scenario` or `notes`, a page is only the shared opening sentence, the item
+ * table and the receipt, so it reads as one more copy of a template: Google's
+ * scaled-content pattern behind the 2026-12-03 demotion. That was 169 of the
+ * 253 examples left in the sitemap.
+ *
+ * Same treatment as the set above: `googlebot` noindex only, still followed,
+ * still linked and unchanged for visitors, left out of the sitemap. Writing a
+ * scenario and notes for an example brings it back by itself (and its date in
+ * lib/content-dates.ts should move then, so IndexNow sends it).
+ */
+export function exampleHiddenFromGoogle(ex: Pick<Example, "slug" | "scenario" | "notes">): boolean {
+  if (EXAMPLES_HIDDEN_FROM_GOOGLE.has(ex.slug)) return true;
+  return !ex.scenario && !(ex.notes && ex.notes.length > 0);
+}
