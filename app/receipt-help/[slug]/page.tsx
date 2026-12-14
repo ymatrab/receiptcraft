@@ -366,7 +366,7 @@ export default async function IntentPage({
               a template. What the download costs belongs here, before the click,
               not in the modal after it. */}
           <p className="mt-3 text-sm text-indigo-100">
-            Free to build and download with no sign-up. Free downloads carry a small
+            Free to build and download with no sign-up. Free downloads carry a
             watermark; Pro removes it, from {proWeeklyTerms()}.
           </p>
         </div>

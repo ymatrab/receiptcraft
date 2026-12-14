@@ -913,7 +913,9 @@ export const POLICY_UPDATED = "2026-12-07";
 // 2026-12-07: the "Is it legal to make your own receipt?" FAQ (lib/faqs.ts,
 // shown on / and /create) no longer lists replacing a lost receipt.
 // 2026-12-13: price wording, as RENEWAL_TERMS_UPDATED.
-export const CREATE_UPDATED = newest("2026-11-26", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07", RENEWAL_TERMS_UPDATED);
+// 2026-12-14: the intro says "a watermark", not "a small watermark"
+// (the mark is tiled across the receipt).
+export const CREATE_UPDATED = newest("2026-11-26", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07", RENEWAL_TERMS_UPDATED, "2026-12-14");
 // 2026-10-13: lists the first-party measurement storage (mkc_* keys).
 // 2026-10-20: analytics section split by region — opt-in in the EEA/UK/CH,
 // on by default with Decline as the opt-out everywhere else.
