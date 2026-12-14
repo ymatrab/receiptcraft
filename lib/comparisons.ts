@@ -217,7 +217,7 @@ export const COMPETITORS: Competitor[] = [
       {
         question: "Is Makecepeit a free alternative to MakeReceipt?",
         answer:
-          `Yes. Building, previewing and downloading a receipt on Makecepeit needs no account at all; free downloads carry a small watermark, and Pro removes it from ${proWeeklyTerms()}, with no account needed. MakeReceipt lets you make free receipts too, but they stay watermarked until you buy a membership.`,
+          `Yes. Building, previewing and downloading a receipt on Makecepeit needs no account at all; free downloads carry a watermark, and Pro removes it from ${proWeeklyTerms()}, with no account needed. MakeReceipt lets you make free receipts too, but they stay watermarked until you buy a membership.`,
       },
       {
         question: "How much does MakeReceipt cost?",
@@ -419,3 +419,10 @@ export const OTHER_ALTERNATIVES: OtherAlternative[] = [
     bestFor: "Users who want native mobile apps alongside the web tool.",
   },
 ];
+
+/**
+ * How many generators /alternatives ranks: Makecepeit, the tracked competitors
+ * and the other alternatives. The home page link quoted "7" while the page
+ * showed 6 (audit, 2026-12-14), so both now count the same arrays.
+ */
+export const ALTERNATIVE_COUNT = 1 + COMPETITORS.length + OTHER_ALTERNATIVES.length;

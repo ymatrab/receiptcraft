@@ -245,7 +245,7 @@ export default async function ComparePage({ params }: Props) {
               <h3 className="text-lg font-bold text-slate-900">{SITE.name}</h3>
               <p className="mt-3 text-sm leading-relaxed text-slate-600">
                 Free to build, preview and download with no signup; free
-                downloads carry a small watermark. Pro removes it, from{" "}
+                downloads carry a watermark. Pro removes it, from{" "}
                 {formatPlanPrice(PLANS.pro_weekly)} a week with no account
                 needed, and unlocks unlimited AI generation.
               </p>

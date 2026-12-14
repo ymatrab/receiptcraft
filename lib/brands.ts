@@ -3205,7 +3205,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       {
         heading: "Download your Lyft receipt template as a PDF or PNG",
         body:
-          `The editor exports a print-ready PDF or a high-resolution PNG, with no account needed. The free download carries a small watermark, and Pro removes it from ${PRO_TERMS}. Print the PDF or attach the PNG wherever you keep your records.`,
+          `The editor exports a print-ready PDF or a high-resolution PNG, with no account needed. The free download carries a watermark, and Pro removes it from ${PRO_TERMS}. Print the PDF or attach the PNG wherever you keep your records.`,
       },
       {
         heading: "Add the fare, service fee, ride type and tip",
@@ -3218,7 +3218,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       {
         question: "Can I download the Lyft receipt as a PDF?",
         answer:
-          `Yes. Download a PDF or PNG with no account; free downloads carry a small watermark, and Pro removes it from ${PRO_TERMS}.`,
+          `Yes. Download a PDF or PNG with no account; free downloads carry a watermark, and Pro removes it from ${PRO_TERMS}.`,
       },
       {
         question: "Can I add a tip to the Lyft receipt?",
@@ -3356,7 +3356,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       {
         heading: "Download an Uber Eats receipt as a PDF",
         body:
-          `The order layout downloads as a print-ready PDF or a PNG with no account. The free download carries a small watermark, and Pro removes it from ${PRO_TERMS}.`,
+          `The order layout downloads as a print-ready PDF or a PNG with no account. The free download carries a watermark, and Pro removes it from ${PRO_TERMS}.`,
       },
       {
         heading: "Uber Eats order receipt example",
@@ -5051,7 +5051,7 @@ function pick<T>(arr: T[], seed: number): T {
 // names tax again after ${noun} (2026-11-25: "…and sales tax, set the tax").
 const INTRO_VARIANTS: ((n: string, noun: string, city?: string) => string)[] = [
   (n, noun) => `Create an editable ${n} receipt with ${noun}. Perfect for your own records of a real ${n} purchase, budgeting or design mockups.`,
-  (n, noun) => `Need ${anBrand(n)} receipt fast? Build one with ${noun}, then download a PDF or PNG with no account. Free downloads carry a small watermark; Pro removes it.`,
+  (n, noun) => `Need ${anBrand(n)} receipt fast? Build one with ${noun}, then download a PDF or PNG with no account. Free downloads carry a watermark; Pro removes it.`,
   (n, noun) => `Lay out ${anBrand(n)}-style receipt complete with ${noun}. Adjust the totals and export it for your own records.`,
   (n, noun) => `Make ${anBrand(n)} receipt online in seconds. Lay it out with ${noun}, plus the subtotal and total, ready to print or save.`,
   (n, noun, city) => `Build ${anBrand(n)} receipt${city ? ` for a visit to the ${city} location` : ""} with ${noun}. Edit the totals, then download it for expenses or your own records.`,
@@ -5335,7 +5335,7 @@ const SEED_COPY: Record<string, Partial<Pick<ReceiptTemplate, "seoTitle" | "seoD
     seoDescription:
       "Deliveroo receipt generator: dishes, service fee, delivery fee, rider tip and total in £. Edit every line, then download a customer receipt PDF or PNG.",
     intro:
-      `Make a Deliveroo-style order receipt with the restaurant, each dish, the service fee, delivery fee, rider tip and total in pounds. Edit every field with a live preview and download a PDF or PNG; the free download carries a small watermark and Pro removes it from ${PRO_TERMS}.`,
+      `Make a Deliveroo-style order receipt with the restaurant, each dish, the service fee, delivery fee, rider tip and total in pounds. Edit every field with a live preview and download a PDF or PNG; the free download carries a watermark and Pro removes it from ${PRO_TERMS}.`,
     guidance: [
       {
         heading: "Deliveroo receipt sample: a London food order",
@@ -5345,7 +5345,7 @@ const SEED_COPY: Record<string, Partial<Pick<ReceiptTemplate, "seoTitle" | "seoD
       {
         heading: "Save your Deliveroo receipt as a PDF",
         body:
-          `Download the receipt as a print-ready PDF or a PNG for your own records or expense notes. The free download carries a small watermark; Pro removes it from ${PRO_TERMS}. It is an independent template, not issued by Deliveroo and not proof of purchase.`,
+          `Download the receipt as a print-ready PDF or a PNG for your own records or expense notes. The free download carries a watermark; Pro removes it from ${PRO_TERMS}. It is an independent template, not issued by Deliveroo and not proof of purchase.`,
       },
       {
         heading: "VAT on a Deliveroo receipt",
@@ -5358,7 +5358,7 @@ const SEED_COPY: Record<string, Partial<Pick<ReceiptTemplate, "seoTitle" | "seoD
       {
         question: "Can I download the Deliveroo receipt as a PDF?",
         answer:
-          `Yes, as a PDF or PNG. The free download carries a small watermark, and Pro removes it from ${PRO_TERMS}.`,
+          `Yes, as a PDF or PNG. The free download carries a watermark, and Pro removes it from ${PRO_TERMS}.`,
       },
       {
         question: "Can I change the fees, tip and currency?",
@@ -5429,7 +5429,7 @@ const SEED_COPY: Record<string, Partial<Pick<ReceiptTemplate, "seoTitle" | "seoD
           "1. Open the generator: it starts with a Little Caesars-style carry-out order, two pizzas and Crazy Bread.\n\n" +
           "2. Edit the store, the order number, the cashier and the items, with the price of each pizza on its own line.\n\n" +
           "3. Set the sales tax rate for the store's address. The receipt works out the tax and the total from it.\n\n" +
-          `4. Download it as a PDF or PNG. The free download carries a small watermark; Pro removes it from ${PRO_TERMS}.`,
+          `4. Download it as a PDF or PNG. The free download carries a watermark; Pro removes it from ${PRO_TERMS}.`,
       },
     ],
   },
@@ -5447,7 +5447,7 @@ const SEED_COPY: Record<string, Partial<Pick<ReceiptTemplate, "seoTitle" | "seoD
       {
         heading: "Export your Grab receipt as a PDF, PNG or JPG",
         body:
-          `Download a fitted or A4 print-ready PDF, a PNG or a JPG, all at 3x resolution. The free download carries a small watermark, and Pro removes it from ${PRO_TERMS}.`,
+          `Download a fitted or A4 print-ready PDF, a PNG or a JPG, all at 3x resolution. The free download carries a watermark, and Pro removes it from ${PRO_TERMS}.`,
       },
       {
         heading: "Grab food and delivery orders",
@@ -5460,7 +5460,7 @@ const SEED_COPY: Record<string, Partial<Pick<ReceiptTemplate, "seoTitle" | "seoD
       {
         question: "Can I download the Grab receipt as a PDF?",
         answer:
-          `Yes. Export a fitted or A4 print-ready PDF, a PNG or a JPG. The free download carries a small watermark, which Pro removes from ${PRO_TERMS}.`,
+          `Yes. Export a fitted or A4 print-ready PDF, a PNG or a JPG. The free download carries a watermark, which Pro removes from ${PRO_TERMS}.`,
       },
       {
         question: "Can I change the currency from SGD?",

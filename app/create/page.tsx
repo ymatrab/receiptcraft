@@ -41,7 +41,7 @@ const BUILDER_FAQS: Faq[] = [
   },
   {
     question: "How do I download my receipt as a PDF?",
-    answer: `Press Download PDF under the preview. No account is needed: free downloads carry a small watermark, and Pro removes it, from ${proWeeklyTerms()}. Choose Print-ready PDF (A4) instead if you are printing on an office printer.`,
+    answer: `Press Download PDF under the preview. No account is needed: free downloads carry a watermark, and Pro removes it, from ${proWeeklyTerms()}. Choose Print-ready PDF (A4) instead if you are printing on an office printer.`,
   },
   {
     question: "Can I make a receipt on my phone?",

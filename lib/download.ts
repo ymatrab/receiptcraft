@@ -87,16 +87,21 @@ export async function downloadPdf(
   filename: string,
   opts: { printReady?: boolean } = {}
 ): Promise<void> {
+  // JPEG, not PNG, inside the PDF (2026-12-14). A 3x PNG of a watermarked
+  // receipt compresses badly (the tiled mark defeats PNG's compression), and a
+  // one-page receipt came out at 6.2 MB, over many email attachment limits. A
+  // high-quality JPEG at the same 3x resolution keeps the text sharp in print
+  // at a fraction of the size. The PNG download is unchanged.
   const [{ jsPDF }, dataUrl] = await Promise.all([
     import("jspdf"),
-    capture(node, "png", { backgroundColor: "#ffffff" }),
+    capture(node, "jpeg", { quality: 0.92, backgroundColor: "#ffffff" }),
   ]);
 
   const width = node.offsetWidth;
   const height = node.offsetHeight;
 
   if (opts.printReady) {
-    const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+    const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
     const pageW = 210;
     const pageH = 297;
     const margin = 15;
@@ -109,7 +114,7 @@ export async function downloadPdf(
       h = maxH;
       w = h / ratio;
     }
-    pdf.addImage(dataUrl, "PNG", (pageW - w) / 2, margin, w, h);
+    pdf.addImage(dataUrl, "JPEG", (pageW - w) / 2, margin, w, h);
     pdf.save(`${filename}.pdf`);
     return;
   }
@@ -120,8 +125,9 @@ export async function downloadPdf(
     orientation: height > width ? "portrait" : "landscape",
     unit: "px",
     format: [width + margin * 2, height + margin * 2],
+    compress: true,
   });
-  pdf.addImage(dataUrl, "PNG", margin, margin, width, height);
+  pdf.addImage(dataUrl, "JPEG", margin, margin, width, height);
   pdf.save(`${filename}.pdf`);
 }
 

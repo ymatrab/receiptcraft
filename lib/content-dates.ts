@@ -87,7 +87,8 @@ export const CONTENT_UPDATED = "2026-08-29";
 // chars with the " | Makecepeit" template and was truncated in the SERP). Its
 // own constant because CONTENT_UPDATED also stamps the two calculators, and
 // neither of them changed.
-export const TOOLS_INDEX_UPDATED = "2026-08-31";
+// 2026-12-14: the "Receipt maths" heading became "Receipt math" (US English).
+export const TOOLS_INDEX_UPDATED = "2026-12-14";
 // 2026-09-01: /privacy gained a paragraph on first-party product analytics —
 // the events the site now records in our own database (sign-ups, downloads, AI
 // generations) and links to a signed-in account. Its own constant because
@@ -971,7 +972,9 @@ export const LOGIN_UPDATED = "2026-11-25";
 // 2026-11-24: auto-renewing plans for new buyers — copy no longer says Pro "never renews".
 // 2026-11-25: "pass" wording replaced now that new buyers get a renewing plan.
 // 2026-12-13: the "what do I get" answer and the Pro step say "a week" and that plans renew.
-export const PRICING_UPDATED = newest("2026-11-25", RENEWAL_TERMS_UPDATED);
+// 2026-12-14: the plan cards, comparison table and FAQ said "3 paper styles";
+// the builder offers 4, now read from PAPER_STYLE_COUNT. "Small watermark" became "watermark".
+export const PRICING_UPDATED = newest("2026-11-25", RENEWAL_TERMS_UPDATED, "2026-12-14");
 // 2026-08-23: the hero grid no longer stretches to the 380px receipt, so the
 // primary CTA is reachable again on phones under 412px — a visible change to
 // the page's most important element.
@@ -1003,6 +1006,8 @@ export const PRICING_UPDATED = newest("2026-11-25", RENEWAL_TERMS_UPDATED);
 // 2026-12-07: legality FAQ, as CREATE_UPDATED.
 // 2026-12-13: price wording, as RENEWAL_TERMS_UPDATED.
 // 2026-12-14: the "Featured on" directory-badge row was removed.
+// 2026-12-14 (audit fixes): the paper-style card and the comparison link quote
+// derived counts, "maths" became "math", and "small watermark" became "watermark".
 export const HOME_UPDATED = newest("2026-11-24", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07", RENEWAL_TERMS_UPDATED, "2026-12-14");
 // 2026-08-31: free-tier limits changed — see STATIC_UPDATED above.
 // 2026-10-11: links to the new Google Docs templates page from under the intro.
