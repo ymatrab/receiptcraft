@@ -211,7 +211,7 @@ export const COMPETITORS: Competitor[] = [
       transparent_pricing: partial("Priced on the sign-up page, not a pricing page"),
     },
     verdict:
-      `If you want a long-established tool with deep multi-language support, MakeReceipt is a proven option. But if you want AI-assisted receipts, ${BRAND_COUNT} specific brand templates, both PDF and PNG export, and pricing you can see before you commit, Makecepeit is the stronger, more transparent choice — and you can build a full receipt for free before spending anything.`,
+      `If you want a long-established tool and a generic category template is enough, MakeReceipt is a proven option, and its free templates carry no watermark. But if you want AI-assisted receipts, ${BRAND_COUNT} specific brand templates, both PDF and PNG export, and pricing you can see before you commit, Makecepeit is the stronger, more transparent choice — and you can build a full receipt for free before spending anything.`,
     chooseUs: [
       "You want an AI generator to draft a receipt from a plain-text description",
       "You need a specific store's look (Walmart, Target, CVS, Starbucks…)",
