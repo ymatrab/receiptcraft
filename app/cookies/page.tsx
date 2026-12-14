@@ -63,6 +63,20 @@ const ANALYTICS = [
   },
 ];
 
+const ADVERTISING = [
+  {
+    name: "_uetsid, _uetvid, _uetmsclkid (Microsoft Advertising)",
+    purpose:
+      "Tells Microsoft Advertising that a visit which started from one of our Bing ads went on to buy, so we can see which ads are worth paying for. Not used to show you ads on other sites.",
+    duration: "Up to 13 months",
+  },
+  {
+    name: "rc_uet_purchase_* (local storage)",
+    purpose: "Stops the same purchase being reported to Microsoft Advertising twice if you reload the thank-you page.",
+    duration: "Until you clear browser data",
+  },
+];
+
 const MEASUREMENT = [
   {
     name: "mkc_aid, mkc_sid (local storage)",
@@ -118,15 +132,16 @@ export default function CookiesPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
       <h1 className="text-4xl font-bold tracking-tight text-slate-900">Cookie Policy</h1>
-      <p className="mt-3 text-sm text-slate-500">Last updated: November 20, 2026</p>
+      <p className="mt-3 text-sm text-slate-500">Last updated: December 14, 2026</p>
 
       <div className="mt-8 space-y-5 leading-relaxed text-slate-600">
         <p>
           This page lists every cookie and browser-storage item {SITE.name} uses, what it does,
-          and how long it lives. We use no advertising cookies and no cross-site tracking —
-          only what&apos;s needed to run the product, plus analytics. In the EEA, the
-          UK and Switzerland analytics cookies are set only if you accept them; elsewhere
-          they are on by default and you can turn them off with Decline. You can change your
+          and how long it lives: what&apos;s needed to run the product, analytics, and one
+          advertising tag that tells us whether our Microsoft (Bing) ads lead to a purchase.
+          In the EEA, the UK and Switzerland analytics and advertising cookies are set only if
+          you accept them; elsewhere they are on by default and you can turn them off with
+          Decline. You can change your
           choice at any time from Cookie settings in the footer.
         </p>
 
@@ -158,6 +173,16 @@ export default function CookiesPage() {
           anything on your device or identifying you.
         </p>
         <CookieTable rows={ANALYTICS} />
+
+        <H2>Advertising cookies</H2>
+        <p>
+          We advertise on Bing. The Microsoft Advertising tag (UET) records visits and purchases
+          so we can tell which ads lead to a sale. <strong>In the EEA, the UK and
+          Switzerland</strong> it loads only after you click Accept. <strong>Everywhere
+          else</strong> it loads by default, and <strong>Decline</strong> turns it off and
+          deletes its cookies. It never sees what you type into a receipt.
+        </p>
+        <CookieTable rows={ADVERTISING} />
 
         <H2>Our own visit counter (no cookies)</H2>
         <p>

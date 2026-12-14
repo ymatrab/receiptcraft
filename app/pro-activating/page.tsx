@@ -25,9 +25,23 @@ export default async function ProActivatingPage({
   // browser in, and only a Route Handler can set that cookie.
   const { session_id } = await searchParams;
   let guest = false;
+  // Reported to Microsoft Advertising as a conversion only when Stripe says the
+  // money is in: a delayed payment method lands here unpaid.
+  let purchase: { value: number; currency: string } | undefined;
   if (session_id) {
     const session = await retrieveCheckoutSession(session_id);
     guest = session ? isGuestSession(session) : false;
+    // Live sessions only, so the owner's test checkouts never count as ad sales.
+    if (
+      session_id.startsWith("cs_live_") &&
+      session?.payment_status === "paid" &&
+      session.amount_total != null
+    ) {
+      purchase = {
+        value: session.amount_total / 100,
+        currency: (session.currency ?? "usd").toUpperCase(),
+      };
+    }
     if (!guest) {
       const user = await getCurrentUser();
       if (user) await fulfilReturningBuyer(session_id, user.id);
@@ -36,7 +50,7 @@ export default async function ProActivatingPage({
 
   return (
     <div className="mx-auto max-w-xl px-4 py-16 sm:px-6 sm:py-24">
-      <ProActivating sessionId={session_id} guest={guest} />
+      <ProActivating sessionId={session_id} guest={guest} purchase={purchase} />
     </div>
   );
 }

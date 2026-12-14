@@ -21,6 +21,8 @@ declare global {
     gtag?: (...args: unknown[]) => void;
     clarity?: (...args: unknown[]) => void;
     dataLayer?: unknown[];
+    /** Microsoft Advertising UET queue: an array until bat.js loads, then the UET object. */
+    uetq?: { push: (...args: unknown[]) => unknown };
   }
 }
 
@@ -583,6 +585,29 @@ export function track(event: string, params: EventParams = {}): void {
   for (const [k, v] of Object.entries(external)) {
     window.clarity?.("set", k, String(v));
   }
+}
+
+/**
+ * Tell Microsoft Advertising (UET) that a Stripe checkout was paid, so Bing ads
+ * can be judged on sales rather than clicks. Called from /pro-activating only
+ * when the server confirmed the session is paid. Once per checkout session:
+ * a reload of the thank-you page must not count a second sale.
+ *
+ * Queued on `window.uetq` whether or not the tag has loaded yet; bat.js replays
+ * the queue. If the visitor declined (or is in Europe and has not accepted), the
+ * tag never loads and the queued event goes nowhere.
+ */
+export function reportAdPurchase(sessionId: string, value: number, currency: string): void {
+  if (typeof window === "undefined") return;
+  const key = `rc_uet_purchase_${sessionId}`;
+  try {
+    if (localStorage.getItem(key)) return;
+    localStorage.setItem(key, "1");
+  } catch {
+    /* storage blocked: report anyway, a duplicate beats a lost sale */
+  }
+  window.uetq = window.uetq || [];
+  window.uetq.push("event", "purchase", { revenue_value: value, currency });
 }
 
 /** Named helpers for the key funnel events, so call sites stay consistent. */
