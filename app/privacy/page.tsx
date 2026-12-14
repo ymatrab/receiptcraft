@@ -139,9 +139,7 @@ export default function PrivacyPage() {
           authentication (Supabase), payments (Stripe), account email delivery (Resend), the AI
           provider you generate with (listed above), team alerts (Telegram), analytics (Google
           Analytics, Microsoft Clarity and Vercel Analytics) and our blog CMS (Sanity). Each
-          processes data only to provide its service to us. Some pages also show badges from the
-          directories that list us (Fazier, Turbo0 and LaunchZone); your browser loads those images
-          from their servers, which can see your IP address. These services are based in, or
+          processes data only to provide its service to us. These services are based in, or
           transfer data to, the United States.
         </p>
         <p>

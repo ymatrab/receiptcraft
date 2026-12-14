@@ -109,7 +109,8 @@ export const TOOLS_INDEX_UPDATED = "2026-08-31";
 // 2026-11-20: names the seller (YUMA TECHNOLOGIES LLC) and every processor — Stripe, Resend, Telegram alerts, each AI provider, the directory badges — adds a children section and drops the AI-limit cookie that no longer exists.
 // 2026-11-23: account deletion is self-serve ("Delete my account" on /account) and the newsletter has one-click unsubscribe plus an account toggle.
 // 2026-11-25: "pass" wording replaced now that new buyers get a renewing plan.
-export const PRIVACY_UPDATED = "2026-11-25";
+// 2026-12-14: the directory-badge sentence went with the badges themselves.
+export const PRIVACY_UPDATED = "2026-12-14";
 // 2026-09-04: sections 3 and 4 now describe the billing model that actually
 // runs. The old text said a plan "continues for successive periods until
 // cancelled" and that you "authorize the recurring charge until you cancel",
@@ -1001,7 +1002,8 @@ export const PRICING_UPDATED = newest("2026-11-25", RENEWAL_TERMS_UPDATED);
 // 2026-12-05: PayPal leaves the popular-brands row; Planet Fitness joins it.
 // 2026-12-07: legality FAQ, as CREATE_UPDATED.
 // 2026-12-13: price wording, as RENEWAL_TERMS_UPDATED.
-export const HOME_UPDATED = newest("2026-11-24", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07", RENEWAL_TERMS_UPDATED);
+// 2026-12-14: the "Featured on" directory-badge row was removed.
+export const HOME_UPDATED = newest("2026-11-24", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07", RENEWAL_TERMS_UPDATED, "2026-12-14");
 // 2026-08-31: free-tier limits changed — see STATIC_UPDATED above.
 // 2026-10-11: links to the new Google Docs templates page from under the intro.
 // 2026-10-18: lists the new pro forma invoice and credit note templates.
