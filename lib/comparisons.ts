@@ -25,7 +25,13 @@ import { FREE_LIMITS, PLANS, formatPlanPrice, proWeeklyTerms } from "./plans";
 // It had been claiming "3/day free" AI generations since the allowance became
 // 3 a month — a visible, wrong claim about our own free tier on the pages that
 // exist to be trusted about who offers what.
-export const LAST_UPDATED = "2026-09-04"; // ISO — shown as the page "last reviewed" date
+// 2026-12-14: every rival re-read live (ReceiptFaker and ReceiptBaker in a
+// browser, since their prices render client-side). MakeReceipt dropped its
+// Enterprise tier and now gives free templates without a watermark; ReceiptBaker
+// is free with no watermark (its paid plans only meter AI); ReceiptFaker raised
+// its prices; ExpressExpense no longer advertises a trial. A full review, so the
+// shared date moves.
+export const LAST_UPDATED = "2026-12-14"; // ISO — shown as the page "last reviewed" date
 
 /**
  * A per-entry review date, for when one competitor is re-checked on its own.
@@ -37,7 +43,7 @@ export const LAST_UPDATED = "2026-09-04"; // ISO — shown as the page "last rev
  * Nothing else on the page changed, so only this entry moves: restamping the
  * comparisons that were not re-read is what IndexNow reads as spam.
  */
-const MAKERECEIPT_UPDATED = "2026-09-05";
+const MAKERECEIPT_UPDATED = "2026-12-14";
 
 /**
  * ReceiptFaker and ReceiptBaker, both re-read live in a browser on 2026-10-24.
@@ -46,9 +52,9 @@ const MAKERECEIPT_UPDATED = "2026-09-05";
  * both pages were quoting plans that no longer exist. The other comparisons
  * were not re-read, so they keep their own dates.
  */
-const RECEIPTFAKER_UPDATED = "2026-10-24";
-const RECEIPTBAKER_UPDATED = "2026-10-24";
-export const PRICING_AS_OF = "August 2026"; // human-readable disclaimer on pricing tables
+const RECEIPTFAKER_UPDATED = "2026-12-14";
+const RECEIPTBAKER_UPDATED = "2026-12-14";
+export const PRICING_AS_OF = "December 2026"; // human-readable disclaimer on pricing tables
 
 /* -------------------------------------------------------------------------- */
 /*  Feature matrix                                                            */
@@ -166,7 +172,8 @@ export const COMPETITORS: Competitor[] = [
     name: "MakeReceipt",
     domain: "makereceipt.com",
     url: "https://makereceipt.com",
-    pricingUrl: null, // /pricing and /membership both 302 to the homepage
+    // /pricing and /membership serve the homepage; prices live on /signup.
+    pricingUrl: "https://makereceipt.com/signup",
     tagline: "The long-established, membership-based receipt maker",
     seoTitle: "Makecepeit vs MakeReceipt: Which Receipt Maker Wins in 2026?",
     seoDescription:
@@ -175,31 +182,32 @@ export const COMPETITORS: Competitor[] = [
     intro:
       `MakeReceipt is one of the oldest online receipt makers, with a broad template library and a membership model that removes watermarks. Makecepeit is a newer, AI-powered receipt maker with ${BRAND_COUNT} named-brand templates, transparent low pricing, and no signup to start building. Here is an honest, field-by-field comparison.`,
     overview:
-      "MakeReceipt bills itself as the original online receipt maker. It offers 60+ category templates (restaurant, retail, gas, pharmacy, parking, taxi and more), multi-currency and multi-language support, and lets you create free receipts that carry a watermark until you join a paid membership. Its Standard, Pro and Enterprise tiers are priced on its sign-up page rather than a pricing page — $7.99, $12.79 and $39.99 a month when we read it on 2026-08-30.",
+      "MakeReceipt bills itself as the original online receipt maker. It has a large library of category templates (restaurant, gas, grocery, retail, taxi, parking and more — about 600 by its own count), supports multiple currencies, and needs no sign-up to start. Its free templates download without a watermark; Standard and Pro templates carry one until you join. The two memberships are priced on its sign-up page rather than a pricing page — $7.99 and $12.79 a month when we read it on 2026-12-14.",
     strengths: [
       "One of the longest-running receipt makers, with strong brand recognition",
-      "Multi-currency and multi-language (English, Spanish, Chinese, Hindi, Portuguese, French, Italian, German)",
+      "Free templates download with no watermark and no sign-up",
+      "Multi-currency support",
       "Wide range of category templates with logo, font and detail editing",
     ],
     gaps: [
       "No AI receipt generator — every field is filled in by hand",
       `Fewer named-brand templates (Walmart, Target, CVS…) than Makecepeit's ${BRAND_COUNT}`,
-      "Membership prices sit on the sign-up page, not a pricing page — its /pricing redirects away; Makecepeit publishes $3/wk, $7.99/mo, $49/yr up front",
+      "Membership prices sit on the sign-up page, not a pricing page — its /pricing shows the homepage; Makecepeit publishes $3/wk, $7.99/mo, $49/yr up front",
     ],
     pricing: {
-      free: "Free receipts available, but they carry a watermark until you upgrade.",
-      paid: "Standard / Pro / Enterprise membership removes the watermark. Read on its sign-up page 2026-08-30: $7.99, $12.79 and $39.99 a month (list $9.99, $15.99, $49.99), with annual billing about 38% cheaper. Its /pricing and /membership paths redirect to the homepage.",
+      free: "Free templates download with no watermark and no sign-up; Standard and Pro templates are watermarked until you join.",
+      paid: "Two memberships, read on its sign-up page 2026-12-14: Standard $7.99/month (list $9.99) or $57.50/year, and Pro $12.79/month (list $15.99) or $95.90/year, shown as a 20% sale. Each removes the watermark from the templates in its plan; Pro covers every template. Billing recurs until cancelled. The Enterprise tier listed in August is gone, and /pricing and /membership show the homepage.",
     },
     cells: {
-      free_start: yes("Free, watermarked"),
-      no_signup: partial("Account needed for membership"),
+      free_start: yes("Free templates, no watermark"),
+      no_signup: yes("No signup for free templates"),
       live_preview: yes(),
-      brand_templates: partial("60+ category templates"),
+      brand_templates: partial("Category templates, no named brands"),
       pdf_export: yes("Download / print"),
       image_export: partial("Format not specified"),
       ai_generator: no(),
       saved_history: partial("Not stated"),
-      watermark_free: partial("Paid membership only"),
+      watermark_free: partial("Free templates only; the rest need a membership"),
       transparent_pricing: partial("Priced on the sign-up page, not a pricing page"),
     },
     verdict:
@@ -210,19 +218,19 @@ export const COMPETITORS: Competitor[] = [
       "You want to see exact prices up front and build without an account",
     ],
     chooseThem: [
-      "You need eight-language localization out of the box",
+      "You want a free, watermark-free receipt and a generic category template is enough",
       "You specifically want the oldest, most recognized receipt-maker brand",
     ],
     faqs: [
       {
         question: "Is Makecepeit a free alternative to MakeReceipt?",
         answer:
-          `Yes. Building, previewing and downloading a receipt on Makecepeit needs no account at all; free downloads carry a watermark, and Pro removes it from ${proWeeklyTerms()}, with no account needed. MakeReceipt lets you make free receipts too, but they stay watermarked until you buy a membership.`,
+          `Yes. Building, previewing and downloading a receipt on Makecepeit needs no account at all; free downloads carry a watermark, and Pro removes it from ${proWeeklyTerms()}, with no account needed. MakeReceipt's free templates download without a watermark and without an account; its Standard and Pro templates stay watermarked until you buy a membership.`,
       },
       {
         question: "How much does MakeReceipt cost?",
         answer:
-          "MakeReceipt sells Standard, Pro and Enterprise memberships. Its /pricing path redirects to the homepage, but the prices are public on its sign-up page — read there on 2026-08-30: $7.99, $12.79 and $39.99 a month, discounted from $9.99, $15.99 and $49.99, with annual billing about 38% cheaper. Standard is limited to basic receipt styles; all 60+ styles need Pro, and API and QuickBooks access need Enterprise. Makecepeit's Pro is $3/week, $7.99/month or $49/year with every template included.",
+          "MakeReceipt sells two memberships, priced on its sign-up page rather than a pricing page — read there on 2026-12-14: Standard at $7.99 a month or $57.50 a year, and Pro at $12.79 a month or $95.90 a year, shown as a 20% sale from $9.99 and $15.99 a month. Standard leaves out the templates marked Pro; Pro includes them all. Its free templates need no membership. Makecepeit's Pro is $3/week, $7.99/month or $49/year with every template included.",
       },
       {
         question: "Does MakeReceipt have an AI receipt generator?",
@@ -254,20 +262,20 @@ export const COMPETITORS: Competitor[] = [
     ],
     gaps: [
       "No AI receipt generator",
-      "No saved receipt history or account features are stated",
-      "Export formats (PDF vs image) are not clearly specified on the site",
+      "No saved receipt history is stated (paid plans save your own templates)",
+      "Its FAQ names PNG export only; PDF is not mentioned",
     ],
     pricing: {
-      free: "Still free to use without an account — the site markets itself as a free receipt generator.",
-      paid: "Read on 2026-10-24: $13.50/month or $60/year (list prices $20 and $100, shown as a sale), sold on removing watermarks and unlimited downloads. The weekly plan it listed earlier is gone. Both plans say \"cancel any time\", so they renew until cancelled.",
+      free: "Still free to use without an account. Its FAQ says it is free and that paid plans remove the watermark, while another answer in the same FAQ says it adds no watermarks.",
+      paid: "Read on 2026-12-14: $16/month or $70/year (list prices $23 and $117, shown as a sale), up from $13.50 and $60 in October. Both are sold on no watermarks, unlimited downloads and saving your own templates, and say \"cancel any time\", so they renew until cancelled.",
     },
     cells: {
       free_start: yes("Free to use"),
       no_signup: yes("No signup required"),
       live_preview: yes(),
       brand_templates: yes("100+ retailers"),
-      pdf_export: partial("Format not specified"),
-      image_export: partial("Format not specified"),
+      pdf_export: partial("FAQ names PNG only"),
+      image_export: yes("PNG"),
       ai_generator: no(),
       saved_history: no("Not stated"),
       watermark_free: partial("Paid plans sell watermark removal"),
@@ -293,7 +301,7 @@ export const COMPETITORS: Competitor[] = [
       {
         question: "Is ReceiptFaker free?",
         answer:
-          "Yes for basic use — it still offers a free generator with no sign-up. It also sells subscriptions — $13.50/month or $60/year when we checked on 2026-10-24 — whose selling points are removing watermarks and unlimited downloads. Makecepeit is also free to build, preview and download with no account; its free downloads are watermarked, and a Pro plan removes the watermark.",
+          "Yes for basic use — it still offers a free generator with no sign-up. It also sells subscriptions — $16/month or $70/year when we checked on 2026-12-14 — whose selling points are removing watermarks, unlimited downloads and saved templates. Makecepeit is also free to build, preview and download with no account; its free downloads are watermarked, and a Pro plan removes the watermark.",
       },
       {
         question: "Are these receipts legal?",
@@ -317,7 +325,7 @@ export const COMPETITORS: Competitor[] = [
     intro:
       `ReceiptBaker is a receipt generator that offers an AI receipt tool, a custom receipt maker and a content blog covering topics like rental receipts. Makecepeit also offers AI generation, plus ${BRAND_COUNT} named-brand templates and pricing you can see before you buy. Here is a fair, side-by-side look.`,
     overview:
-      "ReceiptBaker provides a receipt generator, an AI receipt generator, a custom receipt maker and a template library, alongside an active blog (how-to guides, rental payment receipts and more). Its pricing page renders prices in the browser rather than in the served HTML, which is why an earlier automated check came back empty; read in a browser on 2026-10-24 it lists two plans — weekly and monthly — each metering how many AI generations and photorealistic renders you get.",
+      "ReceiptBaker provides a receipt generator, an AI receipt generator, a custom receipt maker and a template library, alongside an active blog (how-to guides, rental payment receipts and more). Read in a browser on 2026-12-14, its homepage and FAQ say the generator is completely free, with no watermark and no sign-up, and downloads PNG images. Its two paid plans — weekly and monthly — meter AI generations and photorealistic renders. Its pricing page renders prices in the browser rather than in the served HTML, so an automated check comes back empty.",
     strengths: [
       "Offers an AI receipt generator and a custom receipt maker",
       "Active blog with practical guides (e.g. rental receipts for landlords and tenants)",
@@ -326,14 +334,14 @@ export const COMPETITORS: Competitor[] = [
     gaps: [
       "Both paid plans meter AI — 25 generations a week or 100 a month",
       `No named-brand template pages — category templates only, against Makecepeit's ${BRAND_COUNT}`,
-      "Export formats are not clearly specified",
+      "PNG export only — its FAQ names no PDF",
     ],
     pricing: {
-      free: "No free tier appears on the pricing page. Paid plans are sold on removing the watermark, which implies free generation carries one.",
-      paid: "Two plans, read on 2026-10-24: Weekly $5.00 (list $7.50) with 25 AI generations and 8 photorealistic renders, and Monthly $12.00 (list $20.00) with 100 AI generations and 30 photorealistic renders. Both remove the watermark and say \"cancel anytime\", so they renew until cancelled.",
+      free: "Free with no watermark and no sign-up, according to its homepage and FAQ (read 2026-12-14). Downloads are PNG images.",
+      paid: "Two plans, read on 2026-12-14 and unchanged since October: Weekly $5.00 (list $7.50) with 25 AI generations and 8 photorealistic renders, and Monthly $12.00 (list $20.00) with 100 AI generations and 30 photorealistic renders. Both say \"cancel anytime\", so they renew until cancelled.",
     },
     cells: {
-      free_start: partial("No free tier on pricing page"),
+      free_start: yes("Free, no watermark"),
       // Both corrected 2026-08-22 against their live site. "Not confirmed" was
       // wrong — their homepage states "No signup required". And they carry no
       // named-brand templates at all, only category ones, so marking this row
@@ -341,21 +349,22 @@ export const COMPETITORS: Competitor[] = [
       no_signup: yes("No signup required"),
       live_preview: yes(),
       brand_templates: no("Category templates only, no named brands"),
-      pdf_export: partial("Format not specified"),
-      image_export: partial("Format not specified"),
+      pdf_export: no("PNG only"),
+      image_export: yes("PNG"),
       ai_generator: yes("AI receipt generator"),
       saved_history: partial("Not stated"),
-      watermark_free: partial("Paid plans remove it"),
+      watermark_free: yes("Free, per its FAQ"),
       transparent_pricing: yes("Weekly and monthly prices listed"),
     },
     verdict:
-      `Both Makecepeit and ReceiptBaker offer AI receipt generation, so this comes down to how much you get and what it costs. ReceiptBaker meters both plans — $5 a week for 25 AI generations, or $12 a month for 100. Makecepeit is $3 a week or $7.99 a month for unlimited AI generation, cancels in one click, is free to build, preview and download (watermarked) without an account, and offers ${BRAND_COUNT} specific brand templates with PDF and PNG export. ReceiptBaker is worth a look if its blog, rental-receipt templates or photorealistic renders match your niche.`,
+      `For a plain receipt image, ReceiptBaker's free generator is hard to beat: no watermark and no account. Where the two differ is AI, format and brands. ReceiptBaker meters AI — $5 a week for 25 generations, or $12 a month for 100 — and exports PNG only. Makecepeit is $3 a week or $7.99 a month for unlimited AI generation, cancels in one click, exports PDF and PNG, and offers ${BRAND_COUNT} specific brand templates; its own free download is watermarked. ReceiptBaker is worth a look if its blog, rental-receipt templates or photorealistic renders match your niche.`,
     chooseUs: [
       "You want AI generation and pricing you can see before committing",
       `You need a specific brand's receipt from a ${BRAND_COUNT}-template library`,
       "You want unlimited AI generation rather than a monthly quota",
     ],
     chooseThem: [
+      "You want a free PNG with no watermark and don't need a specific store's layout",
       "You specifically want its rental/rent-receipt guides and templates",
       "You rely on its blog content for how-to guidance",
     ],
@@ -368,12 +377,12 @@ export const COMPETITORS: Competitor[] = [
       {
         question: "How much does ReceiptBaker cost?",
         answer:
-          "Read on 2026-10-24, it sells two plans with no free tier shown: $5 a week (25 AI generations, 8 photorealistic renders) or $12 a month (100 AI generations, 30 renders), both renewing until cancelled. Makecepeit's Pro is $3/week, $7.99/month or $49/year with unlimited AI generation, also renewing until cancelled, with a one-click cancel on the account page.",
+          "Its basic generator is free with no watermark. Read on 2026-12-14, it also sells two plans for AI: $5 a week (25 AI generations, 8 photorealistic renders) or $12 a month (100 AI generations, 30 renders), both renewing until cancelled. Makecepeit's Pro is $3/week, $7.99/month or $49/year with unlimited AI generation, also renewing until cancelled, with a one-click cancel on the account page.",
       },
       {
         question: "Which has more brand templates?",
         answer:
-          `Makecepeit offers ${BRAND_COUNT} named-brand templates. ReceiptBaker's library is organised by receipt category rather than by retailer, so it carries no named-brand templates — checked against their live site on 22 August 2026.`,
+          `Makecepeit offers ${BRAND_COUNT} named-brand templates. ReceiptBaker's library is organised by receipt category rather than by retailer, so it carries no named-brand templates — checked against their live site on 14 December 2026.`,
       },
     ],
     updated: RECEIPTBAKER_UPDATED,
@@ -403,19 +412,19 @@ export const OTHER_ALTERNATIVES: OtherAlternative[] = [
     url: "https://receiptmakerly.com",
     blurb:
       "A polished receipt maker with custom fonts and a wide style library. Subscription-only — there is no free tier listed.",
-    pricing: "$8.90/mo or $47/yr (no free tier)",
+    pricing: "$8.90/mo or $47/yr (no free tier; checked 14 Dec 2026)",
     bestFor: "Users who want custom fonts and don't mind a paid-only tool.",
   },
   {
     name: "ExpressExpense",
     url: "https://expressexpense.com",
     blurb:
-      "A receipt maker with iOS and Android apps and a free receipt format. Full access is a membership after a short free trial.",
+      "A receipt maker with iOS and Android apps and one free receipt style. Full access is a monthly or annual membership.",
     // The "$9–$49/mo" range that used to sit here had no source, on a page that
     // promises every figure links to one. Rechecked 2026-08-22: their /pricing
     // and /membership both 302 to the homepage, so no price is publicly
     // quotable. Say that, rather than repeat an unsourced number.
-    pricing: "Free receipt format + 3-day trial; membership price not published (checked 22 Aug 2026)",
+    pricing: "One free receipt style; membership price not published (checked 14 Dec 2026)",
     bestFor: "Users who want native mobile apps alongside the web tool.",
   },
 ];
