@@ -325,7 +325,7 @@ export default async function ComparePage({ params }: Props) {
         {/* Verdict */}
         <section className="mt-16" aria-labelledby="verdict-heading">
           <h2 id="verdict-heading" className="text-2xl font-bold text-slate-900">
-            The verdict
+            Which one fits
           </h2>
           <p className="mt-4 max-w-3xl leading-relaxed text-slate-600">
             {c.verdict}
@@ -427,7 +427,7 @@ export default async function ComparePage({ params }: Props) {
               className="rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-indigo-300"
             >
               <span className="text-base font-semibold text-slate-900">
-                Best receipt generators
+                Receipt generators compared
               </span>
               <span className="mt-1 block text-sm text-slate-500">
                 All {SITE.name} alternatives, compared

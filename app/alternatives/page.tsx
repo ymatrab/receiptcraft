@@ -17,9 +17,13 @@ import ComparisonTable from "@/components/comparison/ComparisonTable";
 // on a page whose whole promise is that every figure is checkable. Counting the
 // same arrays the page renders means the headline can never drift from the body
 // again — the same reason BRAND_COUNT is derived rather than typed.
-const TITLE = `${ALTERNATIVE_COUNT} Best Receipt Generators in 2026 (Free & Paid), Compared`;
+// 2026-12-15: no "Best" and no ranking. A maker's own roundup that numbers
+// itself #1 is the self-promotional listicle Google's review and spam updates
+// target (see docs/seo-mistakes-never-again.md); the page now compares and
+// says which tool fits which need, with ours last and labelled.
+const TITLE = `${ALTERNATIVE_COUNT} Receipt Generators Compared (2026): Free & Paid`;
 const DESCRIPTION =
-  "The best receipt makers and Makecepeit alternatives in 2026, compared on price, templates, AI generation and export — including MakeReceipt and ReceiptFaker.";
+  `${ALTERNATIVE_COUNT} receipt makers compared on price, watermarks, templates, AI generation and PDF/PNG export, from each tool's own pages, including MakeReceipt and ReceiptFaker.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -47,14 +51,6 @@ const REVIEWED_LABEL = new Date(LAST_UPDATED).toLocaleDateString("en-US", {
   day: "numeric",
 });
 
-// Ranked list for the roundup: Makecepeit first (disclosed as our own), then
-// the tracked competitors, then other well-known names.
-const RANKED_NAMES = [
-  MAKECEPEIT.name,
-  ...COMPETITORS.map((c) => c.name),
-  ...OTHER_ALTERNATIVES.map((o) => o.name),
-];
-
 export default function AlternativesPage() {
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -70,28 +66,11 @@ export default function AlternativesPage() {
     ],
   };
 
-  const itemListJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "Best Receipt Generators in 2026",
-    itemListOrder: "https://schema.org/ItemListOrderAscending",
-    numberOfItems: RANKED_NAMES.length,
-    itemListElement: RANKED_NAMES.map((name, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name,
-    })),
-  };
-
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
       />
 
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
@@ -114,7 +93,7 @@ export default function AlternativesPage() {
             Receipt maker roundup
           </p>
           <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Best receipt generators in 2026
+            Receipt generators compared (2026)
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-slate-600">
             There are dozens of online receipt makers. We compared the most
@@ -124,9 +103,9 @@ export default function AlternativesPage() {
           </p>
           <p className="mt-4 text-sm text-slate-500">
             Last reviewed {REVIEWED_LABEL}. Competitor data is from each tool&apos;s
-            public website (as of {PRICING_AS_OF}). {SITE.name} is our own tool —
-            we&apos;ve tried to keep this list fair and note where rivals are
-            stronger.
+            public website (as of {PRICING_AS_OF}). {SITE.name} is our own tool,
+            so it is listed last and the tools are not ranked; instead we say
+            which one fits which need.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -151,79 +130,26 @@ export default function AlternativesPage() {
             <ComparisonTable
               caption="Receipt generator feature comparison"
               columns={[
-                { name: `${MAKECEPEIT.name} (us)`, cells: MAKECEPEIT.cells, highlight: true },
                 ...COMPETITORS.map((c) => ({ name: c.name, cells: c.cells })),
+                { name: `${MAKECEPEIT.name} (us)`, cells: MAKECEPEIT.cells },
               ]}
             />
           </div>
         </section>
 
-        {/* Ranked write-ups */}
-        <section className="mt-16" aria-labelledby="ranked-heading">
-          <h2 id="ranked-heading" className="text-2xl font-bold text-slate-900">
-            The receipt generators, ranked
+        {/* Write-ups, not ranked */}
+        <section className="mt-16" aria-labelledby="tools-heading">
+          <h2 id="tools-heading" className="text-2xl font-bold text-slate-900">
+            Each tool in brief
           </h2>
 
-          {/* #1 — Makecepeit (disclosed) */}
-          <article className="mt-8 rounded-2xl border-2 border-indigo-200 bg-indigo-50/50 p-6">
-            <div className="flex items-baseline gap-3">
-              <span className="text-sm font-bold text-indigo-600">#1</span>
-              <h3 className="text-xl font-bold text-slate-900">
-                {SITE.name}{" "}
-                <span className="text-sm font-medium text-slate-500">
-                  (our tool)
-                </span>
-              </h3>
-            </div>
-            <p className="mt-3 leading-relaxed text-slate-600">
-              A free, AI-powered{" "}
-              <Link href="/create" className="font-medium text-indigo-600 hover:underline">
-                receipt maker
-              </Link>{" "}
-              with {BRAND_COUNT} named-brand templates (a{" "}
-              <Link href="/brands/walmart" className="font-medium text-indigo-600 hover:underline">
-                Walmart receipt generator
-              </Link>
-              , Target, Starbucks and more), category templates such as a{" "}
-              <Link href="/templates/restaurant" className="font-medium text-indigo-600 hover:underline">
-                restaurant receipt
-              </Link>
-              , a{" "}
-              <Link href="/templates/pharmacy" className="font-medium text-indigo-600 hover:underline">
-                pharmacy receipt
-              </Link>{" "}
-              and{" "}
-              <Link href="/templates/gas-station" className="font-medium text-indigo-600 hover:underline">
-                gas receipts
-              </Link>
-              , live preview, and PDF plus high-resolution PNG export.
-              You can build, preview and download with no signup; free
-              downloads carry a watermark, and Pro removes it — with
-              unlimited AI generation — from a weekly plan you can cancel in one click.
-            </p>
-            <p className="mt-3 text-sm font-medium text-slate-500">
-              Pricing: Free · Pro $3/wk, $7.99/mo or $49/yr, renewing until cancelled · Best for: anyone
-              who wants the most templates and AI at the lowest transparent
-              price.
-            </p>
-            <div className="mt-4">
-              <Link
-                href="/create"
-                className="inline-block rounded-full bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
-              >
-                Start free
-              </Link>
-            </div>
-          </article>
-
           {/* Tracked competitors with full vs pages */}
-          {COMPETITORS.map((c, i) => (
+          {COMPETITORS.map((c) => (
             <article
               key={c.slug}
               className="mt-6 rounded-2xl border border-slate-200 bg-white p-6"
             >
               <div className="flex items-baseline gap-3">
-                <span className="text-sm font-bold text-slate-500">#{i + 2}</span>
                 <h3 className="text-xl font-bold text-slate-900">{c.name}</h3>
               </div>
               <p className="mt-1 text-sm text-slate-500">{c.tagline}</p>
@@ -269,21 +195,18 @@ export default function AlternativesPage() {
           ))}
 
           {/* Other well-known alternatives (lighter cards) */}
-          {OTHER_ALTERNATIVES.map((o, i) => (
+          {OTHER_ALTERNATIVES.map((o) => (
             <article
               key={o.name}
               className="mt-6 rounded-2xl border border-slate-200 bg-white p-6"
             >
               <div className="flex items-baseline gap-3">
-                <span className="text-sm font-bold text-slate-500">
-                  #{COMPETITORS.length + 2 + i}
-                </span>
                 <h3 className="text-xl font-bold text-slate-900">{o.name}</h3>
               </div>
               <p className="mt-3 leading-relaxed text-slate-600">{o.blurb}</p>
               <p className="mt-3 text-sm text-slate-500">
                 <span className="font-medium text-slate-600">Pricing:</span>{" "}
-                {o.pricing} · <span className="font-medium text-slate-600">Best for:</span>{" "}
+                {o.pricing} · <span className="font-medium text-slate-600">Fits:</span>{" "}
                 {o.bestFor}
               </p>
               <div className="mt-4">
@@ -298,6 +221,58 @@ export default function AlternativesPage() {
               </div>
             </article>
           ))}
+          {/* Makecepeit, last and labelled as ours; not ranked */}
+          <article className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
+            <div className="flex items-baseline gap-3">
+              <h3 className="text-xl font-bold text-slate-900">
+                {SITE.name}{" "}
+                <span className="text-sm font-medium text-slate-500">
+                  (our tool)
+                </span>
+              </h3>
+            </div>
+            <p className="mt-3 leading-relaxed text-slate-600">
+              A free, AI-powered{" "}
+              <Link href="/create" className="font-medium text-indigo-600 hover:underline">
+                receipt maker
+              </Link>{" "}
+              with {BRAND_COUNT} named-brand templates (a{" "}
+              <Link href="/brands/walmart" className="font-medium text-indigo-600 hover:underline">
+                Walmart receipt generator
+              </Link>
+              , Target, Starbucks and more), category templates such as a{" "}
+              <Link href="/templates/restaurant" className="font-medium text-indigo-600 hover:underline">
+                restaurant receipt
+              </Link>
+              , a{" "}
+              <Link href="/templates/pharmacy" className="font-medium text-indigo-600 hover:underline">
+                pharmacy receipt
+              </Link>{" "}
+              and{" "}
+              <Link href="/templates/gas-station" className="font-medium text-indigo-600 hover:underline">
+                gas receipts
+              </Link>
+              , live preview, and PDF plus high-resolution PNG export.
+              You can build, preview and download with no signup; free
+              downloads carry a watermark, and Pro removes it — with
+              unlimited AI generation — from a weekly plan you can cancel in one click.
+            </p>
+            <p className="mt-3 text-sm font-medium text-slate-500">
+              Pricing: Free (watermarked downloads) · Pro $3/wk, $7.99/mo or
+              $49/yr, renewing until cancelled · Fits: a specific store&apos;s
+              layout, AI drafting or PDF export. For a free download with no
+              watermark, MakeReceipt&apos;s free templates or ReceiptBaker fit
+              better.
+            </p>
+            <div className="mt-4">
+              <Link
+                href="/create"
+                className="inline-block rounded-full bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
+              >
+                Start free
+              </Link>
+            </div>
+          </article>
         </section>
 
         {/* How we compared */}
@@ -319,14 +294,15 @@ export default function AlternativesPage() {
             <code className="rounded bg-slate-100 px-1 py-0.5 text-sm">/pricing</code>{" "}
             and{" "}
             <code className="rounded bg-slate-100 px-1 py-0.5 text-sm">/membership</code>{" "}
-            back to its homepage, so its tier prices genuinely are not public —
-            that absence is a finding, not a gap in our research. Two competitors
+            back to its homepage, so its prices can only be read on its sign-up
+            page, and we link that page instead. Two competitors
             changed their pricing between our July and {PRICING_AS_OF} reviews,
             which is why we re-check rather than let a page age quietly.
           </p>
           <p className="mt-4 leading-relaxed text-slate-600">
-            We are the makers of {SITE.name}, so treat our verdicts as
-            interested. We list it first and label it as ours, we name the things
+            We are the makers of {SITE.name}, so treat our judgement as
+            interested. We list it last, label it as ours and don&apos;t rank
+            the tools against each other; we name the things
             competitors do better on their dedicated comparison pages, and we
             don&apos;t claim a rival lacks a feature we couldn&apos;t confirm
             either way — those are marked as unconfirmed in the table above.
