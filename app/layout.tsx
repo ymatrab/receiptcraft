@@ -51,12 +51,14 @@ export const metadata: Metadata = {
   },
   // Proves host ownership to the platforms that need it: Bing Webmaster Tools,
   // which is also what feeds Microsoft Copilot's citations, and Pinterest, which
-  // needs a claimed domain before Pins can carry our attribution. Both are public
+  // needs a claimed domain before Pins can carry our attribution, plus a business
+  // profile listing (business-profile-verification). All are public
   // by design — they identify the site, they do not grant access to it.
   verification: {
     other: {
       "msvalidate.01": "3A3CD96A324801E10FE17EF579BD3073",
       "p:domain_verify": "429322499f78d824d1e5358ab7923c5e",
+      "business-profile-verification": "AtuOmxAaJLGF4ICnyGqKkykVTE5vS8Biw2z1_sEWP4o",
     },
   },
   robots: {
