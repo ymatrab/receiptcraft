@@ -175,12 +175,12 @@ export const COMPETITORS: Competitor[] = [
     // /pricing and /membership serve the homepage; prices live on /signup.
     pricingUrl: "https://makereceipt.com/signup",
     tagline: "The long-established, membership-based receipt maker",
-    seoTitle: "Makecepeit vs MakeReceipt: Which Receipt Maker Wins in 2026?",
+    seoTitle: "Makecepeit vs MakeReceipt: Receipt Makers Compared (2026)",
     seoDescription:
-      "Makecepeit vs MakeReceipt compared: pricing, templates, AI generation, PDF & PNG export and watermarks. See which free receipt maker fits your needs in 2026.",
+      "Makecepeit vs MakeReceipt compared: pricing, templates, AI generation, PDF & PNG export and watermarks, and which one fits which need in 2026.",
     h1: "Makecepeit vs MakeReceipt",
     intro:
-      `MakeReceipt is one of the oldest online receipt makers, with a broad template library and a membership model that removes watermarks. Makecepeit is a newer, AI-powered receipt maker with ${BRAND_COUNT} named-brand templates, transparent low pricing, and no signup to start building. Here is an honest, field-by-field comparison.`,
+      `MakeReceipt is one of the oldest online receipt makers, with a broad template library and a membership model that removes watermarks. Makecepeit is a newer, AI-powered receipt maker with ${BRAND_COUNT} named-brand templates, published prices, and no signup to start building; its free downloads carry a watermark. We make Makecepeit, so here is a field-by-field comparison that also says where MakeReceipt is the better pick.`,
     overview:
       "MakeReceipt bills itself as the original online receipt maker. It has a large library of category templates (restaurant, gas, grocery, retail, taxi, parking and more — about 600 by its own count), supports multiple currencies, and needs no sign-up to start. Its free templates download without a watermark; Standard and Pro templates carry one until you join. The two memberships are priced on its sign-up page rather than a pricing page — $7.99 and $12.79 a month when we read it on 2026-12-14.",
     strengths: [
@@ -211,7 +211,7 @@ export const COMPETITORS: Competitor[] = [
       transparent_pricing: partial("Priced on the sign-up page, not a pricing page"),
     },
     verdict:
-      `If you want a long-established tool and a generic category template is enough, MakeReceipt is a proven option, and its free templates carry no watermark. But if you want AI-assisted receipts, ${BRAND_COUNT} specific brand templates, both PDF and PNG export, and pricing you can see before you commit, Makecepeit is the stronger, more transparent choice — and you can build a full receipt for free before spending anything.`,
+      `It depends on what the receipt is for. If a generic category template is enough, MakeReceipt's free templates give you a clean download with no watermark and no account, which Makecepeit's free tier does not. If you need a specific store's layout, an AI draft from a sentence, or both PDF and PNG, Makecepeit has those, with prices published up front and a watermark on free downloads until you pay for Pro.`,
     chooseUs: [
       "You want an AI generator to draft a receipt from a plain-text description",
       "You need a specific store's look (Walmart, Target, CVS, Starbucks…)",
@@ -247,12 +247,12 @@ export const COMPETITORS: Competitor[] = [
     url: "https://www.receiptfaker.com",
     pricingUrl: "https://www.receiptfaker.com/pricing",
     tagline: "A free, no-signup receipt maker with retailer templates",
-    seoTitle: "Makecepeit vs ReceiptFaker: Best Free Receipt Maker in 2026?",
+    seoTitle: "Makecepeit vs ReceiptFaker: Free Receipt Makers Compared (2026)",
     seoDescription:
-      "Makecepeit vs ReceiptFaker compared: free tiers, brand templates, AI generation, PDF & PNG export and legitimacy. Find the best free receipt maker for 2026.",
+      "Makecepeit vs ReceiptFaker compared: free tiers, watermarks, brand templates, AI generation and PDF & PNG export, and which one fits which need in 2026.",
     h1: "Makecepeit vs ReceiptFaker",
     intro:
-      "ReceiptFaker is a free, browser-based receipt maker with 100+ retailer templates and no signup to use. Makecepeit covers the same free, fast use case but adds an AI generator, saved receipt history, PDF and PNG export, and a record-keeping-first stance. Here is how the two compare, honestly.",
+      "ReceiptFaker is a free, browser-based receipt maker with 100+ retailer templates and no signup to use. Makecepeit covers the same free, fast use case and adds an AI generator, saved receipt history on Pro, and PDF as well as PNG export; its free downloads carry a watermark. We make Makecepeit, so weigh that as you read the comparison below.",
     overview:
       "ReceiptFaker offers 100+ templates for major retailers (Walmart, Target, CVS and more), works in the browser with no download, and is mobile-friendly. It is still free to use without an account, and it also sells monthly and yearly subscriptions whose selling points are removing watermarks and unlimited downloads. It carries prominent disclaimers that receipts are for legitimate business, creative and educational use only.",
     strengths: [
@@ -282,7 +282,7 @@ export const COMPETITORS: Competitor[] = [
       transparent_pricing: yes("Monthly and yearly prices listed"),
     },
     verdict:
-      `For a quick, free receipt with no account, both tools do the job. Makecepeit pulls ahead when you want to draft receipts with AI, save and re-open your history, export as both PDF and PNG, or work from a library of ${BRAND_COUNT} specific brands. Makecepeit also leads with a legitimate record-keeping and design-mockup positioning rather than a 'fake' framing.`,
+      `For a quick, free receipt with no account, both tools do the job, and ReceiptFaker's form is the simpler of the two. Makecepeit is the fit when you want to draft receipts with AI, re-open past receipts, export a PDF, or need one of ${BRAND_COUNT} specific store layouts. Both sell a paid plan to remove watermarks: ReceiptFaker at $16 a month, Makecepeit from $3 a week.`,
     chooseUs: [
       "You want an AI generator and saved receipt history",
       "You need reliable PDF and high-resolution PNG export",
@@ -294,9 +294,9 @@ export const COMPETITORS: Competitor[] = [
     ],
     faqs: [
       {
-        question: "Is Makecepeit better than ReceiptFaker?",
+        question: "Should I use Makecepeit or ReceiptFaker?",
         answer:
-          `They overlap on the free, no-signup basics. Makecepeit adds an AI generator, saved history, PDF plus PNG export, and ${BRAND_COUNT} named-brand templates, so it's the better fit if you need more than a single quick receipt.`,
+          `They overlap on the free, no-signup basics. For a single quick receipt, ReceiptFaker is enough. Makecepeit adds an AI generator, saved history on Pro, PDF as well as PNG export, and ${BRAND_COUNT} named-brand templates, which matter if you make receipts regularly. We make Makecepeit.`,
       },
       {
         question: "Is ReceiptFaker free?",
@@ -323,7 +323,7 @@ export const COMPETITORS: Competitor[] = [
       "Makecepeit vs ReceiptBaker compared: AI receipt generation, templates, pricing transparency, PDF & PNG export. See which receipt maker to pick in 2026.",
     h1: "Makecepeit vs ReceiptBaker",
     intro:
-      `ReceiptBaker is a receipt generator that offers an AI receipt tool, a custom receipt maker and a content blog covering topics like rental receipts. Makecepeit also offers AI generation, plus ${BRAND_COUNT} named-brand templates and pricing you can see before you buy. Here is a fair, side-by-side look.`,
+      `ReceiptBaker is a receipt generator that offers an AI receipt tool, a custom receipt maker and a content blog covering topics like rental receipts. Makecepeit also offers AI generation, plus ${BRAND_COUNT} named-brand templates and PDF export, but its free downloads carry a watermark where ReceiptBaker's don't. We make Makecepeit; here is a side-by-side look.`,
     overview:
       "ReceiptBaker provides a receipt generator, an AI receipt generator, a custom receipt maker and a template library, alongside an active blog (how-to guides, rental payment receipts and more). Read in a browser on 2026-12-14, its homepage and FAQ say the generator is completely free, with no watermark and no sign-up, and downloads PNG images. Its two paid plans — weekly and monthly — meter AI generations and photorealistic renders. Its pricing page renders prices in the browser rather than in the served HTML, so an automated check comes back empty.",
     strengths: [
@@ -411,9 +411,9 @@ export const OTHER_ALTERNATIVES: OtherAlternative[] = [
     name: "Receiptmakerly",
     url: "https://receiptmakerly.com",
     blurb:
-      "A polished receipt maker with custom fonts and a wide style library. Subscription-only — there is no free tier listed.",
-    pricing: "$8.90/mo or $47/yr (no free tier; checked 14 Dec 2026)",
-    bestFor: "Users who want custom fonts and don't mind a paid-only tool.",
+      "A polished receipt maker with custom fonts and a wide style library. Subscription-only, with no free tier, but every plan includes all templates and watermark-free PDF or PNG export, and receipts can be emailed to a customer.",
+    pricing: "$8.90/mo or $47/yr, 14-day refund policy (no free tier; checked 15 Dec 2026)",
+    bestFor: "Regular use on a flat subscription, with custom fonts and PDF export.",
   },
   {
     name: "ExpressExpense",

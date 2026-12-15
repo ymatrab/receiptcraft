@@ -1045,6 +1045,7 @@ export function compareReviewedAt(slug: string): string {
     RENEWAL_TERMS_UPDATED,
     COMPARE_COPY_UPDATED,
     COMPARE_PREVIEW_UPDATED,
+    SELF_RANKING_REMOVED,
     linksChangedNov16(`/compare/${slug}`) ? LINKS_NOV16_UPDATED : null,
     // 2026-11-20: /compare/receiptbaker links the two other comparisons.
     slug === "receiptbaker" ? "2026-11-20" : null,
@@ -1056,6 +1057,12 @@ export function compareReviewedAt(slug: string): string {
     slug === "receiptfaker" ? "2026-12-07" : null,
   );
 }
+
+// 2026-12-15: every comparison page and /alternatives stopped ranking Makecepeit
+// first: no "#1", "Wins" or "Best" titles, verdicts that say which tool fits
+// which need, and Receiptmakerly re-read on its own site. Visible copy on all
+// four pages, so their sitemap dates move; competitor review dates don't.
+const SELF_RANKING_REMOVED = "2026-12-15";
 
 // 2026-10-27: the Starbucks receipt preview on every comparison page lost its
 // generic heading and now prints its "Barista" line (see BRANDS_RECEIPT_UPDATED).
@@ -1079,6 +1086,7 @@ export function alternativesUpdated(): string {
     RENEWAL_TERMS_UPDATED,
     ALTERNATIVES_COPY_UPDATED,
     ALTERNATIVES_LINKS_UPDATED,
+    SELF_RANKING_REMOVED,
     // 2026-11-24: our own entry says Pro is a weekly plan cancelled in one
     // click, not a one-time pass.
     "2026-11-24",
