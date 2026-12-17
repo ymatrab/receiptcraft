@@ -59,6 +59,12 @@ export const POSTS_HIDDEN_FROM_GOOGLE: ReadonlySet<string> = new Set([
   // 71 impressions, 1 click and 0 builder opens from Sep 4 to Dec 2. Bring it
   // back only after a rewrite where every figure links its primary source.
   "receipt-statistics",
+  // Added 2026-12-17 after reviewing the last 17 posts untouched since summer.
+  // Sep 3 – Dec 2: receipt-vs-ticket earned 109 impressions and 0 clicks on
+  // noise queries ("recipe meaning ticket"); receipt-book-vs-digital earned 15
+  // impressions and 0 clicks, and its query belongs to how-to-fill-out-a-receipt-book
+  // (1,005 impressions). Both stay live for visitors.
+  "receipt-vs-ticket", "receipt-book-vs-digital",
 ]);
 
 export function isHiddenFromGoogle(slug: string): boolean {
