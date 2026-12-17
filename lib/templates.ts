@@ -1475,15 +1475,15 @@ export const TEMPLATES: ReceiptTemplate[] = [
       {
         heading: "Under $1,000, and $1,000 or more",
         body:
-          "The {cite:ato-tax-invoices|ATO} sets two levels. Under $1,000, a tax invoice needs to show it is intended to be a tax invoice, the seller's identity and ABN, the date, a brief description with quantity and price, and the GST, which can be shown as an amount or, where it is exactly one-eleventh of the total, as the words 'Total price includes GST'. From $1,000, it must also show the buyer's identity or ABN.",
+          "The {cite:ato-tax-invoices|ATO} sets two levels. Under $1,000, a tax invoice needs to show it is intended to be a tax invoice, the seller's identity and ABN, the date, a brief description with quantity and price, the GST, which can be shown as an amount or, where it is exactly one-eleventh of the total, as the words 'Total price includes GST', and how far each sale on it is taxable. From $1,000, it must also show the buyer's identity or ABN.",
       },
       {
         heading: "When a customer asks for one",
         body:
-          "If a customer asks for a tax invoice, the ATO requires you to provide it within 28 days, unless the sale was $82.50 or less including GST. Business customers ask because they generally need a tax invoice to claim the GST credit on the purchase. Keep a copy of every one you issue.",
+          "If a customer asks for a tax invoice, the {cite:ato-tax-invoices-when|ATO} requires you to provide it within 28 days, unless the sale was $82.50 or less including GST. Business customers ask because they generally need a tax invoice to claim the GST credit on the purchase. Keep a copy of every one you issue.",
       },
     ],
-    sources: ["ato-tax-invoices"],
+    sources: ["ato-tax-invoices", "ato-tax-invoices-when"],
     faqs: [
       {
         question: "What must an Australian tax invoice include?",
@@ -1573,7 +1573,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       {
         heading: "What Ontario law requires",
         body:
-          "Under {cite:on-rta-s109|section 109 of the Residential Tenancies Act, 2006}, a landlord must give a tenant or former tenant a receipt for rent, a rent deposit, arrears or any other amount paid, free of charge, when asked. A former tenant can ask for up to 12 months after the tenancy ends.\n\n{cite:on-reg-516-06|Ontario Regulation 516/06} sets the minimum contents: the rental unit address, the tenant names, the amount and date of each payment, and what each payment was for. Refusing to give a receipt on request is an offence under the Act, and disputes go to the Landlord and Tenant Board.",
+          "Under {cite:on-rta-s109|section 109 of the Residential Tenancies Act, 2006}, a landlord must give a tenant or former tenant a receipt for rent, a rent deposit, arrears or any other amount paid, free of charge, when asked. A former tenant can ask for up to 12 months after the tenancy ends.\n\n{cite:on-reg-516-06|Ontario Regulation 516/06} sets the minimum contents: the rental unit address, the tenant names, the amount and date of each payment and what it was for, the landlord's name, and the signature of the landlord or an authorized agent. Refusing to give a receipt on request is an offence under the Act, and disputes go to the Landlord and Tenant Board.",
       },
       {
         heading: "One receipt or twelve",
@@ -1745,7 +1745,7 @@ export const TEMPLATES: ReceiptTemplate[] = [
       {
         heading: "When a landlord has to give a receipt",
         body:
-          "Whether a rent receipt is optional depends on where the property is — and in several states it is not optional at all. California is the broadest: {cite:ca-civ-1499|Civil Code § 1499} entitles anyone paying money to a receipt from the person who accepts it. New York is specific to rent — under {cite:ny-rpl-235-e|Real Property Law § 235-e} a landlord must give a written receipt whenever rent is paid by any means other than the tenant's own personal check, and the statute sets out what that receipt has to state.\n\nWashington ties the duty to cash: {cite:wa-rcw-59-18-063|RCW 59.18.063} requires a receipt for any payment made in cash, and on request for other payment methods. Massachusetts covers the money a tenant hands over at the start of a tenancy — {cite:ma-mgl-186-15b|G.L. c.186 § 15B} governs the receipt for a security deposit or last month's rent, down to what it has to contain.\n\nThose four are examples, not the full picture. Rules differ by state and sometimes by city, and the one that binds you is the one where the property sits — not where either party lives. Look yours up before assuming a receipt is a courtesy.",
+          "Whether a rent receipt is optional depends on where the property is — and in several states it is not optional at all. California is the broadest: {cite:ca-civ-1499|Civil Code § 1499} gives anyone paying what they owe, rent included, the right to require a written receipt from the person they pay. New York is specific to rent — under {cite:ny-rpl-235-e|Real Property Law § 235-e} a landlord must give a written receipt whenever rent is paid by any means other than the tenant's own personal check, and the statute sets out what that receipt has to state.\n\nWashington ties the duty to cash: {cite:wa-rcw-59-18-063|RCW 59.18.063} requires a receipt for any payment made in cash, and on request for other payment methods. Massachusetts covers the money a tenant hands over at the start of a tenancy — {cite:ma-mgl-186-15b|G.L. c.186 § 15B} governs the receipt for a security deposit or last month's rent, down to what it has to contain.\n\nThose four are examples, not the full picture. Rules differ by state and sometimes by city, and the one that binds you is the one where the property sits — not where either party lives. Look yours up before assuming a receipt is a courtesy.",
       },
       {
         heading: "Why cash rent is the case that matters",

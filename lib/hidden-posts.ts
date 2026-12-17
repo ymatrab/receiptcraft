@@ -53,6 +53,12 @@ export const POSTS_HIDDEN_FROM_GOOGLE: ReadonlySet<string> = new Set([
   // what-counts-as-proof-of-purchase already covers.
   "louis-vuitton-receipt", "home-depot-lowes-receipt-reprint",
   "proof-of-purchase-receipt-generator-pdf",
+  // Added 2026-12-17 (January 2027 core update prep). "25 Receipt Statistics
+  // for 2026": most entries carry no figure ("surveys find large majorities")
+  // and none links its source, a third is about receipt fraud, and it earned
+  // 71 impressions, 1 click and 0 builder opens from Sep 4 to Dec 2. Bring it
+  // back only after a rewrite where every figure links its primary source.
+  "receipt-statistics",
 ]);
 
 export function isHiddenFromGoogle(slug: string): boolean {
