@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
-import { getPost, getPostSlugs, authorSlug } from "@/lib/sanity/queries";
+import { getPost, getPostSlugs, authorSlug, postContentUpdated, postLastModified } from "@/lib/sanity/queries";
 import { consolidationTarget } from "@/lib/consolidated-posts";
 import { isHiddenFromGoogle } from "@/lib/hidden-posts";
 import { urlForImage, sanityImageProps, sanityImageDimensions } from "@/lib/sanity/client";
@@ -242,15 +242,10 @@ export default async function BlogPostPage({
   const post = await getPost(slug);
   if (!post) notFound();
 
-  // dateModified must never precede datePublished. Bulk-authored posts carry an
-  // _updatedAt from before their scheduled publish date, so only trust it when
-  // it is genuinely later than publication.
-  const dateModified =
-    post._updatedAt &&
-    post.publishedAt &&
-    new Date(post._updatedAt).getTime() > new Date(post.publishedAt).getTime()
-      ? post._updatedAt
-      : post.publishedAt;
+  // The hand-set "Content updated" date, never Sanity's _updatedAt — see
+  // postContentUpdated in lib/sanity/queries.ts. The sitemap uses the same rule.
+  const contentUpdated = postContentUpdated(post);
+  const dateModified = postLastModified(post);
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -451,16 +446,18 @@ export default async function BlogPostPage({
               {new Date(post.publishedAt).toLocaleDateString()}
             </time>
           )}
-          {/* Freshness signal: show "Updated" when revised at least a day after publishing. */}
-          {post._updatedAt &&
-            post.publishedAt &&
-            new Date(post._updatedAt).getTime() - new Date(post.publishedAt).getTime() >
-              24 * 60 * 60 * 1000 && (
-              <>
-                <span>·</span>
-                <span>Updated {new Date(post._updatedAt).toLocaleDateString()}</span>
-              </>
-            )}
+          {/* "Updated" only when the text really changed (hand-set in Sanity). */}
+          {contentUpdated && (
+            <>
+              <span>·</span>
+              <span>
+                Updated{" "}
+                <time dateTime={contentUpdated}>
+                  {new Date(contentUpdated).toLocaleDateString()}
+                </time>
+              </span>
+            </>
+          )}
         </div>
 
         {post.mainImage && (

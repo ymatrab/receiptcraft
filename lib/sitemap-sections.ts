@@ -6,7 +6,7 @@ import { EXAMPLES, exampleHiddenFromGoogle } from "@/lib/examples";
 import { LIVE_INTENT_PAGES, storeGuideFor } from "@/lib/intent-pages";
 import { COMPETITORS } from "@/lib/comparisons";
 import * as C from "@/lib/content-dates";
-import { getAllPosts } from "@/lib/sanity/queries";
+import { getAllPosts, postLastModified } from "@/lib/sanity/queries";
 import { POSTS_HIDDEN_FROM_GOOGLE } from "@/lib/hidden-posts";
 
 /**
@@ -79,17 +79,14 @@ function core(): MetadataRoute.Sitemap {
 }
 
 /**
- * When a post last changed, for the sitemap: its publish date, or its Sanity
- * update date when that is genuinely later. Mirrors the dateModified rule in
- * app/blog/[slug]/page.tsx — the sitemap and the page must not disagree about
- * when a post was last touched.
+ * When a post last changed, for the sitemap: the same rule as the page's
+ * "Updated" line and BlogPosting dateModified (postLastModified), so the
+ * sitemap and the page never disagree. Hand-set, not Sanity's _updatedAt, so a
+ * link swap does not send an unchanged post to IndexNow as fresh.
  */
-function lastTouched(p: { publishedAt?: string; _updatedAt?: string }): Date {
-  const published = p.publishedAt ? new Date(p.publishedAt) : null;
-  const updated = p._updatedAt ? new Date(p._updatedAt) : null;
-  if (published && updated && updated.getTime() > published.getTime()) return updated;
-  if (published) return published;
-  return d(C.STATIC_UPDATED);
+function lastTouched(p: { publishedAt?: string; contentUpdatedAt?: string }): Date {
+  const iso = postLastModified(p);
+  return iso ? new Date(iso) : d(C.STATIC_UPDATED);
 }
 
 /** URLs for one section. Async only because the blog reads from Sanity. */
@@ -167,10 +164,6 @@ export async function sectionUrls(id: SectionId): Promise<MetadataRoute.Sitemap>
         // its last run, so rewriting a 2026-08 post left it stamped 2026-08 and
         // it was never resubmitted — while the post's own BlogPosting schema
         // already reported the new dateModified. The two now agree.
-        //
-        // Same guard as app/blog/[slug]/page.tsx: bulk-authored posts carry an
-        // _updatedAt from before their scheduled publish date, so _updatedAt is
-        // only trusted when it is genuinely later than publication.
         lastModified: lastTouched(p),
       }));
     }

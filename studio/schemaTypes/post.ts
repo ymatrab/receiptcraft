@@ -36,6 +36,13 @@ export const post = defineType({
       validation: (r) => r.required(),
     }),
     defineField({
+      name: "contentUpdatedAt",
+      title: "Content updated",
+      type: "datetime",
+      description:
+        "Set only when text a reader sees really changed (a rewrite, a corrected fact, a new section). Leave it alone for link swaps, typos and formatting. It is shown as \"Updated\" on the post and sent to search engines, so a date with no real change is a false freshness claim.",
+    }),
+    defineField({
       name: "body",
       title: "Body",
       type: "array",

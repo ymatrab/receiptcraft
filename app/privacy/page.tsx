@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE } from "@/lib/site";
+import { PRIVACY_UPDATED, formatReviewed } from "@/lib/content-dates";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -15,7 +16,7 @@ export default function PrivacyPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
       <h1 className="text-4xl font-bold tracking-tight text-slate-900">Privacy Policy</h1>
-      <p className="mt-3 text-sm text-slate-500">Last updated: December 14, 2026</p>
+      <p className="mt-3 text-sm text-slate-500">{`Last updated: ${formatReviewed(PRIVACY_UPDATED)}`}</p>
 
       <div className="mt-8 space-y-5 leading-relaxed text-slate-600">
         <H2>The short version</H2>
