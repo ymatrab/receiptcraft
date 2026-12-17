@@ -10,11 +10,14 @@ export interface BlogPostStub {
   excerpt?: string;
   publishedAt?: string;
   /**
-   * When the document last changed in Sanity. Carried on the stub, not just the
-   * full post, because the sitemap is built from the list — and a sitemap that
-   * only knows publishedAt cannot tell IndexNow that a post was corrected.
+   * When a reader-visible part of the post last really changed, set by hand in
+   * Sanity ("Content updated"). Not Sanity's own `_updatedAt`: that moves on any
+   * edit, even a one-link swap, and showing it as "Updated" would claim
+   * freshness the text does not have — the thing Google's freshness guidance
+   * warns about. Carried on the stub because the sitemap is built from the list.
+   * Read it through `postLastModified`, never directly.
    */
-  _updatedAt?: string;
+  contentUpdatedAt?: string;
   mainImage?: import("@sanity/image-url/lib/types/types").SanityImageSource;
   category?: string;
 }
@@ -32,21 +35,45 @@ export interface BlogPost extends BlogPostStub {
   authorSlug?: string;
   authorJobTitle?: string;
   faqs?: BlogPostFaq[];
-  _updatedAt?: string;
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * The date a post was last really changed, or null when it has not changed
+ * since publication. One rule for the page's "Updated" line, its BlogPosting
+ * `dateModified` and the sitemap, so the three can never disagree.
+ *
+ * Only a `contentUpdatedAt` at least a day after `publishedAt` counts: a same-day
+ * correction is part of publishing, and a date before publication (bulk-authored
+ * posts were written before their scheduled date) would make dateModified
+ * precede datePublished.
+ */
+export function postContentUpdated(p: { publishedAt?: string; contentUpdatedAt?: string }): string | null {
+  if (!p.publishedAt || !p.contentUpdatedAt) return null;
+  const updated = new Date(p.contentUpdatedAt).getTime();
+  const published = new Date(p.publishedAt).getTime();
+  if (Number.isNaN(updated) || Number.isNaN(published)) return null;
+  return updated - published >= DAY_MS ? p.contentUpdatedAt : null;
+}
+
+/** `postContentUpdated`, or the publish date when the post has not changed since. */
+export function postLastModified(p: { publishedAt?: string; contentUpdatedAt?: string }): string | undefined {
+  return postContentUpdated(p) ?? p.publishedAt;
 }
 
 // Only published posts whose publish date has passed — lets Sanity schedule posts.
 const PUBLISHED = `_type == "post" && !(_id in path("drafts.**")) && publishedAt <= now()`;
 
 const LIST_QUERY = groq`*[${PUBLISHED}] | order(publishedAt desc){
-  _id, _updatedAt, title, "slug": slug.current, excerpt, publishedAt, mainImage,
+  _id, contentUpdatedAt, title, "slug": slug.current, excerpt, publishedAt, mainImage,
   "category": category->title
 }`;
 
 const SLUGS_QUERY = groq`*[${PUBLISHED}].slug.current`;
 
 const POST_QUERY = groq`*[${PUBLISHED} && slug.current == $slug][0]{
-  _id, _updatedAt, title, "slug": slug.current, excerpt, publishedAt, mainImage, body,
+  _id, contentUpdatedAt, title, "slug": slug.current, excerpt, publishedAt, mainImage, body,
   seoTitle, seoDescription, faqs, "category": category->title,
   "authorName": author->name, "authorSlug": author->slug.current, "authorJobTitle": author->jobTitle
 }`;
