@@ -67,7 +67,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "Is it legal to make your own receipt?",
-    a: "Yes. Issuing a receipt is an ordinary business act, and in several US states it is a legal duty rather than an option — California entitles anyone who pays money to a receipt, and Washington requires one for rent paid in cash. What matters is not that a receipt was produced but whether it accurately records a transaction that actually happened.",
+    a: "Yes. Issuing a receipt is an ordinary business act, and in several US states it is a legal duty rather than an option — California gives anyone paying what they owe the right to require a written receipt, and Washington requires one for rent paid in cash. What matters is not that a receipt was produced but whether it accurately records a transaction that actually happened.",
   },
   {
     q: "What should I do if I lost a receipt?",
@@ -172,7 +172,7 @@ export default function ReceiptLegalityPage() {
           <li>
             <CitedSentence
               id="ca-civ-1499"
-              sentence="California is the broadest: {source} entitles anyone who pays money to demand a receipt from the person who accepts it."
+              sentence="California is the broadest: {source} gives anyone paying what they owe the right to require a written receipt from the person they pay."
             />
           </li>
           <li>

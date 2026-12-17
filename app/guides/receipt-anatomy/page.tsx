@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE, absoluteUrl } from "@/lib/site";
 import { Cite, CitedSentence, SourceList } from "@/components/Sources";
-import { SOURCES, citationJsonLd, lastVerified, type SourceId } from "@/lib/sources";
+import { SOURCES, citationJsonLd, type SourceId } from "@/lib/sources";
+import { GUIDES_UPDATED } from "@/lib/content-dates";
 
 export const metadata: Metadata = {
   title: "Anatomy of a Receipt: Every Field Explained",
@@ -286,7 +287,9 @@ const definedTermSetJsonLd = {
     inDefinedTermSet: absoluteUrl("/guides/receipt-anatomy"),
   })),
   citation: citationJsonLd(PAGE_SOURCES),
-  dateModified: lastVerified(PAGE_SOURCES),
+  // The guide's own text date, as in the sitemap — not the newest source
+  // check, which would move dateModified when no text changed.
+  dateModified: GUIDES_UPDATED,
 };
 
 const breadcrumbJsonLd = {

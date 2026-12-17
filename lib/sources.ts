@@ -43,7 +43,7 @@ export const SOURCES = S({
     publisher: "Internal Revenue Service",
     url: "https://www.irs.gov/publications/p463",
     jurisdiction: "US",
-    verifiedAt: "2026-08-19",
+    verifiedAt: "2026-12-17",
     supports:
       "What a receipt must show to substantiate a business expense: amount, date, place and the nature of the expense.",
   },
@@ -53,7 +53,7 @@ export const SOURCES = S({
     publisher: "Internal Revenue Service",
     url: "https://www.irs.gov/publications/p503",
     jurisdiction: "US",
-    verifiedAt: "2026-11-03",
+    verifiedAt: "2026-12-17",
     supports:
       "The care provider identification test: the provider's name, address and taxpayer identification number (or 'Tax-Exempt'), Form W-10, and due diligence.",
   },
@@ -63,7 +63,7 @@ export const SOURCES = S({
     publisher: "Internal Revenue Service",
     url: "https://www.irs.gov/publications/p583",
     jurisdiction: "US",
-    verifiedAt: "2026-08-19",
+    verifiedAt: "2026-12-17",
     supports:
       "Which sales and purchase records a business is expected to keep, and that receipts are supporting documents for gross receipts.",
   },
@@ -73,7 +73,7 @@ export const SOURCES = S({
     publisher: "Internal Revenue Service",
     url: "https://www.irs.gov/pub/irs-pdf/p1771.pdf",
     jurisdiction: "US",
-    verifiedAt: "2026-08-19",
+    verifiedAt: "2026-12-17",
     supports:
       "The $250 written-acknowledgement threshold, and the statement about whether any goods or services were provided in return for the gift.",
   },
@@ -83,7 +83,7 @@ export const SOURCES = S({
     publisher: "Internal Revenue Service",
     url: "https://www.irs.gov/publications/p527",
     jurisdiction: "US",
-    verifiedAt: "2026-08-19",
+    verifiedAt: "2026-12-17",
     supports: "The rental income and expense records a landlord is expected to keep.",
   },
   "ftc-auto-warranties": {
@@ -92,7 +92,7 @@ export const SOURCES = S({
     publisher: "Federal Trade Commission",
     url: "https://consumer.ftc.gov/articles/auto-warranties-and-auto-service-contracts",
     jurisdiction: "US",
-    verifiedAt: "2026-10-05",
+    verifiedAt: "2026-12-17",
     supports:
       "A dealer cannot deny warranty coverage because routine maintenance was done elsewhere; owners should keep records and receipts of oil changes and other maintenance.",
   },
@@ -102,7 +102,7 @@ export const SOURCES = S({
     publisher: "U.S. Environmental Protection Agency",
     url: "https://www.epa.gov/section608/section-608-technician-certification",
     jurisdiction: "US",
-    verifiedAt: "2026-10-05",
+    verifiedAt: "2026-12-17",
     supports:
       "Technicians who maintain, service, repair or dispose of equipment that could release refrigerants must be certified, including for most substitute refrigerants such as HFCs since 2018.",
   },
@@ -115,21 +115,35 @@ export const SOURCES = S({
     // CBIC's taxpayer-services flyer, hosted by the GST Council. It restates
     // rule 46 of the CGST Rules. The rule page itself on
     // taxinformation.cbic.gov.in fails TLS from automated fetches.
-    verifiedAt: "2026-10-19",
+    verifiedAt: "2026-12-17",
     supports:
       "The particulars a GST tax invoice must contain (supplier GSTIN, a serial number of up to sixteen characters unique for the financial year, date, recipient details, HSN code, description, quantity, taxable value, rate and amount of each tax, place of supply with State for inter-State supplies, reverse charge, signature); that composition dealers and suppliers of only exempt supplies issue a bill of supply instead; and the triplicate (goods) and duplicate (services) copies.",
   },
   "ato-tax-invoices": {
     id: "ato-tax-invoices",
-    title: "Tax invoices",
+    title: "What your tax invoice needs to include",
     publisher: "Australian Taxation Office",
-    url: "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/tax-invoices",
+    // 2026-12-17: the old /gst/tax-invoices address is now a short hub; the
+    // details moved to this page and to "When and how to issue tax invoices"
+    // (ato-tax-invoices-when). Read in Chrome; the page says "Last updated
+    // 15 December 2026". The site returns 403 to scripted fetches.
+    url: "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/tax-invoices/what-your-invoice-needs-to-include",
     jurisdiction: "AU",
-    // Read through the ATO page as indexed (the site returns 403 to fetches).
-    verifiedAt: "2026-10-05",
+    verifiedAt: "2026-12-17",
     botBlocked: true,
     supports:
-      "What a tax invoice must show under $1,000 and from $1,000, that GST may be shown as 'Total price includes GST' when it is one-eleventh of the total, and that one must be provided within 28 days on request except for sales of $82.50 or less.",
+      "The 7 details a tax invoice for a sale under $1,000 must show (intended as a tax invoice, seller's identity and ABN, date, description with quantity and price, GST — or 'Total price includes GST' when it is exactly one-eleventh of the total — and the extent each sale is taxable), and that from $1,000 it must also show the buyer's identity or ABN.",
+  },
+  "ato-tax-invoices-when": {
+    id: "ato-tax-invoices-when",
+    title: "When and how to issue tax invoices",
+    publisher: "Australian Taxation Office",
+    url: "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/tax-invoices/when-and-how-to-issue-tax-invoices",
+    jurisdiction: "AU",
+    verifiedAt: "2026-12-17",
+    botBlocked: true,
+    supports:
+      "If a customer asks for a tax invoice it must be provided within 28 days, unless the sale was $82.50 (including GST) or less.",
   },
   "on-rta-s109": {
     id: "on-rta-s109",
@@ -139,7 +153,7 @@ export const SOURCES = S({
     jurisdiction: "CA-ON",
     // e-Laws renders the statute with JavaScript, so automated checks see an
     // empty page; the text was confirmed through secondary legal sources.
-    verifiedAt: "2026-10-05",
+    verifiedAt: "2026-12-17",
     botBlocked: true,
     supports:
       "A landlord must give a tenant or former tenant a receipt for rent and other payments free of charge on request; a former tenant may ask within 12 months after the tenancy ends.",
@@ -150,10 +164,10 @@ export const SOURCES = S({
     publisher: "Government of Ontario",
     url: "https://www.ontario.ca/laws/regulation/060516",
     jurisdiction: "CA-ON",
-    verifiedAt: "2026-10-05",
+    verifiedAt: "2026-12-17",
     botBlocked: true,
     supports:
-      "A receipt under s. 109 must include at minimum the rental unit address, the tenant names, the amount and date of each payment, and what each payment was for.",
+      "A receipt under s. 109 must include at minimum the rental unit address, the tenant names, the amount and date of each payment and what it was for, the landlord's name, and the signature of the landlord or an authorized agent.",
   },
   "irs-pub-531": {
     id: "irs-pub-531",
@@ -161,7 +175,7 @@ export const SOURCES = S({
     publisher: "Internal Revenue Service",
     url: "https://www.irs.gov/publications/p531",
     jurisdiction: "US",
-    verifiedAt: "2026-08-19",
+    verifiedAt: "2026-12-17",
     supports: "How tips are treated and reported, as distinct from employer-set service charges.",
   },
   "irs-rr-2012-18": {
@@ -170,7 +184,7 @@ export const SOURCES = S({
     publisher: "Internal Revenue Service",
     url: "https://www.irs.gov/pub/irs-drop/rr-12-18.pdf",
     jurisdiction: "US",
-    verifiedAt: "2026-08-19",
+    verifiedAt: "2026-12-17",
     supports:
       "An automatic gratuity added by the restaurant is a service charge, not a tip — the distinction shown on large-party checks.",
   },
@@ -182,7 +196,7 @@ export const SOURCES = S({
     publisher: "U.S. Code (Cornell Legal Information Institute)",
     url: "https://www.law.cornell.edu/uscode/text/15/1681c",
     jurisdiction: "US",
-    verifiedAt: "2026-08-19",
+    verifiedAt: "2026-12-17",
     supports:
       "The FACTA truncation rule: an electronically printed receipt may show no more than the last 5 digits of the card number, and must not show the expiration date.",
   },
@@ -212,7 +226,7 @@ export const SOURCES = S({
     publisher: "EUR-Lex, Publications Office of the European Union",
     url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006L0112",
     jurisdiction: "EU",
-    verifiedAt: "2026-08-19",
+    verifiedAt: "2026-12-17",
     supports: "The particulars an EU VAT invoice must carry, including the VAT identification number and the rate applied.",
   },
   "hmrc-vat-notice-700": {
@@ -221,7 +235,7 @@ export const SOURCES = S({
     publisher: "HM Revenue & Customs",
     url: "https://www.gov.uk/guidance/vat-guide-notice-700",
     jurisdiction: "UK",
-    verifiedAt: "2026-10-05",
+    verifiedAt: "2026-12-17",
     supports: "What a UK VAT invoice must contain, and when a simplified (less-detailed) VAT invoice is allowed.",
   },
   "hmrc-vat-700-pro-forma": {
@@ -230,7 +244,7 @@ export const SOURCES = S({
     publisher: "HM Revenue & Customs",
     url: "https://www.gov.uk/guidance/vat-guide-notice-700#pro-forma-invoices",
     jurisdiction: "UK",
-    verifiedAt: "2026-10-18",
+    verifiedAt: "2026-12-17",
     supports: "A pro forma invoice cannot be used to reclaim VAT, should be marked 'this is not a VAT invoice', and must be followed by a proper VAT invoice once the goods are supplied or payment is received.",
   },
   "hmrc-vat-700-credit-notes": {
@@ -239,7 +253,7 @@ export const SOURCES = S({
     publisher: "HM Revenue & Customs",
     url: "https://www.gov.uk/guidance/vat-guide-notice-700#valid-credit-debit-note",
     jurisdiction: "UK",
-    verifiedAt: "2026-10-18",
+    verifiedAt: "2026-12-17",
     supports: "A valid credit note reflects a genuine mistake, overcharge or agreed reduction, is issued within 14 days of the refund, and shows its own number and date, both parties' details, what is credited with quantities and amounts, the VAT rate and amount credited, and the number and date of the original invoice.",
   },
 
@@ -250,8 +264,11 @@ export const SOURCES = S({
     publisher: "California Legislative Information",
     url: "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1499",
     jurisdiction: "US-CA",
-    verifiedAt: "2026-08-19",
-    supports: "A person paying money is entitled to a receipt from the person accepting it.",
+    verifiedAt: "2026-12-17",
+    // 2026-12-17: the section reads "A debtor has a right to require from his
+    // creditor a written receipt for any property delivered in performance of
+    // an obligation." The old summary ("anyone paying money") was broader.
+    supports: "A debtor has the right to require a written receipt from the creditor for anything delivered in performance of an obligation, such as a payment.",
   },
   "ny-rpl-235-e": {
     id: "ny-rpl-235-e",
@@ -260,7 +277,7 @@ export const SOURCES = S({
     publisher: "New York State Senate",
     url: "https://www.nysenate.gov/legislation/laws/RPP/235-E",
     jurisdiction: "US-NY",
-    verifiedAt: "2026-08-19",
+    verifiedAt: "2026-12-17",
     supports:
       "A landlord must give a written rent receipt when rent is paid by any means other than the tenant's personal check, and what that receipt must state.",
   },
@@ -270,7 +287,7 @@ export const SOURCES = S({
     publisher: "Washington State Legislature",
     url: "https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.063",
     jurisdiction: "US-WA",
-    verifiedAt: "2026-08-19",
+    verifiedAt: "2026-12-17",
     supports: "A landlord must provide a receipt for any payment made in cash, and on request for other payment methods.",
   },
   "ma-mgl-186-15b": {

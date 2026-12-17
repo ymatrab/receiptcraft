@@ -873,7 +873,10 @@ export const GUIDES_UPDATED = "2026-08-20";
 // 2026-11-20: recreating a receipt is described as for your own files, no longer for an expense claim.
 // 2026-12-07: the lost-receipt FAQ and section now send readers to the
 // merchant, a bank statement or a missing-receipt form; no recreating.
-export const GUIDES_LEGALITY_UPDATED = "2026-12-07";
+// 2026-12-17: the California sentence (text and FAQ) now matches Civil Code
+// § 1499 — a debtor may require a written receipt — instead of "anyone who pays
+// money", which was broader than the statute.
+export const GUIDES_LEGALITY_UPDATED = "2026-12-17";
 // 2026-08-31: free-tier limits changed — see STATIC_UPDATED above.
 // 2026-12-07: source links are re-checked by a link-checking script; the
 // "monthly" promise is gone; "Responsible use" no longer lists replacing lost
@@ -1331,7 +1334,20 @@ const TEMPLATES_CLAIM_WORDING: ReadonlySet<string> = new Set([
 const COFFEE_FAQ_UPDATED = "2026-12-07";
 const CLAIM_FAQ_DEC07: ReadonlySet<string> = new Set(["coffee-shop", "hardware-store-receipt", "fuel-bill", "oil-change-receipt"]);
 
+// 2026-12-17 source re-check (January 2027 core update prep): text changed on
+// three templates. tax-invoice-australia lists the 7th ATO detail (how far each
+// sale is taxable) and cites the ATO page that holds the 28-day rule;
+// rent-receipt-ontario adds the landlord's name and signature that O. Reg.
+// 516/06 s. 9 requires; rent-receipt states California § 1499 as the statute
+// words it. Templates whose only change is a newer "Sources checked" date keep
+// their own date: no text of theirs changed.
+const SOURCE_RECHECK_UPDATED = "2026-12-17";
+const TEMPLATES_SOURCE_RECHECK: ReadonlySet<string> = new Set([
+  "tax-invoice-australia", "rent-receipt-ontario", "rent-receipt",
+]);
+
 export function templateReviewedAt(t: ReceiptTemplate): string {
+  if (TEMPLATES_SOURCE_RECHECK.has(t.slug)) return SOURCE_RECHECK_UPDATED;
   if (TEMPLATES_RENEWAL_TERMS.has(t.slug)) return RENEWAL_TERMS_UPDATED;
   if (CLAIM_FAQ_DEC07.has(t.slug)) return COFFEE_FAQ_UPDATED;
   if (t.slug === "payment-receipt") return PAYMENT_APPS_RETIRED_UPDATED;
