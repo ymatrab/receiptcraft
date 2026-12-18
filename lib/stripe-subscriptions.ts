@@ -118,22 +118,50 @@ export async function cancelCustomerSubscriptions(
 }
 
 /**
- * Has this account ever bought a one-time pass, or been given one by hand?
+ * The day Stripe started taking every payment and granting Pro by itself.
+ * Before it, Shopify orders were fulfilled by hand from /admin/members, so a
+ * `manual_…` row from then may be a paid order. From then on a `manual_…` row
+ * is a gift: nobody paid for it, so nobody was sold "a pass that never renews".
+ */
+const STRIPE_LIVE_SINCE = "2026-10-16T00:00:00Z";
+
+/**
+ * When renewing plans went on sale (merge of claude/auto-renew, 19:56 UTC).
+ * A pass sold after it was only sold because of something else: earlier pass
+ * history, which counts on its own, a gift, or a renewing checkout that failed
+ * and fell back to a pass. None of those makes the buyer a pre-renewal customer.
+ */
+const RENEWALS_SINCE = "2026-11-25T20:00:00Z";
+
+/**
+ * Has this account bought a one-time pass from before renewing plans existed?
  *
  * Those buyers were sold Pro as "a pass that never renews", and the owner's
  * decision (2026-11-24) is that auto-renewal is for new buyers only — so they
  * keep buying passes. Only `sub_` rows are subscriptions; everything else
  * (`cs_…` Checkout passes, `manual…` grants and Shopify orders) is a pass.
+ *
+ * What counts (owner decision, 2026-12-18 — gifts should not lock anyone out
+ * of a renewing plan):
+ *  - a `manual_…` row only from before Stripe went live, when it may be a
+ *    hand-fulfilled Shopify order. After that it is a gift nobody paid for.
+ *    A re-grant keeps the row's first `created_at`, so an old Shopify buyer
+ *    given more time later still counts;
+ *  - any other pass only from before renewing plans went on sale.
+ * A row with no date counts: it might be a paid order.
  */
 export async function hasPassHistory(userId: string, admin: Admin = createAdminClient()): Promise<boolean> {
   const { data, error } = await admin
     .from("subscriptions")
-    .select("id")
+    .select("id, created_at")
     .eq("user_id", userId)
-    .not("id", "like", "sub_%")
-    .limit(1);
+    .not("id", "like", "sub_%");
   if (error) throw error;
-  return (data?.length ?? 0) > 0;
+  return (data ?? []).some((row) => {
+    if (!row.created_at) return true;
+    const cutoff = String(row.id).startsWith("manual") ? STRIPE_LIVE_SINCE : RENEWALS_SINCE;
+    return new Date(row.created_at as string) < new Date(cutoff);
+  });
 }
 
 /** The account's newest subscription row, or null when it has never had one. */
