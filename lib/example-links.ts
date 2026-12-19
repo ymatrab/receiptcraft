@@ -1,4 +1,4 @@
-import { EXAMPLES, type Example } from "./examples";
+import { EXAMPLES, LIVE_EXAMPLES, type Example } from "./examples";
 import { BRAND_TEMPLATES } from "./brands";
 
 /**
@@ -58,4 +58,27 @@ export function examplesForBrand(brandSlug: string): Example[] {
  */
 export function examplesForTemplate(templateSlug: string): Example[] {
   return EXAMPLES.filter((ex) => ex.base === templateSlug && !brandSlugForExample(ex));
+}
+
+/**
+ * The examples a brand or template page links today: live ones only, since a
+ * retired example redirects back to that same page (2026-12-19). The two
+ * functions above keep the full list because lib/content-dates.ts dates pages
+ * by the links they gained on 2026-11-16, and that history must not move.
+ */
+export function liveExamplesForBrand(brandSlug: string): Example[] {
+  return LIVE_EXAMPLES.filter((ex) => brandSlugForExample(ex) === brandSlug);
+}
+
+export function liveExamplesForTemplate(templateSlug: string): Example[] {
+  return LIVE_EXAMPLES.filter((ex) => ex.base === templateSlug && !brandSlugForExample(ex));
+}
+
+/**
+ * Where a retired example redirects (2026-12-19): its brand page, where the
+ * visitor can make that receipt, or the template it was built on.
+ */
+export function retiredExampleTarget(ex: Example): string {
+  const brand = brandSlugForExample(ex);
+  return brand ? `/brands/${brand}` : `/templates/${ex.base}`;
 }

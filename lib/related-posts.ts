@@ -1,5 +1,5 @@
 import { getAllPosts, type BlogPostStub } from "./sanity/queries";
-import { CONSOLIDATED_POSTS } from "./consolidated-posts";
+import { isRetiredPost } from "./consolidated-posts";
 import { BRAND_TEMPLATES } from "./brands";
 import { TEMPLATES } from "./templates";
 
@@ -237,7 +237,7 @@ export async function relatedPostsForHub(
   // cannot link at a URL that 301s away; the derived lists come from
   // getAllPosts, which already excludes them.
   const curated = (POSTS_BY_HUB[hub] ?? [])
-    .filter((p) => !CONSOLIDATED_POSTS.has(p.slug))
+    .filter((p) => !isRetiredPost(p.slug))
     .slice(-MAX_RELATED)
     .reverse();
   const brand = BRAND_HUB.exec(hub);

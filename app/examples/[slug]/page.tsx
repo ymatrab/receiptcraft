@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Reviewed from "@/components/Reviewed";
 import { exampleReviewedAt } from "@/lib/content-dates";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import {
   getExample,
   receiptFromExample,
@@ -13,8 +13,7 @@ import {
   exampleDetailText,
   exampleClosingText,
   exampleDateText,
-  EXAMPLE_SLUGS,
-  EXAMPLES,
+  LIVE_EXAMPLES,
   exampleHiddenFromGoogle,
 } from "@/lib/examples";
 import { docFromReceiptData } from "@/lib/sections";
@@ -25,7 +24,7 @@ import { creativeWorkJsonLd } from "@/lib/schema";
 import ReceiptDocPaper from "@/components/receipt/ReceiptDocPaper";
 import OfferBar from "@/components/OfferBar";
 import { BRAND_TEMPLATES } from "@/lib/brands";
-import { brandSlugForExample } from "@/lib/example-links";
+import { brandSlugForExample, retiredExampleTarget } from "@/lib/example-links";
 
 // 2026-11-16: the brand page is the sell page for these examples' queries
 // ("starbucks receipt template", "home depot receipt generator").
@@ -55,7 +54,9 @@ function exampleHeading(slug: string, brand: string): string {
 }
 
 export function generateStaticParams() {
-  return EXAMPLE_SLUGS.map((slug) => ({ slug }));
+  // Live examples only: a retired one redirects, so pre-rendering it would
+  // build a page nobody sees.
+  return LIVE_EXAMPLES.map((e) => ({ slug: e.slug }));
 }
 
 export async function generateMetadata({
@@ -83,15 +84,6 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: `/examples/${ex.slug}` },
-    // Examples with no Google impressions in 90 days (2026-12-05) and, since
-    // 2026-12-14, examples with no text written for them are kept out of
-    // Google's index only (lib/examples.ts exampleHiddenFromGoogle), the way
-    // the templated receipt-help guides are. `robots` itself stays
-    // index/follow, so Bing and other engines keep them, and visitors see no
-    // difference.
-    ...(exampleHiddenFromGoogle(ex)
-      ? { robots: { index: true, follow: true, googleBot: { index: false, follow: true } } }
-      : {}),
     openGraph: {
       title,
       description,
@@ -121,6 +113,9 @@ export default async function ExamplePage({
   const { slug } = await params;
   const ex = getExample(slug);
   if (!ex) notFound();
+  // Retired 2026-12-19 (lib/examples.ts LIVE_EXAMPLES): an example with no
+  // text of its own sends visitors to the page where they can make it.
+  if (exampleHiddenFromGoogle(ex)) permanentRedirect(retiredExampleTarget(ex));
 
   const data = receiptFromExample(ex);
   const total = exampleTotal(ex);
@@ -131,11 +126,11 @@ export default async function ExamplePage({
 
   // Related examples: the next six in the same category, wrapping round. A
   // plain slice(0, 6) sent every page in a category to the same six examples.
-  const pool = EXAMPLES.filter((e) => e.base === ex.base);
+  const pool = LIVE_EXAMPLES.filter((e) => e.base === ex.base);
   const at = pool.findIndex((e) => e.slug === ex.slug);
   const related = (pool.length > 1
     ? Array.from({ length: Math.min(6, pool.length - 1) }, (_, i) => pool[(at + 1 + i) % pool.length])
-    : EXAMPLES.filter((e) => e.slug !== ex.slug).slice(0, 6));
+    : LIVE_EXAMPLES.filter((e) => e.slug !== ex.slug).slice(0, 6));
 
   // The brand's own template page, when there is one: examples had no link to it.
   // Matched in lib/example-links.ts (drops a leading "The", knows aliases),

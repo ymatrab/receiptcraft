@@ -762,6 +762,13 @@ export const INTENT_CITED_UPDATED = "2026-09-01";
 // show their own currency, tax label and date order, examples link their
 // brand page, and the first batch gained hand-written scenarios and notes.
 export const EXAMPLES_UPDATED = "2026-10-08";
+// 2026-12-19: the /examples index lists only the 84 live examples (it listed
+// 291 across 25 pages); the 207 retired ones redirect. Its own date, so the
+// example pages keep theirs.
+export const EXAMPLES_INDEX_UPDATED = "2026-12-19";
+// 2026-12-19: /blog no longer lists the 66 removed posts (lib/removed-posts.ts).
+// STATIC_UPDATED also stamps /contact and /authors, which did not change.
+export const BLOG_INDEX_UPDATED = "2026-12-19";
 
 // 2026-11-16: the Starbucks and Home Depot paint examples' main button opens
 // the brand page, and both Home Depot examples now link it at all (the

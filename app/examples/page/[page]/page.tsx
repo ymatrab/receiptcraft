@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
 import ExamplesGrid from "@/components/ExamplesGrid";
 import { EXAMPLES_TOTAL_PAGES } from "@/lib/examples";
 import { fitSeoDescription } from "@/lib/seo-description";
@@ -36,6 +36,8 @@ export default async function ExamplesPaged({
   const n = Number(page);
   if (!Number.isInteger(n) || n < 1) notFound();
   if (n === 1) redirect("/examples");
-  if (n > EXAMPLES_TOTAL_PAGES) notFound();
+  // 2026-12-19: retiring the examples with no text of their own cut the index
+  // from 25 pages to 7. The old page numbers send visitors to the first page.
+  if (n > EXAMPLES_TOTAL_PAGES) permanentRedirect("/examples");
   return <ExamplesGrid page={n} />;
 }

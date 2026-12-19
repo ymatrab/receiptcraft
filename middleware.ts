@@ -1,11 +1,33 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/middleware";
 import { supabaseConfigured } from "@/lib/supabase/config";
+import { isRemovedPost } from "@/lib/removed-posts";
 
 /** Signed-in-only areas, gated here rather than inside the pages. */
 const PROTECTED = ["/account"];
 
+/**
+ * 410 Gone for blog posts removed on 2026-12-19 (lib/removed-posts.ts). A page
+ * can only answer 404, and 410 tells crawlers the removal is deliberate, so
+ * they drop the URL sooner. Answered before the session refresh: nothing here
+ * needs it.
+ */
+function gone(): NextResponse {
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>This article was removed | Makecepeit</title></head><body style="font-family:system-ui,sans-serif;max-width:36rem;margin:4rem auto;padding:0 1rem;line-height:1.6"><h1>This article was removed</h1><p>We took it down while improving the blog.</p><p><a href="/blog">Read the blog</a> or <a href="/create">make a receipt</a>.</p></body></html>`;
+  return new NextResponse(html, {
+    status: 410,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "X-Robots-Tag": "noindex",
+      "Cache-Control": "public, max-age=3600",
+    },
+  });
+}
+
 export async function middleware(request: NextRequest) {
+  const removed = /^\/blog\/([a-z0-9-]+)\/?$/.exec(request.nextUrl.pathname);
+  if (removed && isRemovedPost(removed[1])) return gone();
+
   const { response, user } = await updateSession(request);
 
   const { pathname, search } = request.nextUrl;
