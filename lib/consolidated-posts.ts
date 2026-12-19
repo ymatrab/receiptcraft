@@ -1,3 +1,5 @@
+import { isRemovedPost } from "./removed-posts";
+
 /**
  * Blog posts folded into the page that should own their query.
  *
@@ -212,6 +214,10 @@ export const CONSOLIDATED_POSTS: ReadonlyMap<string, string> = new Map([
   ["editable-home-depot-receipt-template", "/brands/home-depot"],
   ["charity-donation-receipt-template", "/templates/donation-receipt"],
   ["donation-receipt-template", "/templates/donation-receipt"],
+  // 2026-12-19: two hidden posts with Google clicks, sent to the page that
+  // answers the same search (docs/hidden-and-redirected-pages-2026-12-19.md).
+  ["best-receipt-maker-reddit", "/create"],
+  ["proof-of-purchase-receipt-generator-pdf", "/blog/what-counts-as-proof-of-purchase"],
 ]);
 
 /** Where a consolidated post's URL should send readers, or null if it is live. */
@@ -219,7 +225,15 @@ export function consolidationTarget(slug: string): string | null {
   return CONSOLIDATED_POSTS.get(slug) ?? null;
 }
 
-/** Drop consolidated posts from any list of slugs or post stubs. */
+/**
+ * Whether a post's URL no longer shows the post: consolidated (redirects) or
+ * removed (410, lib/removed-posts.ts).
+ */
+export function isRetiredPost(slug: string): boolean {
+  return CONSOLIDATED_POSTS.has(slug) || isRemovedPost(slug);
+}
+
+/** Drop consolidated and removed posts from any list of slugs or post stubs. */
 export function withoutConsolidated<T extends { slug: string }>(posts: T[]): T[] {
-  return posts.filter((p) => !CONSOLIDATED_POSTS.has(p.slug));
+  return posts.filter((p) => !isRetiredPost(p.slug));
 }

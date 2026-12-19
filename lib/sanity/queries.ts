@@ -1,6 +1,6 @@
 import { groq } from "next-sanity";
 import { sanityClient } from "./client";
-import { CONSOLIDATED_POSTS, withoutConsolidated } from "../consolidated-posts";
+import { isRetiredPost, withoutConsolidated } from "../consolidated-posts";
 import { sanityConfigured } from "./config";
 
 export interface BlogPostStub {
@@ -99,9 +99,9 @@ export async function getPostSlugs(): Promise<string[]> {
   if (!sanityConfigured) return [];
   try {
     const slugs: string[] = await sanityClient.fetch(SLUGS_QUERY);
-    // Consolidated posts are redirected, so pre-rendering them would build a
-    // page nobody can reach.
-    return slugs.filter((s) => !CONSOLIDATED_POSTS.has(s));
+    // Consolidated posts are redirected and removed posts answer 410, so
+    // pre-rendering them would build a page nobody can reach.
+    return slugs.filter((s) => !isRetiredPost(s));
   } catch {
     return [];
   }
@@ -125,7 +125,7 @@ const LIVE_QUERY = groq`defined(*[${PUBLISHED} && slug.current == $slug][0]._id)
  * Scheduled posts answer false until their publishedAt passes.
  */
 export async function isPostLive(slug: string): Promise<boolean> {
-  if (!sanityConfigured || CONSOLIDATED_POSTS.has(slug)) return false;
+  if (!sanityConfigured || isRetiredPost(slug)) return false;
   try {
     return await sanityClient.withConfig({ useCdn: false }).fetch(LIVE_QUERY, { slug });
   } catch {

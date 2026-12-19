@@ -5,6 +5,7 @@ import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { getPost, getPostSlugs, authorSlug, postContentUpdated, postLastModified } from "@/lib/sanity/queries";
 import { consolidationTarget } from "@/lib/consolidated-posts";
 import { isHiddenFromGoogle } from "@/lib/hidden-posts";
+import { isRemovedPost } from "@/lib/removed-posts";
 import { urlForImage, sanityImageProps, sanityImageDimensions } from "@/lib/sanity/client";
 import { fitSeoDescription } from "@/lib/seo-description";
 import { absoluteUrl, SITE } from "@/lib/site";
@@ -238,6 +239,8 @@ export default async function BlogPostPage({
   // indexed URL and a live duplicate. See lib/consolidated-posts.ts.
   const consolidated = consolidationTarget(slug);
   if (consolidated) permanentRedirect(consolidated);
+  // Removed posts answer 410 from middleware.ts; this is the backstop.
+  if (isRemovedPost(slug)) notFound();
 
   const post = await getPost(slug);
   if (!post) notFound();

@@ -23,7 +23,7 @@ import { CitedText } from "@/components/Sources";
 import ContextLinks from "@/components/ContextLinks";
 import HandoffCard from "@/components/HandoffCard";
 import OfferBar from "@/components/OfferBar";
-import { examplesForBrand } from "@/lib/example-links";
+import { liveExamplesForBrand } from "@/lib/example-links";
 import { exampleSummary } from "@/lib/examples";
 
 interface Props {
@@ -105,7 +105,7 @@ export default async function BrandTemplatePage({ params }: Props) {
   // Worked examples of this brand's receipt. Examples linked their brand page,
   // but until 2026-11-16 no brand page linked back, so most examples had no
   // body link at all and several were crawled and left out of the index.
-  const examples = examplesForBrand(template.slug);
+  const examples = liveExamplesForBrand(template.slug);
 
   const faqJsonLd = {
     "@context": "https://schema.org",

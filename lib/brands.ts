@@ -1883,7 +1883,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       {
         heading: "Make a Best Buy laptop or TV receipt",
         body:
-          "Replace a sample line with the laptop or TV: type the model in the item name, put its SKU in the SKU field and set the price. Add a protection plan as its own line under it. The {link:/examples/best-buy-receipt-laptop|Best Buy laptop receipt example} shows one filled in.",
+          "Replace a sample line with the laptop or TV: type the model in the item name, put its SKU in the SKU field and set the price. Add a protection plan as its own line under it.",
       },
     ],
     faqs: [
@@ -4110,7 +4110,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       {
         heading: "Add snacks and drinks from the store",
         body:
-          "Add convenience items as extra lines under the fuel, each with its own price, and set the sales tax rate for your area. The {link:/examples/chevron-receipt-gas|Chevron receipt example} shows a fill-up with a store item.",
+          "Add convenience items as extra lines under the fuel, each with its own price, and set the sales tax rate for your area.",
       },
       {
         heading: "Fuel receipts for your own mileage records",

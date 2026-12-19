@@ -622,19 +622,6 @@ export function getExample(slug: string): Example | undefined {
 }
 
 /**
- * Pagination for the /examples index (page 1 = /examples, page N = /examples/page/N).
- * Each card renders a full receipt preview (~23 KB of DOM), so we cap the page
- * size to keep the HTML payload and DOM size reasonable for Core Web Vitals.
- */
-export const EXAMPLES_PER_PAGE = 12;
-export const EXAMPLES_TOTAL_PAGES = Math.max(1, Math.ceil(EXAMPLES.length / EXAMPLES_PER_PAGE));
-
-export function examplesForPage(page: number): Example[] {
-  const start = (page - 1) * EXAMPLES_PER_PAGE;
-  return EXAMPLES.slice(start, start + EXAMPLES_PER_PAGE);
-}
-
-/**
  * Examples Google is asked not to index (2026-12-05). These 38 had no Google
  * impressions at all from 3 September to 2 December 2026 (Search Console). The
  * owner's call after the 2026-12-03 demotion: pages that earned impressions get
@@ -679,4 +666,33 @@ export const EXAMPLES_HIDDEN_FROM_GOOGLE: ReadonlySet<string> = new Set([
 export function exampleHiddenFromGoogle(ex: Pick<Example, "slug" | "scenario" | "notes">): boolean {
   if (EXAMPLES_HIDDEN_FROM_GOOGLE.has(ex.slug)) return true;
   return !ex.scenario && !(ex.notes && ex.notes.length > 0);
+}
+
+/**
+ * 2026-12-19: the hidden examples are retired. Each one now redirects to its
+ * brand page, or to its template when the brand has none
+ * (app/examples/[slug]/page.tsx), and no list links it any more. The 207 pages
+ * earned 47 Google clicks (Sep 3 – Dec 2), 2 Bing clicks, and from Oct 24 to
+ * Dec 18 one purchase; no real backlink points at any of them. The owner
+ * approved it on 2026-12-19 (docs/hidden-and-redirected-pages-2026-12-19.md).
+ *
+ * The entries stay in EXAMPLES so their redirects and the history behind
+ * lib/content-dates.ts keep working. Writing a scenario and notes for one
+ * still brings it back: it leaves the hidden set, stops redirecting, and is
+ * listed again (move its date in lib/content-dates.ts too).
+ */
+export const LIVE_EXAMPLES: Example[] = EXAMPLES.filter((e) => !exampleHiddenFromGoogle(e));
+
+/**
+ * Pagination for the /examples index (page 1 = /examples, page N = /examples/page/N).
+ * Each card renders a full receipt preview (~23 KB of DOM), so we cap the page
+ * size to keep the HTML payload and DOM size reasonable for Core Web Vitals.
+ * Live examples only: a retired one redirects away.
+ */
+export const EXAMPLES_PER_PAGE = 12;
+export const EXAMPLES_TOTAL_PAGES = Math.max(1, Math.ceil(LIVE_EXAMPLES.length / EXAMPLES_PER_PAGE));
+
+export function examplesForPage(page: number): Example[] {
+  const start = (page - 1) * EXAMPLES_PER_PAGE;
+  return LIVE_EXAMPLES.slice(start, start + EXAMPLES_PER_PAGE);
 }
