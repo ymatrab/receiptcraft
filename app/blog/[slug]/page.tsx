@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
@@ -84,6 +85,28 @@ const LOST_RECEIPT_CATEGORY = "Lost Receipts";
  */
 const MISSING_RECEIPT_FORM = "/templates/missing-receipt-form";
 
+/**
+ * Table cells are stored as plain strings, and the seeder wrote some of them
+ * with markdown: "**Total due**", "[Sales receipt](/templates/sales-receipt)".
+ * Until 2026-12-19 readers saw the asterisks and brackets. This draws the two
+ * forms the cells use, bold and links, and leaves any other text as it is.
+ */
+function inlineCell(cell: string): ReactNode {
+  const parts: ReactNode[] = [];
+  const re = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(cell))) {
+    if (m.index > last) parts.push(cell.slice(last, m.index));
+    if (m[1] !== undefined) parts.push(<strong key={m.index}>{m[1]}</strong>);
+    else parts.push(<a key={m.index} href={m[3]}>{m[2]}</a>);
+    last = m.index + m[0].length;
+  }
+  if (last === 0) return cell;
+  if (last < cell.length) parts.push(cell.slice(last));
+  return parts;
+}
+
 // Inline body images (![alt](…) authored in the seeder) preserve their natural
 // aspect ratio — hero crops to 16:9, but in-content visuals can be any shape.
 const portableComponents: PortableTextComponents = {
@@ -128,7 +151,7 @@ const portableComponents: PortableTextComponents = {
                       key={i}
                       className="border border-slate-300 bg-slate-50 px-3 py-2 font-semibold text-slate-900"
                     >
-                      {cell}
+                      {inlineCell(cell)}
                     </th>
                   ))}
                 </tr>
@@ -142,7 +165,7 @@ const portableComponents: PortableTextComponents = {
                       key={ci}
                       className="border border-slate-300 px-3 py-2 align-top text-slate-700"
                     >
-                      {cell}
+                      {inlineCell(cell)}
                     </td>
                   ))}
                 </tr>
@@ -478,7 +501,7 @@ export default async function BlogPostPage({
           />
         )}
 
-        <div className="prose prose-slate mt-5 max-w-none sm:mt-8 prose-headings:font-bold prose-a:text-indigo-600">
+        <div className="prose prose-slate mt-5 max-w-none sm:mt-8 prose-headings:font-bold prose-a:text-indigo-600 prose-code:font-medium prose-code:before:content-none prose-code:after:content-none">
           {post.body ? (
             offerBody ? (
               <>
