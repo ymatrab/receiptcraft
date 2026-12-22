@@ -1486,4 +1486,55 @@ export const BRAND_DEPTH: Record<string, BrandDepth> = {
       { title: "Pennsylvania Department of Revenue: Sales, use and hotel occupancy tax", url: "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax" },
     ],
   },
+  // 2026-12-22 (4): Dick's Sporting Goods, Chevron and Epic Games, the next
+  // brand pages by Sep–Dec Google clicks. Facts read on each company's own site
+  // on 2026-12-22.
+  "dick-s-sporting-goods": {
+    lines: [
+      { label: "Store + address", meaning: "The store number with its address. The store on the template is invented." },
+      { label: "STR / REG / TRN / TEAMMATE", meaning: "Store, register, transaction and the number of the employee (teammate) who rang the sale." },
+      { label: "Item number + description", meaning: "A long item number before each product, then the product in capitals." },
+      { label: "Discount", meaning: "A markdown printed under the item it applies to, as on the two T-shirts in the sample." },
+      { label: "YOU SAVED", meaning: "The total of the discounts on the receipt." },
+      { label: "Sales Tax", meaning: "Tax on the total after discounts. The sample uses 8%: $174.94 taxed $14.00." },
+      { label: "Card rows", meaning: "Card brand and masked number, how the card was read, the authorisation code and the chip's application ID (AID)." },
+      { label: "ScoreCard", meaning: "The loyalty block with a masked member number. DICK'S says ScoreCard earns one point for every $1 and a $10 Reward for every 300 points." },
+      { label: "Survey code", meaning: "An invitation to rate the visit, with a code built from the store and transaction numbers." },
+    ],
+    note: "A DICK'S receipt is a thermal till slip that leads each line with an item number and prints the transaction's store, register and teammate numbers on one line at the top. The template's four items come to $184.94; a $10 discount on the T-shirts and 8% tax make $188.94.",
+    sources: [
+      { title: "DICK'S Sporting Goods: ScoreCard", url: "https://www.dickssportinggoods.com/s/scorecard" },
+    ],
+  },
+  chevron: {
+    lines: [
+      { label: "Station name + number", meaning: "The name printed at the top with the station number. The template uses an operator's name with the station number after it, as on the pump receipts it was modelled on." },
+      { label: "Pump#", meaning: "The pump that was used." },
+      { label: "STN / Invoice# / Auth#", meaning: "The station ID, the receipt's invoice number and the card authorisation code." },
+      { label: "Fuel line", meaning: "Grade and service (Regular/Self), the gallons pumped and the price per gallon. 11.405 gallons at $4.899 is $55.87." },
+      { label: "Tax", meaning: "Set to 0% on the template, so the fuel line is the total. Set a rate if your receipt shows sales tax on store items." },
+      { label: "Card", meaning: "The card used, with its last four digits." },
+      { label: "Rewards line", meaning: "A note about Chevron Texaco Rewards. Chevron says members earn 5 points per gallon with its everyday fuel offer at participating stations." },
+    ],
+    note: "A Chevron pump receipt is short: no list of items, just one fuel line with the gallons and the price per gallon, and the price is quoted to three decimals ($4.899), so the total rounds from the multiplication. Store purchases such as snacks are added as separate lines under the fuel.",
+    sources: [
+      { title: "Chevron Texaco Rewards", url: "https://www.chevrontexacorewards.com/" },
+    ],
+  },
+  "epic-games": {
+    lines: [
+      { label: "Invoice ID / Order ID", meaning: "The reference for the purchase and for the order inside it." },
+      { label: "Bill To", meaning: "The email address of the Epic Games account. The one on the template is invented." },
+      { label: "Order Date / Source", meaning: "When the order was placed and where, such as the Epic Games Store." },
+      { label: "Description / Publisher", meaning: "Each game on one line with its publisher under the title." },
+      { label: "Discounts", meaning: "A sale price or coupon, shown against the game it applies to." },
+      { label: "Tax", meaning: "Sales tax on the order after discounts. The sample uses 8.25%: $47.98 taxed $3.96." },
+      { label: "Payment", meaning: "The card used, with its last four digits." },
+      { label: "Refund line", meaning: "Epic's refund policy says PC and Mac products marked refundable can be refunded within 14 days of purchase if played for less than two hours; mobile purchases have two hours from purchase." },
+    ],
+    note: "An Epic Games Store receipt is an email, and it reads like an invoice: an invoice ID, an order ID and the account's email before the games, with each game's publisher listed under it. Epic's policy says purchases containing virtual currency or other consumables are not refundable. On the template, $49.98 of games less a $2.00 discount plus 8.25% tax comes to $51.94.",
+    sources: [
+      { title: "Epic Games Store refund policy", url: "https://legal.epicgames.com/store/refund-policy" },
+    ],
+  },
 };
