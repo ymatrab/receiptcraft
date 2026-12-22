@@ -534,7 +534,10 @@ export const BRAND_DEPTH: Record<string, BrandDepth> = {
       { label: "BAGS / SEATS", meaning: "Bags and seat choices are separate charges, because the fare covers neither." },
       { label: "TOTAL PAID", meaning: "The total charged for the booking." },
     ],
-    note: "Spirit sells the fare, bags and seats separately, so its receipt is longer than most airlines': each extra is a line, and the government fees are broken out one by one.",
+    note: "Spirit sold the fare, bags and seats separately, so its receipt is longer than most airlines': each extra is a line, and the government fees are broken out one by one. Spirit Airlines stopped flying on May 2, 2026, so a Spirit receipt is for a booking made before then.",
+    sources: [
+      { title: "NPR via OPB: Spirit Airlines ceases operations (May 2, 2026)", url: "https://www.opb.org/article/2026/05/02/spirit-airlines-says-it-will-cease-operations/" },
+    ],
   },
   bolt: {
     lines: [
@@ -1805,5 +1808,97 @@ export const BRAND_DEPTH: Record<string, BrandDepth> = {
     sources: [
       { title: "Menards: Rebate Center", url: "https://www.menards.com/main/rebates.html" },
     ],
+  },
+  // 2026-12-22 (8): Tractor Supply and Publix (template-only: tractorsupply.com
+  // answers Access Denied and publix.com redirects this Mac to its
+  // International page), TGI Fridays, Chili's, Coles, Nintendo eShop.
+  "tractor-supply": {
+    lines: [
+      { label: "Store # + address", meaning: "The store number and address. The template's are invented." },
+      { label: "Reg / Trans / Cashier", meaning: "The register, the transaction number and the cashier's first name." },
+      { label: "SKU first", meaning: "Each line starts with the item number, then the description, such as feed, bedding and dog food by brand and bag size." },
+      { label: "Quantity", meaning: "Two bags of pine shavings print as one line with the quantity." },
+      { label: "Sales Tax", meaning: "The sample uses 9.75%: Tennessee's 7% state rate plus the 2.75% maximum local rate. $98.95 taxed $9.65 makes $108.60." },
+      { label: "APPROVAL / ENTRY", meaning: "The card approval code and how the card was read (chip)." },
+      { label: "Neighbor's Club", meaning: "The loyalty member number, masked." },
+    ],
+    note: "A Tractor Supply receipt reads like a farm-store order: item numbers first, feed and bedding by the bag, and a Neighbor's Club line after the payment. Tennessee taxes most goods at 7% state plus up to 2.75% local, which is where the sample's 9.75% comes from.",
+    sources: [
+      { title: "Tennessee Department of Revenue: sales and use tax rates", url: "https://revenue.support.tn.gov/hc/en-us/articles/360058139672-SUT-13-Sales-and-Use-Tax-Rates-Overview" },
+    ],
+  },
+  "tgi-fridays": {
+    lines: [
+      { label: "Store # + address", meaning: "The restaurant number and address. The template's are invented." },
+      { label: "Server / Table / Guests / Check", meaning: "Who served, where, for how many, and the check number." },
+      { label: "Dishes + sides", meaning: "Each dish with its sides or how it was cooked (Medium) indented under it." },
+      { label: "Tax / Total", meaning: "The sample uses 8.25%: $67.55 taxed $5.57 makes $73.12." },
+      { label: "Card rows", meaning: "Card brand, masked number, authorisation code and Contactless entry." },
+      { label: "Tip / Total / signature", meaning: "The merchant copy's blanks for the tip, the final total and the signature, with suggested tips at 15, 18 and 20%." },
+      { label: "Fridays Rewards", meaning: "A line inviting the guest to join. TGI Fridays says members earn points with every dollar spent." },
+    ],
+    note: "A TGI Fridays receipt is a sit-down restaurant check: server, table and guest count at the top, then a signature copy where the tip is written in by hand. The total on the receipt is before tip.",
+    sources: [
+      { title: "TGI Fridays Rewards", url: "https://www.tgifridays.com/rewards" },
+    ],
+  },
+  "chili-s": {
+    lines: [
+      { label: "Restaurant name + number", meaning: "The location name and number, then the address. The template's are invented." },
+      { label: "Server / table / Guests", meaning: "The server, the table number and the guest count, then the check number." },
+      { label: "Order Type", meaning: "Dine In, To Go or delivery." },
+      { label: "Capitals and abbreviations", meaning: "Dishes in capitals and shortened, such as CAJUN CHKN PASTA, with combo names like TRIPLE DIPPER and 3 FOR ME." },
+      { label: "Total Tax", meaning: "The sample uses 8.25%: $49.45 taxed $4.08 makes $53.53." },
+      { label: "Rewards line", meaning: "An invitation to Chili's rewards. Chili's says members get free chips and salsa every visit when they spend $5 or more." },
+    ],
+    note: "A Chili's receipt is a sit-down check with the table number, guest count and order type at the top, dishes in shortened capitals, and a rewards invitation in the footer.",
+    sources: [
+      { title: "Chili's Rewards", url: "https://www.chilis.com/rewards" },
+    ],
+  },
+  coles: {
+    lines: [
+      { label: "Tax Invoice + ABN", meaning: "Coles Supermarkets Australia Pty Ltd and its ABN, which the government's ABN Lookup lists as active since 2000." },
+      { label: "Store / Register / Receipt", meaning: "Store number and name, the store manager's first name, the register and the receipt number. Self Checkout shows as the server." },
+      { label: "% before an item", meaning: "Marks a taxable item. The ATO lists biscuits, crackers and carbonated drinks as taxable, so the shortbread, crackers and Schweppes carry a %." },
+      { label: "* before an item", meaning: "Marks an item on special." },
+      { label: "PERKG lines", meaning: "Fruit and vegetables sold by weight, with the kilograms and the price per kilogram." },
+      { label: "Special", meaning: "The discount on a special, shown under the item." },
+      { label: "GST INCLUDED IN TOTAL", meaning: "The GST inside the total: one-eleventh of the taxable items." },
+      { label: "Total Savings", meaning: "What the specials saved on this shop." },
+    ],
+    note: "A Coles receipt is also its tax invoice, so it opens with the company name and ABN and marks taxable lines with a %. Fresh food such as fruit, milk and bacon is GST-free and carries no mark.",
+    sources: [
+      { title: "ABN Lookup: Coles Supermarkets Australia Pty Ltd", url: "https://abr.business.gov.au/ABN/View?abn=45004189708" },
+      { title: "Australian Taxation Office: Taxable food", url: "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/in-detail/your-industry/gst-and-food/taxable-food" },
+    ],
+  },
+  "nintendo-eshop": {
+    lines: [
+      { label: "Thank you for your purchase", meaning: "The opening of the emailed receipt." },
+      { label: "Nintendo Account", meaning: "The account the purchase was made on." },
+      { label: "Transaction No.", meaning: "The number Nintendo support asks for about a purchase." },
+      { label: "Platform", meaning: "The console the game is for, Nintendo Switch 2 on the sample." },
+      { label: "Purchased Item / Price", meaning: "The game and its price. Mario Kart World lists at $79.99 on Nintendo's US store." },
+      { label: "Tax", meaning: "Sales tax where it applies. The sample uses 8.25%: $6.60, for $86.59 in total." },
+      { label: "Payment", meaning: "The card used, by its last four digits." },
+    ],
+    note: "A Nintendo eShop receipt is an email with no store address: an account, a transaction number and the platform, then the game. Nintendo says it cannot refund or exchange mistaken purchases of downloaded games.",
+    sources: [
+      { title: "Nintendo: Mario Kart World (US store)", url: "https://www.nintendo.com/us/store/products/mario-kart-world-switch-2/" },
+      { title: "Nintendo Support: refund request for a downloaded game or DLC", url: "https://en-americas-support.nintendo.com/app/answers/detail/a_id/1981" },
+    ],
+  },
+  publix: {
+    lines: [
+      { label: "Barcode at the top", meaning: "Publix prints the receipt barcode above the store name, not at the bottom." },
+      { label: "Store name", meaning: "The shopping centre the store is in, then the address and phone. The template's are invented." },
+      { label: "Store Manager / cashier", meaning: "The manager's name and \"Your cashier was\" with the cashier's first name." },
+      { label: "Item lines", meaning: "Short capitals, with PUBLIX or PUB for the store brand and GW for GreenWise." },
+      { label: "Food Tax", meaning: "A separate line for the tax on food, which is taxed differently from other goods in many states." },
+      { label: "Debit rows", meaning: "Trace, reference and authorisation numbers, the masked account and how the card was read." },
+      { label: "Your Savings at Publix", meaning: "A starred box with the total saved on sale items." },
+    ],
+    note: "Publix receipts are easy to spot: the barcode sits at the top, the store is named after its shopping centre, and the savings print in a box of asterisks.",
   },
 };
