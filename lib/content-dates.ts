@@ -899,6 +899,11 @@ export const GUIDES_UPDATED = "2026-08-20";
 // § 1499 — a debtor may require a written receipt — instead of "anyone who pays
 // money", which was broader than the statute.
 export const GUIDES_LEGALITY_UPDATED = "2026-12-17";
+// /guides/receipt-requirements-by-country — new on 2026-12-22: what a receipt
+// or tax invoice must show in nine places, each rule read on the tax
+// authority's own page (Australia and India on 2026-12-17, the rest that
+// day). Its own constant, like the legality guide.
+export const GUIDES_BY_COUNTRY_UPDATED = "2026-12-22";
 // 2026-08-31: free-tier limits changed — see STATIC_UPDATED above.
 // 2026-12-07: source links are re-checked by a link-checking script; the
 // "monthly" promise is gone; "Responsible use" no longer lists replacing lost
