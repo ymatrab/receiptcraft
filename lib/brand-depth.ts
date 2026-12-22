@@ -1358,4 +1358,61 @@ export const BRAND_DEPTH: Record<string, BrandDepth> = {
       { title: "FAA: Passenger Facility Charge Program", url: "https://www.faa.gov/airports/pfc" },
     ],
   },
+  // 2026-12-22 (2): Grab, Planet Fitness and Uber Eats, the last of the 20
+  // most-clicked brand pages without a "How to read" section. Grab and Planet
+  // Fitness were read on their own sites on 2026-12-22; Uber Eats reuses the
+  // facts checked for its store guide on 2026-12-05 plus Uber's fee guide.
+  grab: {
+    lines: [
+      { label: "Booking ID", meaning: "The ride's booking reference, at the top of the ride details." },
+      { label: "Ride type", meaning: "The kind of ride booked, such as JustGrab." },
+      { label: "Distance", meaning: "Kilometres travelled and minutes taken." },
+      { label: "Pick-up / Drop-off", meaning: "Where the ride started and ended." },
+      { label: "Driver", meaning: "The driver-partner's name and the car's registration plate." },
+      { label: "Fare", meaning: "The ride fare in Singapore dollars, before fees and discounts." },
+      { label: "Platform Fee", meaning: "Grab says it levies a fee on each ride, sometimes known as a service fee, which it reinvests in the app, and that it is separate from the commission driver-partners pay Grab." },
+      { label: "ERP / Tolls", meaning: "Road pricing (ERP) and tolls for the route, on a line of their own." },
+      { label: "Promotion", meaning: "A promo or voucher, printed as a minus amount." },
+      { label: "Total Paid", meaning: "The amount charged and how it was paid, such as the GrabPay Wallet or a card." },
+    ],
+    note: "A Grab receipt is an email, not a printed slip, and it reads like a trip record: booking reference, route, driver and car first, then the fare and each fee. Grab says ride receipts arrive by email automatically after each trip once the email address in your profile is verified, and it cannot send e-receipts to an unverified address. The template is a Singapore ride in SGD: $15.60 fare, $0.90 platform fee and $1.00 ERP, less a $2.00 promotion, comes to $15.50.",
+    sources: [
+      { title: "Grab SG Help Centre: Request email copy of receipt", url: "https://help.grab.com/passenger/en-sg/360021981271" },
+      { title: "Grab: The Grab platform fee goes into making a better product", url: "https://www.grab.com/inside-grab/stories/the-grab-platform-fee-goes-into-making-a-better-product/" },
+    ],
+  },
+  "planet-fitness": {
+    lines: [
+      { label: "Membership Payment Receipt", meaning: "The heading: this records a dues payment, not a sale at a counter." },
+      { label: "Member / Member #", meaning: "The member's name and membership number." },
+      { label: "Plan", meaning: "Classic or PF Black Card. Planet Fitness says Classic memberships begin at $15 and PF Black Card memberships at $24.99, billed monthly, at participating locations." },
+      { label: "Home club", meaning: "The club that holds the membership. Planet Fitness's pricing page sends members to their home club for details." },
+      { label: "Billing date", meaning: "The day of the month the dues are charged." },
+      { label: "Monthly Dues", meaning: "One line for the month's dues. Planet Fitness says state and local taxes may apply; the sample shows none." },
+      { label: "Annual fee note", meaning: "Planet Fitness says memberships are subject to an annual fee of $49. On the template it is a note, because it is charged on its own date rather than with the monthly dues." },
+    ],
+    note: "A Planet Fitness receipt records a recurring payment, so it has one line for the dues and a block about the membership instead of a basket of items. Planet Fitness says a membership may include a 12-month commitment, the minimum number of months you will be billed; cancelling before then may mean a buyout fee, while a no-commitment membership can be cancelled at any time without one. The template shows a Black Card month at $24.99 with an invented member number.",
+    sources: [
+      { title: "Planet Fitness: Gym memberships", url: "https://www.planetfitness.com/gym-memberships" },
+    ],
+  },
+  "uber-eats": {
+    lines: [
+      { label: "Thanks for ordering + restaurant", meaning: "The greeting names the customer and the restaurant. Uber says the name on a receipt is the account name, so it changes when the account is updated." },
+      { label: "Delivered to / Courier / Order", meaning: "The delivery address, the courier's first name and the order reference." },
+      { label: "Items + options", meaning: "Each dish with its quantity and price; choices such as a spice level print beneath it." },
+      { label: "Subtotal", meaning: "The food total before fees, taxes and tip." },
+      { label: "Delivery Fee", meaning: "Uber describes it as a fee paid by the customer to cover the delivery cost." },
+      { label: "Service Fee", meaning: "A separate fee on the order; the template's amount is a placeholder." },
+      { label: "Taxes", meaning: "Tax on the order." },
+      { label: "Tip", meaning: "The tip for the courier, on its own line." },
+      { label: "Total + card", meaning: "The amount charged and the card or wallet used." },
+    ],
+    note: "An Uber Eats receipt is an email that lists each fee separately below the food, so the total is noticeably more than the dishes. Uber says the receipt is sent to the account's email address as soon as the order is completed, and is kept with the order in the app and on the web, where it can be downloaded. On the template, $33.40 of food plus $3.34 tax, a $2.49 delivery fee, a $4.15 service fee and a $5.00 tip makes $48.38.",
+    sources: [
+      { title: "Uber Help: How do I review and download a receipt?", url: "https://help.uber.com/en/ubereats/stores/article/how-do-i-review-and-download-a-receipt?nodeId=a683b199-2e7a-46a0-a525-6ca21dfb9c3f" },
+      { title: "Uber Help: How to check and download receipts", url: "https://help.uber.com/en/ubereats/restaurants/article/how-to-check-and-download-receipts?nodeId=8a0ddeab-b2f0-44f3-af77-bf2ecf0afb99" },
+      { title: "Uber: Grocery delivery fees, pricing and membership guide", url: "https://www.uber.com/us/en/blog/grocery-delivery-cost/" },
+    ],
+  },
 };

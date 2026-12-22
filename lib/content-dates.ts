@@ -605,6 +605,8 @@ const BRANDS_DEPTH_NOV28_UPDATED = "2026-11-28";
 // sample's points line and the Hermès sample's footer changed with them.
 const BRANDS_DEPTH_DEC22: ReadonlySet<string> = new Set([
   "kfc", "taco-bell", "petsmart", "dhl", "hermes", "exxon", "delta-airlines",
+  // Second batch the same day: Grab, Planet Fitness, Uber Eats.
+  "grab", "planet-fitness", "uber-eats",
 ]);
 const BRANDS_DEPTH_DEC22_UPDATED = "2026-12-22";
 
