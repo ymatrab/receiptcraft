@@ -11,7 +11,7 @@ import { previewFromTemplate } from "@/lib/receipt";
 import { docFromReceiptData } from "@/lib/sections";
 import { calcTotals, formatMoney } from "@/lib/format";
 import { SITE, absoluteUrl } from "@/lib/site";
-import { creativeWorkJsonLd } from "@/lib/schema";
+import { webApplicationJsonLd } from "@/lib/schema";
 import ReceiptDocPaper from "@/components/receipt/ReceiptDocPaper";
 import RelatedPosts from "@/components/RelatedPosts";
 import { TEMPLATES } from "@/lib/templates";
@@ -132,11 +132,12 @@ export default async function BrandTemplatePage({ params }: Props) {
     ],
   };
 
-  // What the page is, not just where it sits. `about` names the brand as a
-  // plain Thing — the page is about their receipts, and says nothing about who
-  // published it.
-  const workJsonLd = creativeWorkJsonLd({
-    name: template.name,
+  // What the page is, not just where it sits: the receipt builder on this
+  // brand's layout (WebApplication since 2026-12-22, CreativeWork before).
+  // `about` names the brand as a plain Thing — the page is about their
+  // receipts, and says nothing about who published it.
+  const workJsonLd = webApplicationJsonLd({
+    name: template.heading,
     description: template.seoDescription,
     path: `/brands/${template.slug}`,
     // shortName, not name: `about` takes the real-world entity ("Walmart"),
