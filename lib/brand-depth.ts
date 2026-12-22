@@ -1415,4 +1415,75 @@ export const BRAND_DEPTH: Record<string, BrandDepth> = {
       { title: "Uber: Grocery delivery fees, pricing and membership guide", url: "https://www.uber.com/us/en/blog/grocery-delivery-cost/" },
     ],
   },
+  // 2026-12-22 (3): Asda, Deliveroo, Balenciaga and Wawa, the next brand pages
+  // by Sep–Dec Google clicks without a "How to read" section. Every fact was
+  // read on 2026-12-22 on the company's own site or a government page.
+  asda: {
+    lines: [
+      { label: "Store + VAT No.", meaning: "The store's name and address, then the VAT registration number. The number on the template is invented." },
+      { label: "Till / Op", meaning: "The till number and the operator who served you." },
+      { label: "Items", meaning: "One product a line, in capitals, priced in pounds." },
+      { label: "Items sold", meaning: "A count of the lines above." },
+      { label: "Subtotal / TOTAL", meaning: "On the template VAT is included in the prices, so the total equals the subtotal." },
+      { label: "VAT @ 20%", meaning: "GOV.UK lists 20% as the standard rate for most goods and services and a zero rate for most food. In the sample only the washing-up liquid and kitchen roll carry VAT: £2.75 that includes £0.46 of VAT." },
+      { label: "Card lines", meaning: "Card type, the last four digits, how the card was read and the approval." },
+      { label: "Asda Rewards", meaning: "Asda's terms say that in store you earn by scanning the Asda Rewards barcode from the app during checkout. Rewards build up in a Cashpot, which Asda says you convert into vouchers to spend in store and online." },
+    ],
+    note: "An Asda receipt is a thermal till slip with VAT shown inside the prices rather than added on top, so the VAT line tells you how much of the total was tax. That is why a basket of mostly food can show a small VAT figure: food is mostly zero-rated, and only the household items carry the 20% rate. The template's eight items come to £14.03.",
+    sources: [
+      { title: "GOV.UK: VAT rates", url: "https://www.gov.uk/vat-rates" },
+      { title: "Asda Rewards terms and conditions", url: "https://www.asda.com/terms/rewards" },
+      { title: "Asda Rewards", url: "https://www.asda.com/rewards" },
+    ],
+  },
+  deliveroo: {
+    lines: [
+      { label: "Order number / Order date", meaning: "The order reference and the day it was placed." },
+      { label: "Recipient", meaning: "The name the order was placed for." },
+      { label: "Restaurant", meaning: "The restaurant and its address." },
+      { label: "Delivery address", meaning: "Where the order was taken." },
+      { label: "Dishes", meaning: "Quantity first, then each dish, with any add-on such as extra rice beside it." },
+      { label: "Restaurant subtotal", meaning: "The food total before Deliveroo's fees and the tip." },
+      { label: "Service Fee", meaning: "Deliveroo says the service fee funds new app features, a wider choice of restaurants and 24-hour customer support." },
+      { label: "Delivery fee", meaning: "Deliveroo says it is based on your location and varies with your distance from the restaurant." },
+      { label: "Rider tip", meaning: "The tip for the rider, on its own line." },
+      { label: "Company footer", meaning: "The template's footer names Roofoods Limited, company number 08167130. Companies House lists that company as active, with its registered office at 1 Cousin Lane, London EC4R 3TE." },
+    ],
+    note: "A Deliveroo receipt lists the food first and Deliveroo's charges after it. Deliveroo says you will generally see up to four fees: a delivery fee, an extended delivery fee for long-distance orders, a service fee, and a small order fee when the basket is under the restaurant's minimum spend. The template uses two of them: £21.65 of food plus a £1.99 service fee, a £2.99 delivery fee and a £1.00 tip makes £27.63.",
+    sources: [
+      { title: "Deliveroo: Frequently asked questions", url: "https://deliveroo.co.uk/faq" },
+      { title: "Companies House: Roofoods Ltd (08167130)", url: "https://find-and-update.company-information.service.gov.uk/company/08167130" },
+    ],
+  },
+  balenciaga: {
+    lines: [
+      { label: "Style number + description", meaning: "A style number before each item, then the item name, with the material and colour beneath it. The numbers on the template are invented." },
+      { label: "Size", meaning: "Written into the item name, as with the size 42 sneaker." },
+      { label: "Sales Tax", meaning: "New York City's Department of Finance gives a combined 8.875%: 4.5% city, 4% state and a 0.375% transportation surcharge. Clothing and footwear under $110 an item is exempt from city and state tax; the sample's items are well above that, so $4,400 is taxed $390.50." },
+      { label: "Card rows", meaning: "The card brand and masked number, the authorisation code and how the card was read." },
+      { label: "Sales Associate / Client", meaning: "The associate who made the sale and the client's name." },
+      { label: "Returns line", meaning: "Balenciaga's US return policy says in-store purchases can be returned to a directly operated Balenciaga store, not a department store, for merchandise credit only within 30 days, and that in-store purchases are not refunded." },
+    ],
+    note: "A Balenciaga boutique receipt reads like a luxury-store sale record: a style number on every line, the associate and client named under the payment, and the store's returns terms at the foot. Balenciaga's policy treats in-store and online purchases differently, so the returns line on the template describes the in-store terms. The sample is a Madison Avenue sale taxed at New York City's 8.875%.",
+    sources: [
+      { title: "Balenciaga US: Return policy", url: "https://www.balenciaga.com/en-us/legal/return-policy/return-policy.html" },
+      { title: "NYC Department of Finance: New York State sales tax", url: "https://www.nyc.gov/site/finance/business/business-nys-sales-tax.page" },
+    ],
+  },
+  wawa: {
+    lines: [
+      { label: "Store # + address", meaning: "The store number and where the store is." },
+      { label: "Order # / Cashier", meaning: "The order number for built-to-order food and the cashier's name." },
+      { label: "Built-to-order item", meaning: "A hoagie or other made-to-order item, with each choice printed beneath it: the roll, the cheese, the toppings." },
+      { label: "Items", meaning: "Drinks and snacks, one a line." },
+      { label: "PA Sales Tax", meaning: "Pennsylvania's Department of Revenue gives the state sales tax rate as 6 percent. The template taxes the whole basket at 6%; which items are taxable depends on the product, so adjust it to match." },
+      { label: "Card lines", meaning: "Card type, the last four digits, how the card was read and the approval." },
+      { label: "Survey line", meaning: "An invitation to a customer survey, with a survey code and the store number." },
+    ],
+    note: "A Wawa receipt is a short thermal slip built around made-to-order food, so the choices for each item print under it. Wawa says points are earned only if you scan your registered Rewards Card (in the Wawa app, Apple Wallet or Google Wallet) before the transaction is paid, and that it cannot add points after you have paid. On the template, $13.36 of food and drink plus $0.80 tax comes to $14.16.",
+    sources: [
+      { title: "Wawa FAQs: Earning and redeeming rewards", url: "https://www.wawa.com/faqs/wawa-rewards/earnings-and-redeeming-rewards" },
+      { title: "Pennsylvania Department of Revenue: Sales, use and hotel occupancy tax", url: "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax" },
+    ],
+  },
 };

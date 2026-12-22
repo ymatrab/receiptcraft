@@ -607,6 +607,8 @@ const BRANDS_DEPTH_DEC22: ReadonlySet<string> = new Set([
   "kfc", "taco-bell", "petsmart", "dhl", "hermes", "exxon", "delta-airlines",
   // Second batch the same day: Grab, Planet Fitness, Uber Eats.
   "grab", "planet-fitness", "uber-eats",
+  // Third batch the same day: Asda, Deliveroo, Balenciaga, Wawa.
+  "asda", "deliveroo", "balenciaga", "wawa",
 ]);
 const BRANDS_DEPTH_DEC22_UPDATED = "2026-12-22";
 

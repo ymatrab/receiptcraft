@@ -4727,7 +4727,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
       },
     ],
     footerMessage: "Thank you for shopping at Balenciaga",
-    policyText: "Exchanges and returns of unworn merchandise with original tags and this receipt within 30 days of purchase. Final sale items are not eligible.",
+    policyText: "In-store purchases: returns within 30 days for merchandise credit only. Sample receipt.",
     showBarcode: true,
     paperStyle: "minimal",
   },
@@ -26034,7 +26034,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     hideStoreLine: true,
     cashier: "",
     register: "",
-    greeting: "Order receipt (information only)",
+    greeting: "Order receipt",
     sections: [
       {
         rows: [
@@ -26121,7 +26121,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     showCardAuth: false,
     showBarcode: false,
     footerMessage: "Roofoods Limited - registered in England and Wales\n1 Cousin Lane London EC4R 3TE\nCompany number: 08167130",
-    policyText: "The information on this receipt is provided by Deliveroo for information purposes only. This receipt does not constitute a tax invoice. For tax invoicing, please contact Deliveroo support.",
+    policyText: "Sample receipt. Not issued by Deliveroo. Fees vary by order and location.",
     hideTotals: true,
   },
   // academy-sports — was wrong-format. Sources:
