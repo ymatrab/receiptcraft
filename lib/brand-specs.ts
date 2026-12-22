@@ -1811,7 +1811,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     cardLastFour: "5310",
     showCardAuth: true,
     footerMessage: "********* KROGER SAVINGS *********\nKROGER SAVINGS $ 6.00\nFuel Points This Order = 58\nSave $.10 off per gallon on 1 fillup\nfor every 100 Fuel Points\n\n*SEE WHAT YOU ARE SAVING TODAY*\nYOU SAVED $6.00\nTHANK YOU FOR SHOPPING KROGER",
-    policyText: "**********************************\nEARN 50 FUEL POINTS\nBY GIVING US FEEDBACK\nGo to kroger.com/feedback\nEntry ID: 481-207-336-915-062-774\n**********************************",
+    policyText: "**********************************\nEARN 50 FUEL POINTS\nBY GIVING US FEEDBACK\nGo to kroger.com/i/feedback\nEntry ID: 481-207-336-915-062-774\n**********************************",
     showBarcode: false,
     paperStyle: "thermal",
     items: [
@@ -1838,9 +1838,9 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
         price: 1.49,
       },
       {
-        name: "TIDE PODS 42CT",
+        name: "SMP TRTH ORG COFFEE 12OZ",
         quantity: 1,
-        price: 13.99,
+        price: 9.99,
         discount: 3.0,
       },
       {
@@ -2212,22 +2212,26 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
         name: "365 OG WHOLE MILK GAL",
         quantity: 1,
         price: 5.49,
+        notTaxed: true,
       },
       {
         name: "OG HASS AVOCADO",
         quantity: 4,
         price: 1.25,
+        notTaxed: true,
       },
       {
         name: "WILD SOCKEYE SALMON",
         quantity: 1.21,
         price: 13.99,
+        notTaxed: true,
         unit: "lb",
       },
       {
         name: "SIETE GRAIN FREE CHIPS",
         quantity: 1,
         price: 5.29,
+        notTaxed: true,
         discount: 1.25,
       },
       {
@@ -2239,11 +2243,13 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
         name: "OG BABY SPINACH 5OZ",
         quantity: 1,
         price: 3.99,
+        notTaxed: true,
       },
       {
         name: "BRM THCK RLD OATS",
         quantity: 1,
         price: 6.49,
+        notTaxed: true,
       },
     ],
     labels: {
@@ -11808,7 +11814,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
       {
         rows: [
           {
-            value: "VAT No. GB 487 2210 63",
+            value: "VAT No. 310 0319 75",
           },
           {
             value: "EAT IN",
@@ -11867,7 +11873,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
       },
     ],
     showBarcode: false,
-    footerMessage: "Thank you for visiting Costa Coffee\nScan your Costa Club app at the till to collect points",
+    footerMessage: "Thank you for visiting Costa Coffee\nScan your Costa Club app at the till to collect Beans",
   },
   // kwik-trip — was no-source. Sources:
   //   https://kwiktrip.com/fleet
@@ -12431,7 +12437,6 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
         quantity: 1,
         price: 219.99,
         sku: "24F-AGM",
-        modifiers: ["Warranty: 3 Year Free Replacement"],
       },
       {
         name: "BATTERY CORE CHARGE",
@@ -14416,9 +14421,8 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     ],
     currency: "USD",
     taxLabel: "Tax*",
-    taxRate: 7.5,
+    taxRate: 8,
     showTaxRate: false,
-    deliveryFee: 6.95,
     labels: {
       subtotal: "1 item",
       deliveryFee: "Shipping",
