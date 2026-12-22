@@ -1464,8 +1464,13 @@ export function intentReviewedAt(brandSlug: string): string {
     // 2026-12-13: guides without a researched rewrite still carry the builder
     // offer, and its price lines now state the renewal terms.
     STORE_GUIDES[brandSlug] ? null : RENEWAL_TERMS_UPDATED,
+    // 2026-12-22: a researched guide's offer and breadcrumb stopped linking
+    // the store's own receipt template (docs/competitor-comparison-2026-12-22.md).
+    STORE_GUIDES[brandSlug] ? GUIDE_NO_STORE_TEMPLATE_UPDATED : null,
   );
 }
+
+const GUIDE_NO_STORE_TEMPLATE_UPDATED = "2026-12-22";
 
 // 2026-11-16: the shared "Can I make a replacement … receipt?" FAQ on every
 // guide dropped "or claim an expense", which contradicted the guides' own

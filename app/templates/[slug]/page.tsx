@@ -11,7 +11,7 @@ import { previewFromTemplate } from "@/lib/receipt";
 import { docFromReceiptData } from "@/lib/sections";
 import { fitSeoDescription } from "@/lib/seo-description";
 import { SITE, absoluteUrl } from "@/lib/site";
-import { creativeWorkJsonLd } from "@/lib/schema";
+import { webApplicationJsonLd } from "@/lib/schema";
 import ReceiptDocPaper from "@/components/receipt/ReceiptDocPaper";
 import OfferBar from "@/components/OfferBar";
 import { CitedText, SourceList } from "@/components/Sources";
@@ -205,8 +205,10 @@ export default async function TemplatePage({ params }: Props) {
 
   // The page's subject. The FAQ and breadcrumb blocks describe what it answers
   // and where it sits; neither says what the page is.
-  const workJsonLd = creativeWorkJsonLd({
-    name: template.name,
+  // WebApplication since 2026-12-22 (see lib/schema.ts): the page is the
+  // builder opened on this template.
+  const workJsonLd = webApplicationJsonLd({
+    name: template.heading,
     description: template.seoDescription,
     path: `/templates/${template.slug}`,
     dateModified: templateReviewedAt(template),

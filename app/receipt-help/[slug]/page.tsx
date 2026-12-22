@@ -188,7 +188,17 @@ export default async function IntentPage({
       <nav className="text-sm text-slate-500">
         <Link href="/receipt-help" className="hover:text-slate-700">Receipt Help</Link>
         <span className="px-1">/</span>
-        <Link href={`/brands/${page.brandSlug}`} className="hover:text-slate-700">{page.brandName}</Link>
+        {/* 2026-12-22: a researched guide no longer links the store's own
+            receipt template anywhere, the breadcrumb included. Competitors that
+            kept their rankings in the December 2026 core update have no "lost
+            your receipt" pages at all; ours paired "I lost my Walmart receipt"
+            with "open the Walmart receipt template", which reads as a way round
+            the store. See docs/competitor-comparison-2026-12-22.md. */}
+        {guide ? (
+          <span>{page.brandName}</span>
+        ) : (
+          <Link href={`/brands/${page.brandSlug}`} className="hover:text-slate-700">{page.brandName}</Link>
+        )}
       </nav>
 
       <div className="mt-4 flex items-center gap-3">
@@ -336,14 +346,17 @@ export default async function IntentPage({
       {/* A researched store guide carries one offer, here, after it has said
           everything the store offers. The templated guides repeat theirs six
           times: row, card, banner, closing box, phone bar and side card. */}
+      {/* 2026-12-22: the offer is the general template for this kind of shop,
+          never the store's own receipt template, and it no longer answers "no
+          copy from the store?" (see the breadcrumb note above). */}
       {guide && (
         <HandoffCard
-          heading={`No copy from ${page.brandName}?`}
-          href={`/brands/${page.brandSlug}`}
-          label={`Open the ${page.brandName} receipt template`}
+          heading="Keeping your own purchase records?"
+          href={hubTemplate ? `/templates/${hubTemplate.slug}` : "/templates"}
+          label={hubTemplate ? `Open the ${hubTemplate.name.toLowerCase()} template` : "Browse receipt templates"}
           location="receipt_help_guide"
         >
-          You can write up your own record of the purchase. It is not a copy issued by{" "}
+          {SITE.name} makes receipts for your own records. One you make is not a copy issued by{" "}
           {page.brandName}, and it won&apos;t work for a return, a refund or an expense claim.
         </HandoffCard>
       )}
