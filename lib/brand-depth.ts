@@ -1238,4 +1238,124 @@ export const BRAND_DEPTH: Record<string, BrandDepth> = {
       { title: "Casey's investor news: Casey's Rewards app", url: "https://investor.caseys.com/news-releases/news-release-details/caseys-enhances-loyalty-program-refreshed-app-and-special" },
     ],
   },
+  // 2026-12-22: the seven brand pages with real Google clicks (Sep–Dec 2026)
+  // that were still mostly shared copy (~180–220 words, about half shared
+  // with other brand pages). Every claim about the company comes from its own
+  // pages or a regulator's, read on 2026-12-22; KFC, Taco Bell and Exxon reuse the facts
+  // checked for their store guides on 2026-12-05 (lib/store-guides.ts).
+  kfc: {
+    lines: [
+      { label: "KFC # + address", meaning: "The restaurant's number and address. KFC's terms say many KFC restaurants are owned and operated by franchisees, and that an online order is placed directly with a participating restaurant." },
+      { label: "Cashier / CARRY OUT", meaning: "Who rang up the order, and whether it was eaten in or taken away." },
+      { label: "Meal + sides", meaning: "On the template a meal prints as one priced line, with the recipe, sides and biscuits listed beneath it." },
+      { label: "Tax / Total", meaning: "One tax line, then the amount charged." },
+      { label: "Card", meaning: "The card type and a masked number. KFC's terms say its charges may appear on a card statement with the prefix KFC before the store information." },
+      { label: "ORDER", meaning: "The order number. For website and app orders, KFC's terms say the receipt is electronic, sent by email, as a notification in the app, or both." },
+    ],
+    note: "A counter receipt from KFC is short: a meal is one line with its sides listed under it, so a bucket for four still fits in a few lines. App and website orders work differently. KFC's terms say they get an electronic receipt, and its US Rewards terms say points accrue only when a member is logged in to the app or website when buying, with no step for adding them later from a paper receipt. The template follows the counter receipt.",
+    sources: [
+      { title: "KFC: Terms of Use", url: "https://www.kfc.com/terms-of-use" },
+      { title: "KFC: KFC Rewards Terms and Conditions", url: "https://www.kfc.com/kfc-rewards-terms-of-use" },
+    ],
+  },
+  "taco-bell": {
+    lines: [
+      { label: "Taco Bell + store number", meaning: "The restaurant's number, address and phone number, centred at the top." },
+      { label: "Order / Cashier", meaning: "The order reference and the name of the person at the register." },
+      { label: "Item + modifier", meaning: "Each item with its quantity and price; a change such as No Tomato prints on the line beneath it." },
+      { label: "SubTotal / Tax / Total", meaning: "The food total, the sales tax and the amount charged." },
+      { label: "Card block", meaning: "The masked account number, approval code and entry mode (for example Contactless), then the chip-card data the terminal prints: application label, application ID (AID) and verification results (TVR, TSI, CVM)." },
+      { label: "Order Number / Total Items", meaning: "An order number, and a count of the items in the order." },
+      { label: "Rewards barcode", meaning: "Taco Bell says an in-store receipt can be added to Taco Bell Rewards by scanning its barcode, or entering its numeric code, in the Rewards tab of the app within 5 days of purchase. Points should appear within 48 hours." },
+    ],
+    note: "Most of a Taco Bell receipt's length is the payment block, which prints the chip-card data line by line, and the rewards barcode at the foot. Taco Bell says app and online orders also get an emailed order receipt and are listed under My Orders in the app, so the paper slip matters most for counter and drive-thru orders. The template keeps that order, with an invented barcode and code.",
+    sources: [
+      { title: "Taco Bell Help: Can I still earn points if I didn't order in the app?", url: "https://help.tacobell.com/s/faq/can-i-still-earn-points-if-i-didnt-order-in-the-app" },
+      { title: "Taco Bell Help: How do I check my order history?", url: "https://help.tacobell.com/s/faq/how-do-i-check-my-order-history" },
+      { title: "Taco Bell Help: How can I stop receiving notifications or marketing emails?", url: "https://help.tacobell.com/s/faq/how-can-i-stop-receiving-notifications-or-marketing-emails" },
+    ],
+  },
+  petsmart: {
+    lines: [
+      { label: "PetSmart # + address", meaning: "The store number, address and phone number." },
+      { label: "REG / TRANS / CASHIER", meaning: "The register, the transaction number and the associate who rang up the sale." },
+      { label: "Item lines", meaning: "Each product in capitals with its size, such as 18LB or 35LB, then its price." },
+      { label: "SUBTOTAL / TAX / TOTAL", meaning: "The product total, the sales tax and the amount charged." },
+      { label: "Card block", meaning: "The card type, a masked number and the authorization code." },
+      { label: "TREATS MEMBER / POINTS", meaning: "PetSmart's Treats Rewards terms say that for in-store purchases, the points in your account, including those just earned, are shown on the receipt. PetSmart says members earn ten points for every dollar spent on products and services." },
+      { label: "Points value", meaning: "PetSmart says every 1,000 points equals $2 off, redeemed in $2 steps, and its terms say each point generally expires at the end of the twelfth month after it was earned." },
+    ],
+    note: "What sets a PetSmart receipt apart is the Treats Rewards block at the foot: a masked member number, the points from this purchase and the new balance. PetSmart says points are tracked when you give your email or phone number at checkout, with no physical card needed. On the template, $125.95 of products earns 1,260 points at ten a dollar; the member number and balance are invented.",
+    sources: [
+      { title: "PetSmart: Treats Rewards terms", url: "https://www.petsmart.com/help/H0016b_treats_rewards_terms.html" },
+      { title: "PetSmart: How to earn Treats Rewards points", url: "https://www.petsmart.com/learning-center/treats-rewards/how-to-earn-petsmart-treats-rewards" },
+      { title: "PetSmart: Redeeming Treats Rewards points", url: "https://www.petsmart.com/learning-center/treats-rewards/redeeming-treats-rewards-points-a-step-by-step-guide" },
+    ],
+  },
+  dhl: {
+    lines: [
+      { label: "Waybill No.", meaning: "The shipment's tracking number. DHL says the waybill for its Time Definite (Express) shipments is a 10-digit number." },
+      { label: "Product", meaning: "The DHL Express service bought, such as Express Worldwide." },
+      { label: "From / To", meaning: "The origin and destination of the shipment." },
+      { label: "Pieces / Weight", meaning: "The number of packages and the weight charged, with the dimensional weight beside it. DHL says declared weights and dimensions can be verified by re-weighing, and differences may change the bill." },
+      { label: "Contents / Declared value", meaning: "What is inside and the value declared for it." },
+      { label: "Fuel surcharge", meaning: "A percentage added to the transport charge. DHL describes it as variable: it may rise, fall or be removed in line with fuel prices." },
+      { label: "Duties and taxes", meaning: "DHL says that unless the shipper selects Duties & Taxes Paid (DTP), the receiver pays duties and taxes, and a shipment with no indication is treated as Duties & Taxes Unpaid (DTU)." },
+    ],
+    note: "A DHL Express receipt is a shipping document rather than a till slip: the waybill number and the route come first, and the charges are the transport price plus surcharges, of which the fuel surcharge changes with fuel prices. It does not include import duties unless DTP was chosen. The template follows that order with an invented waybill number and sample rates.",
+    sources: [
+      { title: "DHL Express UK: Surcharges", url: "https://www.dhl.com/gb-en/home/express/products-and-solutions/products-and-services-overview/surcharges.html" },
+      { title: "DHL Express: tracking help (waybill format)", url: "https://www.dhl.com/gb-en/home/tracking/tracking-content-injection/express/unknown.html" },
+      { title: "DHL Express: Understand your air waybill", url: "https://express-resource.dhl.com/onboarding-understand-your-awb.html" },
+    ],
+  },
+  hermes: {
+    lines: [
+      { label: "HERMÈS PARIS + boutique", meaning: "The house name, then the boutique's address and phone number." },
+      { label: "Vendeur / Caisse", meaning: "The sales associate (vendeur) and the till number (caisse)." },
+      { label: "Item + reference", meaning: "Each piece named in French, such as Carré 90 en twill de soie, with its reference code and price." },
+      { label: "TVA 20%", meaning: "The VAT contained in the prices. On this receipt prices include tax, so the line shows the share of the total that is VAT rather than adding to it." },
+      { label: "Total TTC", meaning: "The total toutes taxes comprises: everything included." },
+      { label: "Paiement / Carte bancaire", meaning: "How it was paid, with a masked card number." },
+    ],
+    note: "The template follows French conventions rather than US ones: dates run day-month-year, euros take a comma for decimals, and the tax is already inside each price, so the total does not grow at the bottom. Since 1 August 2023, French rules say a shop hands over the till receipt (ticket de caisse) at the customer's request instead of printing it every time, except in certain cases. The template is in French with invented sample prices.",
+    sources: [
+      { title: "DGCCRF (economie.gouv.fr): Impression des tickets de caisse à la demande des clients", url: "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/impression-des-tickets-de-caisse-et-autres-la-demande-des-clients" },
+    ],
+  },
+  exxon: {
+    lines: [
+      { label: "EXXON + station address", meaning: "The station's address under the Exxon name." },
+      { label: "PUMP # / PRODUCT", meaning: "The pump used and the fuel grade." },
+      { label: "GALLONS / PRICE/GAL", meaning: "Gallons to three decimals and the price per gallon; the fuel total is one times the other (13.942 × $2.759 = $38.47 on the template)." },
+      { label: "CAR WASH / CODE", meaning: "On the template, a wash bought with the fuel prints its own block with the code to enter at the wash." },
+      { label: "TOTAL", meaning: "The amount of the sale. ExxonMobil says a bank may place a hold for several days when you pay at the pump by card, possibly in addition to the purchase amount, so the first figure on a statement may not match this total." },
+      { label: "Card block", meaning: "The card type, a masked number and the authorization code." },
+      { label: "Rewards+ line", meaning: "A reminder about Exxon Mobil Rewards+. ExxonMobil says not every Exxon or Mobil station takes part, and purchases at those that do not earn no points." },
+    ],
+    note: "An Exxon pump receipt is built around one fuel line, worked out from gallons and price per gallon, rather than a basket of items. ExxonMobil says purchases paid with the Exxon Mobil Rewards+ app come with an e-receipt in the app, and email receipts can be turned on in its settings. The template follows the paper pump receipt.",
+    sources: [
+      { title: "ExxonMobil: Exxon Mobil Rewards+ App FAQs", url: "https://www.exxonmobilfuels.com/en/rewards/faqs/app-faqs" },
+      { title: "ExxonMobil: Exxon Gas Station and Fuels FAQs", url: "https://www.exxonmobilfuels.com/en/exxon/exxongas/station-and-fuel-faqs" },
+      { title: "ExxonMobil: Exxon Mobil Rewards+ Program FAQs", url: "https://www.exxonmobilfuels.com/en/rewards/faqs" },
+    ],
+  },
+  "delta-airlines": {
+    lines: [
+      { label: "Confirmation #", meaning: "The booking code. With it and the passenger's name, Delta says a receipt can be emailed from My Trips within 24 hours of the last flight." },
+      { label: "Ticket Number", meaning: "Delta says its ticket numbers have 13 digits and start with 006; bag receipt numbers start with 00682." },
+      { label: "Flight lines", meaning: "Flight number, date, route and times, then the cabin, fare class and seat for each flight." },
+      { label: "Base Fare", meaning: "The fare before taxes and fees." },
+      { label: "AY: September 11th Security Fee", meaning: "TSA says this fee is $5.60 per one-way trip starting at a US airport, capped at $11.20 per round trip." },
+      { label: "XF: Passenger Facility Charge", meaning: "The FAA says airports may charge up to $4.50 per flight segment, at most two on a one-way trip and four on a round trip ($18 at most)." },
+      { label: "US / ZP", meaning: "The federal transportation tax and flight segment tax, each listed by its two-letter code." },
+      { label: "Total Price", meaning: "Fare plus every tax and fee, and the card it was paid with." },
+    ],
+    note: "A Delta receipt is an emailed document, not a printed slip, and most of it is the breakdown of taxes and fees under the fare. On the template's nonstop round trip, the security fee is the $11.20 round-trip cap and the facility charge is two segments at $4.50. Delta says receipts for purchases on delta.com from the past 24 months are in My Receipts for account holders. The confirmation and ticket numbers on the template are invented.",
+    sources: [
+      { title: "Delta Air Lines: Other Helpful Information (receipts)", url: "https://www.delta.com/us/en/need-help/support-other-information" },
+      { title: "TSA: Security fees", url: "https://www.tsa.gov/for-industry/security-fees" },
+      { title: "FAA: Passenger Facility Charge Program", url: "https://www.faa.gov/airports/pfc" },
+    ],
+  },
 };

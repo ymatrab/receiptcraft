@@ -901,7 +901,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
         ],
       },
     ],
-    footerMessage: "TREATS MEMBER: XXXXXXX5521\nPOINTS EARNED TODAY: 1,330\nPOINTS BALANCE: 2,840",
+    footerMessage: "TREATS MEMBER: XXXXXXX5521\nPOINTS EARNED TODAY: 1,260\nPOINTS BALANCE: 2,840",
     policyText: "Every 1,000 points = $2 in savings. Check your balance in the PetSmart app.",
     showBarcode: true,
     paperStyle: "thermal",
@@ -9562,7 +9562,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     showCardAuth: false,
     showBarcode: false,
     footerMessage: "Merci de votre visite",
-    policyText: "Échange possible sous 30 jours sur présentation de ce ticket. Exemple de reçu.",
+    policyText: "Exemple de reçu.",
     numberLocale: "fr-FR",
   },
   // napa-auto-parts — was missing-key-details. Sources:
