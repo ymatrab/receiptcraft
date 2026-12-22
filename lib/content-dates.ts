@@ -624,6 +624,8 @@ const BRANDS_DEPTH_DEC22: ReadonlySet<string> = new Set([
   "subway", "firehouse-subs", "red-robin", "spirit-airlines",
   // Ninth batch: REWE, Rolex, Jersey Mike's, Popeyes, Wegmans, Cracker Barrel.
   "rewe", "rolex", "jersey-mike-s", "popeyes", "wegmans", "cracker-barrel",
+  // Tenth batch: Sunoco, Advance Auto Parts, eBay, Kroger, Costa Coffee, Whole Foods.
+  "sunoco", "advance-auto-parts", "ebay", "kroger", "costa-coffee", "whole-foods",
 ]);
 const BRANDS_DEPTH_DEC22_UPDATED = "2026-12-22";
 

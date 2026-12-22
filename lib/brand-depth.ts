@@ -2002,4 +2002,99 @@ export const BRAND_DEPTH: Record<string, BrandDepth> = {
       { title: "Tennessee Department of Revenue: sales and use tax rates", url: "https://revenue.support.tn.gov/hc/en-us/articles/360058139672-SUT-13-Sales-and-Use-Tax-Rates-Overview" },
     ],
   },
+  // 2026-12-22 (10): Sunoco, Advance Auto Parts (template-only:
+  // advanceautoparts.com answers Access Denied), eBay, Kroger, Costa Coffee,
+  // Whole Foods. Facts read that day on the company's or government's own page.
+  sunoco: {
+    lines: [
+      { label: "FINAL RECEIPT", meaning: "The pump's receipt for a card sale: the card is charged only the total printed below." },
+      { label: "Trans #", meaning: "The transaction number." },
+      { label: "Grade / Pump Number", meaning: "The fuel grade with its octane, Reg. (87) on the sample, and the pump used." },
+      { label: "Gallons × price", meaning: "Gallons to three decimals and the price per gallon to a tenth of a cent: 11.412 gal at $3.159 makes $36.05." },
+      { label: "No tax line", meaning: "Pennsylvania's fuel tax is charged per gallon to fuel distributors, so it is already inside the pump price." },
+      { label: "Card rows", meaning: "The card brand, masked number and authorisation number." },
+    ],
+    note: "A Sunoco pump receipt is short: the pump, the grade, gallons and price per gallon, and the card charged. Fuel taxes are built into the per-gallon price, so there is no separate tax to add.",
+    sources: [
+      { title: "Pennsylvania Department of Revenue: motor fuels tax", url: "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/motor-and-alternative-fuel-taxes/motor-fuels-tax" },
+    ],
+  },
+  "advance-auto-parts": {
+    lines: [
+      { label: "Store # + address", meaning: "The store number and address. The template's are invented." },
+      { label: "Team Member / Reg", meaning: "The team member's number and the register." },
+      { label: "Part number first", meaning: "Each line starts with the part number, then the part in capitals: battery group size, oil grade and bottle size, filter number." },
+      { label: "BATTERY CORE CHARGE", meaning: "A charge added with a new battery and refunded when the old one is brought back." },
+      { label: "SALES TAX", meaning: "The sample uses 7.25%, Wake County's rate: North Carolina's 4.75% plus local and transit taxes." },
+      { label: "SPEED PERKS", meaning: "The rewards member number, masked." },
+    ],
+    note: "An Advance Auto Parts receipt lists parts by number, and a battery purchase usually brings a second line: the core charge you get back when you return the old battery.",
+    sources: [
+      { title: "North Carolina Department of Revenue: current sales and use tax rates", url: "https://www.ncdor.gov/taxes-forms/sales-and-use-tax/sales-and-use-tax-rates/current-sales-and-use-tax-rates" },
+    ],
+  },
+  ebay: {
+    lines: [
+      { label: "Your order is confirmed", meaning: "An email, not a paper receipt." },
+      { label: "Buyer / Seller", meaning: "Both usernames: on eBay the item is sold by another member, not by eBay." },
+      { label: "Placed on / Paid on", meaning: "When the order was placed and when payment went through." },
+      { label: "Shipping address", meaning: "Where the item is going." },
+      { label: "Order number", meaning: "eBay's order number, in the form 00-00000-00000." },
+      { label: "Item + item number", meaning: "The listing title with its 12-digit item number in brackets." },
+      { label: "Tax*", meaning: "Sales tax eBay collects for the buyer's state. The sample ships to Columbus, Ohio, where Franklin County's rate has been 8% since April 2025: $13.12 on $164." },
+      { label: "Order total", meaning: "Item, shipping and tax together; shipping is free on the sample." },
+    ],
+    note: "An eBay receipt is an order confirmation that names both the buyer and the seller. The tax line is collected by eBay for the state the item ships to, so it follows the delivery address, not the seller's location.",
+    sources: [
+      { title: "Ohio Department of Taxation: sales tax rates by county, Q4 2026", url: "https://tax.ohio.gov/business/sales-and-use-tax/rate-tables/by-county-q4-2026" },
+    ],
+  },
+  kroger: {
+    lines: [
+      { label: "Store address + STORE phone", meaning: "The store's address and phone. The template's are invented." },
+      { label: "YOUR CASHIER WAS", meaning: "The cashier's first name." },
+      { label: "KRO / SMP TRTH / PRV SEL", meaning: "Kroger's own brands, shortened: Kroger, Simple Truth and Private Selection." },
+      { label: "SC under an item", meaning: "A Kroger card saving, shown as a minus under the item." },
+      { label: "TAX", meaning: "Tennessee taxes food at a 4% state rate plus the local rate. Everything on the sample is groceries, taxed at 6.25%." },
+      { label: "**** BALANCE", meaning: "The amount to pay." },
+      { label: "KROGER SAVINGS", meaning: "The total saved with the Kroger card on this shop." },
+      { label: "Fuel Points This Order", meaning: "The points this shop earned toward a fuel discount." },
+      { label: "Feedback box", meaning: "An Entry ID for Kroger's survey, which gives 50 fuel points." },
+    ],
+    note: "A Kroger receipt is built around the loyalty card: savings under each item, a savings total, the fuel points earned and a survey invitation. In Tennessee groceries are taxed at a lower rate than other goods.",
+    sources: [
+      { title: "Kroger: customer satisfaction survey", url: "https://www.kroger.com/i/feedback" },
+      { title: "Tennessee Department of Revenue: sales and use tax rates", url: "https://revenue.support.tn.gov/hc/en-us/articles/360058139672-SUT-13-Sales-and-Use-Tax-Rates-Overview" },
+    ],
+  },
+  "costa-coffee": {
+    lines: [
+      { label: "Store + address", meaning: "The store number and address. The template's are invented." },
+      { label: "Served by / Till", meaning: "Who served and which till." },
+      { label: "VAT No.", meaning: "Costa Limited's VAT number, 310 0319 75, as Costa's own terms give it." },
+      { label: "EAT IN", meaning: "Eating in or taking away, which can change the VAT on food." },
+      { label: "Size names", meaning: "Drinks by Costa's sizes, such as Medio, with milk and syrup changes under them." },
+      { label: "VAT 20%", meaning: "The VAT included in the total." },
+      { label: "Card rows", meaning: "Card type, masked number and authorisation code; Contactless on the sample." },
+      { label: "Costa Club", meaning: "Costa's app rewards: each scan earns Beans, and ten Beans unlock a reward." },
+    ],
+    note: "A Costa receipt is a UK VAT receipt: it shows Costa's VAT number and whether the order was eaten in, with the VAT included in the prices. Costa Club rewards are counted in Beans, not points.",
+    sources: [
+      { title: "Costa Club: terms of use (Costa Limited, VAT number, Beans)", url: "https://www.costa.co.uk/costa-club/terms-of-use" },
+    ],
+  },
+  "whole-foods": {
+    lines: [
+      { label: "Store name + code + phone", meaning: "The store name, a short store code and the phone number on one line. The template's are invented." },
+      { label: "365 / OG", meaning: "365 is Whole Foods' own brand; OG marks organic." },
+      { label: "Weighed items", meaning: "Fish and produce sold by the pound, with the weight and price per pound." },
+      { label: "Item discount", meaning: "A sale price, shown under the item and added up as Total Savings." },
+      { label: "Tax", meaning: "Texas does not tax groceries but does tax flavored water, so only the lime sparkling water is taxed: $0.41 at 8.25%." },
+      { label: "Total Savings", meaning: "What the sale prices saved." },
+    ],
+    note: "On a Texas Whole Foods receipt almost nothing is taxed: food is exempt, and tax applies only to items such as soft drinks and flavored water.",
+    sources: [
+      { title: "Texas Comptroller: grocery and convenience stores", url: "https://comptroller.texas.gov/taxes/publications/96-280.php" },
+    ],
+  },
 };
