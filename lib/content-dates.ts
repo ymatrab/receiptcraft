@@ -628,6 +628,8 @@ const BRANDS_DEPTH_DEC22: ReadonlySet<string> = new Set([
   "sunoco", "advance-auto-parts", "ebay", "kroger", "costa-coffee", "whole-foods",
   // Eleventh batch: Zara, American Airlines, Outback Steakhouse, Tesco, Hy-Vee, Einstein Bros. Bagels.
   "zara", "american-airlines", "outback-steakhouse", "tesco", "hy-vee", "einstein-bros-bagels",
+  // Twelfth batch: Buffalo Wild Wings, GOAT, Papa John's, RaceTrac, Instacart, World Market.
+  "buffalo-wild-wings", "goat", "papa-john-s", "racetrac", "instacart", "world-market",
 ]);
 const BRANDS_DEPTH_DEC22_UPDATED = "2026-12-22";
 
