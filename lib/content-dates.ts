@@ -622,6 +622,8 @@ const BRANDS_DEPTH_DEC22: ReadonlySet<string> = new Set([
   // Sample receipts that printed a website that no longer exists (and Spirit,
   // which stopped flying on 2026-05-02).
   "subway", "firehouse-subs", "red-robin", "spirit-airlines",
+  // Ninth batch: REWE, Rolex, Jersey Mike's, Popeyes, Wegmans, Cracker Barrel.
+  "rewe", "rolex", "jersey-mike-s", "popeyes", "wegmans", "cracker-barrel",
 ]);
 const BRANDS_DEPTH_DEC22_UPDATED = "2026-12-22";
 

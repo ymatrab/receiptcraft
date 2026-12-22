@@ -2556,14 +2556,14 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
         ],
       },
     ],
-    policyText: "This timepiece is covered by the Rolex international guarantee for five years from the date shown on the Rolex warranty card issued by this Official Rolex Retailer. All sales final. Retain this invoice with the warranty card.\n\nCustomer signature: ______________________",
+    policyText: "This timepiece is covered by the Rolex international guarantee for five years from the date shown on the Rolex warranty card issued by this Official Rolex Retailer. Retain this invoice with the warranty card.\n\nCustomer signature: ______________________",
     showBarcode: false,
     paperStyle: "minimal",
     items: [
       {
         name: "Rolex Submariner Date, Ref. 126610LN",
         quantity: 1,
-        price: 10900,
+        price: 11350,
       },
     ],
     showTaxRate: false,
@@ -4927,7 +4927,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     ],
     currency: "USD",
     taxLabel: "Tax",
-    taxRate: 9.2,
+    taxRate: 9.75,
     showTaxRate: false,
     grandTotalLabel: "Total",
     paymentMethod: "Credit Card",
@@ -11475,10 +11475,10 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
       {
         rows: [
           {
-            value: "Noch keine PAYBACK Karte? Schade.",
+            value: "REWE Bonus: Guthaben sammeln",
           },
           {
-            value: "Gleich hier am REWE Service Punkt im Markt anmelden oder auf www.rewe.de/payback",
+            value: "Einfach die REWE App an der Kasse scannen.",
           },
         ],
       },
