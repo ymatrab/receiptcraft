@@ -3871,9 +3871,9 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
         notTaxed: true,
       },
       {
-        name: "Kirkland Signature Rotisserie Chicken",
+        name: "Kirkland Signature Organic Whole Milk, 3 x 64 oz",
         quantity: 1,
-        price: 5.99,
+        price: 13.49,
         notTaxed: true,
       },
       {
@@ -9725,7 +9725,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     ],
     currency: "USD",
     taxLabel: "Tax",
-    taxRate: 9.75,
+    taxRate: 10.25,
     showTaxRate: false,
     discount: 0,
     tip: 0,
@@ -10248,17 +10248,20 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
         quantity: 1,
         price: 3.99,
       },
+      {
+        name: "Delivery Fee",
+        quantity: 1,
+        price: 4.99,
+      },
     ],
     currency: "USD",
     taxLabel: "Tax",
     taxRate: 6.0,
     showTaxRate: false,
-    deliveryFee: 4.99,
     tip: 5.0,
     discount: 0,
     labels: {
       subtotal: "Subtotal",
-      deliveryFee: "Delivery Fee",
       tip: "Driver Tip",
     },
     grandTotalLabel: "Total",
@@ -14668,7 +14671,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     ruleStyle: "solid",
     dividers: "minimal",
     itemStyle: "lined",
-    greeting: "Thank you for your order\nYour item(s) have been pre-authenticated by our specialists and are shipping directly to you from GOAT.",
+    greeting: "Thank you for your order",
     sections: [
       {
         rows: [
@@ -14702,9 +14705,9 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     ],
     currency: "USD",
     taxLabel: "Sales Tax",
-    taxRate: 9.5,
+    taxRate: 10.25,
     showTaxRate: false,
-    deliveryFee: 12.0,
+    deliveryFee: 14.0,
     labels: {
       subtotal: "Subtotal",
       deliveryFee: "Shipping",
@@ -19453,7 +19456,6 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
         name: "SEA SALT CARAMEL CHOCOLATE BAR",
         quantity: 2,
         price: 3.49,
-        notTaxed: true,
       },
       {
         name: "ITALIAN BLOOD ORANGE SODA 4PK",

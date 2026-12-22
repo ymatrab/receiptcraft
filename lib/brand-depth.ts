@@ -2191,4 +2191,101 @@ export const BRAND_DEPTH: Record<string, BrandDepth> = {
       { title: "City of Lakewood: sales and use tax", url: "https://www.lakewoodco.gov/Local-Government/Departments/Finance/Business-Licensing-Tax/Sales-Use-Tax" },
     ],
   },
+  // 2026-12-22 (12): Buffalo Wild Wings, GOAT, Papa John's, RaceTrac,
+  // Instacart, World Market. Facts read that day on the company's or
+  // government's own page.
+  "buffalo-wild-wings": {
+    lines: [
+      { label: "Grill and Bar #", meaning: "The restaurant number, then its address and phone." },
+      { label: "Server / Table / Guests", meaning: "Who served, the table and seat, how many guests and the check number." },
+      { label: "Wing lines", meaning: "Count and style (10 BONELESS, 6 TRADITIONAL) with the sauce underneath and paid add-ons." },
+      { label: "Tax", meaning: "Springfield, Illinois: the city's 9.75% plus the 0.5% Sangamon County public safety tax added on July 1, 2026, making 10.25%." },
+      { label: "EMV block", meaning: "Chip-card data the terminal prints: entry method, app label, AID, TVR, TSI and approval code." },
+      { label: "Claim Number + QR", meaning: "For rewards points if you didn't sign in: in the BWW app, Rewards, Missing Points?, then scan the QR or type the claim number." },
+      { label: "+ Tips", meaning: "A blank tip line with a suggested-tip guide." },
+    ],
+    note: "A Buffalo Wild Wings check lists wings by count and sauce, prints the full chip-card data, and ends with a claim number for adding the visit to Buffalo Wild Wings Rewards (10 points per $1).",
+    sources: [
+      { title: "Buffalo Wild Wings Rewards: how it works and FAQs", url: "https://www.buffalowildwings.com/rewards/" },
+      { title: "Illinois Department of Revenue: rate changes effective July 1, 2026", url: "https://tax.illinois.gov/research/publications/bulletins/fy-2026-26.html" },
+      { title: "Illinois Department of Revenue: rate changes effective January 1, 2024 (Springfield)", url: "https://taxarchive.illinois.gov/research/dated-publications/informational-bulletins-archive/fy-2024-09.html" },
+    ],
+  },
+  goat: {
+    lines: [
+      { label: "Order #", meaning: "GOAT's order number, used for tracking and returns." },
+      { label: "Shipping address", meaning: "Where the pair is going." },
+      { label: "Item", meaning: "The model and colourway in capitals, with its nickname in quotes." },
+      { label: "Shipping", meaning: "$14, GOAT's US standard shipping since its terms of November 27, 2026." },
+      { label: "Sales Tax", meaning: "Charged for the delivery address: 10.25% in the City of Los Angeles, per California's rate table." },
+    ],
+    note: "A GOAT receipt is an order email: order number, address, the sneaker with its colourway nickname, shipping and sales tax for the address it ships to.",
+    sources: [
+      { title: "GOAT: shipping, purchases and returns", url: "https://www.goat.com/returns" },
+      { title: "CDTFA: California city and county sales tax rates", url: "https://www.cdtfa.ca.gov/taxes-and-fees/rates.aspx" },
+    ],
+  },
+  "papa-john-s": {
+    lines: [
+      { label: "Store # / Order # / Order Type", meaning: "The store, the order number and whether it is delivery or carryout." },
+      { label: "Pizza lines", meaning: "Size and crust first: LG Original, LG Thin." },
+      { label: "Special Garlic Sauce", meaning: "The dipping cups, charged per cup." },
+      { label: "Delivery Fee", meaning: "Printed as a line before tax: Kentucky taxes delivery charges as part of the sale. It is not the driver's tip." },
+      { label: "Tax", meaning: "Kentucky's 6%; the state has no local sales tax." },
+      { label: "Driver Tip", meaning: "The tip for the driver, added after tax." },
+      { label: "Better Ingredients. Better Pizza.", meaning: "Papa John's slogan." },
+    ],
+    note: "A Papa John's delivery receipt separates the delivery fee from the driver tip. In Kentucky the delivery fee is taxed with the food at 6%; the tip is not.",
+    sources: [
+      { title: "Kentucky Department of Revenue: sales and use tax", url: "https://revenue.ky.gov/Business/Sales-Use-Tax/Pages/default.aspx" },
+      { title: "Papa John's: Better Ingredients, Better Pizza", url: "https://www.papajohns.com/company/how-we-make-better-pizza.html" },
+    ],
+  },
+  racetrac: {
+    lines: [
+      { label: "Store # + address", meaning: "The store number and address. The template's are invented." },
+      { label: "Pump #", meaning: "The pump used." },
+      { label: "Gallons × price", meaning: "Gallons to three decimals and price per gallon: 11.204 gal at $2.899 makes $32.48." },
+      { label: "No added tax", meaning: "Georgia's fuel taxes are paid by distributors per gallon and are inside the pump price. The state suspended its excise tax from September 29 to December 30, 2026; the local prepaid tax still applied." },
+      { label: "Card rows", meaning: "Card brand, masked number, authorisation number and chip entry." },
+      { label: "RACETRAC REWARDS", meaning: "Member number and points balance: 1 point per gallon and 4 per qualifying $1 inside, expiring a year after they are earned." },
+    ],
+    note: "A RaceTrac pump receipt shows gallons, price per gallon and the card. Fuel taxes are built into the price, and a rewards block shows the points balance.",
+    sources: [
+      { title: "RaceTrac Rewards: how it works", url: "https://www.racetrac.com/rewards/racetrac-rewards" },
+      { title: "Georgia DOR: prepaid local tax on motor fuel", url: "https://dor.georgia.gov/sales-tax-rates-prepaid-local-tax-motor-fuel-highway-use" },
+      { title: "Georgia DOR: 2026 motor fuel tax suspension FAQs", url: "https://dor.georgia.gov/2026-suspension-georgia-motor-fuel-taxes-faqs" },
+    ],
+  },
+  instacart: {
+    lines: [
+      { label: "Shopped at / Delivered to", meaning: "The store the shopper bought from and the delivery address." },
+      { label: "Shopper", meaning: "The shopper's first name and initial." },
+      { label: "Store heading + items", meaning: "Items under the store's name, at the prices charged in the app." },
+      { label: "Sales Tax", meaning: "San Francisco's 8.625%, charged only on taxable items: groceries are exempt in California, paper towels are not." },
+      { label: "Service fee", meaning: "Instacart's platform fee. It isn't a tip and doesn't go to the shopper." },
+      { label: "Delivery fee", meaning: "Varies with the store, delivery window and order total." },
+      { label: "Shopper tip", meaning: "Separate from the fees: Instacart says 100% of the tip goes to the shopper." },
+    ],
+    note: "An Instacart receipt is an email sent after delivery with the final charges: items, tax, a service fee, a delivery fee and the shopper tip, each on its own line.",
+    sources: [
+      { title: "Instacart Help: fees and taxes", url: "https://www.instacart.com/help/section/360007902791/360039164252" },
+      { title: "CDTFA: California city and county sales tax rates", url: "https://www.cdtfa.ca.gov/taxes-and-fees/rates.aspx" },
+    ],
+  },
+  "world-market": {
+    lines: [
+      { label: "Store # + address", meaning: "The store number and address. The template's are invented." },
+      { label: "Cashier / Reg", meaning: "The cashier's name and the register." },
+      { label: "Item lines", meaning: "Products in capitals, with a sale price shown as a saving under the item." },
+      { label: "TAX", meaning: "Austin's 8.25%. Texas taxes candy and soft drinks, so the chocolate bars and the soda are taxed along with the homewares." },
+      { label: "YOU SAVED", meaning: "The total of the sale savings." },
+      { label: "World Market Rewards", meaning: "The 10-digit Member ID, masked: 5 points per $1, and a $5 Shopper Reward at 500 points." },
+    ],
+    note: "A World Market receipt mixes homewares and imported food. In Texas the snacks on it are often taxed too: candy and soft drinks don't get the grocery exemption.",
+    sources: [
+      { title: "World Market Rewards: program rules", url: "https://www.worldmarket.com/customer-service/world-market-rewards-rules.html" },
+      { title: "Texas Comptroller: grocery and convenience stores", url: "https://comptroller.texas.gov/taxes/publications/96-280.php" },
+    ],
+  },
 };
