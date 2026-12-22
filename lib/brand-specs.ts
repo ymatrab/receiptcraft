@@ -6535,7 +6535,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
       },
     ],
     footerMessage: "Terms and conditions:\nIf you've already begun travel, this receipt may only show portions of your trip not flown.",
-    policyText: "A summary of all the terms and conditions that apply to your travel are available on aa.com/conditionsofcarriage.",
+    policyText: "A summary of all the terms and conditions that apply to your travel are available on aa.com.",
     topBarcode: true,
     showBarcode: false,
   },
@@ -9007,7 +9007,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
       {
         rows: [
           {
-            value: "Tell us about your visit at BagelExperience.com\nand get a free bagel with purchase next time.",
+            value: "Tell us about your visit at BagelExperience.com",
           },
         ],
       },
@@ -9283,7 +9283,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     ],
     showBarcode: true,
     footerMessage: "Keep this ticket for returns and exchanges.",
-    policyText: "Returns and exchanges within 30 days of purchase with this receipt. If you gave your phone number at the till, your E-Ticket is available in the Zara app. Sample receipt.",
+    policyText: "Returns and exchanges within 30 days of purchase with this receipt. You can also show the Zara QR from the app. Sample receipt.",
   },
   // texas-roadhouse — was missing-key-details. Sources:
   //   https://brobible.com/culture/article/texas-roadhouse-tipping-tablet/
@@ -13890,13 +13890,12 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     grandTotalLabel: "TOTAL:",
     labels: {
       subtotal: "Sub Total:",
-      discount: "AARP 10%",
     },
     paymentMethod: "Credit Card",
     cardLastFour: "9034",
     showCardAuth: false,
     footerMessage: "Tip guide provided for your convenience, mates.",
-    policyText: "**********************************\nFOR CONTACTLESS PAYMENT:\nUSE THE OUTBACK APP OR VISIT\nOUTBACK.COM/PAY AND ENTER\nTHE FOLLOWING PAYMENT CODE:\n\nKRTWQM",
+    policyText: "Sample receipt.",
     showBarcode: false,
     paperStyle: "thermal",
     tipSuggestions: [15, 18, 20],
@@ -21316,7 +21315,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     itemStyle: "lined",
     dateOrder: "dmy",
     currency: "GBP",
-    greeting: "VAT No. GB 123 4567 89",
+    greeting: "VAT No. GB 220 4302 31",
     items: [
       {
         name: "TESCO SEMI SKIMMED MILK 4PT",
@@ -21417,7 +21416,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
           },
           {
             label: "POINTS THIS VISIT",
-            value: "26",
+            value: "21",
           },
           {
             label: "TOTAL POINTS",
