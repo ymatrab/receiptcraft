@@ -60,6 +60,7 @@ function core(): MetadataRoute.Sitemap {
     { url: `${SITE.url}/tools/split-payment-checker`, lastModified: d(C.CONTENT_UPDATED) },
     { url: `${SITE.url}/guides/receipt-anatomy`, lastModified: d(C.GUIDES_UPDATED) },
     { url: `${SITE.url}/guides/receipt-legality`, lastModified: d(C.GUIDES_LEGALITY_UPDATED) },
+    { url: `${SITE.url}/guides/receipt-requirements-by-country`, lastModified: d(C.GUIDES_BY_COUNTRY_UPDATED) },
     { url: `${SITE.url}/templates`, lastModified: d(C.TEMPLATES_INDEX_UPDATED) },
     { url: `${SITE.url}/templates/google-docs`, lastModified: d(C.GOOGLE_DOCS_TEMPLATES_UPDATED) },
     { url: `${SITE.url}/examples`, lastModified: d(C.EXAMPLES_INDEX_UPDATED) },

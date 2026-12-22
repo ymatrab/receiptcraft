@@ -34,6 +34,7 @@ Typical legitimate uses: your own records of real purchases, small-business rece
 - [Brand Receipts](/brands): ${BRAND_COUNT} brand-style receipt layouts
 - [Receipt Examples](/examples): Real-world receipt examples by industry
 - [Receipt Help](/receipt-help): Guides for common receipt situations
+- [Receipt Rules by Country](/guides/receipt-requirements-by-country): What a receipt or tax invoice must show in the US, UK, EU, Canada, Australia, New Zealand, Singapore, India and South Africa, with each tax authority's rule linked
 - [Pricing](/pricing): Free tier and Pro plan pricing, stated in full
 - [Compare](/alternatives): Honest side-by-side comparisons with other receipt makers
 - [Tools](/tools): Free receipt calculator and split-payment checker

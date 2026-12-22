@@ -20,7 +20,7 @@ export interface Source {
   publisher: string;
   url: string;
   /** Which rules this belongs to, when the claim is jurisdiction-specific. */
-  jurisdiction?: "US" | "US-CA" | "US-NY" | "US-WA" | "US-MA" | "EU" | "UK" | "AU" | "CA-ON" | "IN";
+  jurisdiction?: "US" | "US-CA" | "US-NY" | "US-WA" | "US-MA" | "EU" | "UK" | "AU" | "CA" | "CA-ON" | "IN" | "NZ" | "SG" | "ZA";
   /** ISO date the URL was last checked and confirmed to say what we claim. */
   verifiedAt: string;
   /** Some legislature and standards sites reject automated requests (403 or a
@@ -299,6 +299,68 @@ export const SOURCES = S({
     jurisdiction: "US-MA",
     verifiedAt: "2026-08-19",
     supports: "The receipt a landlord must give for a security deposit or last month's rent, and what it has to contain.",
+  },
+  // ── Receipt and tax-invoice rules by country (/guides/receipt-requirements-by-country)
+  // Each read on the publisher's own page on 2026-12-22.
+  "hmrc-vat-700-invoice-contents": {
+    id: "hmrc-vat-700-invoice-contents",
+    title: "VAT guide (VAT Notice 700), section 16 — VAT invoices",
+    publisher: "HM Revenue & Customs",
+    url: "https://www.gov.uk/guidance/vat-guide-notice-700#section16",
+    jurisdiction: "UK",
+    verifiedAt: "2026-12-22",
+    supports:
+      "The details a full VAT invoice must show (16.3.1), and that a simplified or retailer's VAT invoice is allowed for £250 or less and must show the seller's name, address and VAT number, the tax point, a description, and for each VAT rate the total including VAT and the rate (16.6).",
+  },
+  "eu-vat-directive-simplified": {
+    id: "eu-vat-directive-simplified",
+    title: "Council Directive 2006/112/EC (consolidated text), Articles 220a, 222, 226b and 229",
+    publisher: "EUR-Lex, Publications Office of the European Union",
+    url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02006L0112-20250101",
+    jurisdiction: "EU",
+    verifiedAt: "2026-12-22",
+    supports:
+      "Member states must allow a simplified invoice where the amount is not higher than EUR 100 (220a); a simplified invoice needs at least the date, the supplier's identity, the type of goods or services and the VAT amount or the information to calculate it (226b); invoices for intra-EU supplies of goods and reverse-charge services are due by the 15th day of the following month (222); member states may not require invoices to be signed (229).",
+  },
+  "cra-itc-information": {
+    id: "cra-itc-information",
+    title: "Input tax credits — Records you need to support your claim",
+    publisher: "Canada Revenue Agency",
+    url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/calculate-prepare-report/input-tax-credit.html",
+    jurisdiction: "CA",
+    verifiedAt: "2026-12-22",
+    supports:
+      "What a receipt or invoice must show for the buyer to claim an input tax credit, in three tiers: under $100 (supplier name, date, total), $100 to $499.99 (adds the GST/HST charged or a tax-included statement, the status of each supply when taxable and exempt are mixed, and the supplier's GST/HST number), and $500 or more (adds the buyer's name, a brief description and the terms of payment).",
+  },
+  "ird-taxable-supply-information": {
+    id: "ird-taxable-supply-information",
+    title: "How taxable supply information for GST works",
+    publisher: "Inland Revenue (Te Tari Taake)",
+    url: "https://www.ird.govt.nz/gst/tax-invoices-for-gst/how-tax-invoices-for-gst-work",
+    jurisdiction: "NZ",
+    verifiedAt: "2026-12-22",
+    supports:
+      "The taxable supply information required at $200 or less (seller's name, date, description, amount), over $200 to $1,000 (adds the seller's GST number and either the GST-exclusive, GST and GST-inclusive amounts or the GST-inclusive amount with a statement that GST is included), and over $1,000 (adds the buyer's name and one identifier when the buyer is GST-registered); and that it must be given to a GST-registered buyer within 28 days of a request for supplies over $200.",
+  },
+  "iras-invoicing-customers": {
+    id: "iras-invoicing-customers",
+    title: "Invoicing customers",
+    publisher: "Inland Revenue Authority of Singapore (IRAS)",
+    url: "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/invoicing-price-display-and-record-keeping/invoicing-customers",
+    jurisdiction: "SG",
+    verifiedAt: "2026-12-22",
+    supports:
+      "When to issue a tax invoice (to GST-registered customers, within 30 days), a simplified tax invoice (up to $1,000 including GST) or a receipt (to customers who are not GST-registered), what each must show, and that a receipt must be serially printed and a duplicate kept.",
+  },
+  "sars-tax-invoices": {
+    id: "sars-tax-invoices",
+    title: "Tax Invoices",
+    publisher: "South African Revenue Service (SARS)",
+    url: "https://www.sars.gov.za/businesses-and-employers/government/tax-invoices/",
+    jurisdiction: "ZA",
+    verifiedAt: "2026-12-22",
+    supports:
+      "A tax invoice is due within 21 days of the supply; a full tax invoice is required above R5,000 and an abridged one may be issued at R5,000 or less; none is required at R50 or less, though a till slip showing the VAT is still needed; and the details a valid tax invoice must show since 8 January 2016.",
   },
 });
 

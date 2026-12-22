@@ -151,6 +151,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/guides/receipt-requirements-by-country" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
+                  Receipt Rules by Country
+                </Link>
+              </li>
+              <li>
                 <Link href="/alternatives" className="text-sm text-slate-500 transition-colors hover:text-indigo-600">
                   Compare Receipt Makers
                 </Link>
