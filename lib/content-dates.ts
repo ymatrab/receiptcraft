@@ -617,6 +617,11 @@ const BRANDS_DEPTH_DEC22: ReadonlySet<string> = new Set([
   "booking-com", "jack-in-the-box", "sheetz", "albert-heijn", "coach", "ulta-beauty",
   // Seventh batch: United, Whataburger, Woolworths, Burger King, In-N-Out, Menards.
   "united-airlines", "whataburger", "woolworths-au", "burger-king", "in-n-out-burger", "menards",
+  // Eighth batch: Tractor Supply, TGI Fridays, Chili's, Coles, Nintendo eShop, Publix.
+  "tractor-supply", "tgi-fridays", "chili-s", "coles", "nintendo-eshop", "publix",
+  // Sample receipts that printed a website that no longer exists (and Spirit,
+  // which stopped flying on 2026-05-02).
+  "subway", "firehouse-subs", "red-robin", "spirit-airlines",
 ]);
 const BRANDS_DEPTH_DEC22_UPDATED = "2026-12-22";
 

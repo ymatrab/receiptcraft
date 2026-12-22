@@ -971,7 +971,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     cardLastFour: "9015",
     showCardAuth: true,
     footerMessage: "Thank you for choosing Subway!",
-    policyText: "Tell us about your visit at subwaylistens.com\nand get a FREE cookie on your next visit.\nSurvey Code: 0000-1234-5678",
+    policyText: "Tell us about your visit.\nSurvey Code: 0000-1234-5678",
     showBarcode: true,
     paperStyle: "thermal",
     items: [
@@ -7217,8 +7217,8 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
       },
     ],
     showBarcode: false,
-    footerMessage: "Want free Chips and Salsa\nor a drink, every visit?\nChilis.com/Rewards",
-    policyText: "Gift Card activation is\ndelayed by 4 hours.\n\nTELL US HOW WE'RE DOING!\nwww.chilis.com/survey\n\nSample receipt.",
+    footerMessage: "Want free Chips & Salsa\nevery visit?\nChilis.com/Rewards",
+    policyText: "Sample receipt.",
     tipSuggestions: [15, 18, 20],
   },
   // morrisons — was wrong-format. Sources:
@@ -15432,7 +15432,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
       {
         rows: [
           {
-            value: "We value your feedback!\nYou could win $500 and will be offered a free medium drink with any adult sub or salad purchase on your next visit to any Firehouse Subs Location.\nVisit www.firehouselistens.com for the survey and official sweepstakes rules.",
+            value: "We value your feedback!\nComplete our guest survey for a free medium fountain drink with any sub or entree salad on your next visit.\nSee firehousesubs.com/offer-terms for details.",
           },
           {
             label: "Validation code:",
@@ -21141,7 +21141,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     addressLine1: "",
     addressLine2: "",
     phone: "",
-    website: "spirit.com",
+    website: "",
     hideStoreLine: true,
     cashier: "",
     register: "",
@@ -21286,8 +21286,8 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
         ],
       },
     ],
-    footerMessage: "Thank you for choosing Spirit. We look forward to serving you on your upcoming trip!\nTo make changes to your reservation, please call or text us at 855-728-3555.",
-    policyText: "To provide feedback, please contact us at www.Spirit.com/help, or write to Spirit Guest Care, 1731 Radiant Drive, Dania Beach, FL 33004.",
+    footerMessage: "Thank you for choosing Spirit.",
+    policyText: "Sample receipt.",
     showBarcode: false,
     hideTotals: true,
   },
@@ -29797,7 +29797,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     cardLastFour: "6630",
     showCardAuth: false,
     showBarcode: false,
-    footerMessage: "Provide your review at www.tellredrobin.com for CHANCES TO WIN DAILY CASH and OTHER WEEKLY PRIZES\nSee www.tellredrobin.com for contest details.",
+    footerMessage: "Thank you for dining at Red Robin!",
     tipSuggestions: [15, 18, 20],
   },
   // old-navy — was wrong-format. Sources:
