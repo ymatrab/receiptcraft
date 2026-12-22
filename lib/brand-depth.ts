@@ -1617,4 +1617,94 @@ export const BRAND_DEPTH: Record<string, BrandDepth> = {
       { title: "Microsoft Support: View your Microsoft Store order history", url: "https://support.microsoft.com/en-us/accounts-billing/view-your-microsoft-store-order-history" },
     ],
   },
+  // 2026-12-22 (6): Booking.com, Jack in the Box, Sheetz, Albert Heijn, Coach
+  // and Ulta Beauty. Facts read that day on the company's or the government's
+  // own page. coach.com (redirects by country) and ah.nl (blocked) could not be
+  // read, so those entries describe the template and cite only the tax office.
+  "booking-com": {
+    lines: [
+      { label: "Your booking is confirmed", meaning: "The opening line of the confirmation email." },
+      { label: "Property + address", meaning: "The hotel you are staying at. The hotel on the template is invented." },
+      { label: "Confirmation number / PIN", meaning: "The reference for the booking and the PIN used with it to manage the reservation." },
+      { label: "Check-in / Check-out", meaning: "The dates of the stay, with the number of nights and rooms and the guest's name." },
+      { label: "Room line", meaning: "The room type, the price per night and the number of nights. Three nights at €189 make €567." },
+      { label: "Includes VAT 10%", meaning: "The VAT inside the total. France's business portal says hotel stays of up to 30 nights are taxed at 10%, so €567 includes €51.55." },
+      { label: "Excluded charges", meaning: "Charges not in the total, such as the city tax paid at the hotel." },
+      { label: "Free cancellation until", meaning: "The last day the booking can be cancelled without charge." },
+    ],
+    note: "A Booking.com confirmation is an email that confirms the reservation; it is not the hotel's invoice. Booking.com's partner help says the property is responsible for issuing invoices to its guests, so a VAT invoice for the stay comes from the hotel.",
+    sources: [
+      { title: "Booking.com for Partners: Sending guest invoices", url: "https://partner.booking.com/en-us/help/payments-payouts-invoices/guest-payments/sending-guest-invoices" },
+      { title: "Service Public Entreprendre: Taux de TVA dans le secteur de l'hébergement et de l'hôtellerie", url: "https://entreprendre.service-public.gouv.fr/vosdroits/F37288" },
+    ],
+  },
+  "jack-in-the-box": {
+    lines: [
+      { label: "Restaurant number + address", meaning: "The restaurant's number with its address. The one on the template is invented." },
+      { label: "DRIVE THRU", meaning: "Where the order was taken: drive-thru, dine-in or to go." },
+      { label: "Order # / Cashier", meaning: "The order number called at the window, and the cashier's first name." },
+      { label: "Combo + choices", meaning: "A combo with its side and drink listed under it, as with the Jumbo Jack combo on the sample." },
+      { label: "Tax / Total", meaning: "The sample uses 7.75%: $23.06 taxed $1.79 makes $24.85." },
+      { label: "Card rows", meaning: "Card brand, the masked number and the authorisation code." },
+      { label: "Survey block", meaning: "An invitation to rate the visit online, with the store number and a survey code." },
+    ],
+    note: "A Jack in the Box receipt is a fast-food slip: the order number and where it was taken (drive-thru on the sample) at the top, combos with their side and drink indented, and a survey invitation at the bottom.",
+  },
+  sheetz: {
+    lines: [
+      { label: "Store number + address", meaning: "The store number with its address. The one on the template is invented." },
+      { label: "Pump", meaning: "The pump that was used." },
+      { label: "Fuel line", meaning: "Grade, gallons and price per gallon on one line. 11.214 gallons at $3.299 is $37.00." },
+      { label: "Sales tax", meaning: "Set to 0% on the template, so the fuel line is the total. Add a rate if your receipt has taxed store items." },
+      { label: "Card + authorisation", meaning: "The card's last four digits and the approval code." },
+      { label: "Rewardz line", meaning: "Sheetz says members earn 5 points for every $1 on qualifying purchases and get 3¢ off a gallon of fuel for signing up." },
+    ],
+    note: "A Sheetz pump receipt is one fuel line, priced to a tenth of a cent per gallon. Sheetz says points are earned on all purchases except fuel, alcohol, tobacco, gallon and half-gallon milk, lottery, the car wash and gift cards, so the template's rewards line names the fuel discount instead of points on gas.",
+    sources: [
+      { title: "Sheetz: My Sheetz Rewardz", url: "https://www.sheetz.com/loyalty-program" },
+    ],
+  },
+  "albert-heijn": {
+    lines: [
+      { label: "Store number + address", meaning: "The store number (AH 1428 on the template) and its address in Amsterdam. Both are invented." },
+      { label: "Item lines", meaning: "Products in capitals, with AH for the store's own brand. Dutch receipts use a comma for the decimal point." },
+      { label: "BONUS", meaning: "A discount shown under the item it applies to. On the sample, the second bag of crisps is free and the cheese is €0,95 off." },
+      { label: "SUBTOTAAL / TOTAAL", meaning: "The subtotal and the total; prices already include VAT. The sample comes to €19,05." },
+      { label: "UW VOORDEEL", meaning: "Your savings: the total of the discounts, €3,64 on the sample." },
+      { label: "PINNEN", meaning: "Paid by debit card, with the terminal, masked card number and authorisation code." },
+      { label: "BTW 9% / 21%", meaning: "The VAT included in the total, split by rate. The Dutch tax office applies 9% to food and non-alcoholic drinks and 21% to most other goods, so the beer is at 21%." },
+      { label: "BONUSKAART", meaning: "The loyalty card number, masked." },
+    ],
+    note: "An Albert Heijn receipt is in Dutch, and its VAT summary is the part most people check: each rate is listed separately because food and alcohol are taxed differently. On the template €11,56 of food carries €0,95 VAT at 9%, and the €7,49 beer carries €1,30 at 21%.",
+    sources: [
+      { title: "Belastingdienst: Btw-tarief voedingsmiddelen", url: "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/tarieven_en_vrijstellingen/goederen_9_btw/voedingsmiddelen/" },
+    ],
+  },
+  coach: {
+    lines: [
+      { label: "Store name", meaning: "The store's name and city. The template's store and phone number are invented." },
+      { label: "STORE / REG / TRANS", meaning: "Store, register and transaction numbers on one line." },
+      { label: "Associate", meaning: "The sales associate who helped with the sale." },
+      { label: "Style number + item", meaning: "A style number before each item, then the name, size and colour." },
+      { label: "Sales Tax", meaning: "The sample uses 8.875%: $545.00 taxed $48.37 makes $593.37." },
+      { label: "Card rows", meaning: "Card brand, the masked number, the authorisation code and how the card was read (contactless on the sample)." },
+      { label: "Barcode", meaning: "A barcode at the bottom that the till scans to find the sale." },
+    ],
+    note: "A Coach store receipt is short because the items are few and expensive: each line carries a style number, the product name and its colour. Return terms differ by country and change for the holidays, so the template does not print a return policy; check coach.com for yours.",
+  },
+  "ulta-beauty": {
+    lines: [
+      { label: "Store number + address", meaning: "The store number and address. The one on the template is invented." },
+      { label: "REG / TRAN / Associate", meaning: "Register, transaction number and the associate's first name." },
+      { label: "Item number + product", meaning: "An item number before each product, then the brand and product in capitals." },
+      { label: "Discount", meaning: "A markdown under the item it applies to, as on the shampoo." },
+      { label: "Tax / Total", meaning: "The sample uses 8.75%: $120.49 taxed $10.54 makes $131.03." },
+      { label: "Rewards line", meaning: "The Ulta Beauty Rewards member number, masked, with points earned and the balance." },
+      { label: "Return line", meaning: "Ulta's policy gives a refund to the original payment within 30 days of purchase and a merchandise credit from 31 to 60 days." },
+    ],
+    note: "An Ulta Beauty receipt lists each product with its brand in capitals and ends with the rewards balance. Ulta says proof of purchase is generally needed for a return unless it can find the purchase in its system.",
+    sources: [
+      { title: "Ulta Beauty: Return Policy", url: "https://www.ulta.com/guestservices/faq?a=Return-Policy---id--d8QiYsNKRZ6iq7H5nLKJVw" },
+    ],
+  },
 };

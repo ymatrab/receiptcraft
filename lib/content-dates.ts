@@ -613,6 +613,8 @@ const BRANDS_DEPTH_DEC22: ReadonlySet<string> = new Set([
   "dick-s-sporting-goods", "chevron", "epic-games",
   // Fifth batch: Guitar Center, O'Reilly, Panera, Peet's, Xbox Store.
   "guitar-center", "o-reilly-auto-parts", "panera-bread", "peet-s-coffee", "xbox-store",
+  // Sixth batch: Booking.com, Jack in the Box, Sheetz, Albert Heijn, Coach, Ulta.
+  "booking-com", "jack-in-the-box", "sheetz", "albert-heijn", "coach", "ulta-beauty",
 ]);
 const BRANDS_DEPTH_DEC22_UPDATED = "2026-12-22";
 
