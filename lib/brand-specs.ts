@@ -1095,7 +1095,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     cardLastFour: "7720",
     showCardAuth: true,
     footerMessage: "Thank you for choosing Burger King",
-    policyText: "WE WANT TO HEAR FROM YOU!\nGo to www.mybkexperience.com\nwithin 2 days and get a validation code\nfor a FREE WHOPPER with purchase of same.\nSurvey Code: 21874-00043-1027-0000\nValidation Code: ______________",
+    policyText: "WE WANT TO HEAR FROM YOU!\nGo to www.mybkexperience.com\nand write your validation code below.\nSurvey Code: 21874-00043-1027-0000\nValidation Code: ______________",
     showBarcode: true,
     paperStyle: "thermal",
     items: [
@@ -1972,7 +1972,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     headerAlign: "left",
     ruleStyle: "solid",
     footerMessage: "Fare Rules\nAdditional charges may apply for changes in addition to any fare rules listed.\nNONREF/CHGFEE/NOASR",
-    policyText: "Baggage allowance and charges for this itinerary\nORD to SFO: 1st bag 40.00 USD, 2nd bag 50.00 USD, 50lbs (23kg) 62in (157cm)\nSFO to ORD: 1st bag 40.00 USD, 2nd bag 50.00 USD, 50lbs (23kg) 62in (157cm)",
+    policyText: "Baggage allowance for this itinerary\nORD to SFO: 50lbs (23kg) 62in (157cm) per checked bag\nSFO to ORD: 50lbs (23kg) 62in (157cm) per checked bag\nBag fees: see united.com",
     showBarcode: false,
     paperStyle: "modern",
     items: [
@@ -6102,7 +6102,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     addressLine1: "NORTH STRATHFIELD PH: 0270100142",
     addressLine2: "Store Manager is Priya",
     phone: "",
-    greeting: "WOOLWORTHS TAX INVOICE - ABN 46 100 237 815",
+    greeting: "WOOLWORTHS TAX INVOICE - ABN 88 000 014 675",
     hideStoreLine: true,
     fontFamily: "mono",
     headerAlign: "center",
@@ -7612,7 +7612,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
             value: "{{date+60}}",
           },
           {
-            value: "Mail this original rebate receipt with a completed rebate form. Rebate paid as a Menards merchandise credit check.",
+            value: "Mail this rebate receipt with a completed rebate form. Rebate paid as a rebate credit check, valid in store only.",
           },
         ],
       },
@@ -16041,7 +16041,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
     businessName: "WHATABURGER",
     logoText: "WHATABURGER",
     addressLine1: "Restaurant 1187\nGM: Rosa Delgado",
-    addressLine2: "San Antonio, TX 78229\n(210)555-0193\n5115 Medical Dr\n1-800-6Burger",
+    addressLine2: "San Antonio, TX 78229\n(210)555-0193\n5115 Medical Dr",
     phone: "",
     website: "",
     hideStoreLine: true,
@@ -16112,14 +16112,8 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
         ],
       },
       {
-        title: "Tell Us About your experience and receive a FREE WHATABURGER",
+        title: "Tell us about your visit",
         rows: [
-          {
-            value: "with purchase of a Medium Fry and Medium Drink on your next visit.",
-          },
-          {
-            value: "Within 3 days, visit WhataburgerVisit.com",
-          },
           {
             label: "Enter code",
             value: "1187-041820-735261",

@@ -1707,4 +1707,103 @@ export const BRAND_DEPTH: Record<string, BrandDepth> = {
       { title: "Ulta Beauty: Return Policy", url: "https://www.ulta.com/guestservices/faq?a=Return-Policy---id--d8QiYsNKRZ6iq7H5nLKJVw" },
     ],
   },
+  // 2026-12-22 (7): United Airlines, Whataburger, Woolworths (AU), Burger
+  // King, In-N-Out Burger and Menards. Facts read that day on the company's or
+  // the government's own page. whataburger.com was down and the old survey
+  // domain on its template does not resolve, so Whataburger is template-only.
+  "united-airlines": {
+    lines: [
+      { label: "eTicket Itinerary and Receipt", meaning: "The subject of the email, with the six-character confirmation number." },
+      { label: "Flight 1 of 2 / 2 of 2", meaning: "Each flight with its number, date, fare class in brackets, and departure and arrival times and airports." },
+      { label: "Traveler Details", meaning: "The passenger's name in SURNAME/FIRST form, the 13-digit eTicket number, the seats and the MileagePlus number, masked." },
+      { label: "Airfare", meaning: "The fare before taxes: $267.00 on the sample." },
+      { label: "U.S. Transportation Tax", meaning: "7.5% of the fare, per the IRS: $20.03 on $267." },
+      { label: "U.S. Flight Segment Tax", meaning: "$5.30 per domestic segment in 2026, per the IRS. Two flights make $10.60." },
+      { label: "September 11th Security Fee", meaning: "The TSA fee, $5.60 per one-way trip. A round trip pays it twice: $11.20." },
+      { label: "Passenger Facility Charge", meaning: "An airport charge of up to $4.50 per flight segment, per the FAA: $9.00 for two flights." },
+      { label: "Baggage", meaning: "The allowance per bag. United lists 50 pounds (23 kg) in Economy and 62 linear inches; its bag fees depend on the ticket date and route, so the template does not print them." },
+    ],
+    note: "An airline receipt is mostly taxes and fees, each on its own line, and on this sample they add $50.83 to a $267 fare for a total of $317.83. The amounts follow the federal rules for a domestic round trip with one flight each way.",
+    sources: [
+      { title: "IRS: Instructions for Form 720 (air transportation taxes)", url: "https://www.irs.gov/instructions/i720" },
+      { title: "TSA: Security fees", url: "https://www.tsa.gov/for-industry/security-fees" },
+      { title: "FAA: Passenger Facility Charge program", url: "https://www.faa.gov/airports/pfc" },
+      { title: "United Airlines: Checked bags", url: "https://www.united.com/en/us/fly/baggage/checked-bags.html" },
+    ],
+  },
+  whataburger: {
+    lines: [
+      { label: "Restaurant number", meaning: "The restaurant's number with the general manager's name, then the address and phone number. All are invented on the template." },
+      { label: "Order / Cashier", meaning: "The order number and the cashier's name on one line." },
+      { label: "#1 WHATABURGER ML", meaning: "A meal (ML) by its menu number, with the fry and drink sizes indented under it." },
+      { label: "Abbreviations", meaning: "Items are shortened to fit the paper, such as CHKN STRP SAND for a chicken strip sandwich." },
+      { label: "Tax / Total", meaning: "The sample uses 8.25%: $23.86 taxed $1.97 makes $25.83." },
+      { label: "Cash / Change", meaning: "Paid in cash: $30.00 handed over, $4.17 back." },
+      { label: "1 Drive Thru", meaning: "Where the order was taken." },
+      { label: "Survey block", meaning: "An invitation to rate the visit, with an entry code and a blank for the validation code." },
+    ],
+    note: "A Whataburger receipt is a narrow fast-food slip that puts the restaurant number and the manager's name above the address, and abbreviates nearly every item. The template's survey block gives no website or reward, because neither could be confirmed.",
+  },
+  "woolworths-au": {
+    lines: [
+      { label: "TAX INVOICE + ABN", meaning: "The heading and Woolworths Group's ABN, as an Australian tax invoice requires. The ABN on the template is Woolworths Group Limited's, from the government's ABN Lookup." },
+      { label: "Store + phone", meaning: "The store name (North Strathfield on the template) and the store manager's first name." },
+      { label: "* before an item", meaning: "Marks an item that includes GST. The ATO lists potato chips and prepared meals among taxable foods, so the crisps and the sandwich carry a *." },
+      { label: "Weighed items", meaning: "Fruit sold by weight, with the kilograms and the price per kilogram." },
+      { label: "OFFER", meaning: "A discount shown under the item, as on the pikelets." },
+      { label: "Total includes GST", meaning: "The GST inside the total: one-eleventh of the $14.00 of taxed items, $1.27." },
+      { label: "EFTPOS rows", meaning: "The card payment: terminal name and suburb, masked card number and authorisation code." },
+      { label: "Everyday Rewards", meaning: "The rewards card, masked, and the points from this shop." },
+    ],
+    note: "A Woolworths receipt doubles as a tax invoice, so it prints the ABN at the top and marks which lines include GST. On the template, $20.97 of shopping includes GST on $14.00 of it; the fruit and milk are not marked.",
+    sources: [
+      { title: "ABN Lookup: Woolworths Group Limited", url: "https://abr.business.gov.au/ABN/View?abn=88000014675" },
+      { title: "Australian Taxation Office: Taxable food", url: "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/in-detail/your-industry/gst-and-food/taxable-food" },
+    ],
+  },
+  "burger-king": {
+    lines: [
+      { label: "Restaurant number + address", meaning: "The restaurant number and address. The template's are invented." },
+      { label: "Cashier / DRIVE THRU", meaning: "Who took the order and where." },
+      { label: "Meal + choices", meaning: "A meal with its side, drink and any change (No Onion) indented under it." },
+      { label: "Tax / Total", meaning: "The sample uses 7%: $19.28 taxed $1.35 makes $20.63." },
+      { label: "Card + authorisation", meaning: "The card's last four digits and the approval code." },
+      { label: "ORDER 43", meaning: "The order number called out at the window." },
+      { label: "Survey invitation", meaning: "The survey site and code. Burger King's survey at mybkexperience.com gives a validation code at the end to write on the receipt." },
+    ],
+    note: "A Burger King receipt is a drive-thru slip with each meal's choices listed under it and a survey invitation at the bottom. The template's survey block keeps the code and the blank for the validation code, without promising a reward.",
+    sources: [
+      { title: "My BURGER KING Experience Survey", url: "https://www.mybkexperience.com/" },
+    ],
+  },
+  "in-n-out-burger": {
+    lines: [
+      { label: "Store name", meaning: "IN-N-OUT BURGER with the city, then a line of store and register numbers." },
+      { label: "Guest number", meaning: "The number called when the order is ready, printed large." },
+      { label: "Cashier / Check", meaning: "The cashier's name and the check number." },
+      { label: "Counter-Take Out", meaning: "How the order was placed and served." },
+      { label: "Short codes", meaning: "Items are printed as codes: CHB for a cheeseburger, DblDbl for a Double-Double, FF for fries, with options as short codes under them." },
+      { label: "TAX", meaning: "The sample uses 7.75%: $23.60 taxed $1.83 makes $25.43." },
+      { label: "Tender / Change", meaning: "Paid in cash: $30.00 handed over, $4.57 back." },
+      { label: "Customer service", meaning: "In-N-Out lists 1-800-786-1000 as its customer service number." },
+    ],
+    note: "An In-N-Out receipt is short and coded: a guest number at the top and abbreviations such as DblDbl and FF for the few items on the menu.",
+    sources: [
+      { title: "In-N-Out Burger: Contact customer service", url: "https://www.in-n-out.com/contact" },
+    ],
+  },
+  menards: {
+    lines: [
+      { label: "Store city + number", meaning: "The store's city and number, then the address. The template's store is invented." },
+      { label: "REG / TRANS / CASHIER", meaning: "Register, transaction and cashier numbers on one line." },
+      { label: "Item lines", meaning: "Building materials in capitals, with the size and grade, such as 2X4-8 #2&BTR STUD for an eight-foot stud." },
+      { label: "TAX", meaning: "Sales tax with the rate. The sample uses 5.5%: $180.74 taxed $9.94 makes $190.68." },
+      { label: "Card rows", meaning: "Card brand, masked number and authorisation code." },
+      { label: "Rebate receipt", meaning: "A separate slip for the mail-in rebate, with a rebate number, the store and the last date to mail it." },
+    ],
+    note: "A Menards receipt often comes with a second slip: the rebate receipt. Menards says you mail it with a completed rebate form, that most rebates take 6 to 8 weeks, and that rebates come as a rebate credit check valid on future in-store purchases only.",
+    sources: [
+      { title: "Menards: Rebate Center", url: "https://www.menards.com/main/rebates.html" },
+    ],
+  },
 };
