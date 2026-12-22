@@ -8474,7 +8474,7 @@ export const BRAND_SPECS: Record<string, BrandSpec & { mode?: "merge" }> = {
             value: "*******8823",
           },
           {
-            value: "Points can take up to seven weeks to post",
+            value: "1 point per $1 · $10 Reward per 300 points",
           },
         ],
       },
