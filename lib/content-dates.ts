@@ -599,6 +599,14 @@ const WALMART_PRINT_UPDATED = "2026-11-27";
 // here because BRANDS_DEPTH_UPDATED would give them the 2026-11-03 date.
 const BRANDS_DEPTH_NOV28: ReadonlySet<string> = new Set(["stockx", "doordash", "chick-fil-a", "dollar-tree"]);
 const BRANDS_DEPTH_NOV28_UPDATED = "2026-11-28";
+// 2026-12-22: "How to read a … receipt" sections for the seven brand pages
+// with real Google clicks before the Dec 3 drop that were still mostly shared
+// copy: KFC, Taco Bell, PetSmart, DHL, Hermès, Exxon and Delta. The PetSmart
+// sample's points line and the Hermès sample's footer changed with them.
+const BRANDS_DEPTH_DEC22: ReadonlySet<string> = new Set([
+  "kfc", "taco-bell", "petsmart", "dhl", "hermes", "exxon", "delta-airlines",
+]);
+const BRANDS_DEPTH_DEC22_UPDATED = "2026-12-22";
 
 // 2026-12-02: Walgreens lost its "FSA/HSA documentation" use; health items
 // are now kept apart for your own records, not for a claim.
@@ -664,6 +672,7 @@ export function brandReviewedAt(slug: string): string {
     slug === "kfc" ? KFC_SURVEY_LINK_UPDATED : null,
     slug === "walmart" ? WALMART_PRINT_UPDATED : null,
     BRANDS_DEPTH_NOV28.has(slug) ? BRANDS_DEPTH_NOV28_UPDATED : null,
+    BRANDS_DEPTH_DEC22.has(slug) ? BRANDS_DEPTH_DEC22_UPDATED : null,
     BRANDS_PASS_WORDING.has(slug) ? PASS_WORDING_UPDATED : null,
     BRANDS_RENEWAL_UPDATED,
     BRANDS_PHONE_LAYOUT_UPDATED,
