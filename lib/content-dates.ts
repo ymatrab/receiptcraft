@@ -611,6 +611,8 @@ const BRANDS_DEPTH_DEC22: ReadonlySet<string> = new Set([
   "asda", "deliveroo", "balenciaga", "wawa",
   // Fourth batch the same day: Dick's Sporting Goods, Chevron, Epic Games.
   "dick-s-sporting-goods", "chevron", "epic-games",
+  // Fifth batch: Guitar Center, O'Reilly, Panera, Peet's, Xbox Store.
+  "guitar-center", "o-reilly-auto-parts", "panera-bread", "peet-s-coffee", "xbox-store",
 ]);
 const BRANDS_DEPTH_DEC22_UPDATED = "2026-12-22";
 

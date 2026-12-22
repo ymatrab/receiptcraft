@@ -1537,4 +1537,84 @@ export const BRAND_DEPTH: Record<string, BrandDepth> = {
       { title: "Epic Games Store refund policy", url: "https://legal.epicgames.com/store/refund-policy" },
     ],
   },
+  // 2026-12-22 (5): Guitar Center, O'Reilly Auto Parts, Panera Bread, Peet's
+  // Coffee and Xbox Store. Facts read on each company's own site that day.
+  // O'Reilly's site refused automated reading, so its entry describes the
+  // template only.
+  "guitar-center": {
+    lines: [
+      { label: "Store address", meaning: "The store's address and phone number at the top. The phone number on the template is invented." },
+      { label: "STORE / REG / TRANS", meaning: "Store number, register and transaction number on one line, the reference used to find the sale later." },
+      { label: "Sales Associate", meaning: "The employee who helped with the sale." },
+      { label: "Item lines", meaning: "Each product in capitals, with brand and model, and a quantity column. The strings on the template are two packs at $7.99." },
+      { label: "SALES TAX", meaning: "Tax on the subtotal, with the rate shown. The sample uses 9.5%: $146.95 taxed $13.96 makes $160.91." },
+      { label: "Card rows", meaning: "Card brand and masked number, the approval code and how the card was read." },
+      { label: "Return line", meaning: "Guitar Center's return policy gives most items 45 days in original condition; recording devices, DJ equipment and workstation keyboards have 14 days, and vintage instruments 3." },
+      { label: "Barcode", meaning: "A barcode at the bottom that the till scans to find the sale." },
+    ],
+    note: "A Guitar Center receipt is a till slip for gear and accessories: product names in capitals with the brand first, and a store, register and transaction line near the top. Guitar Center says clearance, discontinued and non-returnable items cannot be returned.",
+    sources: [
+      { title: "Guitar Center: Return Policy", url: "https://www.guitarcenter.com/pages/return-policy" },
+    ],
+  },
+  "o-reilly-auto-parts": {
+    lines: [
+      { label: "Store name + number", meaning: "The store name with its number, then the address. The store on the template is invented." },
+      { label: "INVOICE #", meaning: "The sale's reference number, starting with the store number." },
+      { label: "COUNTERPERSON / REG", meaning: "The employee at the parts counter and the register used." },
+      { label: "Part number + description", meaning: "A line code and part number before each item, then the part in capitals." },
+      { label: "CORE CHARGE", meaning: "A separate line added to a part, such as a battery, whose old unit can be brought back. The template prices it at $22.00 under the battery." },
+      { label: "TAX", meaning: "Sales tax on the order. The template uses 8.1%; change it to the rate where the store is." },
+      { label: "Card rows", meaning: "Debit or credit, the masked card number, the approval code and how the card was read." },
+      { label: "Rewards member", meaning: "The loyalty number, masked, printed after the payment." },
+    ],
+    note: "An auto-parts receipt reads like an invoice: an invoice number, the counter employee and a part number on every line. On the template the battery has its core charge on the next line, so the deposit shows as its own amount rather than being folded into the battery's price.",
+  },
+  "panera-bread": {
+    lines: [
+      { label: "Accuracy note", meaning: "A short message at the top asking you to tell an associate if the order is wrong." },
+      { label: "Cafe number", meaning: "The cafe number and town in place of a street address." },
+      { label: "Check Number / Cashier", meaning: "The check number for the order and the cashier's first name." },
+      { label: "Item + modifiers", meaning: "Each item with its choices indented under it. The template's You Pick 2 lists the half sandwich, the change to it, the soup and the side." },
+      { label: "SubTotal / Tax / Total", meaning: "The sample uses 9.238%: $19.27 taxed $1.78 makes $21.05." },
+      { label: "MyPanera", meaning: "The member number, masked. Panera says members earn 10 points for every $1 spent on food and beverages and can redeem from 250 points." },
+      { label: "Rapid Pick-Up", meaning: "For an order placed ahead: the order number and the name to collect it under." },
+    ],
+    note: "A Panera receipt is laid out around the order: each item's choices are printed under it, and a pick-up order ends with the order number and the customer's name. MyPanera works on points, so the template's footer shows the points rate rather than a count of visits.",
+    sources: [
+      { title: "Panera Bread: MyPanera FAQ", url: "https://www.panerabread.com/en-us/mypanera/points/frequently-asked-questions.html" },
+    ],
+  },
+  "peet-s-coffee": {
+    lines: [
+      { label: "Store address", meaning: "The coffeebar's street address. The template uses a Berkeley address." },
+      { label: "Order # / Barista", meaning: "The order number called out at the bar, and the barista's first name." },
+      { label: "Order for", meaning: "The name the drink is made for." },
+      { label: "Drink + size", meaning: "Each drink with its size in ounces, and any change, such as oat milk, with its price under it." },
+      { label: "Tax", meaning: "Set to 0% on the template. Set the rate that applies where you are if tax was charged." },
+      { label: "Payment", meaning: "How it was paid; the template shows a mobile payment." },
+      { label: "Rewards line", meaning: "Peet's says Peetnik Rewards members earn 1 point for every $1 when they scan the app's QR code at checkout, at participating Peet's coffeebars." },
+      { label: "QR code + barcode", meaning: "Codes at the bottom of the slip." },
+    ],
+    note: "A Peet's receipt is a short coffeebar slip: an order number, the name the order is for, and each drink with its size. Peet's says points are not earned on Peets.com orders, at licensed partner locations such as grocery stores and airports, or on DoorDash orders.",
+    sources: [
+      { title: "Peet's Coffee: Earning & Tracking Points", url: "https://faq.peets.com/hc/en-us/articles/53930296219540-Earning-Tracking-Points" },
+    ],
+  },
+  "xbox-store": {
+    lines: [
+      { label: "Thanks for your order", meaning: "The opening line of the order email." },
+      { label: "Order number", meaning: "The number Microsoft uses to find the order in your order history." },
+      { label: "Order date", meaning: "The day the purchase was made." },
+      { label: "Microsoft account", meaning: "The email address of the account that bought it. The one on the template is invented." },
+      { label: "Product + type", meaning: "Each item with what kind of purchase it is under it, such as a subscription or a game for Xbox Series X|S." },
+      { label: "Tax / Total", meaning: "Tax on the order. The sample uses 10.1%: $99.98 taxed $10.10 makes $110.08." },
+      { label: "Payment", meaning: "The card used, with its last four digits, on the same line." },
+      { label: "Order history", meaning: "Microsoft says you can see past orders by signing in at account.microsoft.com/billing and choosing Order history, and print an invoice from Order details." },
+    ],
+    note: "An Xbox purchase receipt is an email from the Microsoft Store, not a till slip: an order number, the date and the Microsoft account at the top, then each game or subscription with its type. The footer gives Microsoft's address in Redmond, Washington.",
+    sources: [
+      { title: "Microsoft Support: View your Microsoft Store order history", url: "https://support.microsoft.com/en-us/accounts-billing/view-your-microsoft-store-order-history" },
+    ],
+  },
 };
