@@ -2097,4 +2097,98 @@ export const BRAND_DEPTH: Record<string, BrandDepth> = {
       { title: "Texas Comptroller: grocery and convenience stores", url: "https://comptroller.texas.gov/taxes/publications/96-280.php" },
     ],
   },
+  // 2026-12-22 (11): Zara, American Airlines, Outback Steakhouse, Tesco,
+  // Hy-Vee, Einstein Bros. Bagels. Facts read that day on the company's or
+  // government's own page.
+  zara: {
+    lines: [
+      { label: "STORE / TILL / TICKET", meaning: "The store number, till and ticket number on one line." },
+      { label: "Item + size", meaning: "Each garment in capitals with its size at the end: L, 32, M, 42." },
+      { label: "Reference number", meaning: "Zara's product reference, in the form 0000/000/000: model, quality and colour." },
+      { label: "Sales Tax", meaning: "In New York, clothing and shoes under $110 an item are exempt from the state's 4% tax, and New York City exempts them too. On the sample only the $189 coat and $119 boots are taxed, at 8.875%." },
+      { label: "Card rows", meaning: "Card brand, masked number, how it was paid (contactless) and the authorisation number." },
+      { label: "Returns line", meaning: "Store purchases can be returned within 30 days with the receipt or the Zara QR from the app." },
+    ],
+    note: "A Zara receipt lists each garment with its size and reference number. In New York, tax can fall on only some lines: clothes under $110 are exempt, so a receipt often shows tax on the coat but not the jeans.",
+    sources: [
+      { title: "NY Department of Taxation: clothing and footwear exemption (TB-ST-122)", url: "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/clothing_and_footwear.htm" },
+      { title: "Zara US: how to return", url: "https://www.zara.com/us/en/help-center/HowToReturn" },
+    ],
+  },
+  "american-airlines": {
+    lines: [
+      { label: "Record locator", meaning: "The six-letter booking code for the whole trip." },
+      { label: "Flight blocks", meaning: "Each flight with its number, departure and arrival times, cabin, seat, booking code letter and aircraft." },
+      { label: "Ticket number", meaning: "13 digits starting 001, American's airline code." },
+      { label: "Fare Amount", meaning: "The base fare before taxes, plus paid extras such as Preferred Seats." },
+      { label: "Taxes", meaning: "U.S. taxes and fees on a domestic round trip: 7.5% of the fare, $5.30 per flight segment, the $5.60 September 11th fee each way and up to $4.50 per segment for airports. On the sample's $228.84 fare that is $47.96." },
+      { label: "Carrier-Imposed Fees", meaning: "Fees the airline adds itself; $0.00 on a domestic ticket like this one." },
+      { label: "Endorsements/Restrictions", meaning: "The fare rules in short, such as NONREFUNDABLE." },
+    ],
+    note: "An American Airlines receipt is an email that lists every flight, the 13-digit ticket number and a fare broken into base fare and taxes. The tax line is a set of fixed U.S. charges, so it can be checked against the fare.",
+    sources: [
+      { title: "IRS: Instructions for Form 720 (air transportation taxes)", url: "https://www.irs.gov/instructions/i720" },
+      { title: "TSA: Security fees", url: "https://www.tsa.gov/for-industry/security-fees" },
+      { title: "FAA: Passenger Facility Charge program", url: "https://www.faa.gov/airports/pfc" },
+    ],
+  },
+  "outback-steakhouse": {
+    lines: [
+      { label: "EAT-EARN-REDEEM", meaning: "The Dine Rewards line: Outback's rewards, shared with Carrabba's, Bonefish Grill and Fleming's." },
+      { label: "Check line", meaning: "Check number, table and party size, then the server and the time." },
+      { label: "Menu shorthand", meaning: "Dishes as the kitchen calls them: BLOOM for the Bloomin' Onion, 6 SIRLOIN for a 6 oz sirloin." },
+      { label: "TAX", meaning: "Florida's 6% plus Hillsborough County's surtax: 7.5% on the Tampa sample." },
+      { label: "Tip guide", meaning: "Suggested tips worked out on the check." },
+    ],
+    note: "An Outback check uses kitchen shorthand for the menu and invites you to Dine Rewards, which gives 5 points per qualifying dollar on food and soft drinks and a $5 reward every 350 points.",
+    sources: [
+      { title: "Dine Rewards (Bloomin' Brands): how it works", url: "https://www.dine-rewards.com/" },
+    ],
+  },
+  tesco: {
+    lines: [
+      { label: "Store + VAT No.", meaning: "The store and Tesco's VAT number, GB 220 4302 31, as Tesco's own terms give it." },
+      { label: "Item names", meaning: "Products in capitals with brand and size; TESCO marks own-label lines." },
+      { label: "Your Clubcard Price", meaning: "The lower price for Clubcard members, shown as a saving under the item." },
+      { label: "VAT @ 20%", meaning: "The VAT inside the total. Most food is zero-rated, so only household goods such as washing-up liquid and toilet roll carry it: £1.42 of the £8.50 here." },
+      { label: "Card rows", meaning: "Masked card number, the card's application ID (AID), authorisation code and contactless." },
+      { label: "CLUBCARD STATEMENT", meaning: "Points from this shop and the running total: 1 point per £1 spent, so £21.95 earns 21." },
+    ],
+    note: "A Tesco receipt shows Clubcard Prices under each item and a Clubcard statement at the end. VAT is included and applies only to the non-food lines, because most food in the UK is zero-rated.",
+    sources: [
+      { title: "Tesco: Clubcard terms and conditions", url: "https://www.tesco.com/shop/en-GB/zone/clubcard-terms-and-conditions" },
+      { title: "Tesco: Clubcard Plus terms (company and VAT number)", url: "https://www.tesco.com/groceries/en-GB/zone/clubcard-plus-terms-and-conditions" },
+    ],
+  },
+  "hy-vee": {
+    lines: [
+      { label: "STORE / LANE / TRANS / CASHIER", meaning: "Store number, checkout lane, transaction and cashier on one line." },
+      { label: "HY-VEE items", meaning: "Hy-Vee's own brand, shortened, with size." },
+      { label: "T flag", meaning: "Marks the taxable lines. Iowa does not tax groceries, so only paper towels and detergent are taxed." },
+      { label: "TAX", meaning: "Iowa's 6% plus West Des Moines' 1% local option tax: 7%." },
+      { label: "Card rows", meaning: "Card type, masked number, chip entry, approval code and the card's application ID." },
+      { label: "FUEL SAVER", meaning: "Cents off per gallon earned on certain items. Hy-Vee's terms say each discount expires 30 days after the purchase that earned it." },
+      { label: "HY-VEE PERKS", meaning: "The free loyalty membership number, masked." },
+    ],
+    note: "A Hy-Vee receipt marks taxable lines with a T: in Iowa groceries are tax-free and household goods are taxed. Fuel Saver discounts earned on the shop are listed at the end with their 30-day expiry.",
+    sources: [
+      { title: "Hy-Vee: PERKS program terms (fuel discount rewards)", url: "https://www.hy-vee.com/corporate/policy/perks-program-terms-and-conditions/" },
+      { title: "Iowa Department of Revenue: sales and use tax guide", url: "https://revenue.iowa.gov/taxes/tax-guidance/sales-use-excise-tax/sales-use-tax-guide" },
+    ],
+  },
+  "einstein-bros-bagels": {
+    lines: [
+      { label: "CHK / TERM / SERVER", meaning: "Check number, terminal and who took the order." },
+      { label: "FOR HERE", meaning: "Eating in or to go." },
+      { label: "Bagel lines", meaning: "Each item with its bagel and shmear choices underneath, and paid extras such as avocado." },
+      { label: "Tax", meaning: "Lakewood, Colorado's combined 7.5%: city 3%, state 2.9%, Jefferson County 0.5%, RTD 1% and the 0.1% cultural tax." },
+      { label: "ORDER", meaning: "The number called when the order is ready." },
+      { label: "Receipt Visit Code", meaning: "Typed into an Einstein Bros. Rewards account to add the visit's points." },
+      { label: "Survey line", meaning: "The BagelExperience.com guest survey, which asks for the code on the receipt." },
+    ],
+    note: "An Einstein Bros. receipt carries a Receipt Visit Code for adding points to a rewards account after the visit, and an invitation to the guest survey.",
+    sources: [
+      { title: "City of Lakewood: sales and use tax", url: "https://www.lakewoodco.gov/Local-Government/Departments/Finance/Business-Licensing-Tax/Sales-Use-Tax" },
+    ],
+  },
 };

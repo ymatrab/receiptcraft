@@ -626,6 +626,8 @@ const BRANDS_DEPTH_DEC22: ReadonlySet<string> = new Set([
   "rewe", "rolex", "jersey-mike-s", "popeyes", "wegmans", "cracker-barrel",
   // Tenth batch: Sunoco, Advance Auto Parts, eBay, Kroger, Costa Coffee, Whole Foods.
   "sunoco", "advance-auto-parts", "ebay", "kroger", "costa-coffee", "whole-foods",
+  // Eleventh batch: Zara, American Airlines, Outback Steakhouse, Tesco, Hy-Vee, Einstein Bros. Bagels.
+  "zara", "american-airlines", "outback-steakhouse", "tesco", "hy-vee", "einstein-bros-bagels",
 ]);
 const BRANDS_DEPTH_DEC22_UPDATED = "2026-12-22";
 
