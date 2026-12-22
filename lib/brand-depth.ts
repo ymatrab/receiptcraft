@@ -1901,4 +1901,105 @@ export const BRAND_DEPTH: Record<string, BrandDepth> = {
     ],
     note: "Publix receipts are easy to spot: the barcode sits at the top, the store is named after its shopping centre, and the savings print in a box of asterisks.",
   },
+  // 2026-12-22 (9): REWE, Rolex, Jersey Mike's, Popeyes, Wegmans, Cracker
+  // Barrel. Facts read that day on the company's or the government's own page.
+  rewe: {
+    lines: [
+      { label: "Store address between asterisks", meaning: "The market's street and town, framed by **** on each side. The template's are invented." },
+      { label: "UID Nr.", meaning: "REWE Markt GmbH's VAT number, DE 812 706 034, as REWE's own imprint lists it." },
+      { label: "Letter after each price", meaning: "The VAT band: B for 7%, A for 19%. German law sets 19% as the standard rate and 7% for the goods in its Annex 2, which includes most food." },
+      { label: "PFAND 0,25 EURO", meaning: "The deposit on a single-use drinks container. German law sets it at 25 cents per container, so two bottles add €0.50." },
+      { label: "SUMME EUR", meaning: "The total in euros, VAT included." },
+      { label: "Geg. BAR / Rückgeld", meaning: "Cash handed over and change given." },
+      { label: "A= 19,0% / B= 7,0%", meaning: "Below the total, the VAT is listed for each band." },
+      { label: "Bon-Nr. / Markt / Kasse / Bed.", meaning: "Receipt number, market number, till number and cashier number." },
+      { label: "REWE Bonus", meaning: "REWE's own rewards in the REWE app, which replaced PAYBACK at REWE on 29 December 2024." },
+    ],
+    note: "A REWE receipt is a German till receipt: every price carries a VAT letter, deposits get their own line, and the total is followed by a small table splitting the VAT between 7% and 19%. Older receipts mention PAYBACK; since 29 December 2024 REWE runs its own REWE Bonus instead.",
+    sources: [
+      { title: "REWE: Impressum (REWE Markt GmbH, VAT number)", url: "https://www.rewe.de/service/impressum/" },
+      { title: "REWE: PAYBACK bei REWE (switch to REWE Bonus)", url: "https://www.rewe.de/payback/" },
+      { title: "Umsatzsteuergesetz § 12: Steuersätze", url: "https://www.gesetze-im-internet.de/ustg_1980/__12.html" },
+      { title: "DPG Deutsche Pfandsystem: the single-use deposit", url: "https://dpg-pfandsystem.de/de/das-einwegpfandsystem/der-dpg-einwegpfand-prozess.html" },
+    ],
+  },
+  rolex: {
+    lines: [
+      { label: "Retailer name + Official Rolex Retailer", meaning: "Rolex sells new watches through its Official Retailers, so the invoice comes from the jeweller, not from Rolex. The template's jeweller is invented." },
+      { label: "Sales Invoice No. / Salesperson", meaning: "The jeweller's invoice number and who made the sale." },
+      { label: "Sold To", meaning: "The buyer's name and address, which a high-value sale records." },
+      { label: "Timepiece", meaning: "Model, reference number (126610LN for a Submariner Date in Oystersteel), case and bracelet, and the serial number." },
+      { label: "Warranty card", meaning: "Rolex's five-year international guarantee runs from the date the retailer completes on the card at the sale." },
+      { label: "Price", meaning: "Rolex's US site lists the Submariner Date 126610LN at $11,350." },
+      { label: "NY Sales Tax", meaning: "New York City's 8.875%: 4% state, 4.5% city and 0.375% for the Metropolitan Commuter Transportation District. $11,350 taxed $1,007.31 makes $12,357.31." },
+      { label: "Customer signature", meaning: "A line for the buyer to sign." },
+    ],
+    note: "A Rolex receipt is a jeweller's sales invoice with the buyer's name, the watch's reference and serial number, and a reference to the warranty card issued with it. Rolex's guarantee only covers watches sold by an Official Retailer.",
+    sources: [
+      { title: "Rolex: the Rolex guarantee", url: "https://www.rolex.com/buying-a-rolex/the-rolex-guarantee" },
+      { title: "Rolex: Submariner Date m126610ln-0001 (US)", url: "https://www.rolex.com/en-us/watches/submariner/m126610ln-0001" },
+      { title: "New York State: sales tax rates", url: "https://www.tax.ny.gov/bus/st/rates.htm" },
+    ],
+  },
+  "jersey-mike-s": {
+    lines: [
+      { label: "Store number + address", meaning: "The store number and address. The template's are invented." },
+      { label: "CHECK / REG / CASHIER", meaning: "The check number, register and cashier on one line, then TO GO or dine in." },
+      { label: "Sub number + size", meaning: "Each sub by its menu number and name with the size, such as #13 Original Italian GIANT." },
+      { label: "Mike's Way", meaning: "Jersey Mike's trademarked way of dressing a sub, printed as an option under it, with changes such as No Onions." },
+      { label: "Sales Tax", meaning: "New Jersey's 6.625%: $36.17 taxed $2.40 makes $38.57." },
+      { label: "Card rows", meaning: "Card brand, masked number and authorisation code." },
+      { label: "ORDER: name", meaning: "The name called when the order is ready." },
+    ],
+    note: "A Jersey Mike's receipt lists subs by number and size, with how each was dressed underneath. The sample is set in New Jersey, where the sales tax rate has been 6.625% since 2018.",
+    sources: [
+      { title: "New Jersey Division of Taxation: sales tax rate", url: "https://www.nj.gov/treasury/taxation/salestax.shtml" },
+    ],
+  },
+  popeyes: {
+    lines: [
+      { label: "Restaurant name + number", meaning: "Popeyes Louisiana Kitchen with the restaurant number, then the address. The template's are invented." },
+      { label: "DRIVE THRU / Cashier / Order", meaning: "Where the order was taken, who took it, and the order number." },
+      { label: "Combos", meaning: "Each combo with its side, drink and sauce or style (Spicy) indented under it." },
+      { label: "Tax", meaning: "The sample uses 9.75%: Louisiana's state rate, 5% since 1 January 2025, plus the local parish tax. $28.75 taxed $2.80 makes $31.55." },
+      { label: "Card rows", meaning: "Card brand, masked number, authorisation code and Contactless entry." },
+      { label: "Survey block", meaning: "The tellpopeyes.com survey, with the restaurant number and a survey code." },
+    ],
+    note: "A Popeyes receipt is a fast-food slip with combos broken out underneath and a survey block after the payment. Louisiana raised its state sales tax from 4.45% to 5% at the start of 2025, so older Louisiana receipts show a lower total tax.",
+    sources: [
+      { title: "Louisiana Department of Revenue: state sales tax rate", url: "https://revenue.louisiana.gov/tax-education-and-faqs/faqs/sales-tax-reform/what-is-the-state-sales-tax-rate/" },
+      { title: "Popeyes guest survey", url: "https://www.tellpopeyes.com/" },
+    ],
+  },
+  wegmans: {
+    lines: [
+      { label: "Store + OP#", meaning: "The store address and the operator (cashier) number. The template's store is invented." },
+      { label: "Item lines", meaning: "Short capitals, with WEG for Wegmans' own brand." },
+      { label: "SC before an item", meaning: "Marks a Shoppers Club price, with the saving shown under the item." },
+      { label: "F / T after the price", meaning: "F marks a food item that is not taxed on the sample; T marks a taxed item such as sparkling water or paper towels." },
+      { label: "CONTAINER DEPOSIT", meaning: "New York's bottle deposit of at least 5 cents a container: 40 cents for an 8-pack of cans." },
+      { label: "TAX", meaning: "Sales tax on the T items. New York's state rate is 4%, plus the county's; the sample uses 8%." },
+      { label: "**** BALANCE", meaning: "The amount to pay." },
+      { label: "SHOPPERS CLUB SAVINGS", meaning: "What the Shoppers Club prices saved on this shop." },
+    ],
+    note: "A Wegmans receipt marks each line with F or T so you can see what was taxed, and adds the bottle deposit as its own line. Shoppers Club savings are totalled at the end.",
+    sources: [
+      { title: "New York State: sales tax rates", url: "https://www.tax.ny.gov/bus/st/rates.htm" },
+      { title: "NYSDEC: New York's Bottle Bill", url: "https://dec.ny.gov/environmental-protection/recycling-composting/bottle-bill" },
+    ],
+  },
+  "cracker-barrel": {
+    lines: [
+      { label: "Store name + number", meaning: "Cracker Barrel Old Country Store with the store number, then the address. The template's are invented." },
+      { label: "Server / Table / Guests / Check #", meaning: "Who served, where, for how many, and the check number." },
+      { label: "Plates + sides", meaning: "Each plate with its choices underneath, such as how the eggs were cooked and the two sides." },
+      { label: "Tax", meaning: "The sample uses 9.75%: Tennessee taxes prepared food at the 7% state rate plus a local rate of up to 2.75%. $33.46 taxed $3.26 makes $36.72." },
+      { label: "Card rows", meaning: "Card brand, masked number and authorisation code." },
+      { label: "Survey block", meaning: "An invitation to rate the visit, with a survey code." },
+    ],
+    note: "A Cracker Barrel receipt is a sit-down check: server, table and guest count at the top, then each plate with its sides. Tennessee taxes restaurant food at the full rate, not the lower grocery rate.",
+    sources: [
+      { title: "Tennessee Department of Revenue: sales and use tax rates", url: "https://revenue.support.tn.gov/hc/en-us/articles/360058139672-SUT-13-Sales-and-Use-Tax-Rates-Overview" },
+    ],
+  },
 };
