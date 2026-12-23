@@ -1,0 +1,4510 @@
+{
+ "mutations": [
+  {
+   "patch": {
+    "id": "post-best-free-receipt-generator",
+    "ifRevisionID": "S3ubJFBbIlhyf5U1pNYLSX",
+    "set": {
+     "body": [
+      {
+       "_key": "4ff01b705f41",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "07880d8c4701",
+         "_type": "span",
+         "marks": [],
+         "text": "\"Free\" means different things across receipt generators: some watermark every free receipt, some give a clean download but only as an image, and some are free to design but not to export. Below are five tools that let you make a receipt without paying, and exactly where each one stops being free."
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "aaf8b0a91beb",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "0e233cfde1c2",
+         "_type": "span",
+         "marks": [],
+         "text": "A note on bias: we make "
+        },
+        {
+         "_key": "a3fe351ef64f",
+         "_type": "span",
+         "marks": [
+          "0f1e8f1d4448"
+         ],
+         "text": "Makecepeit"
+        },
+        {
+         "_key": "b7084e6820ac",
+         "_type": "span",
+         "marks": [],
+         "text": ", so it sits at the end of the list and isn't ranked against the others. Everything said about the other four comes from their own homepage, pricing and FAQ pages, read on 14 December 2026."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "0f1e8f1d4448",
+         "_type": "link",
+         "href": "/create"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "202050c032b0",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "fa5d662a4741",
+         "_type": "span",
+         "marks": [],
+         "text": "What makes a receipt generator actually \"free\"?"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "68c299252032",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "b9da3f1a1123",
+         "_type": "span",
+         "marks": [],
+         "text": "Before you trust a \"free\" label, check three things:"
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "ed19e52c42b6",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "6499adc456fe",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Is the download free, or just the preview?"
+        },
+        {
+         "_key": "d099d49ff9cb",
+         "_type": "span",
+         "marks": [],
+         "text": " Some tools let you design for free but charge to export."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "552d2eb26123",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "1f7905f0c762",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Is there a watermark?"
+        },
+        {
+         "_key": "67724925f2d3",
+         "_type": "span",
+         "marks": [],
+         "text": " A free receipt covered in a watermark isn't much use for records."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "97cb63279475",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "c19a5a35258b",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Do you need an account or card?"
+        },
+        {
+         "_key": "1c1b20419d34",
+         "_type": "span",
+         "marks": [],
+         "text": " \"Free\" that requires payment details up front usually isn't."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "92a32ec0a5c3",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "7f84ab4031c5",
+         "_type": "span",
+         "marks": [],
+         "text": "A genuinely free receipt generator lets you finish and download a usable receipt without paying or handing over a card."
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "4aa1c4f4338d",
+       "_type": "image",
+       "alt": "Truly free receipt tools let you download a PDF at no cost, while others add a watermark or paywall the download",
+       "asset": {
+        "_ref": "image-04301fb28f815ccd07704ef3f956838cb04962b0-1376x768-png",
+        "_type": "reference"
+       }
+      },
+      {
+       "_key": "4776320ccba6",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "4f5baf8ad34a",
+         "_type": "span",
+         "marks": [],
+         "text": "Five free receipt generators compared"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "ce4f597ba2fb",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "cb80e07ce770",
+         "_type": "span",
+         "marks": [],
+         "text": "MakeReceipt — free templates with no watermark"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "e972979ba772",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "e320fd821a11",
+         "_type": "span",
+         "marks": [],
+         "text": "The original online receipt maker. Its free templates download with no watermark and no sign-up; its Standard and Pro templates stay watermarked until you buy a membership ($7.99 or $12.79 a month, or $57.50 or $95.90 a year). Templates are by business type, not by store. Full breakdown: "
+        },
+        {
+         "_key": "eb23828ea681",
+         "_type": "span",
+         "marks": [
+          "66ca0e2632cb"
+         ],
+         "text": "Makecepeit vs MakeReceipt"
+        },
+        {
+         "_key": "bdad3a611042",
+         "_type": "span",
+         "marks": [],
+         "text": ", or our "
+        },
+        {
+         "_key": "dd12f96c83c4",
+         "_type": "span",
+         "marks": [
+          "ce421a1db3dc"
+         ],
+         "text": "MakeReceipt alternative"
+        },
+        {
+         "_key": "a8b900a29fdd",
+         "_type": "span",
+         "marks": [],
+         "text": " guide."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "66ca0e2632cb",
+         "_type": "link",
+         "href": "/compare/makereceipt"
+        },
+        {
+         "_key": "ce421a1db3dc",
+         "_type": "link",
+         "href": "/blog/makereceipt-alternative"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "d807679032f0",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "f1a28b3286e2",
+         "_type": "span",
+         "marks": [],
+         "text": "ReceiptBaker — free PNG receipts, AI on paid plans"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "0ae2e87dd86b",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "34fd5c50aae6",
+         "_type": "span",
+         "marks": [],
+         "text": "ReceiptBaker's homepage and FAQ say its basic generator is completely free, with no watermark and no sign-up, and that receipts download as PNG images (no PDF). It also has an AI receipt tool, metered on two paid plans: $5 a week for 25 generations, or $12 a month for 100, both renewing until cancelled."
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "acfdcaa771b2",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "0ba7a68e198c",
+         "_type": "span",
+         "marks": [],
+         "text": "ReceiptFaker — quick one-offs, no sign-up"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "d7c08c096a86",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "04b1af4598e5",
+         "_type": "span",
+         "marks": [],
+         "text": "100+ templates, no sign-up and mobile-friendly, and free to use. It also sells plans at $16 a month or $70 a year, sold on removing watermarks, unlimited downloads and saved templates. There's no AI generator, and its FAQ names PNG export only. See "
+        },
+        {
+         "_key": "e841510a4061",
+         "_type": "span",
+         "marks": [
+          "382f53a9e938"
+         ],
+         "text": "Makecepeit vs ReceiptFaker"
+        },
+        {
+         "_key": "e8ad7fe729dc",
+         "_type": "span",
+         "marks": [],
+         "text": "."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "382f53a9e938",
+         "_type": "link",
+         "href": "/compare/receiptfaker"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "5a61787c9192",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "81ccf0e7207b",
+         "_type": "span",
+         "marks": [],
+         "text": "ExpressExpense — one free style, native apps"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "f7b37d7dd722",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "06186f7a5a3b",
+         "_type": "span",
+         "marks": [],
+         "text": "ExpressExpense offers one free receipt style and iOS and Android apps, then charges a monthly or annual membership for the full template library, at a price its site doesn't publish. The only tool here with native mobile apps."
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "d611774cbe6b",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "674640215d5b",
+         "_type": "span",
+         "marks": [],
+         "text": "Makecepeit (our tool) — store templates and AI"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "cbff09f068c8",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "7fb8c7beba65",
+         "_type": "span",
+         "marks": [],
+         "text": "A browser receipt maker with a live preview, 350 named-store layouts plus 59 generic templates, and an AI generator that drafts a receipt from a sentence (three a month on a free account). Building and downloading a PDF or PNG need no account, but free downloads carry a watermark; Pro removes it from $3 a week, renewing until you cancel. "
+        },
+        {
+         "_key": "8415e31c3ad1",
+         "_type": "span",
+         "marks": [
+          "f97ef96a2513"
+         ],
+         "text": "Open the receipt maker"
+        },
+        {
+         "_key": "1534ff3b00d6",
+         "_type": "span",
+         "marks": [],
+         "text": "."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "f97ef96a2513",
+         "_type": "link",
+         "href": "/create"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "3603bcdf8bdb",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "0a8e9f3bb146",
+         "_type": "span",
+         "marks": [],
+         "text": "Receiptmakerly isn't on this list because it has no free tier: plans start at $8.90 a month (read 15 December 2026). See all options on the "
+        },
+        {
+         "_key": "b1dde55ec3a7",
+         "_type": "span",
+         "marks": [
+          "e5beff4e78c2"
+         ],
+         "text": "receipt generator roundup"
+        },
+        {
+         "_key": "e509588961f2",
+         "_type": "span",
+         "marks": [],
+         "text": "."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "e5beff4e78c2",
+         "_type": "link",
+         "href": "/alternatives"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "4148b00f52b3",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "4da253f35c30",
+         "_type": "span",
+         "marks": [],
+         "text": "Which of these actually have AI?"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "804c5ab4ffbc",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "d56f472e2b9f",
+         "_type": "span",
+         "marks": [],
+         "text": "Of the five, only two can draft a receipt from a plain-text description:"
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "de3236053bf7",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "b2a933ce294b",
+         "_type": "span",
+         "marks": [],
+         "text": "Makecepeit — three AI-drafted receipts a month on a free account, unlimited on Pro."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "2ae903d7ed83",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "1b1d600fdec4",
+         "_type": "span",
+         "marks": [],
+         "text": "ReceiptBaker — has AI, but only on its paid plans, metered at 25 generations a week or 100 a month. Its basic generator is free."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "fc7eaac68c7c",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "1e00ac6f1a59",
+         "_type": "span",
+         "marks": [],
+         "text": "MakeReceipt, ReceiptFaker and ExpressExpense are template-and-form tools: you fill in every field by hand. That is not a criticism — hand-filling is faster when you know exactly what the receipt should say — but if you want to describe a purchase in a sentence and have the receipt drafted for you, they will not do it."
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "ff3cdeeddf6e",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "6c6bb57a36a8",
+         "_type": "span",
+         "marks": [],
+         "text": "Competitor pricing and limits were read on 14 December 2026 and can change; check the current pricing page before relying on any of it."
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "378b8524567a",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "92e1de2c8841",
+         "_type": "span",
+         "marks": [],
+         "text": "Watch out for hidden costs"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "c430c88c7186",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "8e1f37ee97cf",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Export paywalls"
+        },
+        {
+         "_key": "b84ea3f6ba9f",
+         "_type": "span",
+         "marks": [],
+         "text": " — designing is free, downloading isn't"
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "f15fd454ddf6",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "a0ec3a5b9f07",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Watermarks"
+        },
+        {
+         "_key": "c3bd79ffeca8",
+         "_type": "span",
+         "marks": [],
+         "text": " — removed only on a paid plan"
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "db47358023bc",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "2c16579b4916",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Trial-then-charge"
+        },
+        {
+         "_key": "290589329661",
+         "_type": "span",
+         "marks": [],
+         "text": " — a \"free\" trial that needs a card and auto-renews"
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "724a8f141eee",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "48596b3b4b68",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Per-download fees"
+        },
+        {
+         "_key": "085b4e58d329",
+         "_type": "span",
+         "marks": [],
+         "text": " — some tools charge per receipt after a limit"
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "8761970d84c1",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "8f54f986bf0b",
+         "_type": "span",
+         "marks": [],
+         "text": "New to receipts? See "
+        },
+        {
+         "_key": "40a639671ad9",
+         "_type": "span",
+         "marks": [
+          "b1fb35e6a531"
+         ],
+         "text": "how to make a receipt"
+        },
+        {
+         "_key": "732095f80ad8",
+         "_type": "span",
+         "marks": [],
+         "text": " for a field-by-field walkthrough."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "b1fb35e6a531",
+         "_type": "link",
+         "href": "/blog/how-to-make-a-receipt"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "07abfbfc3c58",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "385647f92241",
+         "_type": "span",
+         "marks": [],
+         "text": "Which one fits"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "a7e95db001ef",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "424768bb2bf8",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "A clean free download of a generic receipt:"
+        },
+        {
+         "_key": "d73b267b6758",
+         "_type": "span",
+         "marks": [],
+         "text": " MakeReceipt's free templates, or ReceiptBaker if a PNG is enough."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "14d07bc90202",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "44699b0e6a1e",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "A one-off receipt on your phone with no account:"
+        },
+        {
+         "_key": "651d6e3f28ff",
+         "_type": "span",
+         "marks": [],
+         "text": " ReceiptFaker."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "6b7d3dc04908",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "664d0e27d167",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "A native iPhone or Android app:"
+        },
+        {
+         "_key": "5266f1ba8321",
+         "_type": "span",
+         "marks": [],
+         "text": " ExpressExpense."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "73d74bf57de6",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "142fc907951c",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "A store the others don't cover, or a receipt drafted by AI and saved as a PDF:"
+        },
+        {
+         "_key": "4a2d8bbf28b8",
+         "_type": "span",
+         "marks": [],
+         "text": " Makecepeit, accepting a watermark unless you pay $3 for a week of Pro."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      }
+     ],
+     "faqs": [
+      {
+       "_key": "b713c95375e6",
+       "_type": "object",
+       "answer": "It depends on what you need. For a free download with no watermark, MakeReceipt's free templates and ReceiptBaker (PNG only) both give one. ReceiptBaker includes named-store templates in that. For PDF export plus AI drafting, or a store the others don’t cover, Makecepeit has them, but its free downloads are watermarked. ReceiptFaker suits quick one-offs. We make Makecepeit, so weigh that; competitor details were read on 14 December 2026.",
+       "question": "What is the best free receipt generator?"
+      },
+      {
+       "_key": "6be172db75fd",
+       "_type": "object",
+       "answer": "It depends. Some are genuinely free to download, others let you design for free but charge to export, add a watermark, or require a card for a trial. Always confirm the download is free and watermark-free before relying on a tool.",
+       "question": "Are free receipt generators really free?"
+      },
+      {
+       "_key": "c3ad25714a3f",
+       "_type": "object",
+       "answer": "Yes. Building, previewing and downloading take no account at all; free downloads carry a watermark, and a watermark-free download needs Pro, which you can buy at checkout without an account. ReceiptFaker is also free with no sign-up.",
+       "question": "Can I generate a receipt for free without signing up?"
+      },
+      {
+       "_key": "a553f11b6012",
+       "_type": "object",
+       "answer": "On Makecepeit free downloads carry a watermark; Pro removes it, from $3 a week, renewing until you cancel. Two other tools give a watermark-free free download: ReceiptBaker's basic generator (PNG only) and MakeReceipt's free templates (read 14 December 2026); both also have named-store templates, though the MakeReceipt ones we opened were paid. ReceiptFaker's paid plans are sold on removing watermarks, so check its free output before relying on it.",
+       "question": "Which free receipt generator has no watermark?"
+      },
+      {
+       "_key": "7c2b5e1debf8",
+       "_type": "object",
+       "answer": "Yes. Makecepeit includes an AI generator that drafts a receipt from a short description — free for three receipts a month. ReceiptBaker also offers an AI receipt tool, but only on its paid plans — 25 generations a week for $5 or 100 a month for $12, read 14 December 2026.",
+       "question": "Is there a free receipt generator with AI?"
+      },
+      {
+       "_key": "e270c7009175",
+       "_type": "object",
+       "answer": "Yes. Makecepeit exports both PDF and high-resolution PNG, and you can download either with no account (free downloads are watermarked). Some other free tools, such as ReceiptBaker and ReceiptFaker, name PNG export only, so check first if you need a PDF.",
+       "question": "Can I download a free receipt as a PDF?"
+      },
+      {
+       "_key": "16dbc1f8ee95",
+       "_type": "object",
+       "answer": "Yes. Receiptmakerly is paid-only, from $8.90 a month (read 15 December 2026). MakeReceipt, ReceiptBaker, ReceiptFaker and Makecepeit all let you make a receipt without paying; they differ on watermarks, file formats and templates, as compared above.",
+       "question": "Is there a free alternative to a paid-only receipt maker?"
+      }
+     ],
+     "contentUpdatedAt": "__NOW__"
+    }
+   }
+  },
+  {
+   "patch": {
+    "id": "post-makereceipt-alternative",
+    "ifRevisionID": "S3ubJFBbIlhyf5U1pNYLSX",
+    "set": {
+     "body": [
+      {
+       "_key": "730fa13d851d",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "8c609da4426f",
+         "_type": "span",
+         "marks": [],
+         "text": "Looking for a MakeReceipt alternative? MakeReceipt is one of the oldest receipt makers on the web, and on one point it still beats most rivals: its free templates download with no watermark. People look elsewhere when they need a store template without a membership, an AI draft, or prices they can see before signing up. Below are five alternatives and what each does better or worse than MakeReceipt."
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "eb21930b7adb",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "632c40ef46c8",
+         "_type": "span",
+         "marks": [],
+         "text": "A note on bias: we make Makecepeit, one of the five. It's listed last and not ranked; the other tools are described from their own pages, read on 14 December 2026 (Receiptmakerly on 15 December 2026)."
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "a2a7115ea9ff",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "08d40a529fbb",
+         "_type": "span",
+         "marks": [],
+         "text": "Why people look for a MakeReceipt alternative"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "45e48613ec9d",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "f2e8c2ab812d",
+         "_type": "span",
+         "marks": [],
+         "text": "MakeReceipt has real strengths — it's the original, its free templates carry no watermark, and it has more than 500 templates, named stores included. People still switch for a few concrete reasons:"
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "10ba37984bac",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "d75b11ebc1c6",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Pricing is hard to find."
+        },
+        {
+         "_key": "0887f6935bf4",
+         "_type": "span",
+         "marks": [],
+         "text": " Its /pricing path shows the homepage; Standard and Pro are priced on the sign-up page instead — $7.99 and $12.79 a month, or $57.50 and $95.90 a year, when we read it on 14 December 2026."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "cf2dbe85e50d",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "6855ee82aaa8",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Paid templates are watermarked."
+        },
+        {
+         "_key": "612ff3a79e60",
+         "_type": "span",
+         "marks": [],
+         "text": " Its free templates are watermark-free, but the Standard and Pro templates keep a watermark until you buy a membership."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "72b566dd26b0",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "f50f0cc3fa21",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "No AI generator."
+        },
+        {
+         "_key": "2e01fc350526",
+         "_type": "span",
+         "marks": [],
+         "text": " Every field is filled in by hand."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "3a78099c0db5",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "98220f8374c8",
+         "_type": "span",
+         "marks": [],
+         "text": "None of that makes MakeReceipt bad — it makes it worth comparing. Here's what to weigh."
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "be41aad1f730",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "0281256bc900",
+         "_type": "span",
+         "marks": [],
+         "text": "What to look for in a receipt maker"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "c625d2663d79",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "b9c743c7469c",
+         "_type": "span",
+         "marks": [],
+         "text": "Before you pick an alternative, check these five things:"
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "078294da35b1",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "1795491ac369",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "A usable free tier"
+        },
+        {
+         "_key": "23e274e6bf08",
+         "_type": "span",
+         "marks": [],
+         "text": " — can you finish and download a receipt without paying?"
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "b7af02602463",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "8f294e453454",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Transparent pricing"
+        },
+        {
+         "_key": "b24420442e80",
+         "_type": "span",
+         "marks": [],
+         "text": " — are the plan prices actually listed?"
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "ec0aa7a2016d",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "b8e25d677a9a",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Template breadth"
+        },
+        {
+         "_key": "53b800b81f62",
+         "_type": "span",
+         "marks": [],
+         "text": " — generic types (cash, sales, hotel) and specific brands?"
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "47617804faef",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "e0031ba202bd",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Export formats"
+        },
+        {
+         "_key": "877b53f919cd",
+         "_type": "span",
+         "marks": [],
+         "text": " — PDF for records, PNG for images and mockups?"
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "1c06278bd6a7",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "9f5cf88d29da",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Extras that save time"
+        },
+        {
+         "_key": "20b646f7e071",
+         "_type": "span",
+         "marks": [],
+         "text": " — AI drafting, saved history, live preview."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "eecbc1e5226c",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "3cb58de16176",
+         "_type": "span",
+         "marks": [],
+         "text": "Five MakeReceipt alternatives compared"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "4048bbb1e7f6",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "86663c29cc89",
+         "_type": "span",
+         "marks": [],
+         "text": "ReceiptBaker — free PNG receipts and an AI tool"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "d194296e4fc7",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "04ea24e590b9",
+         "_type": "span",
+         "marks": [],
+         "text": "ReceiptBaker's basic generator is free with no watermark and no sign-up, like MakeReceipt's free templates, but it downloads PNG images only. It adds an AI receipt tool on two paid plans ($5 a week for 25 generations, or $12 a month for 100) and a blog covering niches like rental receipts. Details: "
+        },
+        {
+         "_key": "edb06db673e6",
+         "_type": "span",
+         "marks": [
+          "a35f0cab7049"
+         ],
+         "text": "Makecepeit vs ReceiptBaker"
+        },
+        {
+         "_key": "db07e4b527e0",
+         "_type": "span",
+         "marks": [],
+         "text": "."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "a35f0cab7049",
+         "_type": "link",
+         "href": "/compare/receiptbaker"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "f04fa0d1f860",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "fc7011d0ecb0",
+         "_type": "span",
+         "marks": [],
+         "text": "ReceiptFaker — the quickest one-off"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "5018c8303133",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "efe4106ae2f2",
+         "_type": "span",
+         "marks": [],
+         "text": "Free with 100+ templates and no sign-up, and it works well on a phone. It has no AI generator, names PNG export only in its FAQ, and sells plans at $16 a month or $70 a year to remove watermarks and save templates. Full comparison: "
+        },
+        {
+         "_key": "b33c2b510cfd",
+         "_type": "span",
+         "marks": [
+          "e591c4a089f3"
+         ],
+         "text": "Makecepeit vs ReceiptFaker"
+        },
+        {
+         "_key": "49c93362a42d",
+         "_type": "span",
+         "marks": [],
+         "text": "."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "e591c4a089f3",
+         "_type": "link",
+         "href": "/compare/receiptfaker"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "574d480ff3b0",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "c81557548f63",
+         "_type": "span",
+         "marks": [],
+         "text": "Receiptmakerly — paid only, every template unlocked"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "48803a4cdc36",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "db3d034db56d",
+         "_type": "span",
+         "marks": [],
+         "text": "No free tier: $8.90 a month or $47 a year. In return every template, custom fonts and watermark-free PDF or PNG export come with any plan, and receipts can be emailed straight to a customer. Worth it if you make receipts every week."
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "286ef5c5d4f9",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "8cde8ab1a204",
+         "_type": "span",
+         "marks": [],
+         "text": "ExpressExpense — web plus mobile apps"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "c154e98a7b82",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "da42e01dd4ce",
+         "_type": "span",
+         "marks": [],
+         "text": "Pairs a web tool with iOS and Android apps and one free receipt style, then charges a monthly or annual membership for the full library, at a price its site doesn't publish. The pick if native apps matter to you."
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "2fdd40b11307",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "6dee7b2a2e1c",
+         "_type": "span",
+         "marks": [],
+         "text": "Makecepeit (our tool) — store layouts and AI drafting"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "b3c1bf5f2978",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "5e0d66075335",
+         "_type": "span",
+         "marks": [],
+         "text": "Builds a receipt in the browser with a live preview, 350 named-store layouts and 59 generic templates, an AI generator that drafts a receipt from a short description, and PDF plus PNG export. Unlike MakeReceipt's free templates, its free downloads carry a watermark; Pro removes it at $3 a week, $7.99 a month or $49 a year, renewing until you cancel, with prices on a public pricing page. See the head-to-head on "
+        },
+        {
+         "_key": "fa998e428fb4",
+         "_type": "span",
+         "marks": [
+          "5cd6c6d8a3d3"
+         ],
+         "text": "Makecepeit vs MakeReceipt"
+        },
+        {
+         "_key": "4fa2a9e59437",
+         "_type": "span",
+         "marks": [],
+         "text": "."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "5cd6c6d8a3d3",
+         "_type": "link",
+         "href": "/compare/makereceipt"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "08a73302652b",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "de8ea67e8e53",
+         "_type": "span",
+         "marks": [],
+         "text": "See all of them side by side on our "
+        },
+        {
+         "_key": "fbe954d8cbdd",
+         "_type": "span",
+         "marks": [
+          "c61419905200"
+         ],
+         "text": "receipt generator comparison"
+        },
+        {
+         "_key": "f1e05dcb74ce",
+         "_type": "span",
+         "marks": [],
+         "text": "."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "c61419905200",
+         "_type": "link",
+         "href": "/alternatives"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "0839f220c95c",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "492285c7fbfe",
+         "_type": "span",
+         "marks": [],
+         "text": "Makecepeit vs MakeReceipt at a glance"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "192018a0efe0",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "30f4e6737fc3",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Free tier:"
+        },
+        {
+         "_key": "42ef1076ffe6",
+         "_type": "span",
+         "marks": [],
+         "text": " Makecepeit — build and download free, watermarked. MakeReceipt — free templates with no watermark; paid templates watermarked until you join."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "e32c81d166ae",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "3159dccd757c",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Pricing:"
+        },
+        {
+         "_key": "2bf608e66b69",
+         "_type": "span",
+         "marks": [],
+         "text": " Makecepeit — public ($3/wk, $7.99/mo, $49/yr). MakeReceipt — $7.99 or $12.79/mo, on its sign-up page (read 14 December 2026)."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "f7c84f3e9039",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "9f11c8d84e84",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "AI generator:"
+        },
+        {
+         "_key": "c90140f3874f",
+         "_type": "span",
+         "marks": [],
+         "text": " Makecepeit — yes (3/month free, unlimited on Pro). MakeReceipt — no."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "91bbef2bb925",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "be81923a42fd",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Brand templates:"
+        },
+        {
+         "_key": "14e8c481311e",
+         "_type": "span",
+         "marks": [],
+         "text": " Makecepeit — 350 specific brands. MakeReceipt — more than 500 templates, including Walmart, McDonald's, Costco and Nike (read 23 December 2026). The Walmart and McDonald's ones are Pro."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "477fe7d662cc",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "d5b2b0c65a6a",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Export:"
+        },
+        {
+         "_key": "f94662fb3480",
+         "_type": "span",
+         "marks": [],
+         "text": " Makecepeit — PDF and PNG. MakeReceipt — PDF and PNG."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "e21fe7d984cb",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "aab5570a1c19",
+         "_type": "span",
+         "marks": [],
+         "text": "The full feature and pricing breakdown lives on the "
+        },
+        {
+         "_key": "235e9d883309",
+         "_type": "span",
+         "marks": [
+          "d6f7d0308523"
+         ],
+         "text": "Makecepeit vs MakeReceipt comparison"
+        },
+        {
+         "_key": "ad39e21d1c23",
+         "_type": "span",
+         "marks": [],
+         "text": "."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "d6f7d0308523",
+         "_type": "link",
+         "href": "/compare/makereceipt"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "a89d0771f5f3",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "d7930513bf98",
+         "_type": "span",
+         "marks": [],
+         "text": "Trying Makecepeit"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "ffeb337b32ff",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "0ddbbf8199b0",
+         "_type": "span",
+         "marks": [],
+         "text": "Open the "
+        },
+        {
+         "_key": "33812e75df71",
+         "_type": "span",
+         "marks": [
+          "317e2382f496"
+         ],
+         "text": "receipt builder"
+        },
+        {
+         "_key": "b87b85eef814",
+         "_type": "span",
+         "marks": [],
+         "text": " — no account needed to start."
+        }
+       ],
+       "level": 1,
+       "listItem": "number",
+       "markDefs": [
+        {
+         "_key": "317e2382f496",
+         "_type": "link",
+         "href": "/create"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "79d7a70d2323",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "83539c67558c",
+         "_type": "span",
+         "marks": [],
+         "text": "Pick a brand or a generic type, or describe the receipt you need and let the AI draft it."
+        }
+       ],
+       "level": 1,
+       "listItem": "number",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "546e0931eb17",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "5d2b9c2fe8a8",
+         "_type": "span",
+         "marks": [],
+         "text": "Edit the business details, items, prices, tax and payment method in the live preview."
+        }
+       ],
+       "level": 1,
+       "listItem": "number",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "f8d65136209d",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "faf2e6749dc5",
+         "_type": "span",
+         "marks": [],
+         "text": "Download as a PDF or PNG with no account. Free downloads carry a watermark."
+        }
+       ],
+       "level": 1,
+       "listItem": "number",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "4e6f703f9d4d",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "2891f0d22d3c",
+         "_type": "span",
+         "marks": [],
+         "text": "If you make receipts often, upgrade to Pro to drop the watermark and save your history."
+        }
+       ],
+       "level": 1,
+       "listItem": "number",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "9489c76f6315",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "cd0501592415",
+         "_type": "span",
+         "marks": [],
+         "text": "New to this? Our guide on "
+        },
+        {
+         "_key": "42f0bcf5a111",
+         "_type": "span",
+         "marks": [
+          "f7e182b906ab"
+         ],
+         "text": "how to make a receipt"
+        },
+        {
+         "_key": "6f295e83372b",
+         "_type": "span",
+         "marks": [],
+         "text": " walks through every field."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "f7e182b906ab",
+         "_type": "link",
+         "href": "/blog/how-to-make-a-receipt"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "3fa215715a11",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "e5dad64dd89e",
+         "_type": "span",
+         "marks": [],
+         "text": "Is making your own receipt legitimate?"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "7ea35663f805",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "b510e5ecb8a8",
+         "_type": "span",
+         "marks": [],
+         "text": "Yes — for legitimate purposes. Issuing receipts to your own customers, bookkeeping, and design or film mockups are all normal, lawful uses. A receipt you make is not issued by any store, so it is not proof of purchase for a return, refund or expense claim. What's illegal is using any receipt maker to defraud a business or person, and every reputable tool (Makecepeit and MakeReceipt included) states legitimate-use-only terms. If you lost a receipt a store gave you, see "
+        },
+        {
+         "_key": "258240abc0d5",
+         "_type": "span",
+         "marks": [
+          "a33387cb4938"
+         ],
+         "text": "how to replace a lost receipt"
+        },
+        {
+         "_key": "1b87ac405bc7",
+         "_type": "span",
+         "marks": [],
+         "text": "."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "a33387cb4938",
+         "_type": "link",
+         "href": "/blog/how-to-replace-a-lost-receipt"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "bfab352eb4d7",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "2b7e60e007cb",
+         "_type": "span",
+         "marks": [],
+         "text": "Which one fits"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "9e8fd1736bd2",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "4bdbd33c7100",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "A free, watermark-free receipt from a free template:"
+        },
+        {
+         "_key": "a6fe019c38f6",
+         "_type": "span",
+         "marks": [],
+         "text": " stay with MakeReceipt, or use ReceiptBaker if a PNG is enough."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "ead82b249d5e",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "d0cb507bea95",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Unlimited templates and PDF export for a flat monthly fee:"
+        },
+        {
+         "_key": "4a31c4783101",
+         "_type": "span",
+         "marks": [],
+         "text": " Receiptmakerly."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "c663acfbff0b",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "3dee68b019a9",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Native phone apps:"
+        },
+        {
+         "_key": "4976b7627c56",
+         "_type": "span",
+         "marks": [],
+         "text": " ExpressExpense."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "151e118c6050",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "b8f994a3c727",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "An AI-drafted receipt, or store layouts on a one-week plan:"
+        },
+        {
+         "_key": "18fe5d87dbf9",
+         "_type": "span",
+         "marks": [],
+         "text": " Makecepeit, with a watermark on free downloads."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      }
+     ],
+     "faqs": [
+      {
+       "_key": "830fd1b12f37",
+       "_type": "object",
+       "answer": "It depends on why you're leaving. For another free, watermark-free download, ReceiptBaker gives one as a PNG, store templates included. For AI drafting plus PDF export, Makecepeit has both, but its free downloads are watermarked. ReceiptFaker suits quick one-offs. We make Makecepeit; competitor details were read on 14 December 2026.",
+       "question": "What is the best free MakeReceipt alternative?"
+      },
+      {
+       "_key": "28cb21d9308d",
+       "_type": "object",
+       "answer": "MakeReceipt sells Standard and Pro memberships that remove the watermark from paid templates; its free templates have none. Its /pricing path shows the homepage, but the prices are on its sign-up page — read there on 14 December 2026: Standard $7.99 a month or $57.50 a year, Pro $12.79 a month or $95.90 a year, shown as a 20% sale. Makecepeit lists its Pro plan publicly at $3/week, $7.99/month or $49/year.",
+       "question": "How much does MakeReceipt cost?"
+      },
+      {
+       "_key": "83ac20797d74",
+       "_type": "object",
+       "answer": "Yes. Makecepeit and ReceiptBaker both offer AI receipt generation. Makecepeit's AI drafts a receipt from a short text description and is free for three receipts a month, with unlimited generation on Pro. MakeReceipt does not have an AI generator.",
+       "question": "Is there a MakeReceipt alternative with an AI receipt generator?"
+      },
+      {
+       "_key": "c810f7e23796",
+       "_type": "object",
+       "answer": "Makecepeit has 350 named-brand templates (Walmart, Target, CVS, Starbucks and more) plus generic types. ReceiptFaker lists 100+ templates and ReceiptBaker about 50. MakeReceipt has more than 500 in all, a mix of categories and named stores; we haven’t counted how many are stores. Store templates were rechecked on 23 December 2026.",
+       "question": "Which MakeReceipt alternative has the most brand templates?"
+      },
+      {
+       "_key": "cc7fab6fa024",
+       "_type": "object",
+       "answer": "Yes. On Makecepeit you can build, preview and download a receipt with no account; free downloads carry a watermark. ReceiptFaker is also free with no sign-up. MakeReceipt's free templates need no account and carry no watermark; its paid templates stay watermarked until you buy a membership.",
+       "question": "Can I make a receipt for free without signing up?"
+      },
+      {
+       "_key": "4943ca9c6a9e",
+       "_type": "object",
+       "answer": "Making a receipt is legal for legitimate purposes such as issuing receipts to your own customers, bookkeeping and design mockups. A made receipt is not issued by any store, so it is not proof of purchase. Using any receipt maker to defraud someone is illegal. Both MakeReceipt and Makecepeit state legitimate-use-only terms.",
+       "question": "Are MakeReceipt and its alternatives legal to use?"
+      },
+      {
+       "_key": "4fb7b412522c",
+       "_type": "object",
+       "answer": "For a business issuing its own receipts, the closest match is a tool with general business templates and PDF export. Receiptmakerly includes both on any plan from $8.90 a month (read 15 December 2026); Makecepeit has generic sales, cash and itemized templates, PDF and PNG export, and saved history on Pro from $3 a week. The Makecepeit vs MakeReceipt page has the full comparison.",
+       "question": "What is the closest alternative to MakeReceipt for small businesses?"
+      },
+      {
+       "_key": "c82051ce0288",
+       "_type": "object",
+       "answer": "Makecepeit and Receiptmakerly export both PDF and PNG, as MakeReceipt does. ReceiptFaker and ReceiptBaker name PNG only, so check before you rely on a specific file type.",
+       "question": "Do MakeReceipt alternatives export to PDF and PNG?"
+      }
+     ],
+     "contentUpdatedAt": "__NOW__"
+    }
+   }
+  },
+  {
+   "patch": {
+    "id": "post-receiptbaker-alternative",
+    "ifRevisionID": "S3ubJFBbIlhyf5U1pNYLSX",
+    "set": {
+     "body": [
+      {
+       "_key": "cfeb6df34283",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "84ee0041bacb",
+         "_type": "span",
+         "marks": [],
+         "text": "Looking for a ReceiptBaker alternative? ReceiptBaker has a free receipt generator with no watermark, an AI receipt tool and a helpful blog. But it exports PNG images only, lists about 50 store and example templates, and its AI is metered on two paid plans: $5 a week for 25 generations or $12 a month for 100. Here are five alternatives and how each compares."
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "e2d6d26de671",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "ba721d15afb3",
+         "_type": "span",
+         "marks": [],
+         "text": "A note on bias: we make Makecepeit, which is one of the five. It's listed last and not ranked; the others are described from their own pages, read on 14 December 2026 (Receiptmakerly on 15 December 2026)."
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "0071995c6455",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "6b3c1b535c5a",
+         "_type": "span",
+         "marks": [],
+         "text": "Why look for a ReceiptBaker alternative?"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "fa0a73ad7f47",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "7cd28ece209e",
+         "_type": "span",
+         "marks": [],
+         "text": "ReceiptBaker is a capable AI receipt tool with a useful blog (rental receipts and more). People still switch for concrete reasons:"
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "7ad73f2857bd",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "a0ca64717a00",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "No PDF."
+        },
+        {
+         "_key": "d84cbde89a68",
+         "_type": "span",
+         "marks": [],
+         "text": " Its FAQ says receipts download as PNG images, so there is no PDF for records or printing."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "4bf80705b6dc",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "bd64062b84bb",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "AI is metered on every plan."
+        },
+        {
+         "_key": "b0d0e847972b",
+         "_type": "span",
+         "marks": [],
+         "text": " The weekly plan allows 25 AI generations and 8 photorealistic renders; the monthly plan allows 100 and 30."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "a45e5b81ac3c",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "b289c5e4318c",
+         "_type": "span",
+         "marks": [],
+         "text": "If those matter, here are the options."
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "d721f685d98e",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "362005c07c35",
+         "_type": "span",
+         "marks": [],
+         "text": "Five ReceiptBaker alternatives compared"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "1a06ae1c1a6f",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "ecf2a4cea68a",
+         "_type": "span",
+         "marks": [],
+         "text": "Receiptmakerly — PDF and PNG on every plan"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "9564c3a41bf1",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "07f0a0afe5be",
+         "_type": "span",
+         "marks": [],
+         "text": "No free tier: $8.90 a month or $47 a year. Every plan includes all templates, custom fonts and watermark-free PDF or PNG export, which fixes ReceiptBaker's no-PDF gap, but there's no AI generator on its site. See our "
+        },
+        {
+         "_key": "2611ecf07d65",
+         "_type": "span",
+         "marks": [
+          "ee7eda340cc6"
+         ],
+         "text": "Receiptmakerly alternative"
+        },
+        {
+         "_key": "16e4840c981e",
+         "_type": "span",
+         "marks": [],
+         "text": " guide."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "ee7eda340cc6",
+         "_type": "link",
+         "href": "/blog/receiptmakerly-alternative"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "2fa2c2e73aec",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "600a26ec388d",
+         "_type": "span",
+         "marks": [],
+         "text": "MakeReceipt — free templates, no watermark"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "5aa2e27d0cd6",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "cac154909ed5",
+         "_type": "span",
+         "marks": [],
+         "text": "The original receipt maker. Like ReceiptBaker, its free templates download with no watermark and no sign-up; its Standard and Pro templates need a membership ($7.99 or $12.79 a month, or $57.50 or $95.90 a year). No AI generator. See "
+        },
+        {
+         "_key": "898d2495c451",
+         "_type": "span",
+         "marks": [
+          "793a355e3874"
+         ],
+         "text": "Makecepeit vs MakeReceipt"
+        },
+        {
+         "_key": "292234c11d31",
+         "_type": "span",
+         "marks": [],
+         "text": "."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "793a355e3874",
+         "_type": "link",
+         "href": "/compare/makereceipt"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "365a58eb75b0",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "c66e5b6cc37b",
+         "_type": "span",
+         "marks": [],
+         "text": "ReceiptFaker — free and mobile-friendly"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "20a6244d4c94",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "5e2722c9a203",
+         "_type": "span",
+         "marks": [],
+         "text": "100+ templates, free with no sign-up and easy on a phone, but no AI generator and PNG export only per its FAQ. Paid plans are $16 a month or $70 a year. See "
+        },
+        {
+         "_key": "70fe0d89c775",
+         "_type": "span",
+         "marks": [
+          "b368d91c5c67"
+         ],
+         "text": "Makecepeit vs ReceiptFaker"
+        },
+        {
+         "_key": "053afbecccb9",
+         "_type": "span",
+         "marks": [],
+         "text": "."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "b368d91c5c67",
+         "_type": "link",
+         "href": "/compare/receiptfaker"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "8a5d6845b012",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "0d7e66c565e9",
+         "_type": "span",
+         "marks": [],
+         "text": "ExpressExpense — native mobile apps"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "5670e89b7ebd",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "51678e77f6c0",
+         "_type": "span",
+         "marks": [],
+         "text": "One free receipt style plus iOS and Android apps; the full library needs a monthly or annual membership whose price isn't published. See our "
+        },
+        {
+         "_key": "99fb5ebc1bac",
+         "_type": "span",
+         "marks": [
+          "8a6b88470ae8"
+         ],
+         "text": "ExpressExpense alternative"
+        },
+        {
+         "_key": "b1be19f53bc7",
+         "_type": "span",
+         "marks": [],
+         "text": " guide."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "8a6b88470ae8",
+         "_type": "link",
+         "href": "/blog/expressexpense-alternative"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "00b6f0ee9560",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "85d2eb908cd2",
+         "_type": "span",
+         "marks": [],
+         "text": "Makecepeit (our tool) — AI plus PDF and store layouts"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "a658b4668003",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "a9c375c6dcc0",
+         "_type": "span",
+         "marks": [],
+         "text": "AI receipt generation (three a month on a free account, unlimited on Pro), a live preview, 350 named-store layouts plus generic templates, and PDF plus PNG export. You can build and download with no sign-up, but unlike ReceiptBaker the free downloads carry a watermark. Pro is $3 a week, $7.99 a month or $49 a year, renewing until you cancel. "
+        },
+        {
+         "_key": "2365c1967409",
+         "_type": "span",
+         "marks": [
+          "cbbee734e25c"
+         ],
+         "text": "Make one"
+        },
+        {
+         "_key": "4249e953e914",
+         "_type": "span",
+         "marks": [],
+         "text": "."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "cbbee734e25c",
+         "_type": "link",
+         "href": "/create"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "929b2bc89612",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "09afa8207bff",
+         "_type": "span",
+         "marks": [],
+         "text": "For all of them on one page, see the "
+        },
+        {
+         "_key": "9d4d16a8b87d",
+         "_type": "span",
+         "marks": [
+          "4dfee90ebf01"
+         ],
+         "text": "receipt generator comparison"
+        },
+        {
+         "_key": "120d71b079c6",
+         "_type": "span",
+         "marks": [],
+         "text": "."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "4dfee90ebf01",
+         "_type": "link",
+         "href": "/alternatives"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "87d61a9d3faf",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "937012e41102",
+         "_type": "span",
+         "marks": [],
+         "text": "ReceiptBaker vs Makecepeit at a glance"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "86d3d0acf22d",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "423d14ef6921",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "AI generator:"
+        },
+        {
+         "_key": "234d39d43d5c",
+         "_type": "span",
+         "marks": [],
+         "text": " Both — yes. Makecepeit is 3/month free, unlimited on Pro."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "080b44bb8514",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "c46514f01d0b",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Pricing:"
+        },
+        {
+         "_key": "4924e3e93f00",
+         "_type": "span",
+         "marks": [],
+         "text": " Makecepeit — public ($3/wk, $7.99/mo, $49/yr). ReceiptBaker — free generator; AI plans $5/wk or $12/mo, read 14 December 2026."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "56120c2ae24c",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "54a4e30c4b98",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Free tier:"
+        },
+        {
+         "_key": "f5af48b36a74",
+         "_type": "span",
+         "marks": [],
+         "text": " Makecepeit — yes (build and download free, watermarked). ReceiptBaker — yes, free with no watermark (PNG only); AI needs a paid plan."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "42eefb67fa79",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "cb7107c1464e",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Templates:"
+        },
+        {
+         "_key": "9b264dcf6885",
+         "_type": "span",
+         "marks": [],
+         "text": " Makecepeit — 350 named stores plus generic types. ReceiptBaker — about 50 example templates, most of them named stores such as Walmart, Target and Costco (counted 23 December 2026)."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "d344b21870bb",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "708fba5fad9e",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Export:"
+        },
+        {
+         "_key": "8994bba1bdee",
+         "_type": "span",
+         "marks": [],
+         "text": " Makecepeit — PDF and PNG. ReceiptBaker — PNG only."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "87dab041879c",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "285ac5dbc616",
+         "_type": "span",
+         "marks": [],
+         "text": "The full field-by-field breakdown lives on the "
+        },
+        {
+         "_key": "e0b9950cd21f",
+         "_type": "span",
+         "marks": [
+          "9ba4438ebcfa"
+         ],
+         "text": "Makecepeit vs ReceiptBaker comparison"
+        },
+        {
+         "_key": "486c8e0dbf8e",
+         "_type": "span",
+         "marks": [],
+         "text": "."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "9ba4438ebcfa",
+         "_type": "link",
+         "href": "/compare/receiptbaker"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "e4ffb400391e",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "dc547e12a7ce",
+         "_type": "span",
+         "marks": [],
+         "text": "Trying Makecepeit"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "5cf7f44849f5",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "4d9617001dc3",
+         "_type": "span",
+         "marks": [],
+         "text": "Open the "
+        },
+        {
+         "_key": "346a713ec2de",
+         "_type": "span",
+         "marks": [
+          "072eec18eaf1"
+         ],
+         "text": "receipt builder"
+        },
+        {
+         "_key": "499a692f9381",
+         "_type": "span",
+         "marks": [],
+         "text": " — no account needed to start."
+        }
+       ],
+       "level": 1,
+       "listItem": "number",
+       "markDefs": [
+        {
+         "_key": "072eec18eaf1",
+         "_type": "link",
+         "href": "/create"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "710f93122287",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "75fc588d97e7",
+         "_type": "span",
+         "marks": [],
+         "text": "Describe your purchase and let the AI draft it, or pick a template."
+        }
+       ],
+       "level": 1,
+       "listItem": "number",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "899c7d347730",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "ff37f9460f9c",
+         "_type": "span",
+         "marks": [],
+         "text": "Edit the details, tax and totals in the live preview."
+        }
+       ],
+       "level": 1,
+       "listItem": "number",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "f83ff7d90bc5",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "f22cc0862771",
+         "_type": "span",
+         "marks": [],
+         "text": "Download as a PDF or PNG with no account — free downloads carry a watermark."
+        }
+       ],
+       "level": 1,
+       "listItem": "number",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "1fb1ab1f5a26",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "9df64f2c3664",
+         "_type": "span",
+         "marks": [],
+         "text": "Upgrade to Pro only if you make receipts often and want saved history."
+        }
+       ],
+       "level": 1,
+       "listItem": "number",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "33aedff676e6",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "cc224fd74128",
+         "_type": "span",
+         "marks": [],
+         "text": "New to receipts? See "
+        },
+        {
+         "_key": "dbcc57931562",
+         "_type": "span",
+         "marks": [
+          "870c7a97446e"
+         ],
+         "text": "how to make a receipt"
+        },
+        {
+         "_key": "65bffce59bc5",
+         "_type": "span",
+         "marks": [],
+         "text": " for a field-by-field walkthrough."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "870c7a97446e",
+         "_type": "link",
+         "href": "/blog/how-to-make-a-receipt"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "a3781ad8a591",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "e207716fa8c0",
+         "_type": "span",
+         "marks": [],
+         "text": "Which one fits"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "0c959ed545af",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "deff0a2e4764",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "A free PNG with no watermark is enough:"
+        },
+        {
+         "_key": "19aceea0db22",
+         "_type": "span",
+         "marks": [],
+         "text": " ReceiptBaker already does that, and so do MakeReceipt's free templates."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "c276f7d7361f",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "fd2fc99aa1dd",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "PDF export on a flat subscription:"
+        },
+        {
+         "_key": "01320dc18195",
+         "_type": "span",
+         "marks": [],
+         "text": " Receiptmakerly."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "b9c32dbc5ab4",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "bf6fc441ede8",
+         "_type": "span",
+         "marks": [],
+         "text": "More AI drafts than ReceiptBaker's plans allow, a PDF, or a store it doesn't cover: Makecepeit, watermarked on the free tier."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      }
+     ],
+     "faqs": [
+      {
+       "_key": "a1daef7ac61d",
+       "_type": "object",
+       "answer": "It depends on what you're missing. For PDF export, Receiptmakerly and Makecepeit both offer it. For unmetered AI, Makecepeit's Pro has no generation cap. For a free download with no watermark, MakeReceipt's free templates match ReceiptBaker. We make Makecepeit; competitor details were read on 14 December 2026.",
+       "question": "What is the best ReceiptBaker alternative?"
+      },
+      {
+       "_key": "6e989f24bc7b",
+       "_type": "object",
+       "answer": "Its basic generator is free. Read on 14 December 2026, it also sells two plans for AI: $5 a week (list $7.50) for 25 generations or $12 a month (list $20) for 100, both renewing until cancelled. Makecepeit's Pro is publicly listed at $3/week, $7.99/month or $49/year with unlimited AI and a free tier to start; paid plans renew until you cancel, and cancelling takes one click.",
+       "question": "How much does ReceiptBaker cost?"
+      },
+      {
+       "_key": "b18b5de5ff5d",
+       "_type": "object",
+       "answer": "Yes. Read on 14 December 2026, ReceiptBaker's homepage and FAQ say its generator is completely free, with no watermark and no sign-up; downloads are PNG images, and AI generation needs a paid plan. Makecepeit is also free to build, preview and download with no sign-up; its free downloads carry a watermark.",
+       "question": "Does ReceiptBaker have a free version?"
+      },
+      {
+       "_key": "96e6c9c358a8",
+       "_type": "object",
+       "answer": "Yes. Makecepeit also has an AI generator that drafts a receipt from a short description — free for three receipts a month and unlimited on Pro — so you don't lose AI by switching.",
+       "question": "Is there a ReceiptBaker alternative with an AI receipt generator?"
+      },
+      {
+       "_key": "fb0d0bea5ef1",
+       "_type": "object",
+       "answer": "Makecepeit has 350 named-store layouts (Walmart, Target, CVS, Starbucks and more) plus generic types. ReceiptBaker lists about 50, most of them named stores. MakeReceipt has more than 500 templates, a mix of categories and stores, and Receiptmakerly has a few store-style ones. Store templates were rechecked on 23 December 2026.",
+       "question": "Which ReceiptBaker alternative has the most brand templates?"
+      },
+      {
+       "_key": "4cdcda218143",
+       "_type": "object",
+       "answer": "Yes. ReceiptBaker, ReceiptFaker and MakeReceipt's free templates need no account, and neither does Makecepeit, whose free downloads carry a watermark.",
+       "question": "Can I make a receipt free without signing up?"
+      },
+      {
+       "_key": "b454d345c177",
+       "_type": "object",
+       "answer": "Making a receipt is legal for your own records, bookkeeping, receipts you issue as a seller, and design mockups. A made receipt is not issued by any store, so it is not proof of purchase for a return, refund or expense claim. Using any receipt maker to defraud someone is illegal. Reputable tools state legitimate-use-only terms.",
+       "question": "Are ReceiptBaker and its alternatives legal to use?"
+      }
+     ],
+     "contentUpdatedAt": "__NOW__"
+    }
+   }
+  },
+  {
+   "patch": {
+    "id": "post-receiptfaker-alternative",
+    "ifRevisionID": "S3ubJFBbIlhyf5U1pNYLSX",
+    "set": {
+     "body": [
+      {
+       "_key": "607b6d1ce1f4",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "e5944e08409e",
+         "_type": "span",
+         "marks": [],
+         "text": "Looking for a ReceiptFaker alternative? ReceiptFaker is free with 100+ templates and no sign-up, but it has no AI generator, its FAQ names PNG export only, and its paid plans are sold on removing watermarks. Here are five other receipt makers and where each one differs."
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "08f48a0877bf",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "893e5b68b355",
+         "_type": "span",
+         "marks": [],
+         "text": "A note on bias: we make Makecepeit, which is one of the five. It comes last and isn't ranked; the others are described from their own pages, read on 14 December 2026 (Receiptmakerly on 15 December 2026)."
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "532bf8a42856",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "de5e203622f3",
+         "_type": "span",
+         "marks": [],
+         "text": "Why look for a ReceiptFaker alternative?"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "e73c781a8ed5",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "354812d2f1ef",
+         "_type": "span",
+         "marks": [],
+         "text": "ReceiptFaker does one thing well: a fast, free receipt with no sign-up. People still switch for concrete reasons:"
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "1897e2321a27",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "fe5d63bafa5b",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "No AI generator."
+        },
+        {
+         "_key": "516ad65091dc",
+         "_type": "span",
+         "marks": [],
+         "text": " Every field is typed in by hand."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "0e9e24c0b709",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "6b0b43ec515a",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Saving costs extra."
+        },
+        {
+         "_key": "7cbb022341c9",
+         "_type": "span",
+         "marks": [],
+         "text": " Its paid plans ($16 a month or $70 a year) are sold on saved templates and unlimited downloads."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "b602e6de699e",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "4e8cddebb20f",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "PNG only."
+        },
+        {
+         "_key": "0bd199f97454",
+         "_type": "span",
+         "marks": [],
+         "text": " Its FAQ names PNG export and no PDF."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "bc8ff3be87f7",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "fc2fc5eda43e",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "The \"faker\" framing."
+        },
+        {
+         "_key": "f0fbeab371c5",
+         "_type": "span",
+         "marks": [],
+         "text": " For expense records or bookkeeping, a legitimate record-keeping tool reads better."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "933013fe905e",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "bb6eec7a3c41",
+         "_type": "span",
+         "marks": [],
+         "text": "If any of those matter, here is how the alternatives compare."
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "324db2859dc7",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "0ad7ac9c5411",
+         "_type": "span",
+         "marks": [],
+         "text": "Five ReceiptFaker alternatives compared"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "abc73d2581a2",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "c95421b4f7cb",
+         "_type": "span",
+         "marks": [],
+         "text": "MakeReceipt — watermark-free free templates"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "958ae05e87fe",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "d5fbf81a2093",
+         "_type": "span",
+         "marks": [],
+         "text": "The original online receipt maker. Its free templates download with no watermark and no sign-up; its Standard and Pro templates stay watermarked until you buy a membership ($7.99 or $12.79 a month, or $57.50 or $95.90 a year). It has more than 500 templates, by category and by store; the Walmart and McDonald's ones are Pro. See "
+        },
+        {
+         "_key": "9c9a32fd1704",
+         "_type": "span",
+         "marks": [
+          "f80d08a3450d"
+         ],
+         "text": "Makecepeit vs MakeReceipt"
+        },
+        {
+         "_key": "769b82c17d00",
+         "_type": "span",
+         "marks": [],
+         "text": "."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "f80d08a3450d",
+         "_type": "link",
+         "href": "/compare/makereceipt"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "25520367a5b5",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "1bf74121e461",
+         "_type": "span",
+         "marks": [],
+         "text": "ReceiptBaker — free PNGs and a paid AI tool"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "e691ac3a0d15",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "eaccef444b29",
+         "_type": "span",
+         "marks": [],
+         "text": "A free generator with no watermark and no sign-up, downloading PNG images like ReceiptFaker. Its AI receipt tool needs one of two paid plans: $5 a week for 25 generations or $12 a month for 100. Details: "
+        },
+        {
+         "_key": "c565f07562b7",
+         "_type": "span",
+         "marks": [
+          "e77b16ae2ea8"
+         ],
+         "text": "Makecepeit vs ReceiptBaker"
+        },
+        {
+         "_key": "136dbb5c2ab0",
+         "_type": "span",
+         "marks": [],
+         "text": "."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "e77b16ae2ea8",
+         "_type": "link",
+         "href": "/compare/receiptbaker"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "060b11563edb",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "43b1baab8e2a",
+         "_type": "span",
+         "marks": [],
+         "text": "Receiptmakerly — subscription with PDF and custom fonts"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "56847c2fd5fd",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "9fc7812ec58c",
+         "_type": "span",
+         "marks": [],
+         "text": "$8.90 a month or $47 a year with no free tier, but every plan includes all templates, custom fonts and watermark-free PDF or PNG export. See our "
+        },
+        {
+         "_key": "2230ba38c0cd",
+         "_type": "span",
+         "marks": [
+          "3c5914ee9610"
+         ],
+         "text": "Receiptmakerly alternative"
+        },
+        {
+         "_key": "b6e35006a5e7",
+         "_type": "span",
+         "marks": [],
+         "text": " guide."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "3c5914ee9610",
+         "_type": "link",
+         "href": "/blog/receiptmakerly-alternative"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "2dbe7123c34e",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "efc872a3cba6",
+         "_type": "span",
+         "marks": [],
+         "text": "ExpressExpense — native mobile apps"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "68680772d65d",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "93b61770d0f1",
+         "_type": "span",
+         "marks": [],
+         "text": "One free receipt style plus iOS and Android apps; the full library needs a monthly or annual membership whose price isn't published. Worth a look if native mobile apps matter."
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "81c663c98c53",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "1af22d61909a",
+         "_type": "span",
+         "marks": [],
+         "text": "Makecepeit (our tool) — store layouts, AI and PDF"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "73d1ffb33ca9",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "828b800ecc33",
+         "_type": "span",
+         "marks": [],
+         "text": "A browser receipt maker with a live preview, 350 named-store layouts plus generic templates, an AI generator (three receipts a month on a free account), and PDF plus PNG export. You can build and download with no sign-up, but free downloads are watermarked, as with ReceiptFaker; Pro is $3 a week, $7.99 a month or $49 a year, renewing until you cancel. "
+        },
+        {
+         "_key": "9dc76a551cb3",
+         "_type": "span",
+         "marks": [
+          "8fcefca3ca94"
+         ],
+         "text": "Make one"
+        },
+        {
+         "_key": "9ef7a50b298f",
+         "_type": "span",
+         "marks": [],
+         "text": "."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "8fcefca3ca94",
+         "_type": "link",
+         "href": "/create"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "48854af7f2a7",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "076772868b2d",
+         "_type": "span",
+         "marks": [],
+         "text": "Every tool here side by side: the "
+        },
+        {
+         "_key": "f00fcd965611",
+         "_type": "span",
+         "marks": [
+          "fd5fa61078fc"
+         ],
+         "text": "receipt generator comparison"
+        },
+        {
+         "_key": "215d038d584b",
+         "_type": "span",
+         "marks": [],
+         "text": "."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "fd5fa61078fc",
+         "_type": "link",
+         "href": "/alternatives"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "65095cb889e6",
+       "_type": "image",
+       "alt": "ReceiptFaker and Makecepeit are both free to use; Makecepeit adds an AI generator, PDF export and 350 store layouts, while its free downloads carry a watermark",
+       "asset": {
+        "_ref": "image-7bc3cc3c3ecb60fa943ab8048cc1dc4a284cff4c-1376x768-png",
+        "_type": "reference"
+       }
+      },
+      {
+       "_key": "43040fb0a822",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "37a5274781cb",
+         "_type": "span",
+         "marks": [],
+         "text": "Makecepeit vs ReceiptFaker at a glance"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "7871510a10a5",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "2bb78033b3c3",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Free tier:"
+        },
+        {
+         "_key": "e7b95481e78c",
+         "_type": "span",
+         "marks": [],
+         "text": " Both free with no sign-up. Makecepeit's free downloads are watermarked until you go Pro."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "69798b773c22",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "a969708aa01f",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "AI generator:"
+        },
+        {
+         "_key": "d44813fcfed1",
+         "_type": "span",
+         "marks": [],
+         "text": " Makecepeit — yes (3/month free, unlimited on Pro). ReceiptFaker — no."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "852115b7d551",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "f59435eed619",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Saved receipts:"
+        },
+        {
+         "_key": "67f8da75c64d",
+         "_type": "span",
+         "marks": [],
+         "text": " Makecepeit — saved history on Pro. ReceiptFaker — saved templates on its paid plans."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "0ac91c52ecb8",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "e1a569569259",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Templates:"
+        },
+        {
+         "_key": "bb471f96f3cf",
+         "_type": "span",
+         "marks": [],
+         "text": " Makecepeit — 350 named brands. ReceiptFaker — 100+ retailers."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "e8568986a6bb",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "2e616eb1b162",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Export:"
+        },
+        {
+         "_key": "85bf2d6a6d8d",
+         "_type": "span",
+         "marks": [],
+         "text": " Makecepeit — PDF and PNG. ReceiptFaker — PNG, per its FAQ."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "0cc3e7579f8d",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "51c82110778a",
+         "_type": "span",
+         "marks": [],
+         "text": "The full field-by-field breakdown lives on the "
+        },
+        {
+         "_key": "120896d6aa2c",
+         "_type": "span",
+         "marks": [
+          "af9836c0d9fe"
+         ],
+         "text": "Makecepeit vs ReceiptFaker comparison"
+        },
+        {
+         "_key": "715b634560c6",
+         "_type": "span",
+         "marks": [],
+         "text": "."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "af9836c0d9fe",
+         "_type": "link",
+         "href": "/compare/receiptfaker"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "124b650fb711",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "a3c82eca0436",
+         "_type": "span",
+         "marks": [],
+         "text": "Trying Makecepeit"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "08359846410e",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "8cd86d008055",
+         "_type": "span",
+         "marks": [],
+         "text": "Open the "
+        },
+        {
+         "_key": "0dd6db6fa08e",
+         "_type": "span",
+         "marks": [
+          "56bd2c18efac"
+         ],
+         "text": "receipt builder"
+        },
+        {
+         "_key": "224718c550c2",
+         "_type": "span",
+         "marks": [],
+         "text": " — no account needed to start."
+        }
+       ],
+       "level": 1,
+       "listItem": "number",
+       "markDefs": [
+        {
+         "_key": "56bd2c18efac",
+         "_type": "link",
+         "href": "/create"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "aa08db7323b7",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "e1b4492d8fc7",
+         "_type": "span",
+         "marks": [],
+         "text": "Pick a brand or generic type, or describe your purchase and let the AI draft it."
+        }
+       ],
+       "level": 1,
+       "listItem": "number",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "e924bee84a1b",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "a49883305733",
+         "_type": "span",
+         "marks": [],
+         "text": "Edit the details, tax and totals in the live preview."
+        }
+       ],
+       "level": 1,
+       "listItem": "number",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "da472ba92bb4",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "77f5e40a9bdf",
+         "_type": "span",
+         "marks": [],
+         "text": "Download as a PDF or PNG with no account — free downloads carry a watermark."
+        }
+       ],
+       "level": 1,
+       "listItem": "number",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "2086ccea4a3b",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "cc150b41cac5",
+         "_type": "span",
+         "marks": [],
+         "text": "Upgrade to Pro only if you make receipts often and want saved history."
+        }
+       ],
+       "level": 1,
+       "listItem": "number",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "178d3a0fab2b",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "61dc0dc7c6b2",
+         "_type": "span",
+         "marks": [],
+         "text": "New to receipts? See "
+        },
+        {
+         "_key": "1e22fc7b4bad",
+         "_type": "span",
+         "marks": [
+          "383e7ff09771"
+         ],
+         "text": "how to make a receipt"
+        },
+        {
+         "_key": "9a1701b7ad2b",
+         "_type": "span",
+         "marks": [],
+         "text": " for a field-by-field walkthrough."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "383e7ff09771",
+         "_type": "link",
+         "href": "/blog/how-to-make-a-receipt"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "a524fcd5f891",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "416865833a76",
+         "_type": "span",
+         "marks": [],
+         "text": "Which one fits"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "b30d6d38e78b",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "e5d48699dc2d",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "One quick free receipt on a phone:"
+        },
+        {
+         "_key": "1e28655c8286",
+         "_type": "span",
+         "marks": [],
+         "text": " ReceiptFaker already does that."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "965eae23346c",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "c031f55d945c",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "A free download with no watermark:"
+        },
+        {
+         "_key": "1139d18212d3",
+         "_type": "span",
+         "marks": [],
+         "text": " MakeReceipt's free templates, or ReceiptBaker as a PNG."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "2fc7f63ca904",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "ed2e29150abb",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "PDF export without thinking about limits:"
+        },
+        {
+         "_key": "949be17956cc",
+         "_type": "span",
+         "marks": [],
+         "text": " Receiptmakerly, on a subscription."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "d3136a4d35f7",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "ea5b4884520b",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "An AI-drafted receipt, or a store the others don't cover:"
+        },
+        {
+         "_key": "54204e96fb68",
+         "_type": "span",
+         "marks": [],
+         "text": " Makecepeit, watermarked unless you pay for Pro."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      }
+     ],
+     "faqs": [
+      {
+       "_key": "84097a1c4802",
+       "_type": "object",
+       "answer": "That depends on what ReceiptFaker lacks for you. MakeReceipt's free templates and ReceiptBaker give a free download without a watermark. Makecepeit adds an AI generator, PDF export and named-store layouts, though its free downloads are watermarked. We make Makecepeit; competitor details were read on 14 December 2026.",
+       "question": "What is the best free ReceiptFaker alternative?"
+      },
+      {
+       "_key": "db6abae7c3a7",
+       "_type": "object",
+       "answer": "Yes. ReceiptFaker is still free to use with no sign-up, and it sells paid plans — $16/month or $70/year as of our December 2026 review — sold on removing watermarks, unlimited downloads and saved templates. Makecepeit is also free to build, preview and download with no account; its free downloads are watermarked until you go Pro.",
+       "question": "Is ReceiptFaker free?"
+      },
+      {
+       "_key": "e6d13eb302ac",
+       "_type": "object",
+       "answer": "Common reasons are the lack of an AI generator, PNG-only export, saved templates being a paid feature, and the 'faker' framing. Which alternative fits depends on which of those matters most to you.",
+       "question": "Why would I need a ReceiptFaker alternative?"
+      },
+      {
+       "_key": "1ecda0698663",
+       "_type": "object",
+       "answer": "Yes. Makecepeit and ReceiptBaker both offer AI receipt generation. Makecepeit's AI drafts a receipt from a short description and is free for three receipts a month, unlimited on Pro. ReceiptFaker has no AI generator.",
+       "question": "Is there a ReceiptFaker alternative with an AI receipt generator?"
+      },
+      {
+       "_key": "a9cc517b6d58",
+       "_type": "object",
+       "answer": "Makecepeit has 350 named-brand templates (Walmart, Target, CVS, Starbucks and more) plus generic types. ReceiptFaker has 100+ templates, and MakeReceipt has more than 500, a mix of categories and named stores. Store templates were rechecked on 23 December 2026.",
+       "question": "Which ReceiptFaker alternative has the most templates?"
+      },
+      {
+       "_key": "dce63db8b888",
+       "_type": "object",
+       "answer": "Yes. ReceiptFaker, ReceiptBaker and MakeReceipt's free templates need no account, and neither does Makecepeit, whose free downloads carry a watermark.",
+       "question": "Can I make a receipt free without signing up?"
+      },
+      {
+       "_key": "4f8e3cb7b7c6",
+       "_type": "object",
+       "answer": "Making a receipt is legal for your own records, bookkeeping, receipts you issue as a seller, and design mockups. A made receipt is not issued by any store, so it is not proof of purchase for a return, refund or expense claim. Using any receipt maker to defraud someone is illegal. Both ReceiptFaker and Makecepeit state legitimate-use-only terms.",
+       "question": "Are ReceiptFaker and its alternatives legal to use?"
+      }
+     ],
+     "contentUpdatedAt": "__NOW__"
+    }
+   }
+  },
+  {
+   "patch": {
+    "id": "post-receiptmakerly-alternative",
+    "ifRevisionID": "S3ubJFBbIlhyf5U1pNYLSX",
+    "set": {
+     "body": [
+      {
+       "_key": "572831e48bba",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "b00517cf1bbf",
+         "_type": "span",
+         "marks": [],
+         "text": "Looking for a Receiptmakerly alternative? The usual reason is that Receiptmakerly has no free tier: plans are $8.90 a month or $47 a year (read 15 December 2026), so there's no way to make the occasional receipt without subscribing. Here are five receipt makers you can use without one, and what each gives up compared with Receiptmakerly."
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "a6daef9d5ad9",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "b7df1ad699e1",
+         "_type": "span",
+         "marks": [],
+         "text": "A note on bias: we make Makecepeit, one of the five. It's listed last and not ranked; the others are described from their own pages, read on 14 December 2026."
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "799471fb96a2",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "84888236c424",
+         "_type": "span",
+         "marks": [],
+         "text": "Why look for a Receiptmakerly alternative?"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "e0b4bb63430c",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "3210a824e656",
+         "_type": "span",
+         "marks": [],
+         "text": "Receiptmakerly is a tidy, capable tool: every plan includes all templates, custom fonts, emailing receipts and watermark-free PDF or PNG export. People still switch for concrete reasons:"
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "01d625ebba2b",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "755003fa7e03",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "No free tier."
+        },
+        {
+         "_key": "801d9ee7c668",
+         "_type": "span",
+         "marks": [],
+         "text": " You pay before you can make anything."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "d26588cfb217",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "ba2b0b6668f1",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Subscription-only pricing:"
+        },
+        {
+         "_key": "7da4817ba140",
+         "_type": "span",
+         "marks": [],
+         "text": " $8.90 a month or $47 a year, with a 14-day refund policy."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "72664ba572a2",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "78f345662963",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "No AI generator"
+        },
+        {
+         "_key": "ff7e716f7752",
+         "_type": "span",
+         "marks": [],
+         "text": " mentioned on its site to draft a receipt for you."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "eed9e38ee80f",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "48ee63b35c1c",
+         "_type": "span",
+         "marks": [],
+         "text": "If those are dealbreakers, here are the options."
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "ca84033d118b",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "16a9207f05ef",
+         "_type": "span",
+         "marks": [],
+         "text": "Five Receiptmakerly alternatives compared"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "b0d8b489a6d2",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "3eeb54d61f3e",
+         "_type": "span",
+         "marks": [],
+         "text": "MakeReceipt — free templates without a watermark"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "adea6690c94f",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "74354b955850",
+         "_type": "span",
+         "marks": [],
+         "text": "The original receipt maker. Its free templates download with no watermark and no sign-up, the closest free match for Receiptmakerly's clean output; its Standard and Pro templates need a membership ($7.99 or $12.79 a month, or $57.50 or $95.90 a year). Details: "
+        },
+        {
+         "_key": "e6bfb933d42b",
+         "_type": "span",
+         "marks": [
+          "25e96efc6501"
+         ],
+         "text": "Makecepeit vs MakeReceipt"
+        },
+        {
+         "_key": "d7092dba374b",
+         "_type": "span",
+         "marks": [],
+         "text": ", or our "
+        },
+        {
+         "_key": "bd3edfdcb30b",
+         "_type": "span",
+         "marks": [
+          "decb44e6f46b"
+         ],
+         "text": "MakeReceipt alternative"
+        },
+        {
+         "_key": "c0dd108c6603",
+         "_type": "span",
+         "marks": [],
+         "text": " guide."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "25e96efc6501",
+         "_type": "link",
+         "href": "/compare/makereceipt"
+        },
+        {
+         "_key": "decb44e6f46b",
+         "_type": "link",
+         "href": "/blog/makereceipt-alternative"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "47e07e5cdaaf",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "017c83102bef",
+         "_type": "span",
+         "marks": [],
+         "text": "ReceiptBaker — free PNGs, AI on paid plans"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "a149b8dd8b8c",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "4717735ec387",
+         "_type": "span",
+         "marks": [],
+         "text": "A free generator with no watermark and no sign-up, but PNG images only, where Receiptmakerly also gives PDF. Its AI receipt tool is on two paid plans: $5 a week for 25 generations or $12 a month for 100. See "
+        },
+        {
+         "_key": "979dcb1a558f",
+         "_type": "span",
+         "marks": [
+          "f859a024eee4"
+         ],
+         "text": "Makecepeit vs ReceiptBaker"
+        },
+        {
+         "_key": "98514016e8bc",
+         "_type": "span",
+         "marks": [],
+         "text": "."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "f859a024eee4",
+         "_type": "link",
+         "href": "/compare/receiptbaker"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "55427c0d51de",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "ec79e0ffef66",
+         "_type": "span",
+         "marks": [],
+         "text": "ReceiptFaker — free one-offs"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "d99691d25408",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "3c4cff41b8b1",
+         "_type": "span",
+         "marks": [],
+         "text": "100+ templates, free with no sign-up and mobile-friendly. No AI generator, PNG export per its FAQ, and paid plans at $16 a month or $70 a year. See "
+        },
+        {
+         "_key": "9dcf54d84b60",
+         "_type": "span",
+         "marks": [
+          "870633bd77aa"
+         ],
+         "text": "Makecepeit vs ReceiptFaker"
+        },
+        {
+         "_key": "32a33593f0f7",
+         "_type": "span",
+         "marks": [],
+         "text": "."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "870633bd77aa",
+         "_type": "link",
+         "href": "/compare/receiptfaker"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "1752d6c2a237",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "bd45a55f4bd3",
+         "_type": "span",
+         "marks": [],
+         "text": "ExpressExpense — one free style and mobile apps"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "4a8b9a269061",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "fa8df9067d47",
+         "_type": "span",
+         "marks": [],
+         "text": "One free receipt style plus iOS and Android apps; the full library needs a monthly or annual membership whose price isn't published. Worth a look if native apps matter."
+        }
+       ],
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "b255fc7f4cb2",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "4f5a30dadaab",
+         "_type": "span",
+         "marks": [],
+         "text": "Makecepeit (our tool) — free to use, watermarked"
+        }
+       ],
+       "markDefs": [],
+       "style": "h3"
+      },
+      {
+       "_key": "5b785f45e907",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "267d9ed73a27",
+         "_type": "span",
+         "marks": [],
+         "text": "A browser receipt maker with a live preview, 350 named-store layouts plus generic templates, an AI generator and PDF plus PNG export. You can build and download with no sign-up, but free downloads carry a watermark, which Receiptmakerly's paid output doesn't; Pro removes it at $3 a week, $7.99 a month or $49 a year, renewing until you cancel. "
+        },
+        {
+         "_key": "0728f31945c7",
+         "_type": "span",
+         "marks": [
+          "7b2ec967d79b"
+         ],
+         "text": "Make one"
+        },
+        {
+         "_key": "97be6fdc319b",
+         "_type": "span",
+         "marks": [],
+         "text": "."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "7b2ec967d79b",
+         "_type": "link",
+         "href": "/create"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "785ccfadb5b0",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "51d471ad98e5",
+         "_type": "span",
+         "marks": [],
+         "text": "If you only want free tools, our "
+        },
+        {
+         "_key": "29e20bf0b0f1",
+         "_type": "span",
+         "marks": [
+          "1c5d4ecc5bb0"
+         ],
+         "text": "free receipt generator comparison"
+        },
+        {
+         "_key": "32d17a998720",
+         "_type": "span",
+         "marks": [],
+         "text": " covers them in more detail."
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "1c5d4ecc5bb0",
+         "_type": "link",
+         "href": "/blog/best-free-receipt-generator"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "8290184d04f6",
+       "_type": "image",
+       "alt": "Receiptmakerly costs $8.90 a month with no free tier, while Makecepeit is free to start with Pro from $3 a week",
+       "asset": {
+        "_ref": "image-0d8f7323460974a4711f4d626da6a31cc4a885e4-1376x768-png",
+        "_type": "reference"
+       }
+      },
+      {
+       "_key": "8bf96414f211",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "c4be23b9e098",
+         "_type": "span",
+         "marks": [],
+         "text": "Receiptmakerly vs Makecepeit at a glance"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "79a957b8e7b6",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "3ed40b098cb5",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Free tier:"
+        },
+        {
+         "_key": "85179ce08415",
+         "_type": "span",
+         "marks": [],
+         "text": " Makecepeit — yes (build and download free, watermarked). Receiptmakerly — none."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "c45645522a88",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "a4107aa1100a",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Starting price:"
+        },
+        {
+         "_key": "1d653ac1fb83",
+         "_type": "span",
+         "marks": [],
+         "text": " Makecepeit — $3/week. Receiptmakerly — $8.90/month."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "e43f0856efa6",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "7e90e304b381",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "AI generator:"
+        },
+        {
+         "_key": "64e3446182f4",
+         "_type": "span",
+         "marks": [],
+         "text": " Makecepeit — yes. Receiptmakerly — no."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "0f468dec3dbb",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "9718cf307ebf",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Templates:"
+        },
+        {
+         "_key": "2d7cc5a5d7c3",
+         "_type": "span",
+         "marks": [],
+         "text": " Makecepeit — 350 named brands plus types. Receiptmakerly — style library with custom fonts, including Walmart-style and Uber-style receipts."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "30e0abf446fd",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "57fee7c29818",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "Export:"
+        },
+        {
+         "_key": "237c904d2da6",
+         "_type": "span",
+         "marks": [],
+         "text": " Makecepeit — PDF and PNG. Receiptmakerly — PDF and PNG, and it can email a receipt to a customer."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "8643619f9012",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "75d0512f8b3c",
+         "_type": "span",
+         "marks": [],
+         "text": "Trying Makecepeit"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "758df51dba4e",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "0579b2febdeb",
+         "_type": "span",
+         "marks": [],
+         "text": "Open the "
+        },
+        {
+         "_key": "b6cfd0c41792",
+         "_type": "span",
+         "marks": [
+          "41ab8cca4b63"
+         ],
+         "text": "receipt builder"
+        },
+        {
+         "_key": "e55b2359cd3c",
+         "_type": "span",
+         "marks": [],
+         "text": " — no account needed."
+        }
+       ],
+       "level": 1,
+       "listItem": "number",
+       "markDefs": [
+        {
+         "_key": "41ab8cca4b63",
+         "_type": "link",
+         "href": "/create"
+        }
+       ],
+       "style": "normal"
+      },
+      {
+       "_key": "4312cf9b254b",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "d1a532af0ad9",
+         "_type": "span",
+         "marks": [],
+         "text": "Pick a template or let the AI draft a receipt from a description."
+        }
+       ],
+       "level": 1,
+       "listItem": "number",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "fa55c90b824f",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "a333f95abe71",
+         "_type": "span",
+         "marks": [],
+         "text": "Edit the details in the live preview."
+        }
+       ],
+       "level": 1,
+       "listItem": "number",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "d828f5dda009",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "ec25d5600f91",
+         "_type": "span",
+         "marks": [],
+         "text": "Download as PDF or PNG — free with a watermark, no account needed."
+        }
+       ],
+       "level": 1,
+       "listItem": "number",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "c7ea9dac0143",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "2daa31723308",
+         "_type": "span",
+         "marks": [],
+         "text": "Upgrade to Pro only if you make receipts regularly."
+        }
+       ],
+       "level": 1,
+       "listItem": "number",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "ef2ffd2fea5e",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "a88bdf0b0ab6",
+         "_type": "span",
+         "marks": [],
+         "text": "Which one fits"
+        }
+       ],
+       "markDefs": [],
+       "style": "h2"
+      },
+      {
+       "_key": "a05678fa9461",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "b47455cd109b",
+         "_type": "span",
+         "marks": [],
+         "text": "You make receipts every week and want every template, PDF and email delivery: Receiptmakerly's subscription is worth keeping."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "b70f09790dbc",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "69eb019663e1",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "An occasional clean receipt for free:"
+        },
+        {
+         "_key": "4109e6dddbea",
+         "_type": "span",
+         "marks": [],
+         "text": " MakeReceipt's free templates, or ReceiptBaker as a PNG."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      },
+      {
+       "_key": "dce427e337c1",
+       "_type": "block",
+       "children": [
+        {
+         "_key": "041ab4e44a56",
+         "_type": "span",
+         "marks": [
+          "strong"
+         ],
+         "text": "A wide choice of store layouts, or an AI draft:"
+        },
+        {
+         "_key": "39a0a1a1935a",
+         "_type": "span",
+         "marks": [],
+         "text": " Makecepeit, free with a watermark or $3 for a week of Pro."
+        }
+       ],
+       "level": 1,
+       "listItem": "bullet",
+       "markDefs": [],
+       "style": "normal"
+      }
+     ],
+     "faqs": [
+      {
+       "_key": "91f0bc7ba4fe",
+       "_type": "object",
+       "answer": "No. Receiptmakerly has no free tier: it costs $8.90 a month or $47 a year, with a 14-day refund policy (read 15 December 2026). MakeReceipt's free templates, ReceiptBaker, ReceiptFaker and Makecepeit all let you make a receipt without paying.",
+       "question": "Is Receiptmakerly free?"
+      },
+      {
+       "_key": "c707b71e2ca2",
+       "_type": "object",
+       "answer": "For a free receipt with no watermark, MakeReceipt's free templates or ReceiptBaker (PNG only). For PDF export, named-store layouts or AI on a free tier, Makecepeit, whose free downloads are watermarked. We make Makecepeit; competitor details were read on 14 December 2026.",
+       "question": "What is the best free Receiptmakerly alternative?"
+      },
+      {
+       "_key": "91c62eac5e62",
+       "_type": "object",
+       "answer": "Receiptmakerly is $8.90 a month or $47 a year, with no free tier, read on 15 December 2026 (it was showing a 20% holiday discount that day). Makecepeit's Pro is $3 a week, $7.99 a month or $49 a year, and its free tier lets you make receipts with a watermark.",
+       "question": "How much does Receiptmakerly cost?"
+      },
+      {
+       "_key": "bc12fd830956",
+       "_type": "object",
+       "answer": "No. Receiptmakerly does not have an AI generator. Makecepeit includes one that drafts a receipt from a short description, free for three receipts a month and unlimited on Pro.",
+       "question": "Does Receiptmakerly have an AI receipt generator?"
+      },
+      {
+       "_key": "a37b1d576118",
+       "_type": "object",
+       "answer": "It depends on how often you make receipts. Receiptmakerly includes every template, custom fonts, email delivery and watermark-free PDF or PNG on any plan, but has no free tier. Makecepeit can be used free with a watermark, has a wider store library and an AI generator, and Pro starts at $3 a week. We make Makecepeit.",
+       "question": "Which is better, Receiptmakerly or Makecepeit?"
+      },
+      {
+       "_key": "a403ca18ca30",
+       "_type": "object",
+       "answer": "Yes — switch to a tool with a free tier. Makecepeit lets you keep making and downloading receipts free (watermarked until you go Pro), so you're not locked into a monthly plan.",
+       "question": "Can I cancel a receipt maker subscription and still make receipts?"
+      },
+      {
+       "_key": "eeebdaa458fb",
+       "_type": "object",
+       "answer": "Makecepeit has 350 named-store layouts plus generic types like cash, sales and itemized receipts. ReceiptBaker lists about 50, most of them named stores; Receiptmakerly has a few store-style ones; MakeReceipt has more than 500 templates, a mix of categories and stores. Store templates were rechecked on 23 December 2026.",
+       "question": "Which receipt maker has the most store templates?"
+      }
+     ],
+     "contentUpdatedAt": "__NOW__"
+    }
+   }
+  }
+ ]
+}

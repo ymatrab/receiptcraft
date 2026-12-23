@@ -217,15 +217,6 @@ const USE_CASES: {
   image?: string;
 }[] = [
   {
-    icon: "🔎",
-    tint: "bg-indigo-50 ring-indigo-100",
-    title: "You lost the original",
-    description:
-      "Thermal paper fades within months and pump printers run out. Rebuild the record of a purchase you actually made.",
-    href: "/receipt-help",
-    cta: "Store receipt help",
-  },
-  {
     icon: "🧾",
     tint: "bg-violet-50 ring-violet-100",
     title: "You run a small business",
@@ -248,9 +239,18 @@ const USE_CASES: {
     tint: "bg-amber-50 ring-amber-100",
     title: "You need a prop or a mockup",
     description:
-      "Design comps, film and stage props, and app screenshots that need a receipt which reads as the real thing.",
+      "Design comps, film and stage props, and app screenshots that need a filled-in sample receipt.",
     href: "/examples",
     cta: "See examples",
+  },
+  {
+    icon: "🔎",
+    tint: "bg-indigo-50 ring-indigo-100",
+    title: "You lost a store's receipt",
+    description:
+      "The store is the place to get it back. Our guides show where each one keeps past receipts and how to ask for a copy.",
+    href: "/receipt-help",
+    cta: "Find a store's receipt",
   },
 ];
 
@@ -849,7 +849,7 @@ export default function HomePage() {
               id="use-cases-heading"
               className="mt-2 text-3xl font-bold tracking-tight text-slate-900"
             >
-              What are you making a receipt for?
+              What do you need a receipt for?
             </h2>
             <p className="mt-3 text-lg text-slate-600">
               Most people arrive with one of these four jobs. Each one starts in

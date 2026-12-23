@@ -35,7 +35,7 @@ export const CONTEXT_LINKS: Readonly<Record<string, readonly string[]>> = {
     "Bought it at Walmart instead? Use the {link:/brands/walmart|Walmart receipt generator}.",
   ],
   "/compare/receiptbaker": [
-    "ReceiptBaker's templates are organised by category. Makecepeit adds named brands on top of those: the {link:/brands/walmart|Walmart receipt generator}, for example, opens with a Walmart-style layout already filled in.",
+    "Both tools have store templates. Ours open in the builder already filled in: see the {link:/brands/walmart|Walmart receipt generator} for an example.",
     "Comparing other receipt makers? See {link:/compare/makereceipt|Makecepeit vs MakeReceipt} and {link:/compare/receiptfaker|Makecepeit vs ReceiptFaker}.",
   ],
 

@@ -182,16 +182,16 @@ export const COMPETITORS: Competitor[] = [
     intro:
       `MakeReceipt is one of the oldest online receipt makers, with a broad template library and a membership model that removes watermarks. Makecepeit is a newer, AI-powered receipt maker with ${BRAND_COUNT} named-brand templates, published prices, and no signup to start building; its free downloads carry a watermark. We make Makecepeit, so here is a field-by-field comparison that also says where MakeReceipt is the better pick.`,
     overview:
-      "MakeReceipt bills itself as the original online receipt maker. It has a large library of category templates (restaurant, gas, grocery, retail, taxi, parking and more — about 600 by its own count), supports multiple currencies, and needs no sign-up to start. Its free templates download without a watermark; Standard and Pro templates carry one until you join. The two memberships are priced on its sign-up page rather than a pricing page — $7.99 and $12.79 a month when we read it on 2026-12-14.",
+      "MakeReceipt bills itself as the original online receipt maker. It has more than 500 templates, both by category (restaurant, gas, grocery, retail, taxi, parking) and for named stores such as Walmart, McDonald's, Costco and Nike, supports multiple currencies, and needs no sign-up to start. Its free templates download without a watermark; Standard and Pro templates carry one until you join. The two memberships are priced on its sign-up page rather than a pricing page — $7.99 and $12.79 a month when we read it on 2026-12-14.",
     strengths: [
       "One of the longest-running receipt makers, with strong brand recognition",
       "Free templates download with no watermark and no sign-up",
       "Multi-currency support",
-      "Wide range of category templates with logo, font and detail editing",
+      "More than 500 category and named-store templates, with logo, font and detail editing",
     ],
     gaps: [
       "No AI receipt generator — every field is filled in by hand",
-      `Fewer named-brand templates (Walmart, Target, CVS…) than Makecepeit's ${BRAND_COUNT}`,
+      "The store templates we opened (Walmart and McDonald's, 23 December 2026) are Pro ones, so they carry a watermark until you buy the Pro membership",
       "Membership prices sit on the sign-up page, not a pricing page — its /pricing shows the homepage; Makecepeit publishes $3/wk, $7.99/mo, $49/yr up front",
     ],
     pricing: {
@@ -202,23 +202,25 @@ export const COMPETITORS: Competitor[] = [
       free_start: yes("Free templates, no watermark"),
       no_signup: yes("No signup for free templates"),
       live_preview: yes(),
-      brand_templates: partial("Category templates, no named brands"),
-      pdf_export: yes("Download / print"),
-      image_export: partial("Format not specified"),
+      // Corrected 2026-12-23. This said "no named brands"; their sitemap lists
+      // Walmart, McDonald's, Costco, CVS, Home Depot and Nike templates.
+      brand_templates: yes("Walmart, McDonald's, Costco and others"),
+      pdf_export: yes("PDF"),
+      image_export: yes("PNG"),
       ai_generator: no(),
       saved_history: partial("Not stated"),
       watermark_free: partial("Free templates only; the rest need a membership"),
       transparent_pricing: partial("Priced on the sign-up page, not a pricing page"),
     },
     verdict:
-      `It depends on what the receipt is for. If a generic category template is enough, MakeReceipt's free templates give you a clean download with no watermark and no account, which Makecepeit's free tier does not. If you need a specific store's layout, an AI draft from a sentence, or both PDF and PNG, Makecepeit has those, with prices published up front and a watermark on free downloads until you pay for Pro.`,
+      `It depends on what the receipt is for. If one of MakeReceipt's free templates is enough, it gives you a clean download with no watermark and no account, which Makecepeit's free tier does not. Both have named-store layouts and export PDF and PNG. Makecepeit adds an AI draft from a sentence and a $3 weekly plan that covers every template, with a watermark on free downloads until you pay for it.`,
     chooseUs: [
       "You want an AI generator to draft a receipt from a plain-text description",
-      "You need a specific store's look (Walmart, Target, CVS, Starbucks…)",
+      "You need a store layout without a watermark for one week rather than a monthly membership",
       "You want to see exact prices up front and build without an account",
     ],
     chooseThem: [
-      "You want a free, watermark-free receipt and a generic category template is enough",
+      "You want a free, watermark-free receipt and one of its free templates is enough",
       "You specifically want the oldest, most recognized receipt-maker brand",
     ],
     faqs: [
@@ -333,7 +335,7 @@ export const COMPETITORS: Competitor[] = [
     ],
     gaps: [
       "Both paid plans meter AI — 25 generations a week or 100 a month",
-      `No named-brand template pages — category templates only, against Makecepeit's ${BRAND_COUNT}`,
+      `A smaller store library: about 50 example templates when we read its site on 23 December 2026, against Makecepeit's ${BRAND_COUNT}`,
       "PNG export only — its FAQ names no PDF",
     ],
     pricing: {
@@ -343,12 +345,12 @@ export const COMPETITORS: Competitor[] = [
     cells: {
       free_start: yes("Free, no watermark"),
       // Both corrected 2026-08-22 against their live site. "Not confirmed" was
-      // wrong — their homepage states "No signup required". And they carry no
-      // named-brand templates at all, only category ones, so marking this row
-      // yes gave away the one row we win outright.
+      // wrong — their homepage states "No signup required".
+      // Corrected again 2026-12-23: the store row said they had no named
+      // brands. /examples lists about 50, Walmart, Target and Costco included.
       no_signup: yes("No signup required"),
       live_preview: yes(),
-      brand_templates: no("Category templates only, no named brands"),
+      brand_templates: yes("About 50, including Walmart and Target"),
       pdf_export: no("PNG only"),
       image_export: yes("PNG"),
       ai_generator: yes("AI receipt generator"),
@@ -357,14 +359,14 @@ export const COMPETITORS: Competitor[] = [
       transparent_pricing: yes("Weekly and monthly prices listed"),
     },
     verdict:
-      `For a plain receipt image, ReceiptBaker's free generator is hard to beat: no watermark and no account. Where the two differ is AI, format and brands. ReceiptBaker meters AI — $5 a week for 25 generations, or $12 a month for 100 — and exports PNG only. Makecepeit is $3 a week or $7.99 a month for unlimited AI generation, cancels in one click, exports PDF and PNG, and offers ${BRAND_COUNT} specific brand templates; its own free download is watermarked. ReceiptBaker is worth a look if its blog, rental-receipt templates or photorealistic renders match your niche.`,
+      `For a plain receipt image, ReceiptBaker's free generator is hard to beat: no watermark and no account. That includes its store templates, such as Walmart and Target. Where the two differ is AI, format and range. ReceiptBaker meters AI — $5 a week for 25 generations, or $12 a month for 100 — and exports PNG only. Makecepeit is $3 a week or $7.99 a month for unlimited AI generation, cancels in one click, exports PDF and PNG, and has a wider store library (${BRAND_COUNT} layouts); its own free download is watermarked. ReceiptBaker is worth a look if its blog, rental-receipt templates or photorealistic renders match your niche.`,
     chooseUs: [
       "You want AI generation and pricing you can see before committing",
-      `You need a specific brand's receipt from a ${BRAND_COUNT}-template library`,
+      `You need a store that isn't among ReceiptBaker's: Makecepeit has ${BRAND_COUNT} store layouts`,
       "You want unlimited AI generation rather than a monthly quota",
     ],
     chooseThem: [
-      "You want a free PNG with no watermark and don't need a specific store's layout",
+      "You want a free PNG with no watermark, including for the stores it covers",
       "You specifically want its rental/rent-receipt guides and templates",
       "You rely on its blog content for how-to guidance",
     ],
@@ -382,7 +384,7 @@ export const COMPETITORS: Competitor[] = [
       {
         question: "Which has more brand templates?",
         answer:
-          `Makecepeit offers ${BRAND_COUNT} named-brand templates. ReceiptBaker's library is organised by receipt category rather than by retailer, so it carries no named-brand templates — checked against their live site on 14 December 2026.`,
+          `Makecepeit offers ${BRAND_COUNT} named-brand templates. ReceiptBaker's examples page lists about 50 templates, most of them named stores such as Walmart, Target and Costco, and they download free as PNG images. Counted on its live site on 23 December 2026.`,
       },
     ],
     updated: RECEIPTBAKER_UPDATED,

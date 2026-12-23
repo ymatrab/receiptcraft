@@ -39,6 +39,12 @@ import { TEMPLATE_IMAGES } from "./template-images";
 // BRANDS_INDEX_UPDATED below are computed from it.
 const PAYMENT_APPS_RETIRED_UPDATED = "2026-12-05";
 
+// 2026-12-23: the home table, /alternatives and two comparison pages said
+// MakeReceipt and ReceiptBaker had no named-store templates. Both do. Declared
+// up here because HOME_UPDATED reads it while this module loads. Prices were not
+// re-read, so the visible "Last reviewed" dates stay where they were.
+const STORE_TEMPLATE_CLAIMS_FIXED = "2026-12-23";
+
 // 2026-12-13: price wording (SEO recovery plan: "where a page says $3 removes
 // the watermark, show the renewal frequency and cancellation terms beside the
 // offer"). Every line that quoted the weekly price as a bare "$3" or as "$3 for
@@ -1059,9 +1065,11 @@ export const PRICING_UPDATED = newest("2026-11-25", RENEWAL_TERMS_UPDATED, "2026
 // 2026-12-07: legality FAQ, as CREATE_UPDATED.
 // 2026-12-13: price wording, as RENEWAL_TERMS_UPDATED.
 // 2026-12-14: the "Featured on" directory-badge row was removed.
+// 2026-12-23: small businesses lead the use cases, the lost-receipt card sends
+// people to the store, and the comparison table admits rivals' store templates.
 // 2026-12-14 (audit fixes): the paper-style card and the comparison link quote
 // derived counts, "maths" became "math", and "small watermark" became "watermark".
-export const HOME_UPDATED = newest("2026-11-24", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07", RENEWAL_TERMS_UPDATED, "2026-12-14");
+export const HOME_UPDATED = newest("2026-11-24", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07", RENEWAL_TERMS_UPDATED, "2026-12-14", STORE_TEMPLATE_CLAIMS_FIXED);
 // 2026-08-31: free-tier limits changed — see STATIC_UPDATED above.
 // 2026-10-11: links to the new Google Docs templates page from under the intro.
 // 2026-10-18: lists the new pro forma invoice and credit note templates.
@@ -1104,6 +1112,7 @@ export function compareReviewedAt(slug: string): string {
     // 2026-12-07: the ReceiptFaker "Are these receipts legal?" answer no
     // longer lists replacing a lost receipt.
     slug === "receiptfaker" ? "2026-12-07" : null,
+    slug === "makereceipt" || slug === "receiptbaker" ? STORE_TEMPLATE_CLAIMS_FIXED : null,
   );
 }
 
@@ -1136,6 +1145,7 @@ export function alternativesUpdated(): string {
     ALTERNATIVES_COPY_UPDATED,
     ALTERNATIVES_LINKS_UPDATED,
     SELF_RANKING_REMOVED,
+    STORE_TEMPLATE_CLAIMS_FIXED,
     // 2026-11-24: our own entry says Pro is a weekly plan cancelled in one
     // click, not a one-time pass.
     "2026-11-24",
