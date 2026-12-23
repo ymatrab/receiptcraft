@@ -259,8 +259,8 @@ export default function AlternativesPage() {
             </p>
             <p className="mt-3 text-sm font-medium text-slate-500">
               Pricing: Free (watermarked downloads) · Pro $3/wk, $7.99/mo or
-              $49/yr, renewing until cancelled · Fits: a specific store&apos;s
-              layout, AI drafting or PDF export. For a free download with no
+              $49/yr, renewing until cancelled · Fits: AI drafting, PDF
+              export or a store the others don&apos;t cover. For a free download with no
               watermark, MakeReceipt&apos;s free templates or ReceiptBaker fit
               better.
             </p>
