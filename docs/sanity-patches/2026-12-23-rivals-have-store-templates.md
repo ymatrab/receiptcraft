@@ -40,8 +40,7 @@ Read on 23 Dec 2026: makereceipt.com sitemap (522 template pages; Walmart and Mc
   → about 50 example templates, most of them named stores such as Walmart, Target and Costco (counted 23 December 2026).
 - or a named store's layout:
   → or a store it doesn't cover:
-- Makecepeit adds unlimited AI on Pro, named-store templates and PDF plus PNG export
-  → Makecepeit adds unlimited AI on Pro, a wider store library and PDF plus PNG export
+- removed: comparison image that put a question mark on ReceiptBaker's free tier and pricing: ReceiptBaker and Makecepeit both have AI, but Makecepeit adds unlimited AI on Pro, named-store templates and PDF plus PNG export
 - ReceiptBaker's templates are by receipt type, not by store, as are MakeReceipt's and Receiptmakerly's.
   → ReceiptBaker lists about 50, most of them named stores. MakeReceipt has more than 500 templates, a mix of categories and stores, and Receiptmakerly has a few store-style ones. Store templates were rechecked on 23 December 2026.
 

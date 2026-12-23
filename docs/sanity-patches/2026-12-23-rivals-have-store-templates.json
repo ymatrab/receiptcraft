@@ -2321,15 +2321,6 @@
        "style": "normal"
       },
       {
-       "_key": "55e5dfaf0aa7",
-       "_type": "image",
-       "alt": "ReceiptBaker and Makecepeit both have AI, but Makecepeit adds unlimited AI on Pro, a wider store library and PDF plus PNG export",
-       "asset": {
-        "_ref": "image-2d52b8427c8835607fc9fe2645d1ab6c10e398ba-1376x768-png",
-        "_type": "reference"
-       }
-      },
-      {
        "_key": "87d61a9d3faf",
        "_type": "block",
        "children": [
