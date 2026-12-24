@@ -2,6 +2,7 @@ import { BUILDER_TEMPLATE_CHIPS } from "./builder-templates";
 import type { ReceiptTemplate } from "./types";
 import type { SourceId } from "./sources";
 import { BRAND_TEMPLATES, BARE_HEAD_TERM } from "./brands";
+import { BLOCKED_LAYOUTS, REMOVED_TEMPLATES } from "./retired-pages";
 import { PLANS, formatPlanPrice, proWeeklyTerms } from "./plans";
 
 /** The cheapest way to a watermark-free download, as the page writes it ("$3"). */
@@ -56,7 +57,7 @@ const GST_HALF = GST_TAXABLE * (GST_RATE / 2 / 100);
 const PAYMENT = { invoice: "INV-0217", invoiceTotal: 1200, deposit: 400 };
 const PAYMENT_AMOUNT = PAYMENT.invoiceTotal - PAYMENT.deposit;
 
-export const TEMPLATES: ReceiptTemplate[] = [
+const ALL_TEMPLATES: ReceiptTemplate[] = [
   {
     slug: "grocery-store",
     name: "Grocery Store Receipt",
@@ -4992,8 +4993,17 @@ export const TEMPLATES: ReceiptTemplate[] = [
   },
 ];
 
+/**
+ * The templates that have a page. A template whose page was deleted or merged
+ * into another stays in ALL_TEMPLATES, because the builder can still open its
+ * layout from an old link.
+ */
+export const TEMPLATES: ReceiptTemplate[] = ALL_TEMPLATES.filter((t) => !REMOVED_TEMPLATES.has(t.slug));
+
+/** Any layout by slug, with or without a page. Not the ones in BLOCKED_LAYOUTS. */
 export function getTemplate(slug: string): ReceiptTemplate | undefined {
-  return [...TEMPLATES, ...BRAND_TEMPLATES].find((t) => t.slug === slug);
+  if (BLOCKED_LAYOUTS.has(slug)) return undefined;
+  return [...ALL_TEMPLATES, ...BRAND_TEMPLATES].find((t) => t.slug === slug);
 }
 
 /**

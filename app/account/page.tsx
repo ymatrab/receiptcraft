@@ -14,7 +14,7 @@ import {
 import { getAccountUsage } from "@/lib/usage";
 import { fulfilReturningBuyer } from "@/lib/stripe-passes";
 import { SITE } from "@/lib/site";
-import { BRAND_TEMPLATES } from "@/lib/brands";
+import { LIVE_BRANDS } from "@/lib/brands";
 import LocalDate from "@/components/LocalDate";
 import { createAdminClient } from "@/lib/supabase/admin";
 import BillingNotice from "./BillingNotice";
@@ -426,7 +426,7 @@ export default async function AccountPage({
           />
           <Stat
             label="Brand templates"
-            value={`All ${BRAND_TEMPLATES.length}`}
+            value={`All ${LIVE_BRANDS.length}`}
             tone="good"
             hint="Every brand template, on every plan"
           />
@@ -449,7 +449,7 @@ export default async function AccountPage({
           <div className="mt-4 rounded-2xl border border-indigo-100 bg-indigo-50/60 p-5">
             <h3 className="text-sm font-semibold text-indigo-950">Pro removes all three limits</h3>
             <ul className="mt-3 grid gap-2 text-sm text-indigo-900 sm:grid-cols-2">
-              {[`All ${BRAND_TEMPLATES.length} brand templates`, "All 32 fonts and paper styles"]
+              {[`All ${LIVE_BRANDS.length} brand templates`, "All 32 fonts and paper styles"]
                 .concat(PLANS.pro_monthly.features.filter((f) => f !== "Everything in Free"))
                 .map((f) => (
                   <li key={f} className="flex gap-2">

@@ -9,7 +9,7 @@ import {
   MAKECEPEIT,
   PRICING_AS_OF,
 } from "@/lib/comparisons";
-import { BRAND_TEMPLATES } from "@/lib/brands";
+import { LIVE_BRANDS } from "@/lib/brands";
 import { previewFromTemplate } from "@/lib/receipt";
 import { docFromReceiptData } from "@/lib/sections";
 import { SITE, absoluteUrl } from "@/lib/site";
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // A neutral, professional receipt to show what Makecepeit produces. Reuses a
 // real brand template so the preview stays valid without a hand-written literal.
 const PREVIEW_BRAND =
-  BRAND_TEMPLATES.find((t) => t.slug === "starbucks") ?? BRAND_TEMPLATES[0];
+  LIVE_BRANDS.find((t) => t.slug === "starbucks") ?? LIVE_BRANDS[0];
 
 function Check() {
   return (

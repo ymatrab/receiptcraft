@@ -187,13 +187,13 @@ const POPULAR_BRAND_SLUGS = [
   "home-depot",
   "grab",
   "petsmart",
-  "apple-store",
   "mcdonalds",
   "sephora",
   "chick-fil-a",
   "uber",
   "doordash",
   "planet-fitness",
+  "target",
 ];
 
 const POPULAR_BRANDS = POPULAR_BRAND_SLUGS.flatMap((slug) => {
@@ -738,9 +738,9 @@ export default function HomePage() {
               Need a receipt from a specific store?
             </h2>
             <p className="mt-3 text-lg text-slate-600">
-              {BRAND_LIST.length} brand layouts match the real thing — logo
-              placement, item formatting, tax lines and footer text. Pick a
-              store and change the details to yours.
+              {BRAND_LIST.length} store-style layouts, each with its own
+              item lines, tax and footer already filled in. Pick a store and
+              change the details to yours.
             </p>
           </div>
           <ul className="mt-6 grid grid-cols-2 gap-2 sm:mt-10 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">

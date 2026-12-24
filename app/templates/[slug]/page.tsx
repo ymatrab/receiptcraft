@@ -23,7 +23,7 @@ import ContextLinks from "@/components/ContextLinks";
 import { liveExamplesForTemplate } from "@/lib/example-links";
 import { exampleSummary } from "@/lib/examples";
 import { docViewUrl, googleDocFor } from "@/lib/google-docs-templates";
-import { BRAND_TEMPLATES, brandCategoryFor } from "@/lib/brands";
+import { LIVE_BRANDS, brandCategoryFor } from "@/lib/brands";
 import { byDemand, hubTemplateForBrand, relatedTemplateSlugs } from "@/lib/topic-clusters";
 
 interface Props {
@@ -38,7 +38,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const template = getTemplate(slug);
+  const template = TEMPLATES.find((t) => t.slug === slug);
   if (!template) return {};
   const description = fitSeoDescription(template.seoDescription);
   // The template's own share preview (its sample receipt beside its name),
@@ -73,7 +73,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function TemplatePage({ params }: Props) {
   const { slug } = await params;
-  const template = getTemplate(slug);
+  const template = TEMPLATES.find((t) => t.slug === slug);
   if (!template) notFound();
 
   const preview = previewFromTemplate(template);
@@ -95,7 +95,7 @@ export default async function TemplatePage({ params }: Props) {
   const related = relatedTemplateSlugs(template.slug)
     .map((s) => getTemplate(s))
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
-  const allBrands = BRAND_TEMPLATES.filter(
+  const allBrands = LIVE_BRANDS.filter(
     (b) => hubTemplateForBrand(b.slug, brandCategoryFor(b.slug)) === template.slug,
   ).sort(byDemand);
   const brands = allBrands.slice(0, 8);

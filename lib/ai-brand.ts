@@ -1,4 +1,5 @@
 import { BRAND_TEMPLATES } from "./brands";
+import { BLOCKED_LAYOUTS } from "./retired-pages";
 import { getTemplate } from "./templates";
 import type { ReceiptTemplate } from "./types";
 
@@ -46,7 +47,9 @@ const COMMON_WORDS = new Set(
 );
 
 /** Longest names first, so "Uber Eats" wins over "Uber" and "Sam's Club" over nothing shorter. */
-const FULL_NAMES: { slug: string; name: string; display: string }[] = BRAND_TEMPLATES.flatMap((t) =>
+const FULL_NAMES: { slug: string; name: string; display: string }[] = BRAND_TEMPLATES.filter(
+  (t) => !BLOCKED_LAYOUTS.has(t.slug)
+).flatMap((t) =>
   [...new Set([t.shortName, t.name.replace(/\s+Receipt$/i, "")])]
     .map((display) => ({ slug: t.slug, name: norm(display), display }))
     // A one- or two-letter name ("H M" from "H&M") would match inside ordinary prompts.
@@ -78,10 +81,6 @@ const NAMES = [...FULL_NAMES, ...SHORT_NAMES].sort((a, b) => b.name.length - a.n
  * a date), and against the normalised one otherwise.
  */
 const ALIASES: { slug: string; raw?: RegExp; normed?: RegExp }[] = [
-  // "Apple receipt airpods pro 3", "Apple proof of purchase" — 5 prompts, 4
-  // accounts, all missed: "apple" is in NOT_ALONE because of the fruit.
-  { slug: "apple-store", raw: /(?<!Big )\bApple\b(?!\s+(?:Pay|Card|Cash|Music|TV|One|Arcade|Care|Bee)\b)/ },
-  { slug: "apple-store", normed: / (?:airpods|iphone|ipad|macbook|imac|apple watch) / },
   { slug: "7-eleven", raw: /(?<![\d/.:,#-])7(?:-11|[- ]?eleven)(?![\d/.:,-])/i },
   // COMMON_WORDS wants "Subway" capitalised; "create subway receipt" is not a ticket.
   { slug: "subway", normed: / subway (?:receipt|sandwich|sub|footlong|order|meal) / },

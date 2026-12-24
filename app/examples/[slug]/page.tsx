@@ -23,7 +23,7 @@ import { SITE, absoluteUrl } from "@/lib/site";
 import { creativeWorkJsonLd } from "@/lib/schema";
 import ReceiptDocPaper from "@/components/receipt/ReceiptDocPaper";
 import OfferBar from "@/components/OfferBar";
-import { BRAND_TEMPLATES } from "@/lib/brands";
+import { LIVE_BRANDS } from "@/lib/brands";
 import { brandSlugForExample, retiredExampleTarget } from "@/lib/example-links";
 
 // 2026-11-16: the brand page is the sell page for these examples' queries
@@ -115,7 +115,11 @@ export default async function ExamplePage({
   if (!ex) notFound();
   // Retired 2026-12-19 (lib/examples.ts LIVE_EXAMPLES): an example with no
   // text of its own sends visitors to the page where they can make it.
-  if (exampleHiddenFromGoogle(ex)) permanentRedirect(retiredExampleTarget(ex));
+  if (exampleHiddenFromGoogle(ex)) {
+    const target = retiredExampleTarget(ex);
+    if (!target) notFound();
+    permanentRedirect(target);
+  }
 
   const data = receiptFromExample(ex);
   const total = exampleTotal(ex);
@@ -136,7 +140,7 @@ export default async function ExamplePage({
   // Matched in lib/example-links.ts (drops a leading "The", knows aliases),
   // which the brand page uses to link back.
   const brandSlug = brandSlugForExample(ex);
-  const brandPage = brandSlug ? BRAND_TEMPLATES.find((t) => t.slug === brandSlug) : undefined;
+  const brandPage = brandSlug ? LIVE_BRANDS.find((t) => t.slug === brandSlug) : undefined;
   // Examples whose brand page owns the query this example also shows for: the
   // main button opens the brand page instead of the generic category template.
   const brandFirst = Boolean(brandPage) && BRAND_FIRST_EXAMPLES.has(ex.slug);

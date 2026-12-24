@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { liveHref } from "@/lib/live-href";
 import { SOURCES, getSources, lastVerified, type SourceId } from "@/lib/sources";
 
 /**
@@ -100,11 +101,14 @@ function withCitations(text: string): React.ReactNode[] {
   while ((m = CITE_MARKER.exec(text)) !== null) {
     if (m.index > last) out.push(text.slice(last, m.index));
     const [full, id, linkText, href, anchor] = m;
-    if (href) {
+    const to = href ? liveHref(href) : null;
+    if (href && !to) {
+      out.push(anchor);
+    } else if (to) {
       out.push(
         <Link
-          key={`${href}-${m.index}`}
-          href={href}
+          key={`${to}-${m.index}`}
+          href={to}
           className="font-medium text-indigo-600 underline decoration-indigo-300 underline-offset-2 hover:decoration-indigo-600"
         >
           {anchor}

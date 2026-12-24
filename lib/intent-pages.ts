@@ -1,5 +1,6 @@
 import type { BrandCategory } from "./brand-categories";
 import { SITE } from "./site";
+import { REMOVED_GUIDE_BRANDS } from "./retired-pages";
 import { STORE_GUIDES, type StoreGuide, type StoreGuideSource } from "./store-guides";
 
 /**
@@ -138,7 +139,7 @@ export interface IntentPage {
  * The rule this encodes: fix the page before removing it. A URL earning
  * impressions at position 9 is a rewrite candidate, not dead weight.
  */
-export const INTENT_PAGES: IntentPage[] = BRANDS.flatMap((b) => {
+export const INTENT_PAGES: IntentPage[] = BRANDS.filter((b) => !REMOVED_GUIDE_BRANDS.has(b.slug)).flatMap((b) => {
   const kinds: IntentKind[] = ["lost-receipt", "receipt-copy", thirdKind(b.category)];
   return kinds.map((kind) => ({
     slug: `${b.slug}-${SUFFIX[kind]}`,
@@ -779,7 +780,7 @@ const HANDOFF: Record<string, Partial<IntentHandoff>> = {
   chipotle: { anchor: "Chipotle receipt generator" },
   // "kroger receipt template" is split between this brand's copy guide and the
   // weekly-groceries example, which is the page meant to own it.
-  kroger: { href: "/examples/kroger-receipt-weekly-groceries", anchor: "Kroger receipt template" },
+  kroger: {},
   // 2026-11-25: "walgreens receipt template" belongs to the brand page (10.2);
   // the copy guide also showed for it at 22.3. Dated per brand in
   // lib/content-dates.ts (INTENT_HANDOFF_NOV25).

@@ -10,7 +10,7 @@ import {
   PAPER_STYLE_COUNT,
   type PaidPlanId,
 } from "@/lib/plans";
-import { BRAND_TEMPLATES } from "@/lib/brands";
+import { LIVE_BRANDS } from "@/lib/brands";
 import { docFromReceiptData } from "@/lib/sections";
 import ReceiptDocPaper from "@/components/receipt/ReceiptDocPaper";
 import Watermark from "@/components/receipt/Watermark";
@@ -135,7 +135,7 @@ type PlanRow = {
  * "300+" for that reason, which undersold the 350-odd templates every other
  * page names.
  */
-const BRANDS_LABEL = `${BRAND_TEMPLATES.length} brand templates`;
+const BRANDS_LABEL = `${LIVE_BRANDS.length} brand templates`;
 
 
 
@@ -232,7 +232,7 @@ const FAQ = [
     // fonts and one paper style, and 50 of the brand templates; the other 298
     // need Pro" — four counts hand-written into one sentence, in the answer
     // that exists specifically to state them accurately.
-    a: `Free gives you the whole receipt builder and all ${BRAND_TEMPLATES.length} brand templates with no sign-up, and you can download as PDF, PNG or JPG with a watermark. A free account adds ${freeAiPhrase()}; free styling is ${freeStylingPhrase().replace(" · ", " and ")}. Pro removes the watermark on every download and unlocks HD exports, unlimited AI generation, all 32 fonts, all ${PAPER_STYLE_COUNT} paper styles, saved receipt history and your own saved templates, from ${formatPlanPrice(PLANS.pro_weekly)} a week. Plans renew until you cancel.`,
+    a: `Free gives you the whole receipt builder and all ${LIVE_BRANDS.length} brand templates with no sign-up, and you can download as PDF, PNG or JPG with a watermark. A free account adds ${freeAiPhrase()}; free styling is ${freeStylingPhrase().replace(" · ", " and ")}. Pro removes the watermark on every download and unlocks HD exports, unlimited AI generation, all 32 fonts, all ${PAPER_STYLE_COUNT} paper styles, saved receipt history and your own saved templates, from ${formatPlanPrice(PLANS.pro_weekly)} a week. Plans renew until you cancel.`,
   },
   {
     q: "Can I cancel anytime?",

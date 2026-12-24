@@ -6,6 +6,7 @@ import { BRAND_TEMPLATES, brandCategoryFor } from "./brands";
 import { hubTemplateForBrand } from "./topic-clusters";
 import { hasHandoff, hasOfficialSource, INTENT_PAGES } from "./intent-pages";
 import { STORE_GUIDES } from "./store-guides";
+import { REMOVED_BRANDS } from "./retired-pages";
 import { COMPETITORS, LAST_UPDATED } from "./comparisons";
 import { examplesForBrand, examplesForTemplate } from "./example-links";
 import { contextLinksFor } from "./contextual-links";
@@ -197,7 +198,20 @@ export const BRANDS_UPDATED = "2026-08-31";
 // 2026-11-24: auto-renewing plans for new buyers — copy no longer says Pro "never renews".
 // 2026-12-05: the four payment-app brands leave the list.
 // 2026-12-07: the "reimbursements?" FAQ answers no, instead of listing "replacements".
-export const BRANDS_INDEX_UPDATED = newest("2026-11-24", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07", RENEWAL_TERMS_UPDATED);
+// 2026-12-24 cleanup (lib/retired-pages.ts): 250 store pages, 27 store guides
+// and one template were deleted. Every store page that stayed shows different
+// neighbours, and every template that listed a deleted store shows a shorter
+// list, so those pages changed on this day and no others did.
+const CLEANUP_UPDATED = "2026-12-24";
+// Pages whose own text was rewritten in the same project, by path. Add a page
+// here on the day its new text goes live.
+const REWORKED: Readonly<Record<string, string>> = {
+};
+const reworked = (path: string): string | null => REWORKED[path] ?? null;
+const lostSpokes = (slug: string) =>
+  [...REMOVED_BRANDS].some((b) => hubTemplateForBrand(b, brandCategoryFor(b)) === slug);
+
+export const BRANDS_INDEX_UPDATED = newest(CLEANUP_UPDATED, "2026-11-24", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07", RENEWAL_TERMS_UPDATED);
 
 /**
  * The 36 brands whose visible copy changed with the article fix on 2026-09-01.
@@ -694,6 +708,8 @@ const BRANDS_AUDIT_DEC07: ReadonlySet<string> = new Set([
 
 export function brandReviewedAt(slug: string): string {
   return newest(
+    CLEANUP_UPDATED,
+    reworked(`/brands/${slug}`),
     RENEWAL_TERMS_UPDATED,
     BRANDS_AUDIT_DEC07.has(slug) ? BRANDS_AUDIT_DEC07_UPDATED : null,
     BRANDS_DISTINCT_UPDATED,
@@ -787,6 +803,7 @@ export const INTENT_UPDATED = "2026-09-01";
 // store that gets one turns its three links on the index into one, under a new
 // title, so the index changes on exactly the day that guide goes live.
 export const INTENT_INDEX_UPDATED = newest(
+  CLEANUP_UPDATED,
   "2026-12-04",
   ...Object.values(STORE_GUIDES).map((g) => g.updated),
 );
@@ -808,7 +825,7 @@ export const EXAMPLES_UPDATED = "2026-10-08";
 export const EXAMPLES_INDEX_UPDATED = "2026-12-19";
 // 2026-12-19: /blog no longer lists the 66 removed posts (lib/removed-posts.ts).
 // STATIC_UPDATED also stamps /contact and /authors, which did not change.
-export const BLOG_INDEX_UPDATED = "2026-12-19";
+export const BLOG_INDEX_UPDATED = CLEANUP_UPDATED;
 
 // 2026-11-16: the Starbucks and Home Depot paint examples' main button opens
 // the brand page, and both Home Depot examples now link it at all (the
@@ -1033,7 +1050,7 @@ export const LOGIN_UPDATED = "2026-11-25";
 // 2026-12-13: the "what do I get" answer and the Pro step say "a week" and that plans renew.
 // 2026-12-14: the plan cards, comparison table and FAQ said "3 paper styles";
 // the builder offers 4, now read from PAPER_STYLE_COUNT. "Small watermark" became "watermark".
-export const PRICING_UPDATED = newest("2026-11-25", RENEWAL_TERMS_UPDATED, "2026-12-14");
+export const PRICING_UPDATED = newest(CLEANUP_UPDATED, "2026-11-25", RENEWAL_TERMS_UPDATED, "2026-12-14");
 // 2026-08-23: the hero grid no longer stretches to the 380px receipt, so the
 // primary CTA is reachable again on phones under 412px — a visible change to
 // the page's most important element.
@@ -1069,7 +1086,7 @@ export const PRICING_UPDATED = newest("2026-11-25", RENEWAL_TERMS_UPDATED, "2026
 // people to the store, and the comparison table admits rivals' store templates.
 // 2026-12-14 (audit fixes): the paper-style card and the comparison link quote
 // derived counts, "maths" became "math", and "small watermark" became "watermark".
-export const HOME_UPDATED = newest("2026-11-24", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07", RENEWAL_TERMS_UPDATED, "2026-12-14", STORE_TEMPLATE_CLAIMS_FIXED);
+export const HOME_UPDATED = newest(CLEANUP_UPDATED, "2026-11-24", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07", RENEWAL_TERMS_UPDATED, "2026-12-14", STORE_TEMPLATE_CLAIMS_FIXED);
 // 2026-08-31: free-tier limits changed — see STATIC_UPDATED above.
 // 2026-10-11: links to the new Google Docs templates page from under the intro.
 // 2026-10-18: lists the new pro forma invoice and credit note templates.
@@ -1078,14 +1095,14 @@ export const HOME_UPDATED = newest("2026-11-24", PAYMENT_APPS_RETIRED_UPDATED, "
 // the first download is watermark-free.
 // 2026-11-16: three new cards (billing statement, missing receipt form, superbill).
 // 2026-11-20: new card (email receipt).
-export const TEMPLATES_INDEX_UPDATED = "2026-11-20";
+export const TEMPLATES_INDEX_UPDATED = CLEANUP_UPDATED;
 // /templates/google-docs — new on 2026-10-11. Lists the free templates
 // published as public Google Docs (lib/google-docs-templates.ts).
 // 2026-10-21: "Preview" became "Open in Google Docs", linking each Doc's /edit
 // address so Google can index the Docs (none were indexed on 2026-10-21).
 // 2026-10-24: the receipt-maker paragraph and its FAQ answer (and JSON-LD) no
 // longer say downloading needs a free account or the first is watermark-free.
-export const GOOGLE_DOCS_TEMPLATES_UPDATED = "2026-10-24";
+export const GOOGLE_DOCS_TEMPLATES_UPDATED = CLEANUP_UPDATED;
 export const COMPARISONS_UPDATED = LAST_UPDATED;
 
 /**
@@ -1403,6 +1420,13 @@ const TEMPLATES_SOURCE_RECHECK: ReadonlySet<string> = new Set([
 ]);
 
 export function templateReviewedAt(t: ReceiptTemplate): string {
+  return newest(
+    reworked(`/templates/${t.slug}`),
+    lostSpokes(t.slug) ? CLEANUP_UPDATED : null,
+    templateReviewedAtDec(t),
+  );
+}
+function templateReviewedAtDec(t: ReceiptTemplate): string {
   if (TEMPLATES_SOURCE_RECHECK.has(t.slug)) return SOURCE_RECHECK_UPDATED;
   if (TEMPLATES_RENEWAL_TERMS.has(t.slug)) return RENEWAL_TERMS_UPDATED;
   if (CLAIM_FAQ_DEC07.has(t.slug)) return COFFEE_FAQ_UPDATED;
@@ -1485,6 +1509,7 @@ export function intentReviewedAt(brandSlug: string): string {
     // A store's researched guide (lib/store-guides.ts) carries its own date:
     // the day it went live in that form.
     STORE_GUIDES[brandSlug]?.updated ?? null,
+    reworked(`/receipt-help/${STORE_GUIDES[brandSlug]?.slug}`),
     hasOfficialSource(brandSlug) ? INTENT_CITED_UPDATED : INTENT_UPDATED,
     INTENT_LINKS_UPDATED,
     INTENT_TOP_LINK_UPDATED,

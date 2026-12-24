@@ -42,8 +42,8 @@ export const GOOGLE_DOC_TEMPLATES: GoogleDocTemplate[] = [
     id: "17E0Bt9H1lk8FpdjW1AKW_1maDEax3_OpV-JLkgwtz9o",
     name: "Bill of sale template",
     blurb: "A private-sale record in five sections: the parties, the item, price and payment, an as-is clause, and signatures for both sides.",
-    builderHref: "/templates/proof-of-purchase",
-    builderLabel: "proof of purchase maker",
+    builderHref: "/templates/sales-receipt",
+    builderLabel: "sales receipt maker",
   },
 ];
 

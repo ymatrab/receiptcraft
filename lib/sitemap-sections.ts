@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
-import { BRAND_TEMPLATES } from "@/lib/brands";
+import { LIVE_BRANDS } from "@/lib/brands";
 import { EXAMPLES, exampleHiddenFromGoogle } from "@/lib/examples";
 import { LIVE_INTENT_PAGES, storeGuideFor } from "@/lib/intent-pages";
 import { COMPETITORS } from "@/lib/comparisons";
@@ -107,7 +107,7 @@ export async function sectionUrls(id: SectionId): Promise<MetadataRoute.Sitemap>
     case "brands":
       return [
         { url: `${SITE.url}/brands`, lastModified: d(C.BRANDS_INDEX_UPDATED) },
-        ...BRAND_TEMPLATES.map((t) => ({
+        ...LIVE_BRANDS.map((t) => ({
           url: `${SITE.url}/brands/${t.slug}`,
           // Per-brand, same reason as templates: only the 36 pages the article
           // fix actually rewrote should carry a new date.

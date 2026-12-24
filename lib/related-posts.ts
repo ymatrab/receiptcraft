@@ -1,6 +1,6 @@
 import { getAllPosts, type BlogPostStub } from "./sanity/queries";
 import { isRetiredPost } from "./consolidated-posts";
-import { BRAND_TEMPLATES } from "./brands";
+import { LIVE_BRANDS } from "./brands";
 import { TEMPLATES } from "./templates";
 
 export interface RelatedPost {
@@ -17,7 +17,6 @@ export interface RelatedPost {
 const POSTS_BY_HUB: Record<string, RelatedPost[]> = {
   "/create": [
     { slug: "how-to-make-a-receipt", title: "How to Make a Receipt" },
-    { slug: "photography-receipt-generator", title: "Photography Receipt Generator" },
     { slug: "food-truck-receipt-generator-tax-tip", title: "Food Truck Receipt Generator" },
     { slug: "pet-grooming-receipt-generator", title: "Pet Grooming Receipt Generator" },
     { slug: "receipts-ui-ux-mockups", title: "Using Realistic Receipts in UI/UX Mockups" },
@@ -70,12 +69,6 @@ const POSTS_BY_HUB: Record<string, RelatedPost[]> = {
   // unknown to Google") or had dropped, given a link from the template page on
   // their subject. Template pages are crawled and mostly indexed but linked to
   // no posts at all. The curated list renders newest-last, up to four.
-  "/templates/proof-of-purchase": [
-    { slug: "audit-without-receipts-cohan-rule", title: "What Happens If You're Audited Without Receipts?" },
-    { slug: "warranty-claim-without-receipt", title: "Can You Claim a Warranty Without a Receipt?" },
-    { slug: "how-stores-verify-receipts", title: "How Do Stores Verify Receipts?" },
-    { slug: "how-to-spot-a-fake-receipt", title: "How Do Businesses Detect Fake Receipts?" },
-  ],
   "/templates/donation-receipt": [
     { slug: "goodwill-donation-receipt-template", title: "Goodwill Donation Receipt Template" },
     { slug: "donation-receipt-requirements", title: "What Must a 501(c)(3) Donation Receipt Include?" },
@@ -133,7 +126,6 @@ const POSTS_BY_HUB: Record<string, RelatedPost[]> = {
   "/compare/receiptfaker": [{ slug: "receiptfaker-alternative", title: "ReceiptFaker Alternative" }],
   "/compare/receiptbaker": [{ slug: "receiptbaker-alternative", title: "ReceiptBaker Alternative" }],
   "/brands/cvs-pharmacy": [{ slug: "cvs-pharmacy-receipt", title: "CVS Pharmacy Receipt" }],
-  "/brands/louis-vuitton": [{ slug: "louis-vuitton-receipt", title: "Louis Vuitton Receipt" }],
   "/brands/doordash": [{ slug: "doordash-receipt", title: "DoorDash Receipt" }],
   "/brands/burger-king": [{ slug: "burger-king-receipt", title: "Burger King Receipt" }],
 };
@@ -296,7 +288,6 @@ const HUB_FOR_POST: Readonly<Record<string, string>> = {
   // 4.6% of blog landings opened the builder against 21% on /receipt-help).
   // Each goes to the template that makes the document the post is about.
   "are-receipts-legally-required": "sales-receipt",
-  "prove-purchase-without-receipt": "proof-of-purchase",
   "dependent-care-fsa-receipt": "childcare-receipt",
   "how-to-replace-a-lost-receipt": "missing-receipt-form",
   "lost-receipt-expense-report": "missing-receipt-form",
@@ -360,7 +351,7 @@ export function hubForPost(slug: string): HubLink | null {
     if (!posts.some((p) => p.slug === slug)) continue;
     const [, kind, key] = hub.split("/");
     if (kind === "brands") {
-      const b = BRAND_TEMPLATES.find((t) => t.slug === key);
+      const b = LIVE_BRANDS.find((t) => t.slug === key);
       if (b) return { href: hub, label: brandLabel(b.shortName) };
     }
     if (kind === "templates") {
@@ -371,7 +362,7 @@ export function hubForPost(slug: string): HubLink | null {
 
   const brand = earliest(
     slug,
-    BRAND_TEMPLATES.filter((b) => new RegExp(`(^|-)${escapeRe(b.slug)}-(receipt|invoice|bill)`).test(slug)),
+    LIVE_BRANDS.filter((b) => new RegExp(`(^|-)${escapeRe(b.slug)}-(receipt|invoice|bill)`).test(slug)),
     (b) => b.slug
   );
   if (brand) return { href: `/brands/${brand.slug}`, label: brandLabel(brand.shortName) };

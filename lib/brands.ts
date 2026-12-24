@@ -10,6 +10,7 @@ import {
 } from "./brand-categories";
 import { fitSeoDescription } from "./seo-description";
 import { BRAND_SPECS } from "./brand-specs";
+import { REMOVED_BRANDS } from "./retired-pages";
 
 /**
  * Brand logo URL for a company domain. Prefers the official Wikimedia wordmark
@@ -3366,7 +3367,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       {
         heading: "Other delivery apps",
         body:
-          "Ordered through another app? Use the {link:/brands/doordash|DoorDash}, {link:/brands/grubhub|Grubhub}, {link:/brands/postmates|Postmates} or {link:/brands/instacart|Instacart} receipt generator.",
+          "Ordered through another app? Use the {link:/brands/doordash|DoorDash} or {link:/brands/deliveroo|Deliveroo} receipt generator.",
       },
     ],
     faqs: [
@@ -5966,6 +5967,15 @@ export const BRAND_TEMPLATES: ReceiptTemplate[] = [...HAND_BRANDS, ...GENERATED_
   return { ...t, defaults: withSpec(t), seoTitle, seoDescription: fitSeoDescription(t.seoDescription) };
 });
 
+/**
+ * The stores that have a page. Everything a visitor or a crawler sees listed
+ * (the hub, neighbours, counts, sitemap) reads this one. BRAND_TEMPLATES keeps
+ * every layout, because the builder still opens a deleted page's layout from
+ * an old link or an AI prompt (all but BLOCKED_LAYOUTS), and because the
+ * layout styles in lib/receipt.ts are dealt out in its order.
+ */
+export const LIVE_BRANDS: ReceiptTemplate[] = BRAND_TEMPLATES.filter((t) => !REMOVED_BRANDS.has(t.slug));
+
 const NEW_BRAND_CATEGORY: Record<string, BrandCategory> = {};
 for (const s of NEW_BRAND_SEEDS) NEW_BRAND_CATEGORY[s.slug] = s.category;
 
@@ -5983,7 +5993,7 @@ export interface BrandListItem {
 }
 
 /** Lightweight list for the /brands explorer (no heavy template fields). */
-export const BRAND_LIST: BrandListItem[] = BRAND_TEMPLATES.map((t) => ({
+export const BRAND_LIST: BrandListItem[] = LIVE_BRANDS.map((t) => ({
   slug: t.slug,
   name: t.shortName,
   logo: t.defaults.logoDataUrl ?? "",

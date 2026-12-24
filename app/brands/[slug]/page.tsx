@@ -5,7 +5,7 @@ import { brandReviewedAt } from "@/lib/content-dates";
 import Link from "next/link";
 import HoverPrefetchLink from "@/components/HoverPrefetchLink";
 import { notFound } from "next/navigation";
-import { BRAND_TEMPLATES, anBrand, brandCategoryFor } from "@/lib/brands";
+import { LIVE_BRANDS, anBrand, brandCategoryFor } from "@/lib/brands";
 import { BRAND_NOUN, CATEGORY_NOUN } from "@/lib/brand-categories";
 import { previewFromTemplate } from "@/lib/receipt";
 import { docFromReceiptData } from "@/lib/sections";
@@ -33,12 +33,12 @@ interface Props {
 // Prerender all brand pages at build time (ISR) so they are served from the
 // edge cache like /examples and /receipt-help — not rendered on every request.
 export function generateStaticParams() {
-  return BRAND_TEMPLATES.map((t) => ({ slug: t.slug }));
+  return LIVE_BRANDS.map((t) => ({ slug: t.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const template = BRAND_TEMPLATES.find((t) => t.slug === slug);
+  const template = LIVE_BRANDS.find((t) => t.slug === slug);
   if (!template) return {};
   return {
     title: { absolute: template.seoTitle },
@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BrandTemplatePage({ params }: Props) {
   const { slug } = await params;
-  const template = BRAND_TEMPLATES.find((t) => t.slug === slug);
+  const template = LIVE_BRANDS.find((t) => t.slug === slug);
   if (!template) notFound();
 
   const preview = previewFromTemplate(template);
@@ -78,7 +78,7 @@ export default async function BrandTemplatePage({ params }: Props) {
   // evenly and keep each page's outbound anchors on its own topic.
   const category = brandCategoryFor(template.slug);
   const noun = BRAND_NOUN[template.slug] ?? CATEGORY_NOUN[category];
-  const siblings = BRAND_TEMPLATES.filter((t) => brandCategoryFor(t.slug) === category);
+  const siblings = LIVE_BRANDS.filter((t) => brandCategoryFor(t.slug) === category);
   const at = siblings.findIndex((t) => t.slug === template.slug);
   const related = Array.from({ length: Math.min(4, siblings.length - 1) }, (_, i) =>
     siblings[(at + 1 + i) % siblings.length],

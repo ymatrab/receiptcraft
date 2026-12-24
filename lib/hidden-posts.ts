@@ -14,18 +14,12 @@
  *
  * 2026-12-19: 66 of the 71 posts on this list were removed outright
  * (lib/removed-posts.ts) and 2 were redirected (lib/consolidated-posts.ts).
- * The three left wait for a rewrite.
+ * The three left were removed on 2026-12-24, so the list is empty.
  *
  * Deleting a slug here brings that post back for Google. Do that when a post
  * has been rewritten from sources, not before.
  */
-export const POSTS_HIDDEN_FROM_GOOGLE: ReadonlySet<string> = new Set([
-  // louisvuitton.com and homedepot.com refuse automated reading; bring each
-  // back once someone has read those pages and the post is rewritten from them.
-  "louis-vuitton-receipt", "home-depot-lowes-receipt-reprint",
-  // Bing still shows it (190 impressions, 4 clicks Sep 3 – Dec 12, 2026), so it
-  // was kept for a rewrite rather than removed.
-  "credit-card-receipt-explained",
+export const POSTS_HIDDEN_FROM_GOOGLE: ReadonlySet<string> = new Set<string>([
 ]);
 
 export function isHiddenFromGoogle(slug: string): boolean {

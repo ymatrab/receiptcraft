@@ -52,6 +52,12 @@ export const REMOVED_POSTS: ReadonlySet<string> = new Set([
   "small-business-deductions-receipts", "switch-to-digital-receipts",
   "warranty-claim-without-receipt", "what-is-a-receipt-number",
   "receipt-statistics", "receipt-vs-ticket", "receipt-book-vs-digital",
+  // 2026-12-24 cleanup (approved by the owner): the last three hidden posts,
+  // and eleven that were risky or drew no search the site should answer.
+  "are-receipts-recyclable", "credit-card-receipt-explained", "dog-bill-of-sale", "gross-receipts",
+  "home-depot-lowes-receipt-reprint", "how-long-to-keep-receipts-uk", "how-to-notarize-a-bill-of-sale",
+  "louis-vuitton-receipt", "money-order-receipt", "photography-receipt-generator",
+  "receipt-fraud-explained", "stockx-receipt", "store-receipt-checks-rights", "uber-lyft-receipt-download",
 ]);
 
 export function isRemovedPost(slug: string): boolean {

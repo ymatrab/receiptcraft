@@ -1,5 +1,6 @@
 import { EXAMPLES, LIVE_EXAMPLES, type Example } from "./examples";
 import { BRAND_TEMPLATES } from "./brands";
+import { BLOCKED_LAYOUTS, REMOVED_BRANDS } from "./retired-pages";
 
 /**
  * Which brand page an example belongs to, and the reverse.
@@ -76,9 +77,11 @@ export function liveExamplesForTemplate(templateSlug: string): Example[] {
 
 /**
  * Where a retired example redirects (2026-12-19): its brand page, where the
- * visitor can make that receipt, or the template it was built on.
+ * visitor can make that receipt, or the template it was built on. Null for a
+ * store whose layout was withdrawn (2026-12-24): that sample is simply gone.
  */
-export function retiredExampleTarget(ex: Example): string {
+export function retiredExampleTarget(ex: Example): string | null {
   const brand = brandSlugForExample(ex);
-  return brand ? `/brands/${brand}` : `/templates/${ex.base}`;
+  if (brand && BLOCKED_LAYOUTS.has(brand)) return null;
+  return brand && !REMOVED_BRANDS.has(brand) ? `/brands/${brand}` : `/templates/${ex.base}`;
 }

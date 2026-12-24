@@ -7,6 +7,7 @@ import { getPost, getPostSlugs, authorSlug, postContentUpdated, postLastModified
 import { consolidationTarget } from "@/lib/consolidated-posts";
 import { isHiddenFromGoogle } from "@/lib/hidden-posts";
 import { isRemovedPost } from "@/lib/removed-posts";
+import { liveHref } from "@/lib/live-href";
 import { urlForImage, sanityImageProps, sanityImageDimensions } from "@/lib/sanity/client";
 import { fitSeoDescription } from "@/lib/seo-description";
 import { absoluteUrl, SITE } from "@/lib/site";
@@ -99,7 +100,10 @@ function inlineCell(cell: string): ReactNode {
   while ((m = re.exec(cell))) {
     if (m.index > last) parts.push(cell.slice(last, m.index));
     if (m[1] !== undefined) parts.push(<strong key={m.index}>{m[1]}</strong>);
-    else parts.push(<a key={m.index} href={m[3]}>{m[2]}</a>);
+    else {
+      const to = liveHref(m[3]);
+      parts.push(to ? <a key={m.index} href={to}>{m[2]}</a> : m[2]);
+    }
     last = m.index + m[0].length;
   }
   if (last === 0) return cell;
@@ -174,6 +178,14 @@ const portableComponents: PortableTextComponents = {
           </table>
         </div>
       );
+    },
+  },
+  marks: {
+    // A link to a deleted page shows its words only; one to a merged page goes
+    // straight to the page that replaced it (lib/live-href.ts).
+    link: ({ children, value }) => {
+      const to = liveHref((value as { href?: string } | undefined)?.href ?? "");
+      return to ? <a href={to}>{children}</a> : <>{children}</>;
     },
   },
   block: {

@@ -1,3 +1,5 @@
+import { liveHref } from "./live-href";
+
 /**
  * Hand-written link sentences for sell pages, keyed by the page they appear on.
  *
@@ -56,9 +58,6 @@ export const CONTEXT_LINKS: Readonly<Record<string, readonly string[]>> = {
   "/templates/pharmacy": [
     "Need the Walgreens layout, with the register and store line and the myWalgreens savings lines? Start from the {link:/brands/walgreens|Walgreens receipt template}.",
   ],
-  "/templates/pizza-receipt": [
-    "Picked up a carry-out order from Little Caesars? The {link:/brands/little-caesars|Little Caesars receipt generator} opens with the order number, cashier and pizza lines in place.",
-  ],
 
   // "pharmacy receipt" → /templates/pharmacy (ranks 11.2).
   "/templates/medical-receipt": [
@@ -95,34 +94,11 @@ export const CONTEXT_LINKS: Readonly<Record<string, readonly string[]>> = {
     "Booked the ride with Grab in Southeast Asia? Use the {link:/brands/grab|Grab receipt generator}.",
     "Rode with DiDi in Mexico or Latin America? Use the {link:/brands/didi|DiDi receipt generator}.",
   ],
-  "/brands/sunoco": [
-    "Filled up at a Costco warehouse instead? Use the {link:/brands/costco|Costco receipt generator}.",
-  ],
 
-  // Crawled, not indexed (2026-11-13): /brands/avis and /brands/ups had no
-  // body link from a related brand.
-  "/brands/hertz": [
-    "Rented from Avis instead? Use the {link:/brands/avis|Avis receipt generator}.",
-  ],
-  "/brands/budget-car-rental": [
-    "Rented from Avis instead? Use the {link:/brands/avis|Avis receipt generator}.",
-  ],
-  "/brands/the-ups-store": [
-    "Shipped directly with UPS rather than through a UPS Store location? Use the {link:/brands/ups|UPS receipt generator}.",
-  ],
-  "/brands/fedex": [
-    "Sent it with UPS instead? Use the {link:/brands/ups|UPS receipt generator}.",
-  ],
   // SEOZONE batch 2026-11-20: hand-offs between brand pages that split a query,
   // and a body link into each sell page Google has discovered but never crawled.
   "/brands/walmart": [
     "Shopped at Target instead? Use the {link:/brands/target|Target receipt generator}.",
-  ],
-  "/brands/apple-store": [
-    "Bought the TV or laptop at Best Buy? Use the {link:/brands/best-buy|Best Buy receipt generator}.",
-  ],
-  "/brands/best-buy": [
-    "Bought the iPhone at an Apple Store? Use the {link:/brands/apple-store|Apple Store receipt generator}.",
   ],
   "/brands/uber": [
     "Ordered food instead of a ride? Use the {link:/brands/uber-eats|Uber Eats receipt generator}.",
@@ -130,33 +106,16 @@ export const CONTEXT_LINKS: Readonly<Record<string, readonly string[]>> = {
   "/brands/uber-eats": [
     "Making a receipt for a ride, not a meal? Use the {link:/brands/uber|Uber receipt generator}.",
   ],
-  "/brands/grubhub": [
-    "Ordered through Uber Eats instead? Use the {link:/brands/uber-eats|Uber Eats receipt generator}.",
-  ],
   "/brands/chevron": [
     "Not a Chevron station? The {link:/templates/gas-station|gas station receipt generator} works for any fuel stop.",
-  ],
-  "/brands/stockx": [
-    "Bought the sneakers on GOAT instead? Use the {link:/brands/goat|GOAT receipt generator}.",
-  ],
-  "/brands/dunkin": [
-    "Picked up doughnuts at Krispy Kreme instead? Use the {link:/brands/krispy-kreme|Krispy Kreme receipt generator}.",
-  ],
-  "/brands/cracker-barrel": [
-    "Eating at a buffet instead? Use the {link:/brands/golden-corral|Golden Corral receipt generator}.",
-  ],
-  "/brands/kohls": [
-    "Shopped at JCPenney instead? Use the {link:/brands/jcpenney|JCPenney receipt generator}.",
-  ],
-  "/brands/coach": [
-    "Bought a Kate Spade bag instead? Use the {link:/brands/kate-spade|Kate Spade receipt generator}.",
-  ],
-  "/brands/pizza-hut": [
-    "Making a receipt for your own pizzeria? Use the {link:/templates/pizza-receipt|pizza receipt} template.",
   ],
 };
 
 /** The link paragraphs for one page path, or an empty list. */
 export function contextLinksFor(path: string): readonly string[] {
-  return CONTEXT_LINKS[path] ?? [];
+  // A sentence here exists only for its link, so it goes when the page it
+  // points at does.
+  return (CONTEXT_LINKS[path] ?? []).filter((line) =>
+    [...line.matchAll(/\{link:([^|}]+)\|/g)].every((m) => liveHref(m[1]) === m[1])
+  );
 }

@@ -5,7 +5,7 @@ import { HOMEPAGE_FAQS } from "@/lib/faqs";
 import { PLANS, formatPlanPrice } from "@/lib/plans";
 import { getAllPosts } from "@/lib/sanity/queries";
 import { SOURCES } from "@/lib/sources";
-import { BRAND_TEMPLATES, brandCategoryFor } from "@/lib/brands";
+import { LIVE_BRANDS, brandCategoryFor } from "@/lib/brands";
 import { byDemand } from "@/lib/topic-clusters";
 
 /** "a week" — Pro plans renew every period until cancelled (since 2026-11-24). */
@@ -31,7 +31,7 @@ export async function GET() {
   // of the brand pages, so an engine reading it learned the site was about
   // finding receipts. The brand pages are where the creation searches land
   // (5% CTR); proven demand first, then by category.
-  const brandLines = [...BRAND_TEMPLATES]
+  const brandLines = [...LIVE_BRANDS]
     .sort(byDemand)
     .map(
       (b) =>
@@ -87,7 +87,7 @@ ${planLines}
 
 ${templateLines}
 
-## Brand receipt generators (${BRAND_TEMPLATES.length})
+## Brand receipt generators (${LIVE_BRANDS.length})
 
 ${brandLines}
 

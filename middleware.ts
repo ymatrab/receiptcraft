@@ -2,18 +2,20 @@ import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/middleware";
 import { supabaseConfigured } from "@/lib/supabase/config";
 import { isRemovedPost } from "@/lib/removed-posts";
+import { isRemovedPage } from "@/lib/retired-pages";
 
 /** Signed-in-only areas, gated here rather than inside the pages. */
 const PROTECTED = ["/account"];
 
 /**
- * 410 Gone for blog posts removed on 2026-12-19 (lib/removed-posts.ts). A page
+ * 410 Gone for deleted pages: blog posts (lib/removed-posts.ts, 2026-12-19) and
+ * store, guide and template pages (lib/retired-pages.ts, 2026-12-24). A page
  * can only answer 404, and 410 tells crawlers the removal is deliberate, so
  * they drop the URL sooner. Answered before the session refresh: nothing here
  * needs it.
  */
 function gone(): NextResponse {
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>This article was removed | Makecepeit</title></head><body style="font-family:system-ui,sans-serif;max-width:36rem;margin:4rem auto;padding:0 1rem;line-height:1.6"><h1>This article was removed</h1><p>We took it down while improving the blog.</p><p><a href="/blog">Read the blog</a> or <a href="/create">make a receipt</a>.</p></body></html>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>This page was removed | Makecepeit</title></head><body style="font-family:system-ui,sans-serif;max-width:36rem;margin:4rem auto;padding:0 1rem;line-height:1.6"><h1>This page was removed</h1><p>We took it down while tidying the site. These are still here:</p><ul><li><a href="/templates">Receipt templates</a></li><li><a href="/brands">Store receipt layouts</a></li><li><a href="/create">The receipt maker</a></li><li><a href="/blog">The blog</a></li></ul></body></html>`;
   return new NextResponse(html, {
     status: 410,
     headers: {
@@ -25,8 +27,9 @@ function gone(): NextResponse {
 }
 
 export async function middleware(request: NextRequest) {
-  const removed = /^\/blog\/([a-z0-9-]+)\/?$/.exec(request.nextUrl.pathname);
-  if (removed && isRemovedPost(removed[1])) return gone();
+  const path = request.nextUrl.pathname;
+  const post = /^\/blog\/([a-z0-9-]+)\/?$/.exec(path);
+  if ((post && isRemovedPost(post[1])) || isRemovedPage(path)) return gone();
 
   const { response, user } = await updateSession(request);
 

@@ -1,5 +1,5 @@
 import { TEMPLATES } from "@/lib/templates";
-import { BRAND_TEMPLATES } from "@/lib/brands";
+import { LIVE_BRANDS } from "@/lib/brands";
 
 /**
  * Catalogue sizes, counted from the data rather than typed into copy.
@@ -17,7 +17,7 @@ import { BRAND_TEMPLATES } from "@/lib/brands";
  * Server-only by construction: this pulls in the full brand dataset, so it must
  * never be imported from lib/site.ts or anything a client component reaches.
  */
-export const BRAND_COUNT = BRAND_TEMPLATES.length;
+export const BRAND_COUNT = LIVE_BRANDS.length;
 export const TEMPLATE_COUNT = TEMPLATES.length;
 
 /**
