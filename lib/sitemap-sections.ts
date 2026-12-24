@@ -2,9 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
 import { LIVE_BRANDS } from "@/lib/brands";
-import { EXAMPLES, exampleHiddenFromGoogle } from "@/lib/examples";
 import { LIVE_INTENT_PAGES, storeGuideFor } from "@/lib/intent-pages";
-import { COMPETITORS } from "@/lib/comparisons";
 import * as C from "@/lib/content-dates";
 import { getAllPosts, postLastModified } from "@/lib/sanity/queries";
 import { POSTS_HIDDEN_FROM_GOOGLE } from "@/lib/hidden-posts";
@@ -39,9 +37,7 @@ export const SECTION_IDS = [
   "core",
   "templates",
   "brands",
-  "examples",
   "receipt-help",
-  "compare",
   "blog",
 ] as const;
 
@@ -63,7 +59,6 @@ function core(): MetadataRoute.Sitemap {
     { url: `${SITE.url}/guides/receipt-requirements-by-country`, lastModified: d(C.GUIDES_BY_COUNTRY_UPDATED) },
     { url: `${SITE.url}/templates`, lastModified: d(C.TEMPLATES_INDEX_UPDATED) },
     { url: `${SITE.url}/templates/google-docs`, lastModified: d(C.GOOGLE_DOCS_TEMPLATES_UPDATED) },
-    { url: `${SITE.url}/examples`, lastModified: d(C.EXAMPLES_INDEX_UPDATED) },
     { url: `${SITE.url}/receipt-help`, lastModified: d(C.INTENT_INDEX_UPDATED) },
     { url: `${SITE.url}/alternatives`, lastModified: d(C.alternativesUpdated()) },
     { url: `${SITE.url}/pricing`, lastModified: d(C.PRICING_UPDATED) },
@@ -115,24 +110,6 @@ export async function sectionUrls(id: SectionId): Promise<MetadataRoute.Sitemap>
         })),
       ];
 
-    case "examples":
-      return [
-        // Not the examples Google is asked not to index (no impressions in 90
-        // days, 2026-12-05; no text written for them, 2026-12-14): a sitemap
-        // should list only pages meant to rank.
-        ...EXAMPLES.filter((e) => !exampleHiddenFromGoogle(e)).map((e) => ({
-          url: `${SITE.url}/examples/${e.slug}`,
-          // Per-example, so the pages that gained notes or a brand link carry
-          // their own date without restamping the other ~280.
-          lastModified: d(C.exampleReviewedAt(e.slug)),
-        })),
-        // The paginated index pages (/examples/page/2 onward) are left out on
-        // purpose (audit, 2026-12-14): they repeat the /examples H1 and hold
-        // only links, so they are not pages meant to rank. They stay live,
-        // linked from /examples and self-canonical (Google's advice for
-        // pagination), so crawlers still reach every example through them.
-      ];
-
     case "receipt-help":
       // Not the old addresses of a store with one researched guide: they redirect.
       // 2026-12-14: and not a templated guide still waiting for its store's
@@ -144,13 +121,6 @@ export async function sectionUrls(id: SectionId): Promise<MetadataRoute.Sitemap>
       return LIVE_INTENT_PAGES.filter((p) => storeGuideFor(p)).map((p) => ({
         url: `${SITE.url}/receipt-help/${p.slug}`,
         lastModified: d(C.intentReviewedAt(p.brandSlug)),
-      }));
-
-    case "compare":
-      return COMPETITORS.map((c) => ({
-        url: `${SITE.url}/compare/${c.slug}`,
-        // Per-entry, so re-checking one competitor doesn't restamp the rest.
-        lastModified: d(C.compareReviewedAt(c.slug)),
       }));
 
     case "blog": {

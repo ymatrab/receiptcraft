@@ -81,6 +81,9 @@ export const REMOVED_TEMPLATES: ReadonlySet<string> = new Set([
   "proof-of-purchase",
 ]);
 
+/** Samples (/examples/<slug>) of a store whose layout was withdrawn. */
+const REMOVED_EXAMPLES: ReadonlySet<string> = new Set(["gucci-receipt-handbag"]);
+
 const GUIDE = /^(.+)-(?:lost-receipt|receipt-copy|return-policy|refund-policy)$/;
 
 export function isRemovedGuide(slug: string): boolean {
@@ -88,11 +91,12 @@ export function isRemovedGuide(slug: string): boolean {
   return m !== null && REMOVED_GUIDE_BRANDS.has(m[1]);
 }
 
-/** Whether a path is a deleted store, guide or template page. */
+/** Whether a path is a deleted store, guide, template or sample page. */
 export function isRemovedPage(pathname: string): boolean {
-  const m = /^\/(brands|receipt-help|templates)\/([a-z0-9-]+)\/?$/.exec(pathname);
+  const m = /^\/(brands|receipt-help|templates|examples)\/([a-z0-9-]+)\/?$/.exec(pathname);
   if (!m) return false;
   if (m[1] === "brands") return REMOVED_BRANDS.has(m[2]);
+  if (m[1] === "examples") return REMOVED_EXAMPLES.has(m[2]);
   if (m[1] === "templates") return REMOVED_TEMPLATES.has(m[2]);
   return isRemovedGuide(m[2]);
 }

@@ -23,15 +23,13 @@ import { CitedText } from "@/components/Sources";
 import ContextLinks from "@/components/ContextLinks";
 import HandoffCard from "@/components/HandoffCard";
 import OfferBar from "@/components/OfferBar";
-import { liveExamplesForBrand } from "@/lib/example-links";
-import { exampleSummary } from "@/lib/examples";
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
 
 // Prerender all brand pages at build time (ISR) so they are served from the
-// edge cache like /examples and /receipt-help — not rendered on every request.
+// edge cache like /templates and /receipt-help — not rendered on every request.
 export function generateStaticParams() {
   return LIVE_BRANDS.map((t) => ({ slug: t.slug }));
 }
@@ -102,10 +100,6 @@ export default async function BrandTemplatePage({ params }: Props) {
   // Brand-specific receipt anatomy for the ~15 brands with real search demand;
   // undefined for the rest, which keep only the data-driven section above.
   const depth = BRAND_DEPTH[template.slug];
-  // Worked examples of this brand's receipt. Examples linked their brand page,
-  // but until 2026-11-16 no brand page linked back, so most examples had no
-  // body link at all and several were crawled and left out of the index.
-  const examples = liveExamplesForBrand(template.slug);
 
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -385,22 +379,6 @@ export default async function BrandTemplatePage({ params }: Props) {
             </p>
           )}
 
-          {examples.length > 0 && (
-            <p className="mt-4 max-w-3xl text-slate-600">
-              {examples.length === 1
-                ? `See a worked ${template.shortName} receipt example: `
-                : `See worked ${template.shortName} receipt examples: `}
-              {examples.map((ex, i) => (
-                <span key={ex.slug}>
-                  {i > 0 && (i === examples.length - 1 ? " and " : ", ")}
-                  <HoverPrefetchLink href={`/examples/${ex.slug}`} className="font-medium text-indigo-600 hover:text-indigo-700">
-                    {exampleSummary(ex)}
-                  </HoverPrefetchLink>
-                </span>
-              ))}
-              .
-            </p>
-          )}
         </section>
 
         {/* Hand-written sections for the few brands whose queries need them

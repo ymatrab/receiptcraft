@@ -2151,12 +2151,12 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       {
         heading: "Make an iPhone receipt",
         body:
-          "The sample opens with an iPhone 17 Pro 256GB line, AppleCare+ for it, AirPods Pro 3 and a USB-C cable. Change the model, storage and colour in the item name, set the price, and keep or delete the AppleCare+ line. The {link:/examples/apple-store-receipt-iphone|iPhone receipt example} shows one filled in.",
+          "The sample opens with an iPhone 17 Pro 256GB line, AppleCare+ for it, AirPods Pro 3 and a USB-C cable. Change the model, storage and colour in the item name, set the price, and keep or delete the AppleCare+ line.",
       },
       {
         heading: "AirPods and accessory receipts",
         body:
-          "Delete the iPhone and AppleCare+ lines to leave an AirPods-only or accessories receipt. The {link:/examples/apple-store-receipt-airpods|AirPods receipt example} shows one.",
+          "Delete the iPhone and AppleCare+ lines to leave an AirPods-only or accessories receipt.",
       },
       {
         heading: "Apple receipt template: the layout",
@@ -3363,7 +3363,7 @@ const HAND_BRANDS: ReceiptTemplate[] = [
       {
         heading: "Uber Eats order receipt example",
         body:
-          "The sample is a takeout order of General Tso's chicken, vegetable fried rice and spring rolls, with the delivery address, courier and order lines, a delivery fee, a service fee, a tip and the total. Change the restaurant, dishes, fees and tip to match your order. The {link:/examples/uber-eats-receipt-order|Uber Eats receipt example} shows another.",
+          "The sample is a takeout order of General Tso's chicken, vegetable fried rice and spring rolls, with the delivery address, courier and order lines, a delivery fee, a service fee, a tip and the total. Change the restaurant, dishes, fees and tip to match your order.",
       },
       {
         heading: "Other delivery apps",

@@ -20,8 +20,6 @@ import RelatedPosts from "@/components/RelatedPosts";
 import SellLinks from "@/components/SellLinks";
 import { TEMPLATE_SELL_LINKS } from "@/lib/sell-links";
 import ContextLinks from "@/components/ContextLinks";
-import { liveExamplesForTemplate } from "@/lib/example-links";
-import { exampleSummary } from "@/lib/examples";
 import { docViewUrl, googleDocFor } from "@/lib/google-docs-templates";
 import { LIVE_BRANDS, brandCategoryFor } from "@/lib/brands";
 import { byDemand, hubTemplateForBrand, relatedTemplateSlugs } from "@/lib/topic-clusters";
@@ -103,10 +101,6 @@ export default async function TemplatePage({ params }: Props) {
   // only eight of its brands, so 213 of 352 brand pages had no link from the
   // template page they belong to and lived on five links from their neighbours.
   const moreBrands = allBrands.slice(8);
-  // Worked examples built on this template that have no brand page to link
-  // them (a vet, a plumber, a farmers market). Before 2026-11-16 nothing in
-  // any page body linked them; only the paginated /examples index did.
-  const examples = liveExamplesForTemplate(template.slug);
 
   // A sourced figure for templates that carry none of their own. Its sources
   // join the page's own so the footer list and the JSON-LD citations both cover
@@ -452,24 +446,6 @@ export default async function TemplatePage({ params }: Props) {
             <Link href="/templates/google-docs" className="font-medium text-indigo-600 hover:underline">
               Google Docs templates
             </Link>
-            .
-          </p>
-        )}
-
-        {/* Worked examples on this template with no brand page of their own */}
-        {examples.length > 0 && (
-          <p className="mt-10 max-w-3xl leading-relaxed text-slate-600">
-            <span className="font-semibold text-slate-900">
-              {examples.length === 1 ? `A worked ${docLabel} example:` : `Worked ${docLabel} examples:`}
-            </span>{" "}
-            {examples.map((ex, i) => (
-              <Fragment key={ex.slug}>
-                {i > 0 && (i === examples.length - 1 ? " and " : ", ")}
-                <HoverPrefetchLink href={`/examples/${ex.slug}`} className="font-medium text-indigo-600 hover:underline">
-                  {ex.brand} ({exampleSummary(ex)})
-                </HoverPrefetchLink>
-              </Fragment>
-            ))}
             .
           </p>
         )}

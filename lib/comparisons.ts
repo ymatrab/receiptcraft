@@ -1,5 +1,5 @@
 /**
- * Data for the competitor comparison pages (/compare/[slug]) and the
+ * Data for the receipt maker comparison on the home page and the
  * alternatives roundup (/alternatives).
  *
  * FAIRNESS / ACCURACY RULES (read before editing):

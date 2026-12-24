@@ -21,6 +21,6 @@ export const BUILDER_TEMPLATE_CHIPS: readonly { slug: string; shortName: string;
   { slug: "salon", shortName: "Salon", icon: "💇" },
   { slug: "auto-repair", shortName: "Auto", icon: "🔧" },
   { slug: "oil-change-receipt", shortName: "Oil Change", icon: "🛢️" },
-  { slug: "rent-receipt-india", shortName: "Rent (India)", icon: "🏠" },
   { slug: "fuel-bill", shortName: "Fuel Bill", icon: "⛽" },
+  { slug: "vat-receipt", shortName: "VAT", icon: "🇬🇧" },
 ];

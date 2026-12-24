@@ -38,14 +38,8 @@ const POSTS_BY_HUB: Record<string, RelatedPost[]> = {
   "/templates/gym-membership-receipt": [
     { slug: "gym-membership-receipt-generator", title: "Gym Membership Receipt Generator" },
   ],
-  "/templates/dry-cleaning-receipt": [
-    { slug: "dry-cleaning-receipt-generator", title: "Dry Cleaning Receipt Generator" },
-  ],
   "/templates/towing-receipt": [
     { slug: "towing-service-receipt-generator", title: "Towing Service Receipt Generator" },
-  ],
-  "/templates/electronics-store-receipt": [
-    { slug: "electronics-store-receipt-generator-sku", title: "Electronics Store Receipt Generator" },
   ],
   "/templates/clothing-store-receipt": [
     { slug: "clothing-store-receipt-generator-discount", title: "Clothing Store Receipt Generator" },
@@ -122,9 +116,6 @@ const POSTS_BY_HUB: Record<string, RelatedPost[]> = {
   "/templates/proforma-invoice": [
     { slug: "pro-forma-invoice-vs-receipt", title: "What Is a Pro Forma Invoice (and Is It a Receipt)?" },
   ],
-  "/compare/makereceipt": [{ slug: "makereceipt-alternative", title: "MakeReceipt Alternative" }],
-  "/compare/receiptfaker": [{ slug: "receiptfaker-alternative", title: "ReceiptFaker Alternative" }],
-  "/compare/receiptbaker": [{ slug: "receiptbaker-alternative", title: "ReceiptBaker Alternative" }],
   "/brands/cvs-pharmacy": [{ slug: "cvs-pharmacy-receipt", title: "CVS Pharmacy Receipt" }],
   "/brands/doordash": [{ slug: "doordash-receipt", title: "DoorDash Receipt" }],
   "/brands/burger-king": [{ slug: "burger-king-receipt", title: "Burger King Receipt" }],

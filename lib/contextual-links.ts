@@ -29,16 +29,13 @@ export const CONTEXT_LINKS: Readonly<Record<string, readonly string[]>> = {
   "/templates/retail-store": [
     "Rebuilding a supercenter receipt? The {link:/brands/walmart|Walmart receipt generator} opens with a Walmart-style layout, items and tax already filled in.",
     "For a Target-style layout with item numbers and tax flags, use the {link:/brands/target|Target receipt maker}.",
+    "For a Best Buy-style layout with SKUs and a protection plan line, start from the {link:/brands/best-buy|Best Buy receipt template}.",
   ],
   "/templates/grocery-store": [
     "Did the grocery run happen at Walmart? Start from the {link:/brands/walmart|Walmart receipt generator}, which already has the store fields and a grocery-and-household basket in place.",
   ],
   "/brands/target": [
     "Bought it at Walmart instead? Use the {link:/brands/walmart|Walmart receipt generator}.",
-  ],
-  "/compare/receiptbaker": [
-    "Both tools have store templates. Ours open in the builder already filled in: see the {link:/brands/walmart|Walmart receipt generator} for an example.",
-    "Comparing other receipt makers? See {link:/compare/makereceipt|Makecepeit vs MakeReceipt} and {link:/compare/receiptfaker|Makecepeit vs ReceiptFaker}.",
   ],
 
   // "restaurant receipt" → /templates/restaurant (ranks 27.2).
@@ -47,9 +44,6 @@ export const CONTEXT_LINKS: Readonly<Record<string, readonly string[]>> = {
   ],
   "/templates/fast-food-receipt": [
     "Table service with a server and a tip line? Use the {link:/templates/restaurant|restaurant receipt} template instead.",
-  ],
-  "/templates/catering-receipt": [
-    "Serving the meal at your own tables rather than catering an event? The {link:/templates/restaurant|restaurant receipt} template has the server, table and tip lines.",
   ],
 
   // 2026-11-25: hand-offs to the brand pages that own "walgreens receipt
@@ -76,10 +70,6 @@ export const CONTEXT_LINKS: Readonly<Record<string, readonly string[]>> = {
   // task asked for on the three specialist store templates.
   "/templates/clothing-store-receipt": [
     "Need a general store receipt? Use the {link:/templates/retail-store|retail store receipt} template.",
-  ],
-  "/templates/electronics-store-receipt": [
-    "Need a general store receipt? Use the {link:/templates/retail-store|retail store receipt} template.",
-    "For a Best Buy-style layout with SKUs and a protection plan line, start from the {link:/brands/best-buy|Best Buy receipt template}.",
   ],
   "/templates/hardware-store-receipt": [
     "Need a general store receipt? Use the {link:/templates/retail-store|retail store receipt} template.",

@@ -9,7 +9,6 @@ import { hasHandoff, hasOfficialSource, INTENT_PAGES } from "./intent-pages";
 import { STORE_GUIDES } from "./store-guides";
 import { REMOVED_BRANDS } from "./retired-pages";
 import { COMPETITORS, LAST_UPDATED } from "./comparisons";
-import { examplesForBrand, examplesForTemplate } from "./example-links";
 import { contextLinksFor } from "./contextual-links";
 import { TEMPLATE_IMAGES } from "./template-images";
 
@@ -208,6 +207,8 @@ const CLEANUP_UPDATED = "2026-12-24";
 // here on the day its new text goes live.
 const REWORKED: Readonly<Record<string, string>> = {
   "/templates/retail-store": "2026-12-24",
+  "/templates/vat-receipt": "2026-12-24",
+  "/templates/rent-receipt-ontario": "2026-12-24",
   "/templates/grocery-store": "2026-12-24",
   "/templates/bill-format": "2026-12-24",
   "/templates/superbill": "2026-12-24",
@@ -470,7 +471,6 @@ const BRANDS_DEPTH_DROPPED_3_UPDATED = "2026-11-25";
 const KEYWORDS_NOV25_UPDATED = "2026-11-25";
 const BRANDS_KEYWORDS_NOV25: ReadonlySet<string> = new Set(["walgreens", "stockx", "little-caesars", "deliveroo", "didi"]);
 const TEMPLATES_KEYWORDS_NOV25: ReadonlySet<string> = new Set(["clothing-store-receipt", "pharmacy", "pizza-receipt", "restaurant", "taxi"]);
-const EXAMPLES_KEYWORDS_NOV25: ReadonlySet<string> = new Set(["little-caesars-receipt-deep-dish"]);
 const INTENT_HANDOFF_NOV25: ReadonlySet<string> = new Set(["walgreens"]);
 // 2026-11-25: the "What's on … receipt" total and sample box left out per-item
 // discounts (calcTotals), so they disagreed with the receipt shown above them
@@ -793,7 +793,7 @@ export function brandReviewedAt(slug: string): string {
         : BRANDS_DEPTH_DROPPED_2.has(slug) ? BRANDS_DEPTH_DROPPED_2_UPDATED
         : BRANDS_DEPTH_DROPPED.has(slug) ? BRANDS_DEPTH_DROPPED_UPDATED : BRANDS_DEPTH_UPDATED
       : null,
-    linksChangedNov16(`/brands/${slug}`) || examplesForBrand(slug).length > 0 ? LINKS_NOV16_UPDATED : null,
+    linksChangedNov16(`/brands/${slug}`) ? LINKS_NOV16_UPDATED : null,
     BRANDS_SOURCE_FIXED.has(slug) ? BRANDS_SOURCE_FIXED_UPDATED : null,
     BRANDS_WITH_HELP_SECTION.has(slug) ? BRANDS_HELP_REMOVED_UPDATED : null,
     brandMetaSaysWatermarked(slug) ? META_WATERMARK_UPDATED : null,
@@ -827,18 +827,6 @@ const BRANDS_WITH_HELP_SECTION = new Set(INTENT_PAGES.map((p) => p.brandSlug));
 const LINKS_NOV16_UPDATED = "2026-11-16";
 const linksChangedNov16 = (path: string) => contextLinksFor(path).length > 0;
 
-// Same date: these examples gained a hand-written scenario and notes (four were
-// crawled and not indexed), or now link their brand page because the name match
-// ignores a leading "The" and knows "Costco Wholesale" and "Whole Foods Market".
-const EXAMPLES_NOV16: ReadonlySet<string> = new Set([
-  "marriott-receipt-weekend", "panera-receipt-soup-sandwich", "panera-receipt-you-pick-two",
-  "carrefour-receipt-france",
-  "home-depot-receipt-hardware", "home-depot-receipt-paint-project",
-  "costco-receipt-bulk-haul", "costco-receipt-monthly-stockup",
-  "whole-foods-receipt-organic", "whole-foods-receipt-prepared-foods",
-]);
-
-
 // 2026-11-16: /authors links /about from its body. Its own constant because
 // STATIC_UPDATED also stamps /blog and /contact, which did not change.
 export const AUTHORS_UPDATED = "2026-11-16";
@@ -864,126 +852,13 @@ export const INTENT_INDEX_UPDATED = newest(
 // 2026-09-01: the builder offer moves up under the first answer on every guide
 // — it previously appeared only in the closing CTA, ~650 words down.
 export const INTENT_CITED_UPDATED = "2026-09-01";
-// 2026-08-31: every example page's meta description changed with the
-// "realistic" removal, and a third of them use the intro variant that carried
-// the word in visible copy. All 293 plus the paginated index genuinely moved,
-// so one date covers the set honestly.
-// 2026-10-08: every example's related links rotate per page, non-US examples
-// show their own currency, tax label and date order, examples link their
-// brand page, and the first batch gained hand-written scenarios and notes.
-export const EXAMPLES_UPDATED = "2026-10-08";
-// 2026-12-19: the /examples index lists only the 84 live examples (it listed
-// 291 across 25 pages); the 207 retired ones redirect. Its own date, so the
-// example pages keep theirs.
-export const EXAMPLES_INDEX_UPDATED = "2026-12-19";
 // 2026-12-19: /blog no longer lists the 66 removed posts (lib/removed-posts.ts).
 // STATIC_UPDATED also stamps /contact and /authors, which did not change.
 export const BLOG_INDEX_UPDATED = CLEANUP_UPDATED;
 
-// 2026-11-16: the Starbucks and Home Depot paint examples' main button opens
-// the brand page, and both Home Depot examples now link it at all (the
-// "The Home Depot" name never matched the brand page before).
-const EXAMPLES_BRAND_LINKED: ReadonlySet<string> = new Set([
-  "starbucks-receipt-two-lattes-muffin",
-  "home-depot-receipt-paint-project",
-  "home-depot-receipt-hardware",
-]);
-const EXAMPLES_BRAND_LINKED_UPDATED = "2026-11-16";
-
-// 2026-11-17: the example pages Search Console reported as "Crawled –
-// currently not indexed" (URL Inspection of the whole sitemap, 11-17) and had
-// no scenario gained their own scenario and notes. The 11 dropped examples that
-// already had them are left on their old date: nothing on them changed.
-const EXAMPLES_DROPPED_UPDATED = "2026-11-17";
-const EXAMPLES_DROPPED: ReadonlySet<string> = new Set([
-  "costco-receipt-bulk-haul", "best-buy-receipt-headphones",
-  "cvs-pharmacy-receipt-essentials", "walgreens-receipt-pharmacy",
-  "chevron-receipt-gas", "caribou-coffee-receipt-mocha",
-  "ihop-receipt-pancakes", "mercadona-receipt-spain", "boots-receipt-uk",
-  "exxon-receipt-fuel", "mobil-receipt-gas", "city-garage-parking-receipt",
-  "greggs-receipt-uk", "microsoft-store-receipt",
-  "walgreens-receipt-photo-order", "sheetz-receipt-mto", "math-tutor-receipt",
-  "plumber-receipt-repair", "freelance-invoice-example", "car-wash-receipt",
-  "chick-fil-a-receipt-breakfast", "texas-roadhouse-receipt-family-pack",
-  "arbys-receipt-meat-mountain", "sonic-receipt-happy-hour",
-  "tim-hortons-receipt-timbits", "costco-receipt-monthly-stockup",
-  "meijer-receipt-grocery", "heb-receipt-texas-run", "wegmans-receipt-shop",
-  "sprouts-receipt-organic-haul", "apple-store-receipt-iphone",
-  "sephora-receipt-skincare", "planet-fitness-receipt-membership",
-  "florist-receipt-anniversary-bouquet", "dry-cleaning-receipt-suits",
-  "liquor-store-receipt-party", "catering-receipt-office-lunch",
-  "veterinary-receipt-annual-checkup", "childcare-receipt-monthly",
-  "food-truck-receipt-tacos", "bookstore-receipt-summer-reads",
-  "cleaning-receipt-move-out",
-]);
-
-// 2026-11-17: grocery examples stop charging sales tax on food where the state
-// exempts it (OH, TX, CA, NY, MI, and Ontario's zero-rated basics go to 0%; WA
-// and FL exempt only the food lines; NC taxes food at its 2% local rate, Idaho
-// at 6%). Totals on these pages changed.
-const EXAMPLES_GROCERY_TAX_UPDATED = "2026-11-17";
-const EXAMPLES_GROCERY_TAX: ReadonlySet<string> = new Set([
-  "kroger-receipt-weekly-groceries", "kroger-receipt-bulk-shop",
-  "heb-receipt-groceries", "heb-receipt-texas-run", "trader-joes-receipt-snacks",
-  "safeway-receipt-groceries", "vons-receipt-groceries",
-  "wegmans-receipt-groceries", "wegmans-receipt-shop", "meijer-receipt-groceries",
-  "meijer-receipt-grocery", "loblaws-receipt-canada", "food-lion-receipt-groceries",
-  "albertsons-receipt-groceries", "costco-receipt-bulk-haul",
-  "costco-receipt-monthly-stockup", "publix-receipt-groceries",
-]);
-
-// 2026-12-05: every example page's intro, detail and closing text changed. The
-// rotating stock sentences (lib/examples.ts) became one plain version built
-// from each example's own data, and the closing heading and sales line were
-// shortened. The 18 examples with 100+ Google impressions also gained a
-// scenario and notes. Every example moved, so every example takes the date;
-// the /examples index and its pages did not change and keep theirs.
-const EXAMPLES_PLAIN_PROSE_UPDATED = "2026-12-05";
-
-/** When one example page was last reviewed. */
-// 2026-12-07 site audit: examples whose scenario or note framed the receipt
-// for an expense report, insurance, a warranty, a return or a reimbursement
-// now describe it as a record or a sample. Only these move.
-const EXAMPLES_AUDIT_DEC07_UPDATED = "2026-12-07";
-const EXAMPLES_AUDIT_DEC07: ReadonlySet<string> = new Set([
-  "chick-fil-a-receipt-sandwich-meal", "best-buy-receipt-headphones", "cvs-pharmacy-receipt-essentials",
-  "panera-receipt-soup-sandwich", "in-n-out-receipt-double-double", "texas-roadhouse-receipt-steak",
-  "grubhub-receipt-delivery", "macys-receipt-clothing", "ulta-receipt-beauty", "staples-receipt-office",
-  "hyatt-receipt-hotel-stay", "city-garage-parking-receipt", "nike-receipt-running-gear",
-  "jimmy-johns-receipt-sub", "dennys-receipt-grand-slam", "barnes-noble-receipt-books",
-  "harbor-freight-receipt-tools", "microsoft-store-receipt", "travelodge-receipt-uk", "vet-receipt-checkup",
-  "dominos-receipt-two-pizzas", "panera-receipt-you-pick-two", "tim-hortons-receipt-timbits",
-  "apple-store-receipt-iphone", "sephora-receipt-skincare", "marriott-receipt-weekend",
-  "jetblue-receipt-flight", "expedia-receipt-package", "southwest-receipt-flight",
-  "catering-receipt-office-lunch", "veterinary-receipt-annual-checkup", "bookstore-receipt-summer-reads",
-]);
-
-export function exampleReviewedAt(slug: string): string {
-  return newest(
-    EXAMPLES_AUDIT_DEC07.has(slug) ? EXAMPLES_AUDIT_DEC07_UPDATED : null,
-    EXAMPLES_PLAIN_PROSE_UPDATED,
-    EXAMPLES_UPDATED,
-    EXAMPLES_NOV16.has(slug) ? LINKS_NOV16_UPDATED : null,
-    EXAMPLES_BRAND_LINKED.has(slug) ? EXAMPLES_BRAND_LINKED_UPDATED : null,
-    slug === "kroger-receipt-weekly-groceries" ? EXAMPLE_TEMPLATE_TITLE_UPDATED : null,
-    EXAMPLES_DROPPED.has(slug) ? EXAMPLES_DROPPED_UPDATED : null,
-    EXAMPLES_GROCERY_TAX.has(slug) ? EXAMPLES_GROCERY_TAX_UPDATED : null,
-    EXAMPLES_KEYWORDS_NOV25.has(slug) ? KEYWORDS_NOV25_UPDATED : null,
-    EXAMPLES_CLAIM_WORDING.has(slug) ? EXAMPLES_CLAIM_WORDING_UPDATED : null,
-  );
-}
-
-// 2026-12-02: the Walgreens example no longer says it is kept for an FSA
-// claim, and the childcare example's receipt is now one the daycare issues.
-const EXAMPLES_CLAIM_WORDING: ReadonlySet<string> = new Set([
-  "walgreens-receipt-pharmacy", "childcare-receipt-monthly",
-]);
-const EXAMPLES_CLAIM_WORDING_UPDATED = "2026-12-02";
-
-// 2026-11-16: the Kroger weekly-groceries example took "Template" into its
-// title and H1 (it owns "kroger receipt template"; app/examples/[slug]).
-const EXAMPLE_TEMPLATE_TITLE_UPDATED = "2026-11-16";
-export const GUIDES_UPDATED = "2026-08-20";
+// 2026-12-24: tips and service charges, cash back, SKU and UPC, and what a
+// receipt must show, taken in from four merged articles.
+export const GUIDES_UPDATED = CLEANUP_UPDATED;
 // /guides/receipt-legality — new on 2026-08-21. Its own constant so the new URL
 // carries a date newer than the IndexNow cron's last run and is actually
 // submitted, without restamping /guides/receipt-anatomy, which did not change.
@@ -993,12 +868,14 @@ export const GUIDES_UPDATED = "2026-08-20";
 // 2026-12-17: the California sentence (text and FAQ) now matches Civil Code
 // § 1499 — a debtor may require a written receipt — instead of "anyone who pays
 // money", which was broader than the statute.
-export const GUIDES_LEGALITY_UPDATED = "2026-12-17";
+// 2026-12-24: official receipts and receipts as evidence, from three merged articles.
+export const GUIDES_LEGALITY_UPDATED = CLEANUP_UPDATED;
 // /guides/receipt-requirements-by-country — new on 2026-12-22: what a receipt
 // or tax invoice must show in nine places, each rule read on the tax
 // authority's own page (Australia and India on 2026-12-17, the rest that
 // day). Its own constant, like the legality guide.
-export const GUIDES_BY_COUNTRY_UPDATED = "2026-12-22";
+// 2026-12-24: the Australia section links the invoice template.
+export const GUIDES_BY_COUNTRY_UPDATED = CLEANUP_UPDATED;
 // 2026-08-31: free-tier limits changed — see STATIC_UPDATED above.
 // 2026-12-07: source links are re-checked by a link-checking script; the
 // "monthly" promise is gone; "Responsible use" no longer lists replacing lost
@@ -1040,7 +917,8 @@ export const POLICY_UPDATED = "2026-12-07";
 // 2026-12-13: price wording, as RENEWAL_TERMS_UPDATED.
 // 2026-12-14: the intro says "a watermark", not "a small watermark"
 // (the mark is tiled across the receipt).
-export const CREATE_UPDATED = newest("2026-11-26", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07", RENEWAL_TERMS_UPDATED, "2026-12-14");
+// 2026-12-24: a section on using your own logo and the watermark.
+export const CREATE_UPDATED = newest(CLEANUP_UPDATED, "2026-11-26", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07", RENEWAL_TERMS_UPDATED, "2026-12-14");
 // 2026-10-13: lists the first-party measurement storage (mkc_* keys).
 // 2026-10-20: analytics section split by region — opt-in in the EEA/UK/CH,
 // on by default with Decline as the opt-out everywhere else.
@@ -1158,49 +1036,11 @@ export const TEMPLATES_INDEX_UPDATED = CLEANUP_UPDATED;
 export const GOOGLE_DOCS_TEMPLATES_UPDATED = CLEANUP_UPDATED;
 export const COMPARISONS_UPDATED = LAST_UPDATED;
 
-/**
- * When one comparison page was last reviewed.
- *
- * Read off the entry itself rather than kept in step by hand: re-checking a
- * single competitor should move that one page's sitemap date and no other, and
- * a shared constant cannot express that — it either restamps every comparison
- * or leaves the re-read one looking untouched. See brandReviewedAt, same rule.
- */
-export function compareReviewedAt(slug: string): string {
-  return newest(
-    COMPETITORS.find((c) => c.slug === slug)?.updated ?? COMPARISONS_UPDATED,
-    RENEWAL_TERMS_UPDATED,
-    COMPARE_COPY_UPDATED,
-    COMPARE_PREVIEW_UPDATED,
-    SELF_RANKING_REMOVED,
-    linksChangedNov16(`/compare/${slug}`) ? LINKS_NOV16_UPDATED : null,
-    // 2026-11-20: /compare/receiptbaker links the two other comparisons.
-    slug === "receiptbaker" ? "2026-11-20" : null,
-    // 2026-11-24: our pricing in the ReceiptFaker and ReceiptBaker answers no
-    // longer says Pro never renews.
-    slug === "receiptbaker" || slug === "receiptfaker" ? "2026-11-24" : null,
-    // 2026-12-07: the ReceiptFaker "Are these receipts legal?" answer no
-    // longer lists replacing a lost receipt.
-    slug === "receiptfaker" ? "2026-12-07" : null,
-    slug === "makereceipt" || slug === "receiptbaker" ? STORE_TEMPLATE_CLAIMS_FIXED : null,
-  );
-}
-
 // 2026-12-15: every comparison page and /alternatives stopped ranking Makecepeit
 // first: no "#1", "Wins" or "Best" titles, verdicts that say which tool fits
 // which need, and Receiptmakerly re-read on its own site. Visible copy on all
 // four pages, so their sitemap dates move; competitor review dates don't.
 const SELF_RANKING_REMOVED = "2026-12-15";
-
-// 2026-10-27: the Starbucks receipt preview on every comparison page lost its
-// generic heading and now prints its "Barista" line (see BRANDS_RECEIPT_UPDATED).
-const COMPARE_PREVIEW_UPDATED = "2026-10-27";
-
-// 2026-10-24: our own column, pricing card, closing CTA and FAQ answers on every
-// comparison page state the new paywall (watermarked download with no account,
-// watermark-free via Pro). Our copy, not a competitor re-check, so the visible
-// "Last reviewed" date does not move — only the sitemap date does.
-const COMPARE_COPY_UPDATED = "2026-10-24";
 
 /**
  * /alternatives renders every competitor's overview and pricing, so it is as
@@ -1210,6 +1050,9 @@ export function alternativesUpdated(): string {
   // ISO dates sort lexicographically, so the last one is the newest.
   const reviewed = COMPETITORS.map((c) => c.updated).sort();
   return newest(
+    // 2026-12-24: "which one fits" advice moved here from the merged comparison
+    // pages and articles.
+    CLEANUP_UPDATED,
     reviewed[reviewed.length - 1] ?? COMPARISONS_UPDATED,
     RENEWAL_TERMS_UPDATED,
     ALTERNATIVES_COPY_UPDATED,
@@ -1507,7 +1350,7 @@ function templateReviewedAtNov(t: ReceiptTemplate): string {
   const hub = hubbed && TEMPLATES_HUB_UPDATED > staffed ? TEMPLATES_HUB_UPDATED : staffed;
   const changed = TEMPLATES_NOV_DEPTH.has(t.slug) || TEMPLATES_INVOICE_HUB.has(t.slug);
   const deepened = changed && TEMPLATES_NOV_DEPTH_UPDATED > hub ? TEMPLATES_NOV_DEPTH_UPDATED : hub;
-  const linked = linksChangedNov16(`/templates/${t.slug}`) || examplesForTemplate(t.slug).length > 0;
+  const linked = linksChangedNov16(`/templates/${t.slug}`);
   return newest(deepened, linked ? LINKS_NOV16_UPDATED : null);
 }
 

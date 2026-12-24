@@ -20,7 +20,7 @@ export interface Source {
   publisher: string;
   url: string;
   /** Which rules this belongs to, when the claim is jurisdiction-specific. */
-  jurisdiction?: "US" | "US-CA" | "US-NY" | "US-WA" | "US-MA" | "US-TX" | "US-FL" | "US-IA" | "EU" | "UK" | "AU" | "CA" | "CA-ON" | "IN" | "NZ" | "SG" | "ZA";
+  jurisdiction?: "US" | "US-CA" | "US-NY" | "US-WA" | "US-MA" | "US-TX" | "US-FL" | "US-IA" | "EU" | "UK" | "AU" | "CA" | "CA-ON" | "IN" | "NZ" | "SG" | "ZA" | "PH";
   /** ISO date the URL was last checked and confirmed to say what we claim. */
   verifiedAt: string;
   /** Some legislature and standards sites reject automated requests (403 or a
@@ -602,6 +602,49 @@ export const SOURCES = S({
     verifiedAt: "2026-12-24",
     supports:
       "The commercial invoice is required for export and import clearance, and most countries accept the seller's own version.",
+  },
+
+  // ── Guides, 2026-12-24 ──────────────────────────────────────────────────
+  "cfpb-cash-back": {
+    id: "cfpb-cash-back",
+    title: "CFPB report finds large retail chains charging cash-back fees",
+    publisher: "Consumer Financial Protection Bureau",
+    url: "https://www.consumerfinance.gov/about-us/newsroom/cfpb-report-finds-large-retail-chains-charging-cash-back-fees-to-customers-using-debit-and-prepaid-cards/",
+    jurisdiction: "US",
+    verifiedAt: "2026-12-17",
+    botBlocked: true,
+    supports:
+      "Of eight large retailers sampled in 2024, Dollar General, Dollar Tree/Family Dollar and Kroger charged a fee for cash back on a debit purchase.",
+  },
+  "fre-803": {
+    id: "fre-803",
+    title: "Federal Rules of Evidence, Rule 803(6): Records of a Regularly Conducted Activity",
+    publisher: "Legal Information Institute, Cornell Law School",
+    url: "https://www.law.cornell.edu/rules/fre/rule_803",
+    jurisdiction: "US",
+    verifiedAt: "2026-12-24",
+    supports:
+      "A record made at or near the time by someone with knowledge, and kept as a regular practice of a business, is an exception to the hearsay rule.",
+  },
+  "fre-1003": {
+    id: "fre-1003",
+    title: "Federal Rules of Evidence, Rule 1003: Admissibility of Duplicates",
+    publisher: "Legal Information Institute, Cornell Law School",
+    url: "https://www.law.cornell.edu/rules/fre/rule_1003",
+    jurisdiction: "US",
+    verifiedAt: "2026-12-24",
+    supports:
+      "A duplicate is admissible to the same extent as the original unless a genuine question is raised about the original's authenticity or it would be unfair to admit it.",
+  },
+  "ph-ra-11976": {
+    id: "ph-ra-11976",
+    title: "Republic Act No. 11976 (Ease of Paying Taxes Act), section 237",
+    publisher: "The Lawphil Project",
+    url: "https://lawphil.net/statutes/repacts/ra2024/ra_11976_2024.html",
+    jurisdiction: "PH",
+    verifiedAt: "2026-12-24",
+    supports:
+      "Sellers of goods and of services issue registered sale or commercial invoices for sales of 500 pesos or more, or for any amount when the buyer asks.",
   },
 });
 

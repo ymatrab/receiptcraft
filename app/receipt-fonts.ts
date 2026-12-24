@@ -12,7 +12,7 @@
 //
 // So the library is now scoped to the route segments that can actually render
 // an arbitrary font — see components/receipt/ReceiptFontScope.tsx and the
-// layout.tsx in each of /create, /brands, /examples, /templates and /compare.
+// layout.tsx in each of /create, /brands and /templates.
 //
 // / and /pricing deliberately do NOT pull this in: their receipts are fixed
 // demo constants (DEMO_RECEIPT, WATERMARK_DEMO_DOC) that resolve to the base

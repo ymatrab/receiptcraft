@@ -240,8 +240,8 @@ const USE_CASES: {
     title: "You need a prop or a mockup",
     description:
       "Design comps, film and stage props, and app screenshots that need a filled-in sample receipt.",
-    href: "/examples",
-    cta: "See examples",
+    href: "/brands",
+    cta: "See store layouts",
   },
   {
     icon: "🔎",

@@ -51,6 +51,42 @@ const REVIEWED_LABEL = new Date(LAST_UPDATED).toLocaleDateString("en-US", {
   day: "numeric",
 });
 
+/** Tools with an article of their own. */
+const ARTICLES: Readonly<Record<string, string>> = {
+  makereceipt: "/blog/makereceipt-alternative",
+  receiptbaker: "/blog/receiptbaker-alternative",
+};
+
+/**
+ * Which tool fits which need, and what you give up by leaving each one. Moved
+ * here on 2026-12-24 from the comparison pages and alternative articles that
+ * merged into this page. Facts are those of lib/comparisons.ts, read on each
+ * tool's own site on 14 and 15 December 2026.
+ */
+const NEEDS: { need: string; pick: string }[] = [
+  { need: "One plain receipt, free, with no watermark", pick: "MakeReceipt's free templates, or ReceiptBaker, which is free and gives you a PNG." },
+  { need: "A phone app instead of a website", pick: "ExpressExpense. It has iOS and Android apps." },
+  { need: "Your own fonts, and receipts emailed from the tool", pick: "Receiptmakerly. There is no free plan, but it has a 14-day refund policy." },
+  { need: "The simplest form, with a store layout", pick: "ReceiptFaker. Its FAQ names PNG only, so look elsewhere if you need a PDF." },
+  { need: "A first draft written from one sentence", pick: "Makecepeit or ReceiptBaker. We include three AI drafts a month with a free account." },
+  { need: "A clean PDF for a few days, without a monthly plan", pick: "Makecepeit. Pro has a weekly plan at $3, which renews until you cancel it." },
+];
+
+const LEAVING: { name: string; body: string }[] = [
+  {
+    name: "Leaving ExpressExpense",
+    body: "You lose the mobile apps and gain visible prices. It offers one receipt style free and does not publish what the membership costs, so check the price on your account before you decide.",
+  },
+  {
+    name: "Leaving ReceiptFaker",
+    body: "You lose a very short form. The usual reasons to go are its price without a watermark, $16 a month or $70 a year, no PDF listed in its FAQ, and no AI drafting.",
+  },
+  {
+    name: "Leaving Receiptmakerly",
+    body: "You lose custom fonts and sending by email. It is a fair deal at $8.90 a month or $47 a year if you use it every week. If you need two receipts a year, a tool with a free plan costs less.",
+  },
+];
+
 export default function AlternativesPage() {
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -143,7 +179,7 @@ export default function AlternativesPage() {
             Each tool in brief
           </h2>
 
-          {/* Tracked competitors with full vs pages */}
+          {/* The three most-searched tools, from lib/comparisons.ts */}
           {COMPETITORS.map((c) => (
             <article
               key={c.slug}
@@ -176,12 +212,14 @@ export default function AlternativesPage() {
                 )}
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
-                <Link
-                  href={`/compare/${c.slug}`}
-                  className="inline-block rounded-full border border-slate-300 bg-white px-6 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
-                >
-                  {SITE.name} vs {c.name}
-                </Link>
+                {ARTICLES[c.slug] && (
+                  <Link
+                    href={ARTICLES[c.slug]}
+                    className="inline-block rounded-full border border-slate-300 bg-white px-6 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
+                  >
+                    {c.name} alternatives in detail
+                  </Link>
+                )}
                 <a
                   href={c.url}
                   target="_blank"
@@ -275,6 +313,34 @@ export default function AlternativesPage() {
           </article>
         </section>
 
+        {/* Which one fits */}
+        <section className="mt-16 max-w-3xl" aria-labelledby="fit-heading">
+          <h2 id="fit-heading" className="text-2xl font-bold text-slate-900">
+            Which one fits what you need
+          </h2>
+          <dl className="mt-6 divide-y divide-slate-200 border-y border-slate-200">
+            {NEEDS.map((n) => (
+              <div key={n.need} className="grid gap-1 py-4 sm:grid-cols-2 sm:gap-6">
+                <dt className="font-semibold text-slate-900">{n.need}</dt>
+                <dd className="leading-relaxed text-slate-600">{n.pick}</dd>
+              </div>
+            ))}
+          </dl>
+          <h3 className="mt-10 text-lg font-bold text-slate-900">
+            What you give up by switching
+          </h3>
+          {LEAVING.map((l) => (
+            <p key={l.name} className="mt-4 leading-relaxed text-slate-600">
+              <strong className="text-slate-900">{l.name}.</strong> {l.body}
+            </p>
+          ))}
+          <p className="mt-4 leading-relaxed text-slate-600">
+            Before you pay any of them, make one receipt all the way to the
+            download. That shows you the watermark, the file type and whether the
+            tool asks for an account at the last step.
+          </p>
+        </section>
+
         {/* How we compared */}
         <section className="mt-16 max-w-3xl" aria-labelledby="method-heading">
           <h2 id="method-heading" className="text-2xl font-bold text-slate-900">
@@ -303,7 +369,7 @@ export default function AlternativesPage() {
             We are the makers of {SITE.name}, so treat our judgement as
             interested. We list it last, label it as ours and don&apos;t rank
             the tools against each other; we name the things
-            competitors do better on their dedicated comparison pages, and we
+            competitors do better in the section above, and we
             don&apos;t claim a rival lacks a feature we couldn&apos;t confirm
             either way — those are marked as unconfirmed in the table above.
           </p>

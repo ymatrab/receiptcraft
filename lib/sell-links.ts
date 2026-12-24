@@ -7,7 +7,7 @@
  * /brands/uber. Each page keeps its own angle; a one-line link with the query
  * as its anchor tells the reader, and Google, which page owns the query.
  *
- * Sell page → sell page only (/brands, /templates, /examples). Never point one
+ * Sell page → sell page only (/brands, /templates). Never point one
  * of these at a /receipt-help or definition page: those are retrieval pages and
  * a sell page must not hand its visitors to them.
  */
@@ -19,9 +19,6 @@ export type SellLink = SellLinkPart[];
 /** Keyed by brand slug (/brands/[slug]). Sunoco → Costco and taxi → Uber
  *  live in lib/contextual-links.ts. */
 export const BRAND_SELL_LINKS: Readonly<Record<string, readonly SellLink[]>> = {
-  "planet-fitness": [
-    ["See a filled-in sample first: ", { href: "/examples/planet-fitness-receipt-membership", anchor: "Planet Fitness membership receipt example" }, "."],
-  ],
   "la-fitness": [
     ["Other gym receipts: the ", { href: "/brands/planet-fitness", anchor: "Planet Fitness receipt generator" }, "."],
   ],
@@ -54,18 +51,10 @@ export const TEMPLATE_SELL_LINKS: Readonly<Record<string, readonly SellLink[]>> 
       ", ",
       { href: "/templates/hardware-store-receipt", anchor: "hardware store receipt" },
       ", ",
-      { href: "/templates/electronics-store-receipt", anchor: "electronics store receipt" },
-      ", ",
       { href: "/templates/pet-store-receipt", anchor: "pet store receipt" },
       " or ",
       { href: "/templates/liquor-store-receipt", anchor: "liquor store receipt" },
       ".",
     ],
-  ],
-  "cleaning-service-receipt": [
-    ["Looking for a dry-cleaning ticket? Use the ", { href: "/templates/dry-cleaning-receipt", anchor: "dry cleaning receipt template" }, "."],
-  ],
-  "dry-cleaning-receipt": [
-    ["Running a house-cleaning service? Use the ", { href: "/templates/cleaning-service-receipt", anchor: "house cleaning receipt template" }, "."],
   ],
 };

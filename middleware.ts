@@ -3,6 +3,7 @@ import { updateSession } from "@/lib/supabase/middleware";
 import { supabaseConfigured } from "@/lib/supabase/config";
 import { isRemovedPost } from "@/lib/removed-posts";
 import { isRemovedPage } from "@/lib/retired-pages";
+import { mergedPageTarget } from "@/lib/merged-pages";
 
 /** Signed-in-only areas, gated here rather than inside the pages. */
 const PROTECTED = ["/account"];
@@ -30,6 +31,14 @@ export async function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
   const post = /^\/blog\/([a-z0-9-]+)\/?$/.exec(path);
   if ((post && isRemovedPost(post[1])) || isRemovedPage(path)) return gone();
+
+  // Pages merged into another one (lib/merged-pages.ts, 2026-12-24).
+  const merged = mergedPageTarget(path);
+  if (merged) {
+    const to = request.nextUrl.clone();
+    to.pathname = merged;
+    return NextResponse.redirect(to, 308);
+  }
 
   const { response, user } = await updateSession(request);
 

@@ -3,6 +3,7 @@ import type { ReceiptTemplate } from "./types";
 import type { SourceId } from "./sources";
 import { BRAND_TEMPLATES, BARE_HEAD_TERM } from "./brands";
 import { BLOCKED_LAYOUTS, REMOVED_TEMPLATES } from "./retired-pages";
+import { MERGED_TEMPLATES } from "./merged-pages";
 import { PLANS, formatPlanPrice, proWeeklyTerms } from "./plans";
 
 /** The cheapest way to a watermark-free download, as the page writes it ("$3"). */
@@ -1660,7 +1661,7 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
       "VAT receipts for business customers who reclaim VAT",
       "Simplified VAT invoices for sales up to £250",
       "Sole traders and small shops without a till",
-      "Replacing a VAT receipt a customer asks for later",
+      "Sending a VAT receipt a customer asks for after the sale",
     ],
     fields: [
       { name: "Seller's name and address", description: "Your trading name and business address." },
@@ -1690,8 +1691,18 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
         body:
           "A shop selling to the public does not have to hand every customer a VAT invoice. HMRC's guidance is that retailers provide one when the customer asks for it, which is usually a business customer who needs it to reclaim VAT. Keep a copy of every VAT receipt you issue: it is part of the records behind your VAT return.",
       },
+      {
+        heading: "A full VAT invoice, worked out",
+        body:
+          "A printer sells a VAT-registered café 2,000 flyers at £0.09, which is £180.00, and three hours of design at £45.00, which is £135.00. The net total is £315.00, VAT at 20% is £63.00 and the café pays £378.00. That is over £250, so the invoice also needs its number, the date of supply and the café's name and address.\n\nFor a single £96.00 order, a VAT receipt would do. The VAT inside a price that includes 20% is one sixth of it: £16.00.",
+      },
+      {
+        heading: "Mixed rates, and how long you have",
+        body:
+          "When a sale mixes rates, give the total for each rate separately. Printed books at 0% and stationery at 20% cannot share one VAT line. Add a tax line for each rate and put the matching flag on each item, and the template works out both.\n\n{cite:hmrc-vat-700-invoice-contents|HMRC} says you normally issue a VAT invoice within 30 days of the tax point. A pro forma, a statement or a delivery note is not a VAT invoice, so nobody can reclaim VAT with one. If the amount turns out wrong, send a {link:/templates/credit-note|credit note} and leave the first invoice as it is.",
+      },
     ],
-    sources: ["hmrc-vat-notice-700"],
+    sources: ["hmrc-vat-notice-700", "hmrc-vat-700-invoice-contents"],
     faqs: [
       {
         question: "What is a VAT receipt?",
@@ -1898,7 +1909,7 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
       {
         question: "What must an Ontario rent receipt include?",
         answer:
-          "At a minimum, the rental unit address, the tenant names, the amount and date of each payment, and what each payment was for.",
+          "At a minimum, the rental unit address, the tenant names, the amount and date of each payment and what it was for, the landlord's name, and the signature of the landlord or an authorized agent.",
       },
       {
         question: "Can a landlord charge for a rent receipt?",
@@ -3002,7 +3013,7 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
       {
         heading: "Which India template to use",
         body:
-          "Use this bill for goods and services you sell with GST. A rent receipt for HRA has its own format, with the landlord's PAN and a revenue stamp, in the India rent receipt template. A petrol pump bill, with the nozzle, rate per litre and vehicle number, has its own fuel bill template.",
+          "Use this bill for goods and services you sell with GST. A rent receipt for HRA has its own format, with the landlord's PAN and a revenue stamp, in the India part of the {link:/templates/rent-receipt|rent receipt template}. A petrol pump bill, with the nozzle, rate per litre and vehicle number, has its own fuel bill template.",
       },
       {
         heading: "Numbering bills through the year",
@@ -6430,7 +6441,9 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
  * into another stays in ALL_TEMPLATES, because the builder can still open its
  * layout from an old link.
  */
-export const TEMPLATES: ReceiptTemplate[] = ALL_TEMPLATES.filter((t) => !REMOVED_TEMPLATES.has(t.slug));
+export const TEMPLATES: ReceiptTemplate[] = ALL_TEMPLATES.filter(
+  (t) => !REMOVED_TEMPLATES.has(t.slug) && !MERGED_TEMPLATES.has(t.slug)
+);
 
 /** Any layout by slug, with or without a page. Not the ones in BLOCKED_LAYOUTS. */
 export function getTemplate(slug: string): ReceiptTemplate | undefined {

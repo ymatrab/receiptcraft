@@ -6,6 +6,7 @@ import { PLANS, formatPlanPrice } from "@/lib/plans";
 import { getAllPosts } from "@/lib/sanity/queries";
 import { SOURCES } from "@/lib/sources";
 import { LIVE_BRANDS, brandCategoryFor } from "@/lib/brands";
+import { LIVE_INTENT_PAGES } from "@/lib/intent-pages";
 import { byDemand } from "@/lib/topic-clusters";
 
 /** "a week" — Pro plans renew every period until cancelled (since 2026-11-24). */
@@ -91,7 +92,7 @@ ${templateLines}
 
 ${brandLines}
 
-Also available: real-world receipt examples by industry (${SITE.url}/examples), and lost-receipt help guides for 70+ major brands (${SITE.url}/receipt-help).
+Also available: lost-receipt help guides for ${LIVE_INTENT_PAGES.length} stores, written from each store's own help pages (${SITE.url}/receipt-help).
 
 ## Frequently asked questions
 

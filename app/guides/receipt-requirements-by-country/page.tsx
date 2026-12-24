@@ -370,10 +370,10 @@ export default function ReceiptRequirementsByCountryPage() {
         </p>
         <p className={p}>
           To make one,{" "}
-          <Link href="/templates/tax-invoice-australia" className={link}>
-            use the Australian tax invoice template
+          <Link href="/templates/invoice" className={link}>
+            open the invoice template
           </Link>
-          .
+          , rename the heading to TAX INVOICE and add your ABN.
         </p>
       </Country>
 

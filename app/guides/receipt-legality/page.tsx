@@ -37,6 +37,9 @@ const PAGE_SOURCES: SourceId[] = [
   "irs-pub-583",
   "irs-pub-1771",
   "fcra-1681c-g",
+  "ph-ra-11976",
+  "fre-803",
+  "fre-1003",
 ];
 
 const TITLE = "Is It Legal to Make a Receipt?";
@@ -222,6 +225,79 @@ export default function ReceiptLegalityPage() {
             id="irs-pub-1771"
             sentence="Charitable gifts have their own threshold: {source} requires a written acknowledgement for any single contribution of $250 or more, including a statement about whether anything was provided in return."
           />
+        </p>
+      </section>
+
+      <section className="mt-12" aria-labelledby="checklist-heading">
+        <h2 id="checklist-heading" className="text-2xl font-bold text-slate-900">
+          Is this receipt valid? Five things to check
+        </h2>
+        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-relaxed text-slate-600">
+          <li><strong className="text-slate-900">Who was paid.</strong> A business or a person you could contact, not only a logo.</li>
+          <li><strong className="text-slate-900">When.</strong> The date of the payment. If the paper was written later, it should say so.</li>
+          <li><strong className="text-slate-900">For what.</strong> &quot;Goods&quot; is weak. &quot;Two office chairs&quot; is enough.</li>
+          <li><strong className="text-slate-900">How much and how.</strong> The amount, any tax, and cash, card or transfer.</li>
+          <li><strong className="text-slate-900">That it came from the seller.</strong> The person who was paid issues the receipt, not the person who paid.</li>
+        </ol>
+        <p className="mt-4 leading-relaxed text-slate-600">
+          A signature is not on the list. In the United States an ordinary sales
+          receipt is good without one, though it helps on a handwritten receipt
+          for cash. A handwritten receipt is as valid as a printed one, and a PDF
+          is as valid as paper.
+        </p>
+      </section>
+
+      <section className="mt-12" aria-labelledby="official-heading">
+        <h2 id="official-heading" className="text-2xl font-bold text-slate-900">
+          What &quot;official receipt&quot; means
+        </h2>
+        <p className="mt-4 leading-relaxed text-slate-600">
+          When a US employer or landlord asks for an &quot;official receipt&quot;,
+          they mean the one the seller issued, as opposed to a card slip or a
+          note. No government office stamps it.
+        </p>
+        <p className="mt-4 leading-relaxed text-slate-600">
+          In some countries the words had a legal meaning. In the Philippines,
+          businesses that sold services used to issue registered Official
+          Receipts.{" "}
+          <CitedSentence
+            id="ph-ra-11976"
+            sentence="That changed with {source}: sellers of goods and of services now issue a registered invoice for sales of 500 pesos or more, or for any amount when the buyer asks."
+          />{" "}
+          Where a country registers its receipts, one made with a template cannot
+          stand in for a registered one. Our{" "}
+          <Link href="/guides/receipt-requirements-by-country" className="font-medium text-indigo-600 hover:underline">
+            country guide
+          </Link>{" "}
+          lists what nine tax authorities ask for.
+        </p>
+      </section>
+
+      <section className="mt-12" aria-labelledby="evidence-heading">
+        <h2 id="evidence-heading" className="text-2xl font-bold text-slate-900">
+          Can a receipt be used as evidence?
+        </h2>
+        <p className="mt-4 leading-relaxed text-slate-600">
+          <CitedSentence
+            id="fre-803"
+            sentence="Yes. In US federal courts, {source} lets in a record made at or near the time by someone who knew the facts, if the business keeps such records as a regular practice."
+          />{" "}
+          <CitedSentence
+            id="fre-1003"
+            sentence="A copy usually counts as much as the original: {source} allows a duplicate unless there is a real question about whether the original is genuine."
+          />{" "}
+          State courts have their own rules, and many are close to these.
+        </p>
+        <p className="mt-4 leading-relaxed text-slate-600">
+          A receipt shows that money was paid. It is not a contract: it rarely
+          says what was promised, by when, or what happens if it goes wrong. Keep
+          the agreement and the messages with it. Never correct a receipt by
+          writing over it, because an altered record is worth less than a missing
+          one. Our article on{" "}
+          <Link href="/blog/receipts-evidence-court" className="font-medium text-indigo-600 hover:underline">
+            receipts as evidence in court
+          </Link>{" "}
+          goes further.
         </p>
       </section>
 

@@ -35,6 +35,7 @@ const PAGE_SOURCES: SourceId[] = [
   "emvco-specs",
   "eu-vat-directive-226",
   "hmrc-vat-notice-700",
+  "cfpb-cash-back",
 ];
 
 /** Plain-text form of a cited sentence, for the JSON-LD description. */
@@ -144,7 +145,12 @@ const SECTIONS: Section[] = [
       },
       {
         term: "SKU / item number",
-        def: "A Stock Keeping Unit — the merchant's internal code for a specific product. It identifies exactly which item was sold, for returns, inventory and reordering.",
+        def: "A Stock Keeping Unit: the store's own code for a product. Each store invents its own, so the same shirt has a different SKU at two shops. It identifies exactly which item, size and color was sold, for returns, inventory and reordering.",
+      },
+      {
+        term: "UPC",
+        aka: "Universal Product Code",
+        def: "The 12-digit number under the barcode on the package. The manufacturer sets it, so it is the same in every store. Some tills print the UPC beside the item, others print the SKU, and warehouse clubs often print a short item number of their own.",
       },
       {
         term: "Subtotal",
@@ -179,6 +185,15 @@ const SECTIONS: Section[] = [
           id: "irs-rr-2012-18",
           sentence:
             "The distinction is not cosmetic: in {source} the IRS held that an automatic gratuity is a service charge rather than a tip, which changes how it is taxed and paid out.",
+        },
+      },
+      {
+        term: "Cash back",
+        def: "Cash a customer takes from the till during a debit card purchase. It is added after tax, so the card is charged for the goods and the cash together. It has nothing to do with the cash-back rewards a credit card pays.",
+        cite: {
+          id: "cfpb-cash-back",
+          sentence:
+            "Some stores charge for it, and the fee prints as its own line: {source}, which in 2024 named Dollar General, Dollar Tree/Family Dollar and Kroger.",
         },
       },
       {
@@ -395,6 +410,85 @@ export default function ReceiptAnatomyPage() {
           </dl>
         </section>
       ))}
+
+      <section className="mt-12 scroll-mt-24" aria-labelledby="needed-heading">
+        <h2 id="needed-heading" className="text-2xl font-bold text-slate-900">
+          Which parts a receipt really needs
+        </h2>
+        <p className="mt-4 leading-relaxed text-slate-600">
+          Most of the fields above are there for the store&apos;s own system. A
+          reader needs five: who was paid, the date, what was bought, how much,
+          and how it was paid. The barcode, the cashier&apos;s name, the terminal
+          ID, the survey and the return policy are useful but optional.
+        </p>
+        <p className="mt-4 leading-relaxed text-slate-600">
+          <CitedSentence
+            id="irs-pub-463"
+            sentence="Meals have a short list of their own. Under {source}, a restaurant receipt is enough for a business expense when it shows the restaurant's name and location, the number of people served, and the date and amount."
+          />{" "}
+          If you run a restaurant without a point-of-sale system, those are the
+          lines to get right first.
+        </p>
+      </section>
+
+      <section className="mt-12 scroll-mt-24" aria-labelledby="tip-heading">
+        <h2 id="tip-heading" className="text-2xl font-bold text-slate-900">
+          Tip or service charge? Ask who chose the amount
+        </h2>
+        <p className="mt-4 leading-relaxed text-slate-600">
+          If the customer was free to pay any amount, or nothing, it is a tip. If
+          the business set it, such as 18% for a party of eight, it is a service
+          charge, even when the bill calls it &quot;gratuity&quot;. The two belong
+          on separate lines, because one is the server&apos;s tip income and the
+          other is the business&apos;s revenue, which it may pay out as wages.
+        </p>
+        <div className="mt-5 overflow-x-auto">
+          <table className="w-full min-w-[420px] border-collapse text-left text-sm">
+            <caption className="sr-only">The same $100 bill with a tip and with a service charge</caption>
+            <thead>
+              <tr>
+                <th scope="col" className="border border-slate-300 bg-slate-50 px-3 py-2">Line</th>
+                <th scope="col" className="border border-slate-300 bg-slate-50 px-3 py-2">With a tip</th>
+                <th scope="col" className="border border-slate-300 bg-slate-50 px-3 py-2">With a service charge</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["Food and drink", "$100.00", "$100.00"],
+                ["Service charge (18%)", "none", "$18.00"],
+                ["Tax (8% of food and drink)", "$8.00", "$8.00"],
+                ["Tip, chosen by the guest", "$20.00", "blank"],
+                ["Total", "$128.00", "$126.00"],
+              ].map(([line, tip, charge]) => (
+                <tr key={line}>
+                  <th scope="row" className="border border-slate-300 px-3 py-2 font-medium text-slate-900">{line}</th>
+                  <td className="border border-slate-300 px-3 py-2 text-slate-700">{tip}</td>
+                  <td className="border border-slate-300 px-3 py-2 text-slate-700">{charge}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 leading-relaxed text-slate-600">
+          Some states also charge sales tax on a mandatory service charge, which
+          would raise the tax line in the last column. Check your state&apos;s
+          rule before you set it up.
+        </p>
+      </section>
+
+      <section className="mt-12 scroll-mt-24" aria-labelledby="cashback-heading">
+        <h2 id="cashback-heading" className="text-2xl font-bold text-slate-900">
+          How cash back changes the total
+        </h2>
+        <p className="mt-4 leading-relaxed text-slate-600">
+          Say the groceries come to $40.00 with tax and the customer asks for
+          $20.00 in cash. The receipt shows a total of $40.00, cash back of
+          $20.00, and $60.00 charged to the debit card. The bank statement shows
+          one payment of $60.00. That gap between the goods and the charge is
+          what makes people think they were billed twice. When you record the
+          expense, use the $40.00, since the other $20.00 is still your money.
+        </p>
+      </section>
 
       <SourceList
         ids={PAGE_SOURCES}

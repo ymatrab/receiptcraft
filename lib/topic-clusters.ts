@@ -12,10 +12,10 @@ import type { BrandCategory } from "./brand-categories";
 /** Template slugs grouped by topic. Every template in lib/templates.ts sits in exactly one group. */
 const TEMPLATE_GROUPS: string[][] = [
   // Food & drink
-  ["restaurant", "fast-food-receipt", "pizza-receipt", "coffee-shop", "bar", "catering-receipt"],
+  ["restaurant", "fast-food-receipt", "coffee-shop", "bar"],
   // Shops
   [
-    "grocery-store", "retail-store", "clothing-store-receipt", "electronics-store-receipt",
+    "grocery-store", "retail-store", "clothing-store-receipt",
     "hardware-store-receipt", "pet-store-receipt", "liquor-store-receipt", "florist-receipt",
   ],
   // Car & travel
@@ -27,19 +27,19 @@ const TEMPLATE_GROUPS: string[][] = [
   ["pharmacy", "medical-receipt", "dental-receipt", "veterinary-receipt", "superbill"],
   // Personal & home services
   [
-    "salon", "barber-receipt", "spa-receipt", "gym-membership-receipt", "dry-cleaning-receipt",
+    "salon", "spa-receipt", "gym-membership-receipt",
     "cleaning-service-receipt", "handyman-receipt", "tutoring-receipt", "childcare-receipt",
   ],
   // Payments & rent
   [
     "payment-receipt", "cash-receipt", "sales-receipt", "itemized-receipt", "email-receipt",
-    "donation-receipt", "rent-receipt", "rent-receipt-india", "rent-receipt-ontario", "vat-receipt",
+    "donation-receipt", "rent-receipt", "rent-receipt-ontario", "vat-receipt",
     "missing-receipt-form",
   ],
   // Invoices. The first slug is the group's hub (see GROUP_HUBS).
   [
     "invoice", "estimate", "proforma-invoice", "credit-note", "bill-format",
-    "tax-invoice-australia", "plumbing-invoice", "hvac-invoice", "billing-statement",
+    "plumbing-invoice", "hvac-invoice", "billing-statement",
   ],
 ];
 
@@ -101,7 +101,7 @@ const BRAND_TEMPLATES_OVERRIDE: Record<string, string[]> = {
   ),
   ...each(
     ["domino-s-pizza", "pizza-hut", "papa-john-s", "little-caesars", "marco-s-pizza", "blaze-pizza", "mod-pizza"],
-    ["pizza-receipt"],
+    ["restaurant"],
   ),
   ...each(["doordash", "uber-eats", "grubhub", "postmates", "deliveroo", "just-eat", "caviar"], ["restaurant"]),
   ...each(["instacart", "gopuff", "shipt"], ["grocery-store"]),
@@ -128,7 +128,7 @@ const BRAND_TEMPLATES_OVERRIDE: Record<string, string[]> = {
   ),
   ...each(
     ["best-buy", "apple-store", "gamestop", "microsoft-store", "micro-center", "newegg"],
-    ["electronics-store-receipt"],
+    ["retail-store"],
   ),
   ...each(
     ["home-depot", "lowe-s", "ace-hardware", "harbor-freight", "menards", "tractor-supply"],

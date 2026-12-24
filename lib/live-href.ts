@@ -1,5 +1,6 @@
 import { consolidationTarget } from "./consolidated-posts";
 import { isRemovedPost } from "./removed-posts";
+import { mergedPageTarget } from "./merged-pages";
 import { BLOCKED_LAYOUTS, isRemovedPage } from "./retired-pages";
 
 const OWN_ORIGIN = /^https?:\/\/(?:www\.)?makecepeit\.com(?=\/|$)/i;
@@ -27,6 +28,8 @@ export function liveHref(href: string): string | null {
     return slug && BLOCKED_LAYOUTS.has(slug) ? "/create" : href;
   }
   if (isRemovedPage(clean)) return null;
+  const merged = mergedPageTarget(clean);
+  if (merged) return liveHref(merged);
   const post = /^\/blog\/([a-z0-9-]+)$/.exec(clean)?.[1];
   if (post) {
     if (isRemovedPost(post)) return null;

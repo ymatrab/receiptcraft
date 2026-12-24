@@ -189,6 +189,25 @@ export default function ReceiptMakerGuide() {
         </p>
       </section>
 
+      <section aria-labelledby="logo-heading">
+        <h2 id="logo-heading" className="text-xl font-bold text-slate-900">
+          Your own logo, and the watermark
+        </h2>
+        <p className="mt-3 leading-relaxed">
+          Adding your logo is free. Open the header section and upload an image;
+          a dark logo on a plain background prints best, because a thermal-style
+          receipt is black on white. No logo file? Type the shop name into the
+          big logo text field and it prints as a wordmark. Use your own logo or
+          one you have permission to use.
+        </p>
+        <p className="mt-3 leading-relaxed">
+          The watermark is separate. Every free download carries one, with or
+          without a logo, so it suits a draft or a layout you want to show
+          someone. For receipts you hand to customers, Pro removes it from every
+          file, from {proWeeklyTerms()}.
+        </p>
+      </section>
+
       <section aria-labelledby="receipt-vs-invoice-heading">
         <h2 id="receipt-vs-invoice-heading" className="text-xl font-bold text-slate-900">
           Receipt vs invoice: which one do you need?
