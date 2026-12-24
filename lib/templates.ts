@@ -1264,6 +1264,7 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     ],
     sources: ["ca-ccr-3356", "ca-bar-wir"],
     defaults: {
+      hideTitle: true,
       businessName: "Precision Auto Care",
       addressLine1: "1500 Industrial Parkway",
       addressLine2: "Columbus, OH 43204",
@@ -1409,6 +1410,7 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
       },
     ],
     defaults: {
+      hideTitle: true,
       businessName: "Express Lube & Tire",
       addressLine1: "2210 Commerce Street",
       addressLine2: "Dallas, TX 75201",
@@ -6264,6 +6266,7 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     ],
     sources: ["tx-tdlr-towing", "ca-bar-wir"],
     defaults: {
+      hideTitle: true,
       businessName: "Rapid Response Towing",
       addressLine1: "640 Recovery Road",
       addressLine2: "Houston, TX 77003",
