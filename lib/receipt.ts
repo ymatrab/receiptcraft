@@ -311,7 +311,7 @@ function brandMetadata(template: ReceiptTemplate) {
     // A generic template is a category ("Sales receipt"), so naming it fits. A
     // brand's own receipt never prints "SALES RECEIPT" over the logo, and the
     // heading was one of the things marking ours as not the real thing.
-    hideTitle: BRAND_SLUGS.has(template.slug) || undefined,
+    hideTitle: BRAND_SLUGS.has(template.slug) || template.defaults.hideTitle || undefined,
     brandAccent: BRAND_ACCENTS[template.slug] ?? "#4f46e5",
     logoScale: LOGO_SCALE[template.slug] ?? 1,
     layoutSeed: hashSlug(template.slug),
