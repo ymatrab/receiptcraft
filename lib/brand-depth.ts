@@ -2288,4 +2288,316 @@ export const BRAND_DEPTH: Record<string, BrandDepth> = {
       { title: "Texas Comptroller: grocery and convenience stores", url: "https://comptroller.texas.gov/taxes/publications/96-280.php" },
     ],
   },
+  // 2026-12-24: the last 21 kept stores without a section.
+  "shake-shack": {
+    lines: [
+      { label: "ORDER 47", meaning: "The pickup number, printed large. It is a short daily number, so it is useful at the counter and little use later." },
+      { label: "Kiosk 3", meaning: "Where the order was taken. A kiosk prints its own number in place of a cashier's name." },
+      { label: "Name / Order Type", meaning: "The first name typed at the kiosk, and Dine In or To Go." },
+      { label: "Item lines", meaning: "Burgers, fries and shakes one by one. There are no combo prices, so a meal is always several lines." },
+      { label: "Tax", meaning: "New York City's 8.875%, which applies to restaurant food whether you eat in or take it away." },
+      { label: "VISA / Auth / Entry", meaning: "The masked card, the bank's approval code and how it was read: Contactless means tapped." },
+    ],
+    note: "A Shake Shack receipt from a kiosk has no cashier: the order number, your name and the order type do that job, and the text message about your order goes to the phone number you typed.",
+    sources: [
+      { title: "Shake Shack FAQ", url: "https://shakeshack.com/faq" },
+    ],
+  },
+  "dutch-bros": {
+    lines: [
+      { label: "DB742", meaning: "The shop's own code. The one on the template is invented." },
+      { label: "employee + LINE-BUSTER", meaning: "The broista who took the order and the handheld they used. Orders are often taken in the car line, not at the window." },
+      { label: "Order #", meaning: "The number for that visit. Attach a copy of the receipt if you message Dutch Bros about missing points." },
+      { label: "Drink lines", meaning: "Size first, then the drink. Extra shots or flavors change the price." },
+      { label: "Tax", meaning: "The sample uses 8.1%. Dutch Bros says points are not earned on taxes, tips or gift cards." },
+      { label: "Total", meaning: "Dutch Bros gives 3 points per $1 on qualifying purchases, and points expire 180 days after you earn them." },
+    ],
+    note: "A Dutch Bros receipt is short: a shop code, the broista, an order number and the drinks. It matters most for points, because Dutch Bros asks for a copy of the receipt when you forgot to scan.",
+    sources: [
+      { title: "Dutch Bros support: how points work", url: "https://www.dutchbros.com/support/articles/how-do-points-work/" },
+    ],
+  },
+  "aldi": {
+    lines: [
+      { label: "Number before each item", meaning: "ALDI's item number, printed ahead of a shortened name such as Wide Pan Wheat Brd." },
+      { label: "Bananas, 2.43 lb", meaning: "Loose produce prints as weight times the price per pound." },
+      { label: "B:Taxable", meaning: "The tax line. The sample applies one rate to the whole basket; Tennessee has a 4% state rate for food and 7% for most other goods, plus local tax, so set the rate for your own shop." },
+      { label: "T O T A L", meaning: "The amount paid, with the letters spaced out." },
+      { label: "PIN / Ref / Auth / AID", meaning: "The debit card record: masked number, reference, approval code and the chip's application ID." },
+      { label: "Tell ALDI", meaning: "The survey invitation, which prints under the payment." },
+    ],
+    note: "An ALDI receipt is plain: item numbers, short names, one spaced-out total and a long card block. ALDI asks for the receipt when you want a refund to the card you paid with; without it you get store credit.",
+    sources: [
+      { title: "ALDI Help Center", url: "https://help.aldi.us/" },
+      { title: "Tennessee Department of Revenue: sales tax rates", url: "https://revenue.support.tn.gov/hc/en-us/articles/360058139672-SUT-13-Sales-and-Use-Tax-Rates-Overview" },
+    ],
+  },
+  "netflix": {
+    lines: [
+      { label: "Invoice No.", meaning: "The number of that month's invoice. Each charge has its own." },
+      { label: "Email address", meaning: "The account the plan belongs to. There is no postal address for the customer." },
+      { label: "Service Period", meaning: "The month paid for, from the billing date to the day before the next one." },
+      { label: "Streaming Service", meaning: "One line for the plan. An ad-free or extra-member charge changes this line, not the layout." },
+      { label: "TAX TOTAL", meaning: "Netflix says sales tax isn't in the advertised price and is listed separately on the invoice. It depends on your billing zip code." },
+      { label: "Payment Date / Reference ID", meaning: "When the card was charged and the payment's own reference." },
+    ],
+    note: "A Netflix receipt is an invoice you open from Payment History, not an email you have to keep. Netflix shows one year of charges, so print older months before they drop off.",
+    sources: [
+      { title: "Netflix Help: payment history and invoices", url: "https://help.netflix.com/en/node/23551" },
+      { title: "Netflix Help: taxes on your membership", url: "https://help.netflix.com/en/node/50068" },
+    ],
+  },
+  "google-play": {
+    lines: [
+      { label: "You've made a purchase from…", meaning: "The developer who sold the app or item. Google Play took the payment." },
+      { label: "Order number: GPA.…", meaning: "Google Play order numbers start with GPA. This is the number support asks for." },
+      { label: "Your account", meaning: "The Google Account that paid. Google sends the email to that address, so check it first if you have several." },
+      { label: "Item (App name)", meaning: "What was bought, with the app it belongs to in brackets. That is how you tell two games' coins apart." },
+      { label: "Tax", meaning: "Added for your location and included in the total under it." },
+      { label: "Payment method", meaning: "The card's name and last four digits, or your Google Play balance." },
+    ],
+    note: "A Google Play receipt is an email, and the seller named in it is the app's developer. Google says every order also stays in your order history on Google Play and at payments.google.com.",
+    sources: [
+      { title: "Google Play Help: review your order history", url: "https://support.google.com/googleplay/answer/2850369?hl=en" },
+    ],
+  },
+  "airbnb": {
+    lines: [
+      { label: "Receipt ID", meaning: "The number of this receipt. Airbnb issues another one if a payment or refund follows, so a stay can have several." },
+      { label: "Confirmation code", meaning: "The reservation's code, starting with HM on the sample. It stays the same across all its receipts." },
+      { label: "$142.00 x 3 nights", meaning: "The nightly price times the nights, before any fee." },
+      { label: "Cleaning fee", meaning: "Set by the host and charged once per stay, not per night." },
+      { label: "Service fee", meaning: "Airbnb's own charge. Where a host uses the single-fee structure, Airbnb says guests pay none, and the line is missing." },
+      { label: "Occupancy taxes and fees", meaning: "Local taxes for the place where the home is, on one line. Set your own rate." },
+      { label: "Amount paid", meaning: "What has been charged so far. It is lower than the total when a stay is paid in parts." },
+    ],
+    note: "An Airbnb receipt separates what goes to the host, what Airbnb keeps and what is tax. For trips with a date change, check the receipt ID: the newest one has the final price.",
+    sources: [
+      { title: "Airbnb Help: how pricing works for homes", url: "https://www.airbnb.com/help/article/125" },
+    ],
+  },
+  "enterprise": {
+    lines: [
+      { label: "Rental Agreement #", meaning: "The number that identifies the rental. It is on the contract you signed at pickup as well." },
+      { label: "Pickup / Return", meaning: "Both branches with date and address. They differ on a one-way rental." },
+      { label: "Class Driven / Class Charged", meaning: "The car you had and the class you paid for. They differ after a free upgrade." },
+      { label: "Odometer and Fuel", meaning: "Miles out and in, and the tank in eighths. The sample returns with 7/8, one eighth less than it left with." },
+      { label: "Time & Distance", meaning: "Days and weeks at their own rate: here one week at $225 plus two days at $45." },
+      { label: "FL Surcharge Recovery", meaning: "Florida puts a $2.00 a day surcharge on rental cars for the first 30 days." },
+      { label: "Vehicle License Fee Recovery", meaning: "A daily charge Enterprise uses to recover the cost of registering and licensing its cars." },
+      { label: "Subject to audit / Amount Due", meaning: "The bill can still be corrected after return. $0.00 due means the card covered it all." },
+    ],
+    note: "An Enterprise receipt is the closed rental agreement: the car, miles and fuel first, then the time charge, then each fee by the day. Check the days first, since most of the fees multiply by them.",
+    sources: [
+      { title: "Florida Department of Revenue: rental car surcharge", url: "https://floridarevenue.com/taxes/taxesfees/Pages/solid_waste.aspx" },
+    ],
+  },
+  "quiktrip": {
+    lines: [
+      { label: "QuikTrip # + address", meaning: "The store number. The one on the template is a placeholder." },
+      { label: "Cashier / Reg", meaning: "The till and the person, by number." },
+      { label: "QT KITCHENS items", meaning: "Food made in the store's own kitchen, listed in capitals with packaged snacks." },
+      { label: "TAX", meaning: "One rate on the sample's basket. Whether snacks and drinks are taxed depends on the state, so check yours." },
+      { label: "Card + approval", meaning: "The masked debit card and its approval code." },
+      { label: "Barcode", meaning: "Identifies the transaction when a clerk scans it." },
+    ],
+    note: "This is a receipt from inside a QuikTrip store. A pump receipt is laid out differently, with the pump, grade, gallons and price per gallon; use the gas station template for that one.",
+  },
+  "amc-theatres": {
+    lines: [
+      { label: "Movie / Showtime / Auditorium", meaning: "The showing you booked, with the premium format in the auditorium name, such as IMAX." },
+      { label: "Seats", meaning: "The reserved seats. There is one ticket for each." },
+      { label: "Adult Ticket", meaning: "The price per person, before the online fee." },
+      { label: "Convenience Fee", meaning: "Charged per ticket on online orders. AMC says it isn't refundable, and that A-List and Premiere members don't pay it." },
+      { label: "Popcorn and drinks", meaning: "Food ordered ahead is on the same receipt as the tickets." },
+      { label: "Order # / AMC Stubs", meaning: "The order number and the masked member number, where the tickets are also saved." },
+      { label: "QR code", meaning: "What the usher scans at the door." },
+    ],
+    note: "An AMC order confirmation is both the receipt and the ticket. AMC says online orders can be refunded before the printed showtime from your account or the confirmation email; tickets bought at the theatre go back in person.",
+    sources: [
+      { title: "AMC FAQ: tickets and convenience fee", url: "https://www.amctheatres.com/faqs/tickets-and-passes/ticketing/what-is-the-convenience-fee-for-and-can-it-be-refu" },
+      { title: "AMC FAQ: movie tickets", url: "https://www.amctheatres.com/faqs/movie-tickets" },
+    ],
+  },
+  "qdoba": {
+    lines: [
+      { label: "TM… / Host / Check #", meaning: "The terminal, who rang it up and the check number." },
+      { label: "Entrée first, protein second", meaning: "Burrito Chicken and Bowl Beef Brisket: the dish, then the filling, because the filling sets the price." },
+      { label: "Complete Your Meal", meaning: "The add-on that turns an entrée into a meal, charged as its own line." },
+      { label: "Loyalty Reward", meaning: "A reward redeemed on this order. It comes off before the subtotal, so tax is worked out on the lower amount." },
+      { label: "TO GO Total", meaning: "The total with the order type in its name." },
+      { label: "Claim code", meaning: "On a restaurant receipt QDOBA prints a rewards code at the bottom. If you forgot to scan, type it under Claim your points in the app. The template leaves it out." },
+    ],
+    note: "A QDOBA receipt is worth keeping until your points show up: the code at the bottom is how you claim them afterwards. QDOBA says catering receipts don't carry one, so those go by email.",
+    sources: [
+      { title: "QDOBA Rewards FAQ", url: "https://www.qdoba.com/rewards-faq" },
+    ],
+  },
+  "bojangles": {
+    lines: [
+      { label: "Drive Thru", meaning: "The order type, printed first." },
+      { label: "Cashier / Check", meaning: "The person at the window and the check number." },
+      { label: "Bo- items", meaning: "House names: a 2-piece combo, the Cajun Filet Biscuit and the Bo-Berry Biscuit." },
+      { label: "Tax", meaning: "The sample uses 8.25%. Set the rate for your own town." },
+      { label: "Cash Tender / Change", meaning: "The cash handed over and what came back. A card order shows the card instead." },
+      { label: "Survey Code", meaning: "19 digits in five groups. The survey site asks for them, so the invitation is useless without the receipt." },
+    ],
+    note: "The survey text takes up half of a Bojangles receipt. For points, the receipt doesn't help: Bojangles says only orders placed signed in on its site or app earn them, and receipts can't be sent in later.",
+    sources: [
+      { title: "Bojangles guest survey", url: "https://www.bojangleslistens.com/" },
+      { title: "Bojangles terms of use", url: "https://bojangles.com/terms-of-use/" },
+    ],
+  },
+  "blaze-pizza": {
+    lines: [
+      { label: "Order + Name", meaning: "The number and the first name called when the pizza leaves the oven." },
+      { label: "Dine In", meaning: "The order type." },
+      { label: "Build Your Own Pizza", meaning: "One flat line. The toppings you pick don't print or add up one by one." },
+      { label: "Red Vine Pizza", meaning: "A signature pizza, listed by name instead of as a build-your-own." },
+      { label: "Tax", meaning: "Pasadena's rate on the sample, 10.25%. Change it to yours." },
+      { label: "Card Type / Entry / Auth", meaning: "The card network, how it was read, and the approval code." },
+    ],
+    note: "A Blaze receipt is shorter than the order was, because toppings don't get lines. Blaze Rewards credits orders made in the app or with a registered card; for any other payment you upload the receipt in the app.",
+    sources: [
+      { title: "Blaze Rewards", url: "https://www.blazepizza.com/rewards" },
+    ],
+  },
+  "stop-shop": {
+    lines: [
+      { label: "SS and NP", meaning: "Store brands: SS for Stop & Shop and NP for Nature's Promise." },
+      { label: "Weight lines", meaning: "Produce prints as pounds times the price per pound." },
+      { label: "BOTTLE DEPOSIT", meaning: "5 cents a can, charged apart from the drink: 12 cans add $0.60." },
+      { label: "T", meaning: "Marks a taxable item. Massachusetts taxes the paper towels and detergent at 6.25% and leaves groceries untaxed." },
+      { label: "Card savings", meaning: "The sale price given with the store card, taken off under the item." },
+      { label: "TAX 6.25%", meaning: "Worked out on the two T items only, not on the whole basket." },
+      { label: "GO Rewards", meaning: "The points program. Stop & Shop says points can go toward groceries or gas and expire at the end of the following month." },
+    ],
+    note: "On a Stop & Shop receipt, add up only the T lines to check the tax. Keep it for 30 days: Stop & Shop says a refund with the receipt goes back to how you paid, and one with no receipt becomes store credit.",
+    sources: [
+      { title: "Stop & Shop: money-back guarantee", url: "https://stopandshop.com/pages/money-back-guarantee" },
+      { title: "Stop & Shop GO Rewards", url: "https://stopandshop.com/rewards" },
+      { title: "Massachusetts: sales and use tax", url: "https://www.mass.gov/guides/sales-and-use-tax" },
+    ],
+  },
+  "dollar-general": {
+    lines: [
+      { label: "STORE # / REG / CASHIER", meaning: "Which store, till and person. The store number is what customer service asks for first." },
+      { label: "DG HOME, CLOVER VALLEY", meaning: "Dollar General's own brands, mixed in with names such as Clorox and Lay's." },
+      { label: "T", meaning: "Marks a taxed item." },
+      { label: "TAX", meaning: "The sample charges one 9.75% rate on every line. Tennessee has a lower state rate for food, 4% against 7%, so a real basket there splits in two." },
+      { label: "CASH / CHANGE", meaning: "Two twenties given, and the change." },
+      { label: "Barcode", meaning: "Scanned to pull up the sale. For app orders, Dollar General says the barcode in your order details can be used as the receipt." },
+    ],
+    note: "A Dollar General receipt is a plain till slip with the store number doing most of the work. DoorDash orders are different: Dollar General says its stores can't refund against a DoorDash receipt.",
+    sources: [
+      { title: "Dollar General: DG brands and refunds", url: "https://www.dollargeneral.com/c/dg-brands" },
+      { title: "Tennessee Department of Revenue: sales tax rates", url: "https://revenue.support.tn.gov/hc/en-us/articles/360058139672-SUT-13-Sales-and-Use-Tax-Rates-Overview" },
+    ],
+  },
+  "burlington": {
+    lines: [
+      { label: "Barcode at the top", meaning: "The sale's barcode comes before the items, where most stores put it last." },
+      { label: "Trans. / Store / Reg.", meaning: "The three numbers that identify the sale, plus the cashier." },
+      { label: "Number first, then item", meaning: "The style number comes ahead of a short, cut-down description." },
+      { label: "Store Coupon 20.00%", meaning: "Taken off under each item, then added up as Total Discount." },
+      { label: "Subtotal", meaning: "Already after the coupon, so it is less than the shelf prices add up to." },
+      { label: "CVM / Entry", meaning: "How the card was checked and read: here a PIN and a contactless tap (CTLS)." },
+      { label: "Items sold", meaning: "The count of pieces, handy for checking the bag." },
+    ],
+    note: "Burlington's short descriptions make the style number the part to match to a tag. Burlington's return page asks for the original receipt within 30 days; after that a return with a receipt becomes a merchandise credit.",
+    sources: [
+      { title: "Burlington: return policy", url: "https://www.burlington.com/helpcenter/return-policy" },
+    ],
+  },
+  "harbor-freight": {
+    lines: [
+      { label: "Five-digit number", meaning: "The item number, printed before the name. It finds the same tool in the manual and on the website." },
+      { label: "PITTSBURGH, HERCULES", meaning: "Harbor Freight's own brands, listed like any other maker." },
+      { label: "COUPON SAVINGS", meaning: "A coupon under the tool it applies to." },
+      { label: "SALES TAX", meaning: "Worked out after the coupons." },
+      { label: "YOU SAVED", meaning: "All the coupon savings added together." },
+      { label: "Store / Reg / Cashier", meaning: "The till details used to look up the sale." },
+    ],
+    note: "A Harbor Freight receipt is worth filing with the manual. Harbor Freight gives 90 days for returns, may charge a 20% restocking fee on some, and says its hand tools are guaranteed for life to the original buyer.",
+    sources: [
+      { title: "Harbor Freight: returns and exchanges", url: "https://m.harborfreight.com/customer-service-return-exchange.html" },
+      { title: "Harbor Freight: terms and conditions", url: "https://www.harborfreight.com/terms-and-conditions" },
+    ],
+  },
+  "circle-k": {
+    lines: [
+      { label: "Order Number", meaning: "The sale's number, at the very top." },
+      { label: "Circle K + 7 digits", meaning: "The site number, which identifies the store." },
+      { label: "Register:1 + name", meaning: "The till, then the clerk's last initial and first name." },
+      { label: "POLAR POP, HOT PKT", meaning: "The fountain drink and shortened product names. CK marks Circle K's own brand." },
+      { label: "Sub. Total / Tax / TOTAL", meaning: "The sum, with 8.1% tax on the sample. Food and drinks are taxed differently by state." },
+      { label: "Use Fuel Rate $.18", meaning: "A fuel message in dollars per gallon. Circle K's Inner Circle members get a per-gallon discount that depends on their status." },
+    ],
+    note: "This Circle K sample is a store sale with no fuel on it, so there are no gallons or pump number. For a fill-up, use the gas station template, which has those lines.",
+    sources: [
+      { title: "Circle K: Inner Circle terms", url: "https://www.circlek.com/inner-circle/terms-and-conditions" },
+    ],
+  },
+  "motel-6": {
+    lines: [
+      { label: "Guest Folio", meaning: "The hotel word for the bill of one room." },
+      { label: "Room / Confirmation #", meaning: "The room you had and the reservation number. You need the second to find the stay online." },
+      { label: "Arrival / Departure / Nights", meaning: "The nights are what is charged, not the days: two days apart is two nights." },
+      { label: "Room Charge", meaning: "The nightly rate times the nights." },
+      { label: "State Occupancy Tax", meaning: "Texas charges 6% on hotel rooms." },
+      { label: "City Occupancy Tax", meaning: "Local hotel tax on top, generally up to 7% in Texas. The sample uses the full 7%." },
+      { label: "Balance Due", meaning: "$0.00 once the card has been charged." },
+    ],
+    note: "A Motel 6 folio is short because there is little to add to the room. Motel 6 says receipts are available online through its reservation lookup, using your name with the confirmation or card number.",
+    sources: [
+      { title: "Motel 6: find a reservation", url: "https://www.motel6.com/pages/find-reservation/" },
+      { title: "Texas Comptroller: hotel occupancy tax", url: "https://comptroller.texas.gov/taxes/hotel/" },
+    ],
+  },
+  "hampton-inn": {
+    lines: [
+      { label: "Room No 312/K1", meaning: "The room and its type: K1 is one king bed." },
+      { label: "Adult/Child", meaning: "Guests registered in the room, 1/0 for one adult." },
+      { label: "HH #", meaning: "The Hilton Honors number. If it is missing or wrong, the stay won't show up in your account." },
+      { label: "Folio No", meaning: "The bill's own number. The letter at the end tells apart several folios for one stay." },
+      { label: "GUEST ROOM", meaning: "The nightly rate, once for each night." },
+      { label: "Two tax lines", meaning: "Sales tax and the city's occupancy tax are listed apart. Both are worked out on the room rate." },
+      { label: "**BALANCE** / APPR CODE", meaning: "Zero after payment, with the card's approval code below." },
+    ],
+    note: "A Hampton Inn receipt is a Hilton folio. Hilton says you can open past receipts for up to 12 months in your account or the app; guests who aren't members ask the hotel.",
+    sources: [
+      { title: "Hilton Help: get a copy of your stay receipt", url: "https://www.hilton.com/en/help-center/reservations/how-to-get-a-copy-of-your-stay-receipt/" },
+    ],
+  },
+  "vrbo": {
+    lines: [
+      { label: "Reservation ID", meaning: "Starts with HA on the sample. It is the number to quote to Vrbo or the host." },
+      { label: "Property ID", meaning: "The listing's number, which stays the same for every guest." },
+      { label: "Nightly rate", meaning: "Three nights at $189, before fees." },
+      { label: "Cleaning fee", meaning: "A one-time charge set by the host." },
+      { label: "Service fee", meaning: "The part paid to Vrbo itself. Vrbo has a separate invoice for it to download." },
+      { label: "Taxes", meaning: "Lodging taxes for the property's location." },
+      { label: "Amount paid", meaning: "What has been charged so far on this reservation." },
+    ],
+    note: "A Vrbo receipt covers two sellers: the host for the stay and Vrbo for the service fee. Vrbo says it can invoice only its own fee, so ask the host if you need an invoice for the rent.",
+    sources: [
+      { title: "Vrbo Help: view reservation receipt", url: "https://help.vrbo.com/articles/How-can-I-get-a-receipt-for-my-reservation" },
+    ],
+  },
+  "didi": {
+    lines: [
+      { label: "Servicio", meaning: "The type of ride, here DiDi Express." },
+      { label: "Origen / Destino", meaning: "Where the trip started and ended, by neighborhood." },
+      { label: "Distancia / Duración", meaning: "The kilometres and minutes the fare is worked out from." },
+      { label: "Tarifa base", meaning: "The base fare, the same for a short or a long trip." },
+      { label: "Costo por kilómetro", meaning: "The distance times the price per kilometre: 9.2 km on the sample." },
+      { label: "Costo por duración", meaning: "The minutes times the price per minute, so slow traffic costs more." },
+      { label: "Cuota de solicitud", meaning: "The booking fee." },
+      { label: "Método de pago", meaning: "Cash or the card's last four digits." },
+    ],
+    note: "A DiDi receipt from Mexico is in Spanish and in pesos. DiDi says fares come from the distance, the time and a base fare; the per-kilometre and per-minute prices on the template are examples, as they change by city.",
+    sources: [
+      { title: "DiDi México: how fares are calculated (Spanish)", url: "https://web.didiglobal.com/mx/centro-de-ayuda/como-se-calculan-las-tarifas/" },
+    ],
+  },
 };

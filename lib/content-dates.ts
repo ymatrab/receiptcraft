@@ -1,3 +1,4 @@
+import { BRAND_COPY } from "@/lib/brand-copy";
 import type { ReceiptTemplate } from "./types";
 import { getTemplate, sourcedFigure } from "./templates";
 import { BRAND_SPECS } from "./brand-specs";
@@ -696,6 +697,14 @@ const BRANDS_DEPTH_DEC22: ReadonlySet<string> = new Set([
 ]);
 const BRANDS_DEPTH_DEC22_UPDATED = "2026-12-22";
 
+// 2026-12-24: the last 21 "How to read" sections, and own intros in place of
+// the shared pool (lib/brand-copy.ts).
+const BRANDS_DEC24: ReadonlySet<string> = new Set([
+  ...Object.keys(BRAND_COPY),
+  "shake-shack", "dutch-bros", "aldi", "netflix", "google-play", "airbnb", "enterprise", "quiktrip", "amc-theatres", "qdoba", "bojangles", "blaze-pizza", "stop-shop", "dollar-general", "burlington", "harbor-freight", "circle-k", "motel-6", "hampton-inn", "vrbo", "didi",
+]);
+const BRANDS_DEC24_UPDATED = "2026-12-24";
+
 // 2026-12-02: Walgreens lost its "FSA/HSA documentation" use; health items
 // are now kept apart for your own records, not for a claim.
 const WALGREENS_CLAIM_WORDING_UPDATED = "2026-12-02";
@@ -762,6 +771,7 @@ export function brandReviewedAt(slug: string): string {
     slug === "kfc" ? KFC_SURVEY_LINK_UPDATED : null,
     slug === "walmart" ? WALMART_PRINT_UPDATED : null,
     BRANDS_DEPTH_NOV28.has(slug) ? BRANDS_DEPTH_NOV28_UPDATED : null,
+    BRANDS_DEC24.has(slug) ? BRANDS_DEC24_UPDATED : null,
     BRANDS_DEPTH_DEC22.has(slug) ? BRANDS_DEPTH_DEC22_UPDATED : null,
     BRANDS_PASS_WORDING.has(slug) ? PASS_WORDING_UPDATED : null,
     BRANDS_RENEWAL_UPDATED,

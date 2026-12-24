@@ -1,3 +1,4 @@
+import { BRAND_COPY } from "@/lib/brand-copy";
 import { PLANS, formatPlanPrice, proWeeklyTerms } from "@/lib/plans";
 import type { LineItem, ReceiptTemplate } from "./types";
 import { WIKIMEDIA_LOGOS } from "./brand-logos";
@@ -5546,6 +5547,7 @@ function makeBrand(s: BrandSeed): ReceiptTemplate {
       items,
     },
     ...SEED_COPY[s.slug],
+    ...BRAND_COPY[s.slug],
   };
 }
 
@@ -5964,7 +5966,7 @@ export const BRAND_TEMPLATES: ReceiptTemplate[] = [...HAND_BRANDS, ...GENERATED_
     TITLE_KEEPS_FREE.has(t.slug) ? t.seoTitle : stripFree(t.seoTitle),
     t.shortName
   );
-  return { ...t, defaults: withSpec(t), seoTitle, seoDescription: fitSeoDescription(t.seoDescription) };
+  return { ...t, defaults: withSpec(t), seoTitle, seoDescription: BRAND_COPY[t.slug]?.seoDescription ?? fitSeoDescription(t.seoDescription) };
 });
 
 /**
