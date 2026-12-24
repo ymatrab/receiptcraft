@@ -634,7 +634,7 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
       {
         heading: "Receipts for cash passengers",
         body:
-          "A card payment leaves a trace and a cash fare does not, so the receipt is the only record either side has. Number your receipts in order and keep a copy of each one. The run of numbers doubles as your list of the day's takings, and it answers a passenger who rings the next week about a bag left on the back seat.\n\nRides booked in an app are different. Uber and Lyft send their own trip receipt, and that is the one a passenger should keep. Our {link:/receipt-help/uber|guide to finding an Uber receipt} shows where it is.",
+          "A card payment leaves a trace and a cash fare does not, so the receipt is the only record either side has. Number your receipts in order and keep a copy of each one. The run of numbers doubles as your list of the day's takings, and it answers a passenger who rings the next week about a bag left on the back seat.\n\nRides booked in an app are different. Uber and Lyft send their own trip receipt, and that is the one a passenger should keep, so you do not need to write another.",
       },
     ],
     faqs: [

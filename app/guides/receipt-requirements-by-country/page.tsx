@@ -259,9 +259,9 @@ export default function ReceiptRequirementsByCountryPage() {
           <li>What was bought: the essential character of the expense</li>
         </ul>
         <p className={p}>
-          For a checklist of every element, see{" "}
-          <Link href="/blog/what-makes-a-receipt-valid" className={link}>
-            what makes a receipt valid
+          For what gives a receipt weight as evidence, see{" "}
+          <Link href="/guides/receipt-legality" className={link}>
+            receipts and the law
           </Link>
           .
         </p>
@@ -292,11 +292,7 @@ export default function ReceiptRequirementsByCountryPage() {
           exempt items.
         </p>
         <p className={p}>
-          HMRC&apos;s rules are covered in more detail in{" "}
-          <Link href="/blog/vat-invoice-requirements-uk" className={link}>
-            VAT invoice requirements in the UK
-          </Link>
-          . To make one,{" "}
+          To make one,{" "}
           <Link href="/templates/vat-receipt" className={link}>
             use the VAT receipt template
           </Link>
