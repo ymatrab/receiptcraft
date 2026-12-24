@@ -57,6 +57,7 @@ function core(): MetadataRoute.Sitemap {
     { url: `${SITE.url}/guides/receipt-anatomy`, lastModified: d(C.GUIDES_UPDATED) },
     { url: `${SITE.url}/guides/receipt-legality`, lastModified: d(C.GUIDES_LEGALITY_UPDATED) },
     { url: `${SITE.url}/guides/receipt-requirements-by-country`, lastModified: d(C.GUIDES_BY_COUNTRY_UPDATED) },
+    { url: `${SITE.url}/guides/lost-receipt-statistics`, lastModified: d(C.LOST_RECEIPT_STUDY_UPDATED) },
     { url: `${SITE.url}/templates`, lastModified: d(C.TEMPLATES_INDEX_UPDATED) },
     { url: `${SITE.url}/templates/google-docs`, lastModified: d(C.GOOGLE_DOCS_TEMPLATES_UPDATED) },
     { url: `${SITE.url}/receipt-help`, lastModified: d(C.INTENT_INDEX_UPDATED) },

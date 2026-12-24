@@ -15,7 +15,7 @@ const aboutJsonLd = {
   name: `About ${SITE.name}`,
   url: `${SITE.url}/about`,
   description:
-    "About Makecepeit — a free, privacy-first online receipt maker built by a small team with small-business bookkeeping and expense-reporting experience.",
+    "About Makecepeit — a free, privacy-first online receipt maker built and maintained by YUMA TECHNOLOGIES LLC.",
   publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
 };
 
@@ -31,8 +31,8 @@ export default function AboutPage() {
       <div className="mt-8 space-y-6 leading-relaxed text-slate-600">
         <p>
           {SITE.name} is a free online receipt maker built around three ideas:
-          it should be <strong className="text-slate-900">fast</strong> (a finished receipt in under a
-          minute), <strong className="text-slate-900">honest</strong> (build and download with no
+          it should be <strong className="text-slate-900">fast</strong> (pick a template, fill
+          it in, download), <strong className="text-slate-900">honest</strong> (build and download with no
           sign-up — free downloads carry a watermark, and an optional Pro plan removes
           it; no trial walls, no hidden fees, and cancelling takes one click), and{" "}
           <strong className="text-slate-900">private</strong> (the builder runs in your browser, so
@@ -96,12 +96,11 @@ export default function AboutPage() {
           </div>
         </div>
         <p>
-          We ship improvements weekly, and you can always reach us at{" "}
+          You can always reach us at{" "}
           <a href={`mailto:${SITE.email}`} className="font-medium text-indigo-600 hover:underline">
             {SITE.email}
           </a>
-          . If something looks wrong or a template is missing, tell us — most
-          template requests ship within days.
+          . If something looks wrong or a template is missing, tell us.
         </p>
       </div>
 

@@ -80,11 +80,13 @@ export const CONTACT_UPDATED = "2026-11-20";
 // 2026-11-24: auto-renewing plans for new buyers — copy no longer says Pro "never renews".
 // 2026-12-06: no longer offers "replacing lost or faded receipts" or "expense
 // documentation" as uses; says a made receipt is not proof of purchase.
-export const ABOUT_UPDATED = "2026-12-06";
+// 2026-12-24: dropped speed and shipping-time promises nobody had measured.
+export const ABOUT_UPDATED = "2026-12-24";
 // 2026-10-24: the calculator's footer note said an account is needed to
 // download; downloading no longer needs one. /tools/receipt-calculator only —
 // CONTENT_UPDATED also stamps the split-payment checker, which did not change.
-export const RECEIPT_CALCULATOR_UPDATED = "2026-10-24";
+// 2026-12-24: "a tip is not itself taxed" now says a voluntary tip.
+export const RECEIPT_CALCULATOR_UPDATED = "2026-12-24";
 // 2026-08-29: /tools/receipt-calculator stopped saying an account is needed
 // "only to download" — the AI generator needs one too. /tools and the other
 // calculator did not change, but they share this constant and the text sits in
@@ -95,7 +97,8 @@ export const CONTENT_UPDATED = "2026-08-29";
 // own constant because CONTENT_UPDATED also stamps the two calculators, and
 // neither of them changed.
 // 2026-12-14: the "Receipt maths" heading became "Receipt math" (US English).
-export const TOOLS_INDEX_UPDATED = "2026-12-14";
+// 2026-12-24: the tip line now says a voluntary tip is not taxed.
+export const TOOLS_INDEX_UPDATED = "2026-12-24";
 // 2026-09-01: /privacy gained a paragraph on first-party product analytics —
 // the events the site now records in our own database (sign-ups, downloads, AI
 // generations) and links to a signed-in account. Its own constant because
@@ -829,7 +832,8 @@ const linksChangedNov16 = (path: string) => contextLinksFor(path).length > 0;
 
 // 2026-11-16: /authors links /about from its body. Its own constant because
 // STATIC_UPDATED also stamps /blog and /contact, which did not change.
-export const AUTHORS_UPDATED = "2026-11-16";
+// 2026-12-24: "hands-on experience" replaced by how the pages are actually made.
+export const AUTHORS_UPDATED = "2026-12-24";
 // 2026-08-31: the CTA names a Pro template before the click.
 // 2026-09-01: the 73 policy guides are restored after a day away. They go back
 // with their original content, so this is the date the URL became reachable
@@ -876,11 +880,16 @@ export const GUIDES_LEGALITY_UPDATED = CLEANUP_UPDATED;
 // day). Its own constant, like the legality guide.
 // 2026-12-24: the Australia section links the invoice template.
 export const GUIDES_BY_COUNTRY_UPDATED = CLEANUP_UPDATED;
+// /guides/lost-receipt-statistics — new on 2026-12-24: counts from the 60 store
+// guides (lib/lost-receipt-study.ts).
+export const LOST_RECEIPT_STUDY_PUBLISHED = "2026-12-24";
+export const LOST_RECEIPT_STUDY_UPDATED = "2026-12-24";
 // 2026-08-31: free-tier limits changed — see STATIC_UPDATED above.
 // 2026-12-07: source links are re-checked by a link-checking script; the
 // "monthly" promise is gone; "Responsible use" no longer lists replacing lost
 // receipts or expense documentation.
-export const POLICY_UPDATED = "2026-12-07";
+// 2026-12-24: same change as /authors.
+export const POLICY_UPDATED = "2026-12-24";
 // /create and /cookies both sat on STATIC_UPDATED, which also stamps /login,
 // /blog, /about, /contact, /authors, /privacy and /terms. Both changed on
 // 2026-08-29 — /create renders the homepage FAQ, and /cookies listed the

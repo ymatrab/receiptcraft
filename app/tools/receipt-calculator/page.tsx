@@ -106,7 +106,7 @@ export default function ReceiptCalculatorPage() {
           </li>
           <li>
             <strong className="text-slate-900">Tip / gratuity</strong> — added
-            after tax. A tip is optional and is not itself taxed.
+            after tax. A voluntary tip is generally not taxed.
           </li>
           <li>
             <strong className="text-slate-900">Total</strong> — taxable amount +

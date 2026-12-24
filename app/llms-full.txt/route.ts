@@ -1,3 +1,4 @@
+import { STUDY_COUNTS } from "@/lib/lost-receipt-study";
 import { SITE } from "@/lib/site";
 import { BRAND_COUNT } from "@/lib/counts";
 import { TEMPLATES } from "@/lib/templates";
@@ -92,7 +93,7 @@ ${templateLines}
 
 ${brandLines}
 
-Also available: lost-receipt help guides for ${LIVE_INTENT_PAGES.length} stores, written from each store's own help pages (${SITE.url}/receipt-help).
+Also available: lost-receipt help guides for ${LIVE_INTENT_PAGES.length} stores, written from each store's own help pages (${SITE.url}/receipt-help), and lost receipt statistics counted from them (${SITE.url}/guides/lost-receipt-statistics): ${STUDY_COUNTS.route} of ${STUDY_COUNTS.stores} large store chains publish a way to get a copy of a lost paper receipt.
 
 ## Frequently asked questions
 
@@ -104,7 +105,7 @@ ${blogLines}
 
 ## Sources we cite
 
-Where a receipt field or rule is governed by a published authority, our guides link that authority in the text rather than paraphrasing it. Every link below is re-checked monthly and carries the date it was last verified. Citing these rules is not legal or tax advice.
+Where a receipt field or rule is governed by a published authority, our guides link that authority in the text rather than paraphrasing it. Links are re-checked with a link-checking script, and each carries the date it was last verified. Citing these rules is not legal or tax advice.
 
 ${sourceLines}
 

@@ -1,3 +1,4 @@
+import { STUDY_COUNTS } from "@/lib/lost-receipt-study";
 import { SITE } from "@/lib/site";
 import { BRAND_COUNT, TEMPLATE_COUNT } from "@/lib/counts";
 import { PLANS, formatPlanPrice } from "@/lib/plans";
@@ -34,6 +35,7 @@ Typical legitimate uses: your own records of real purchases, small-business rece
 - [Brand Receipts](/brands): ${BRAND_COUNT} brand-style receipt layouts
 - [Receipt Help](/receipt-help): Guides for common receipt situations
 - [Receipt Rules by Country](/guides/receipt-requirements-by-country): What a receipt or tax invoice must show in the US, UK, EU, Canada, Australia, New Zealand, Singapore, India and South Africa, with each tax authority's rule linked
+- [Lost Receipt Statistics](/guides/lost-receipt-statistics): What ${STUDY_COUNTS.stores} large store chains publish about lost receipts; ${STUDY_COUNTS.route} describe a way to get a copy of a paper receipt
 - [Pricing](/pricing): Free tier and Pro plan pricing, stated in full
 - [Compare](/alternatives): Honest side-by-side comparisons with other receipt makers
 - [Tools](/tools): Free receipt calculator and split-payment checker
@@ -59,7 +61,7 @@ Typical legitimate uses: your own records of real purchases, small-business rece
 - Privacy: manual receipt building is client-side in the browser; only the optional AI generator and account saving send data
 - Output: PDF document or 3x-resolution PNG image
 - Time to create a receipt: under one minute using a template
-- Sourcing: where a published rule governs a receipt field, our guides link the issuing authority (IRS, EMVCo, PCI Security Standards Council, EU VAT directive, HMRC) in the text; every link is re-checked monthly and shown with its verification date
+- Sourcing: where a published rule governs a receipt field, our guides link the issuing authority (IRS, EMVCo, PCI Security Standards Council, EU VAT directive, HMRC) in the text; links are re-checked with a link-checking script and shown with its verification date
 `;
 
   return new Response(body, {

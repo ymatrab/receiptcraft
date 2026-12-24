@@ -409,8 +409,8 @@ export default function HomePage() {
             <p className="order-first mt-5 max-w-xl text-lg leading-relaxed text-slate-600">
               Pick one of {TEMPLATE_COUNT} receipt templates for your business
               or {BRAND_COUNT} store layouts, customize items, tax and payment
-              details with a live preview, then download as a PDF or PNG in
-              about 60 seconds. Starting from a blank receipt? Use the{" "}
+              details with a live preview, then download as a PDF or PNG.
+              Starting from a blank receipt? Use the{" "}
               <Link
                 href="/create"
                 className="font-medium text-indigo-600 underline underline-offset-2 hover:text-indigo-700"
@@ -455,8 +455,8 @@ export default function HomePage() {
                 <dd className="mt-0.5 text-sm text-slate-500">Brand templates</dd>
               </div>
               <div>
-                <dt className="text-2xl font-bold text-slate-900">60s</dt>
-                <dd className="mt-0.5 text-sm text-slate-500">Average time</dd>
+                <dt className="text-2xl font-bold text-slate-900">{TEMPLATE_COUNT}</dt>
+                <dd className="mt-0.5 text-sm text-slate-500">Business templates</dd>
               </div>
               <div>
                 <dt className="text-2xl font-bold text-slate-900">$0</dt>
@@ -564,7 +564,7 @@ export default function HomePage() {
               How to make a receipt in 3 steps
             </h2>
             <p className="mt-3 text-lg text-slate-600">
-              From blank page to downloaded PDF in under a minute.
+              From a blank page to a PDF, without installing anything.
             </p>
           </div>
 
@@ -928,7 +928,7 @@ export default function HomePage() {
               How {SITE.name} compares to other receipt makers
             </h2>
             <p className="mt-3 text-lg text-slate-600">
-              The three most-searched alternatives, on the ten things people
+              Three well-known alternatives, on the ten things people
               actually choose between. ✓ = yes, ~ = partial, ✕ = no.
             </p>
           </div>
@@ -980,7 +980,7 @@ export default function HomePage() {
               What do you get with {SITE.name}?
             </h2>
             <p className="mt-3 text-lg text-slate-600">
-              Built to be the fastest, cleanest way to create a professional receipt online.
+              Everything below works in your browser.
             </p>
           </div>
           <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -1097,7 +1097,7 @@ export default function HomePage() {
             className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/10 blur-2xl"
           />
           <h2 className="relative text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Your receipt is 60 seconds away
+            Ready to make your receipt?
           </h2>
           <p className="relative mx-auto mt-4 max-w-xl text-lg text-indigo-100">
             No sign-up to build. {TEMPLATE_COUNT} business templates and{" "}

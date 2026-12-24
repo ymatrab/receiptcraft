@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LIVE_INTENT_PAGES, intentContent } from "@/lib/intent-pages";
 import { absoluteUrl } from "@/lib/site";
+import { STUDY_COUNTS } from "@/lib/lost-receipt-study";
 
 export const metadata: Metadata = {
   // 2026-12-04: "Find & Replace Lost Receipts" and "how to make one … when the
@@ -45,6 +46,14 @@ export default function ReceiptHelpHub() {
           Lost a receipt, need a duplicate, or returning an item? These guides show where each
           store keeps its receipts, how to ask for a copy, and what the store says about returns
           and refunds without one.
+        </p>
+        <p className="mt-3 leading-relaxed text-slate-600">
+          We also counted the answers: {STUDY_COUNTS.route} of {STUDY_COUNTS.stores} chains publish a
+          way to get a copy of a lost paper receipt. See the{" "}
+          <Link href="/guides/lost-receipt-statistics" className="font-medium text-indigo-600 underline underline-offset-2 hover:text-indigo-700">
+            lost receipt statistics
+          </Link>
+          .
         </p>
       </header>
 

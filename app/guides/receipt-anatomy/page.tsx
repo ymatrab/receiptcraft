@@ -171,7 +171,7 @@ const SECTIONS: Section[] = [
       },
       {
         term: "Tip / gratuity",
-        def: "An optional amount added for service, common in restaurants and personal services. It is added after tax and is not itself taxed.",
+        def: "An optional amount added for service, common in restaurants and personal services. It is added after tax, and a voluntary tip is generally not taxed.",
         cite: {
           id: "irs-pub-531",
           sentence:

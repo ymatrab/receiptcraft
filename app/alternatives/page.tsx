@@ -159,7 +159,7 @@ export default function AlternativesPage() {
             At a glance
           </h2>
           <p className="mt-3 text-slate-600">
-            {SITE.name} vs the three most-searched competitors. ✓ = yes, ~ =
+            {SITE.name} vs three well-known competitors. ✓ = yes, ~ =
             partial or limited, ✕ = not available.
           </p>
           <div className="mt-6">

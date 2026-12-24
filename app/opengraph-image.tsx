@@ -43,7 +43,7 @@ export default function OpenGraphImage() {
               letterSpacing: -2,
             }}
           >
-            Make a receipt in 60 seconds
+            Make a receipt online
           </div>
           <div style={{ marginTop: 28, color: "#c7d2fe", fontSize: 30, lineHeight: 1.4 }}>
             {/* One interpolated string, not a mixed array: Satori (next/og)

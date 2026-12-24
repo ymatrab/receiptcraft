@@ -573,7 +573,7 @@ export default async function BlogPostPage({
         className="mt-16 rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-700 px-6 py-10 text-center"
       >
         <h2 className="text-2xl font-bold text-white">Need a receipt right now?</h2>
-        <p className="mt-2 text-indigo-100">Create one free in under a minute.</p>
+        <p className="mt-2 text-indigo-100">Build one free in your browser. Free downloads carry a watermark.</p>
         <Link
           href="/create"
           className="mt-6 inline-block rounded-full bg-white px-6 py-3 text-sm font-semibold text-indigo-700"

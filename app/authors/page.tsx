@@ -45,8 +45,8 @@ export default async function AuthorsPage() {
       <h1 className="mt-6 text-4xl font-bold tracking-tight text-slate-900">Editorial team</h1>
       <p className="mt-3 max-w-2xl text-lg leading-relaxed text-slate-600">
         {SITE.name}&apos;s receipt guides and templates are written and reviewed
-        by the {SITE.name} team, drawing on hands-on experience with
-        small-business receipts, bookkeeping and expense reporting.
+        by the {SITE.name} team, working from official sources: tax
+        authorities, card networks and each store&apos;s own help pages.
       </p>
 
       {/* The named people behind the bylines. Anonymous "we" is the version that

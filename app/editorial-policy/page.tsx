@@ -60,9 +60,9 @@ export default function EditorialPolicyPage() {
           <Link href="/authors" className="font-medium text-indigo-600 hover:underline">
             {SITE.name} team
           </Link>
-          , drawing on hands-on experience with small-business receipts,
-          bookkeeping and expense reporting. Guides are grounded in how receipts
-          actually work in practice, and every template is reviewed for accurate
+          , working from
+          official sources: tax authorities, card networks and each store&apos;s
+          own help pages. Every template is reviewed for accurate
           fields and layout before it is published.
         </p>
 

@@ -62,7 +62,7 @@ const CALC_STEPS = [
   {
     step: "Tip",
     formula: "added after tax",
-    note: "A tip is not taxable, so it never changes the tax amount.",
+    note: "A voluntary tip is generally not taxed, so it does not change the tax amount.",
   },
   {
     step: "Total",
