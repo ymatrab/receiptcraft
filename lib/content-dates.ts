@@ -206,6 +206,28 @@ const CLEANUP_UPDATED = "2026-12-24";
 // Pages whose own text was rewritten in the same project, by path. Add a page
 // here on the day its new text goes live.
 const REWORKED: Readonly<Record<string, string>> = {
+  "/templates/florist-receipt": "2026-12-24",
+  "/templates/gym-membership-receipt": "2026-12-24",
+  "/templates/pet-store-receipt": "2026-12-24",
+  "/templates/hardware-store-receipt": "2026-12-24",
+  "/templates/fast-food-receipt": "2026-12-24",
+  "/templates/cleaning-service-receipt": "2026-12-24",
+  "/templates/tutoring-receipt": "2026-12-24",
+  "/templates/handyman-receipt": "2026-12-24",
+  "/templates/salon": "2026-12-24",
+  "/templates/bar": "2026-12-24",
+  "/templates/coffee-shop": "2026-12-24",
+  "/templates/itemized-receipt": "2026-12-24",
+  "/templates/sales-receipt": "2026-12-24",
+  "/templates/parking": "2026-12-24",
+  "/templates/hotel": "2026-12-24",
+  "/templates/auto-repair": "2026-12-24",
+  "/templates/liquor-store-receipt": "2026-12-24",
+  "/templates/car-rental-receipt": "2026-12-24",
+  "/templates/spa-receipt": "2026-12-24",
+  "/templates/towing-receipt": "2026-12-24",
+  "/templates/cash-receipt": "2026-12-24",
+  "/templates/airline-receipt": "2026-12-24",
 };
 const reworked = (path: string): string | null => REWORKED[path] ?? null;
 const lostSpokes = (slug: string) =>

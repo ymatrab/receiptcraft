@@ -20,7 +20,7 @@ export interface Source {
   publisher: string;
   url: string;
   /** Which rules this belongs to, when the claim is jurisdiction-specific. */
-  jurisdiction?: "US" | "US-CA" | "US-NY" | "US-WA" | "US-MA" | "EU" | "UK" | "AU" | "CA" | "CA-ON" | "IN" | "NZ" | "SG" | "ZA";
+  jurisdiction?: "US" | "US-CA" | "US-NY" | "US-WA" | "US-MA" | "US-TX" | "US-FL" | "US-IA" | "EU" | "UK" | "AU" | "CA" | "CA-ON" | "IN" | "NZ" | "SG" | "ZA";
   /** ISO date the URL was last checked and confirmed to say what we claim. */
   verifiedAt: string;
   /** Some legislature and standards sites reject automated requests (403 or a
@@ -361,6 +361,147 @@ export const SOURCES = S({
     verifiedAt: "2026-12-22",
     supports:
       "A tax invoice is due within 21 days of the supply; a full tax invoice is required above R5,000 and an abridged one may be issued at R5,000 or less; none is required at R50 or less, though a till slip showing the VAT is still needed; and the details a valid tax invoice must show since 8 January 2016.",
+  },
+  // ── Added 2026-12-24 with the rewritten receipt templates ───────────────
+  "irs-pub-510": {
+    id: "irs-pub-510",
+    title: "Publication 510: Excise Taxes",
+    publisher: "Internal Revenue Service",
+    url: "https://www.irs.gov/publications/p510",
+    jurisdiction: "US",
+    verifiedAt: "2026-12-24",
+    supports:
+      "The 7.5% tax on air transportation, which includes seat selection but not excess baggage, and the $5.30 domestic segment tax for 2026.",
+  },
+  "faa-pfc": {
+    id: "faa-pfc",
+    title: "Passenger Facility Charge (PFC) Program",
+    publisher: "Federal Aviation Administration",
+    url: "https://www.faa.gov/airports/pfc",
+    jurisdiction: "US",
+    verifiedAt: "2026-12-24",
+    supports:
+      "Facility charges are capped at $4.50 per flight segment, two on a one-way trip and four ($18) on a round trip.",
+  },
+  "tsa-security-fee": {
+    id: "tsa-security-fee",
+    title: "Security Fees",
+    publisher: "Transportation Security Administration",
+    url: "https://www.tsa.gov/for-industry/security-fees",
+    jurisdiction: "US",
+    verifiedAt: "2026-12-24",
+    supports:
+      "The September 11 Security Fee is $5.60 per one-way trip and at most $11.20 per round trip.",
+  },
+  "irs-form-8300": {
+    id: "irs-form-8300",
+    title: "Form 8300 and reporting cash payments of over $10,000",
+    publisher: "Internal Revenue Service",
+    url: "https://www.irs.gov/businesses/small-businesses-self-employed/form-8300-and-reporting-cash-payments-of-over-10000",
+    jurisdiction: "US",
+    verifiedAt: "2026-12-24",
+    supports:
+      "A business that receives more than $10,000 in cash must file Form 8300 within 15 days and send a statement to the payer by January 31.",
+  },
+  "irs-wellness-faq": {
+    id: "irs-wellness-faq",
+    title: "FAQs about medical expenses related to nutrition, wellness and general health",
+    publisher: "Internal Revenue Service",
+    url: "https://www.irs.gov/individuals/frequently-asked-questions-about-medical-expenses-related-to-nutrition-wellness-and-general-health",
+    jurisdiction: "US",
+    verifiedAt: "2026-12-24",
+    supports:
+      "When a gym membership is, and is not, a medical expense.",
+  },
+  "ftc-fees-rule": {
+    id: "ftc-fees-rule",
+    title: "16 CFR Part 464: Rule on Unfair or Deceptive Fees",
+    publisher: "Federal Trade Commission (Cornell Legal Information Institute)",
+    url: "https://www.law.cornell.edu/cfr/text/16/464.2",
+    jurisdiction: "US",
+    verifiedAt: "2026-12-24",
+    supports:
+      "Advertised prices for short-term lodging must show the total price, including mandatory fees.",
+  },
+  "tx-tdlr-towing": {
+    id: "tx-tdlr-towing",
+    title: "Consumer Information about Towing",
+    publisher: "Texas Department of Licensing and Regulation",
+    url: "https://www.tdlr.texas.gov/towing/consumerinfo.Htm",
+    jurisdiction: "US-TX",
+    verifiedAt: "2026-12-24",
+    supports:
+      "What a tow ticket must show for a nonconsent tow, and what an impoundment fee must state on the bill.",
+  },
+  "tx-grocery-tax": {
+    id: "tx-grocery-tax",
+    title: "Grocery and Convenience Stores",
+    publisher: "Texas Comptroller of Public Accounts",
+    url: "https://comptroller.texas.gov/taxes/publications/96-280.php",
+    jurisdiction: "US-TX",
+    verifiedAt: "2026-12-24",
+    supports:
+      "Coffee is taxable when sold hot or in a cup; beans, ground coffee and pods are not.",
+  },
+  "ca-bar-wir": {
+    id: "ca-bar-wir",
+    title: "Write It Right: Documentation and authorization requirements for automotive repair dealers",
+    publisher: "California Bureau of Automotive Repair",
+    url: "https://www.bar.ca.gov/wir",
+    jurisdiction: "US-CA",
+    verifiedAt: "2026-12-24",
+    supports:
+      "What a repair invoice must contain, the ban on generic shop-supply charges, and the separate document for towing fees.",
+  },
+  "ca-ccr-3356": {
+    id: "ca-ccr-3356",
+    title: "16 CCR § 3356: Invoice Requirements",
+    publisher: "California Code of Regulations (Cornell Legal Information Institute)",
+    url: "https://www.law.cornell.edu/regulations/california/16-CCR-3356",
+    jurisdiction: "US-CA",
+    verifiedAt: "2026-12-24",
+    supports:
+      "Services and parts itemized with prices, the condition of each part, and separate subtotals for labor and parts.",
+  },
+  "ca-cslb-license": {
+    id: "ca-cslb-license",
+    title: "Before Applying for a License",
+    publisher: "California Contractors State License Board",
+    url: "https://www.cslb.ca.gov/Contractors/Applicants/Contractors_License/Exam_Application/Before_Applying_For_License.aspx",
+    jurisdiction: "US-CA",
+    verifiedAt: "2026-12-24",
+    supports:
+      "A contractor license is needed at $1,000 or more in labor and materials, when a permit is required, or when workers are used.",
+  },
+  "fl-cleaning-rule": {
+    id: "fl-cleaning-rule",
+    title: "Fla. Admin. Code R. 12A-1.0091: Cleaning Services",
+    publisher: "Florida Administrative Code (Cornell Legal Information Institute)",
+    url: "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-12A-1-0091",
+    jurisdiction: "US-FL",
+    verifiedAt: "2026-12-24",
+    supports:
+      "Nonresidential interior cleaning is taxable; residential cleaning is not.",
+  },
+  "iowa-bottle-deposit": {
+    id: "iowa-bottle-deposit",
+    title: "Bottle Deposit Law",
+    publisher: "Iowa Department of Natural Resources",
+    url: "https://www.iowadnr.gov/environmental-protection/land-quality/waste-planning-recycling/bottle-deposit-law",
+    jurisdiction: "US-IA",
+    verifiedAt: "2026-12-24",
+    supports:
+      "A five-cent refundable deposit on carbonated and alcoholic beverage containers.",
+  },
+  "san-diego-tot": {
+    id: "san-diego-tot",
+    title: "Transient Occupancy Tax",
+    publisher: "City of San Diego, Office of the City Treasurer",
+    url: "https://www.sandiego.gov/treasurer/taxesfees/tot",
+    jurisdiction: "US-CA",
+    verifiedAt: "2026-12-24",
+    supports:
+      "Three lodging tax zones since May 1, 2025 (11.75%, 12.75%, 13.75%) and the rule that the tourism assessment is a separate folio line.",
   },
 });
 

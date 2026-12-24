@@ -346,25 +346,62 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     name: "Coffee Shop Receipt",
     shortName: "Coffee",
     icon: "☕",
-    seoTitle: "Free Coffee Shop Receipt Generator — Cafe Receipt Maker",
+    seoTitle: "Coffee Shop Receipt Template — Cafe Orders & Add-Ons",
     seoDescription:
-      "Create a cafe or coffee shop receipt online for free. Lattes, pastries, tax — live preview and instant PDF/PNG download, no sign-up.",
-    heading: "Coffee Shop Receipt Generator",
+      "A coffee shop receipt template with drink sizes, milk and shot add-ons, pastries, retail beans and tax. Filled cafe sample, plus UK prices with VAT inside.",
+    heading: "Coffee Shop & Cafe Receipt Template",
     intro:
-      "Make a coffee shop receipt with drinks, pastries and snacks in seconds. Use it to issue receipts for a café, or to keep your own record of what you spent.",
-    useCases: [
-      "Daily coffee expense and petty cash records",
-      "Receipts for a café's counter sales",
-      "Receipts for a coffee cart or pop-up",
-      "Cafe POS and loyalty app design mockups",
+      "A café order is short but full of small changes: the size, the milk, the extra shot. This template prints each change under its drink, so the barista, the customer and the books all read the same order.",
+    leadAnswer:
+      "A coffee shop receipt lists each drink with its size, the paid changes under it such as oat milk or an extra shot, then food and any bags of beans, the sales tax, the tip and the total. The order name or number is printed large, because that is what gets called at the counter.",
+    fields: [
+      { name: "Order name or number", description: "What the barista calls out. Put it in the Cashier field so it prints near the top." },
+      { name: "Drink and size", description: "\"Latte, 16 oz\" is clearer to a new customer than a house size name." },
+      { name: "Add-ons", description: "Milk swaps, shots and syrups, each with its price, printed under the drink they belong to." },
+      { name: "Food", description: "Pastries and sandwiches, with \"heated\" noted if it changes the tax where you are." },
+      { name: "Beans and merchandise", description: "Bags of coffee, mugs and gift cards. They are often taxed differently from a hot drink." },
+      { name: "For here or to go", description: "Some places tax the two differently, so it is worth printing." },
     ],
-    faqs: [
+    howToSteps: [
+      "Open the coffee template and add your café's name, address and Wi-Fi or loyalty line.",
+      "Enter each drink with its size, then add milk and shot charges as add-ons on that drink.",
+      "Add food and retail items, ticking \"Not taxed\" where your state exempts them.",
+      `Set the tax rate, check the total and print or send it. Printed copies are watermark-free with Pro, from ${PRO_TERMS}.`,
+    ],
+    guidance: [
       {
-        question: "Why do thermal coffee receipts fade?",
-        answer:
-          "Thermal paper uses a heat-sensitive coating that degrades with light and heat, often becoming unreadable within months. A café that gives customers a PDF receipt avoids the problem; for your own records, photograph or scan a paper receipt soon after you get it.",
+        heading: "The sample order",
+        body:
+          "A 16 oz latte at $5.25 with oat milk at $0.80, a cappuccino at $4.50, two butter croissants at $3.75 and a blueberry muffin at $3.50 come to $21.55. A bag of house beans adds $16.00. Tax at 8.25% is charged on the drinks and food only, which is $1.78, and the total is $39.33.",
+      },
+      {
+        heading: "Hot coffee is taxed, coffee beans may not be",
+        body:
+          "Texas, where the sample café is, draws the line clearly. {cite:tx-grocery-tax|The Texas Comptroller} says coffee is taxable when it is sold hot or in a cup, while beans, ground coffee and pods are not. So one receipt can hold both, and a single rate on the whole order would overcharge. Other states draw the line elsewhere; check yours before you set up the till.",
+      },
+      {
+        heading: "Cafés in the UK: the tax is already inside",
+        body:
+          "A London lunch of a flat white at £3.15, a chicken baguette at £4.99 and a bottle of water at £1.35 totals £9.49, and that is what the customer pays. UK shelf prices include VAT, so nothing is added at the end. In the editor, switch the currency to pounds and switch on \"Prices already include tax\". If a colleague is paying you back for two sausage rolls at £1.30, the line reads 2 x £1.30 and your share is easy to see.",
+      },
+      {
+        heading: "Carts and pop-ups",
+        body:
+          "A coffee cart rarely has a printer. Take the order name, build the receipt on a phone and send the PDF by text. Keep one number series for the whole season, not one per event, and put the location in the address line, because the tax rate follows the place where you sold the coffee.",
       },
     ],
+    useCases: [
+      "Independent cafés without a till printer",
+      "Coffee carts, markets and pop-ups",
+      "Office coffee orders split between people",
+      "Menu, app and packaging mockups",
+    ],
+    faqs: [
+      { question: "Why does my coffee receipt fade?", answer: "Most tills print on thermal paper, which darkens and fades with heat and light. A PDF does not fade. If you have a paper receipt to keep, photograph it the same week." },
+      { question: "How do I show a free loyalty drink?", answer: "List the drink at its normal price and add a discount line with the reason, such as \"Loyalty card, 10th coffee\". The customer sees the reward and your stock count stays right." },
+      { question: "Is the tip on a coffee receipt taxed?", answer: "A tip the customer chooses is entered in the tip field and added after tax." },
+    ],
+    sources: ["tx-grocery-tax"],
     defaults: {
       businessName: "Daily Grind Coffee Co.",
       addressLine1: "412 Oak Street",
@@ -372,13 +409,15 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
       phone: "(512) 555-0177",
       taxLabel: "Sales Tax",
       taxRate: 8.25,
-      footerMessage: "Fuel your day. See you tomorrow!",
+      cashier: "Order for: Maya",
+      footerMessage: "Buy 9 coffees, the 10th is on us.",
       paperStyle: "thermal",
       items: [
-        { id: id(), name: "Caffe Latte (Grande)", quantity: 1, price: 5.25 },
-        { id: id(), name: "Cappuccino (Tall)", quantity: 1, price: 4.5 },
+        { id: id(), name: "Latte, 16 oz", quantity: 1, price: 5.25, addons: [{ name: "Oat milk", price: 0.8 }] },
+        { id: id(), name: "Cappuccino, 12 oz", quantity: 1, price: 4.5 },
         { id: id(), name: "Butter Croissant", quantity: 2, price: 3.75 },
-        { id: id(), name: "Blueberry Muffin", quantity: 1, price: 3.95 },
+        { id: id(), name: "Blueberry Muffin", quantity: 1, price: 3.5 },
+        { id: id(), name: "House Beans, 12 oz bag", quantity: 1, price: 16.0, notTaxed: true },
       ],
     },
   },
@@ -591,38 +630,91 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     name: "Hotel Receipt",
     shortName: "Hotel",
     icon: "🏨",
-    seoTitle: "Free Hotel Receipt Generator — Lodging Invoice Maker",
+    seoTitle: "Hotel Receipt Template — Folio with Nights, Taxes & Fees",
     seoDescription:
-      "Create a hotel stay receipt with room rate, nights, taxes and fees. Free hotel folio maker — watermarked PDF or PNG download. No sign-up to start.",
-    heading: "Hotel Receipt Generator",
+      "A hotel receipt template laid out like a guest folio: dates, nightly rate, occupancy tax, parking and extras. For B&Bs, guesthouses and small hotels.",
+    heading: "Hotel Receipt Template",
     intro:
-      "Build a hotel folio-style receipt with nightly room rate, occupancy taxes, resort fees and incidentals. Use it to issue folios for a small hotel or B&B, or to keep your own record of a stay.",
-    useCases: [
-      "Folios for a guesthouse, B&B or small hotel",
-      "Keep your own record of a hotel stay",
-      "Travel budget records",
-      "Booking and travel app mockups",
+      "A guest folio for a small hotel, guesthouse, B&B or short-term rental. It shows the guest, the dates, the nightly rate and the occupancy tax, with parking and breakfast kept apart from the room.",
+    leadAnswer:
+      "A hotel receipt, also called a folio, shows the property's name and address, the guest, the room, the arrival and departure dates, the nightly rate times the nights, the occupancy tax, and each extra such as parking or breakfast on its own line. It ends with the payments received and a balance, which is zero at checkout.",
+    fields: [
+      { name: "Property and folio number", description: "The name and full address of the place the guest stayed, not a head office, and a number you can look up." },
+      { name: "Guest and company", description: "The person who stayed. If an employer pays, add the company name below it." },
+      { name: "Arrival, departure, nights", description: "Three nights means four dates. Printing both dates and the count prevents the usual mistake." },
+      { name: "Room rate", description: "The nightly rate times the nights. If the rate changed mid-stay, use one line per night." },
+      { name: "Mandatory fees", description: "A resort, cleaning or facility fee that every guest pays, with its own name and amount." },
+      { name: "Occupancy tax", description: "The city, county or state lodging tax. It is worked out on the room and may not apply to extras." },
+      { name: "Extras", description: "Parking, breakfast, minibar and room service, each on its own line." },
     ],
-    faqs: [
+    howToSteps: [
+      "Open the hotel template and enter the property's name, address and phone.",
+      "Fill in the guest, the room number and both dates in the stay block.",
+      "Set the room line's quantity to the nights and the price to the nightly rate.",
+      "Enter your occupancy tax rate, and tick \"Not taxed\" on extras your city leaves out.",
+      `Send the folio as a PDF at checkout. Removing the watermark takes a Pro pass, from ${PRO_TERMS}.`,
+    ],
+    guidance: [
       {
-        question: "How do I show multiple nights on a hotel receipt?",
-        answer:
-          "Set the quantity to the number of nights and the price to the nightly rate — for example 3 nights × $129.00. Add separate line items for resort fees, parking or room service, and set the occupancy tax rate to match your city.",
+        heading: "The sample folio",
+        body:
+          "A guest stays three nights in a king room at $129.00, which is $387.00. The occupancy tax of 11.75% applies only to the room, so it adds $45.47. Valet parking at $18.00 a night is $54.00 and two breakfasts at $16.00 are $32.00. The total is $518.47. One tax rate on the whole bill would have charged the guest about $10 too much.",
+      },
+      {
+        heading: "Lodging tax depends on the address",
+        body:
+          "San Diego, where the sample hotel is, shows how local this gets. Since May 2025 {cite:san-diego-tot|the city} has had three tax zones, at 11.75%, 12.75% and 13.75%. Larger hotels may also pass on a tourism district assessment, and the city says it must be a separate line on the folio, never merged with the tax. Look up your own address with your city or county before you set the rate.",
+      },
+      {
+        heading: "Resort and cleaning fees",
+        body:
+          "A federal rule in force since May 2025 covers prices for short-term lodging, including vacation rentals. {cite:ftc-fees-rule|The FTC's rule} says an advertised price must include every mandatory fee, although government charges may be left out. So a compulsory cleaning fee has to be in the price a guest sees before booking. You can still show it as its own line on the receipt, and guests generally prefer that.",
+      },
+      {
+        heading: "What a business traveller will ask you for",
+        body:
+          "Employers usually want the room, the tax and the extras split out, because minibar and valet charges often follow different rules from the room. Two nights at $224.00 with $104.00 of valet parking and an $18.00 minibar is one $570.00 stay, but only $448.00 of it is lodging. The IRS also asks for a receipt for any lodging expense, whatever the amount, as {cite:irs-pub-463|Publication 463} explains.\n\n" +
+          "If you were the guest, ask the hotel's front desk or accounts office for the folio. A copy made here records your spending but is not the hotel's document.",
       },
     ],
+    useCases: [
+      "B&Bs, guesthouses and small hotels",
+      "Hosts who rent a room or a holiday home directly",
+      "Corporate stays billed to a company",
+      "Keeping your own record of what a trip cost",
+    ],
+    faqs: [
+      { question: "What is a hotel folio?", answer: "It is the running account of a guest's stay. Every charge and payment is posted to it by date, and the printed copy given at checkout is the hotel receipt." },
+      { question: "How do I show a deposit already paid?", answer: "Add it as a negative line named \"Deposit received\" with the date, so the total becomes the balance due. When the rest is paid, show the balance as zero." },
+      { question: "How do I write a receipt for an Airbnb-style stay?", answer: "If a platform took the payment, the guest's receipt comes from the platform. Use this template only for stays the guest paid you for directly." },
+      { question: "Should each night be a separate line?", answer: "Only when the rate or the tax changes. If every night costs the same, one line with the number of nights is easier to read." },
+    ],
+    sources: ["san-diego-tot", "ftc-fees-rule", "irs-pub-463"],
     defaults: {
       businessName: "Harborview Hotel & Suites",
       addressLine1: "200 Seaside Boulevard",
       addressLine2: "San Diego, CA 92101",
       phone: "(619) 555-0123",
       taxLabel: "Occupancy Tax",
-      taxRate: 10.5,
-      footerMessage: "We hope you enjoyed your stay!",
+      taxRate: 11.75,
+      footerMessage: "Balance due: $0.00. Thank you for staying with us.",
+      paymentMethod: "Credit Card",
       paperStyle: "modern",
+      sections: [
+        {
+          title: "Stay",
+          rows: [
+            { label: "Guest", value: "A. Thompson" },
+            { label: "Room", value: "412, Deluxe King" },
+            { label: "Arrival", value: "Tue, Nov 10" },
+            { label: "Departure", value: "Fri, Nov 13 (3 nights)" },
+          ],
+        },
+      ],
       items: [
-        { id: id(), name: "Deluxe King Room (Night)", quantity: 3, price: 129.0 },
-        { id: id(), name: "Resort Fee (Night)", quantity: 3, price: 25.0 },
-        { id: id(), name: "Valet Parking (Night)", quantity: 3, price: 18.0 },
+        { id: id(), name: "Deluxe King Room (night)", quantity: 3, price: 129.0 },
+        { id: id(), name: "Valet Parking (night)", quantity: 3, price: 18.0, notTaxed: true },
+        { id: id(), name: "Breakfast", quantity: 2, price: 16.0, notTaxed: true },
       ],
     },
   },
@@ -869,26 +961,64 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     name: "Bar & Pub Receipt",
     shortName: "Bar",
     icon: "🍺",
-    // 2026-11-18: "bar receipt" first — the page ranks ~7 for it.
-    seoTitle: "Bar Receipt Template — Pub & Bar Tab Receipt Generator",
+    seoTitle: "Bar Receipt Template — Bar Tab with Rounds, Tax & Tip",
     seoDescription:
-      `Make a bar tab receipt with drinks, tax and tip, with a live preview. Watermarked PDF or PNG is free; Pro from ${PRO_FROM} a week removes it.`,
-    heading: "Bar Receipt Template: Pub & Bar Tab Receipts",
+      "A bar receipt template for an open tab: rounds, pour sizes, happy hour prices, tax and tip or service charge. Filled pub sample to edit.",
+    heading: "Bar Receipt Template for Tabs & Rounds",
     intro:
-      `Make a bar tab receipt with drinks, appetizers, tax and gratuity. Use it to issue tabs if you run a bar, or to keep your own record of a night out. Fill it in on the editor; the PDF or PNG download is free with a watermark, and Pro removes it from ${PRO_TERMS}.`,
-    useCases: [
-      "Tabs for a bar's own customers",
-      "Bookkeeping for a bar or pub",
-      "Keep your own record of a night out",
-      "Hospitality POS mockups",
+      "A bar tab grows all evening and gets read at the end of it. This template keeps rounds as quantities, prints the name on the tab and leaves a clear place for the tip.",
+    leadAnswer:
+      "A bar receipt shows the bar's name and address, the name or number on the tab, the bartender, each drink with its size, quantity and price, any food, the sales tax, and the tip or service charge. When a card was left behind the bar, it also shows the last four digits of the card that was charged.",
+    fields: [
+      { name: "Tab name", description: "The name on the card or the table number. It is how the tab is found when it is time to pay." },
+      { name: "Bartender and time", description: "Who ran the tab, and when it was opened and closed." },
+      { name: "Drinks", description: "Name and pour: 16 oz draft, 1.5 oz pour, bottle. The same whiskey as a double is a different line." },
+      { name: "Happy hour items", description: "Rung at the lower price, with the reason in the name, so two prices for one beer make sense." },
+      { name: "Service charge", description: "A percentage the bar adds to large groups. It goes on its own line above the tip." },
+      { name: "Tip", description: "Left blank for the guest, or filled in on the final copy." },
     ],
-    faqs: [
+    howToSteps: [
+      "Open the bar template and enter the tab name and the bartender.",
+      "Add drinks by the round, raising the quantity when the same drink is ordered again.",
+      "Put comps and happy hour discounts in as their own lines.",
+      "Add the food, set the tax rate, and enter the tip once the guest has written it.",
+      `Close the tab and print or send the receipt. With Pro, from ${PRO_TERMS}, there is no watermark.`,
+    ],
+    guidance: [
       {
-        question: "How do I add gratuity to a bar receipt?",
-        answer:
-          "Use the tip field for gratuity — it is added after tax like a genuine bar tab. For large groups you can mirror an automatic 18% service charge by calculating it from the subtotal and entering that amount as the tip.",
+        heading: "Closing the sample tab",
+        body:
+          "Three pints of draft IPA at $7.50 are $22.50, two house margaritas at $11.00 are $22.00 and the nachos are $13.95. The subtotal is $58.45. Tax at 9.25% adds $5.41. The guest tips 20% of the subtotal, $11.69, so the card is charged $75.55.",
+      },
+      {
+        heading: "Automatic gratuity is not a tip",
+        body:
+          "If the bar adds 18% to groups of six or more, the guest did not choose it. {cite:irs-rr-2012-18|IRS Revenue Ruling 2012-18} treats that as a service charge, and service charges paid to staff are wages, not tips. {cite:irs-pub-531|Publication 531} explains the same point for employees. Print it as \"Service charge 18%\", above the tip line, so the guest sees it before adding more.",
+      },
+      {
+        heading: "Splitting a tab without an argument",
+        body:
+          "The easy way is an even split: divide the total, including tax and tip, by the number of people. The fair way needs an itemized receipt. Give each person their own drinks, share the food, then divide tax and tip in the same proportion. On the sample, whoever had only one IPA owes $7.50 plus a share of the nachos, not a third of the margaritas.",
+      },
+      {
+        heading: "Records a small bar should keep",
+        body:
+          "Comps, spills and staff drinks are where stock goes missing. Ring them up at full price and take them off with a line such as \"Comp, spilled drink\". At the end of the night the receipts then show what was poured, not only what was paid for, and you can compare that with the bottles.",
       },
     ],
+    useCases: [
+      "Pubs and small bars without a till system",
+      "Mobile bars at weddings and private events",
+      "Open tabs for groups and work drinks",
+      "Splitting a night out between friends",
+    ],
+    faqs: [
+      { question: "How do I add gratuity to a bar receipt?", answer: "Use the tip field for a tip the guest chose. Add a line named \"Service charge\" if the bar set the amount." },
+      { question: "Should the tip be worked out before or after tax?", answer: "Either is common. The sample uses the amount before tax. If you print suggested tips, say which amount they are based on." },
+      { question: "How do I receipt a prepaid open bar?", answer: "Use one line for the package, such as \"Open bar, 40 guests, 4 hrs\", with the guests as the quantity. List overtime or premium bottles separately." },
+      { question: "Can I reprint a receipt from a bar I visited?", answer: "Ask the bar. It can usually find the tab by date, card digits and amount. A copy built here is your own note of the evening and not the bar's receipt." },
+    ],
+    sources: ["irs-rr-2012-18", "irs-pub-531"],
     defaults: {
       businessName: "The Brass Tap House",
       addressLine1: "77 River North Street",
@@ -896,12 +1026,14 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
       phone: "(615) 555-0144",
       taxLabel: "Sales Tax",
       taxRate: 9.25,
-      tip: 8.0,
+      tip: 11.69,
       cashier: "Bartender: Mike",
-      footerMessage: "Drink responsibly. Cheers!",
+      register: "Tab: Rivera",
+      footerMessage: "Drink responsibly. Ask us to call you a cab.",
+      paymentMethod: "Credit Card",
       paperStyle: "modern",
       items: [
-        { id: id(), name: "Craft IPA Draft 16oz", quantity: 3, price: 7.5 },
+        { id: id(), name: "Craft IPA Draft, 16 oz", quantity: 3, price: 7.5 },
         { id: id(), name: "House Margarita", quantity: 2, price: 11.0 },
         { id: id(), name: "Loaded Nachos", quantity: 1, price: 13.95 },
       ],
@@ -909,27 +1041,65 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
   },
   {
     slug: "salon",
-    name: "Salon & Spa Receipt",
+    name: "Salon & Barber Receipt",
     shortName: "Salon",
     icon: "💇",
-    seoTitle: "Free Salon Receipt Generator — Spa & Beauty Receipt Maker",
+    seoTitle: "Salon Receipt Template — Hair, Barber & Beauty Services",
     seoDescription:
-      "Make a salon, spa or barbershop receipt for services and products. Free receipt generator with watermarked PDF & PNG download. No sign-up to start.",
-    heading: "Salon & Spa Receipt Generator",
+      "A salon and barbershop receipt template with stylist, services, products, deposit and tip. Made for chair renters and small shops. Filled samples.",
+    heading: "Salon & Barbershop Receipt Template",
     intro:
-      "Create a receipt for haircuts, styling, spa treatments and beauty products. Ideal for independent stylists who need to give clients a professional receipt, and for clients tracking personal care expenses.",
+      "For hair salons, barbershops, nail and brow studios, and stylists who rent a chair. Services, products and the tip each keep to their own place, and the stylist's name is on every receipt.",
+    leadAnswer:
+      "A salon receipt names the salon or the stylist, the date, each service such as a cut or color with its price, any products sold, the deposit already paid, the tax, the tip and the total. If the stylist rents a chair, the receipt should carry the stylist's own business name, because they are the one being paid.",
+    fields: [
+      { name: "Stylist or barber", description: "The person who did the work, so the client can rebook and the tip reaches the right hands." },
+      { name: "Services", description: "One line each: cut, color, blowout, beard trim. Add the length or shade where it sets the price." },
+      { name: "Color notes", description: "Extra tubes or a corrective step, listed as their own charge and not hidden in the color price." },
+      { name: "Products", description: "Shampoo, pomade or oil taken home. In many states goods are taxed and the haircut is not." },
+      { name: "Deposit", description: "A booking deposit already paid, as a negative line with its date." },
+      { name: "Tip", description: "Kept apart from the service price, in cash or on the card." },
+    ],
+    howToSteps: [
+      "Load the salon template and enter your business name, or your own name if you rent a chair.",
+      "Add each service, then each product, with the product's size.",
+      "Tick \"Not taxed\" on services if your state only taxes goods.",
+      "Take off any deposit, add the tip and check the total with the client.",
+      `Text or email the PDF before they leave. Pro removes the watermark for clients, from ${PRO_TERMS}.`,
+    ],
+    guidance: [
+      {
+        heading: "The sample: cut, color and a bottle of oil",
+        body:
+          "A cut and style at $65.00 and a full color at $95.00 make $160.00 of services. A bottle of argan oil adds $28.00. The sample taxes only the oil, at 7%, which is $1.96. The client tips 20% of the services, $32.00, and pays $221.96.",
+      },
+      {
+        heading: "Barbershop version",
+        body:
+          "Barber receipts are shorter and quicker. A men's haircut at $30.00, a beard trim at $15.00 and a beard oil at $12.00 come to $57.00 before tax and tip. If you sell a cut-and-beard combo, use one line at the combo price. For walk-ins, the date, the service, the price and your name are enough.",
+      },
+      {
+        heading: "If you rent your chair",
+        body:
+          "A chair renter is a separate business from the salon. Put your own business name at the top and the salon's address below it, and keep your own receipt numbers. The rent you pay is an expense with its own receipt from the salon owner. Mixing the two, or using the salon's name on your receipts, makes your income hard to show when you file taxes or apply for a loan.",
+      },
+      {
+        heading: "Deposits and no-shows",
+        body:
+          "Give a receipt when you take a booking deposit, with the appointment date on it and your cancellation rule in the footer. On the day, show the full price and subtract the deposit: a $160.00 service less a $40.00 deposit leaves $120.00. If the client does not come and you keep the deposit, you already have the paper that explains why.",
+      },
+    ],
     useCases: [
-      "Independent stylists issuing client receipts",
-      "Spa service records",
-      "Beauty product purchase documentation",
-      "Booking app design mockups",
+      "Hair salons, nail bars and brow studios",
+      "Barbershops and walk-in cuts",
+      "Stylists and barbers who rent a chair",
+      "Bridal and event styling with a deposit",
     ],
     faqs: [
-      {
-        question: "I'm an independent stylist — can I issue receipts to clients with this?",
-        answer:
-          "Yes. Enter your business name and contact details, list the services performed with prices, add tax if you collect it, and download the PDF for your client. It is a quick alternative to a POS system for small independent businesses.",
-      },
+      { question: "Can an independent stylist give receipts without a salon system?", answer: "Yes. Use your business name, a contact number and your own number series. The PDF works for the client and for your income records." },
+      { question: "Are haircuts taxed?", answer: "In many states they are not, while hair products are. Some states and cities do tax them. Check with your state's revenue department, then set the template once." },
+      { question: "How do I record tips paid in cash?", answer: "Enter them in the tip field even when the service was paid by card, and write \"cash tip\" in the note. Tips count as income, so a record made the same day helps at tax time." },
+      { question: "How do I show a package of blowouts?", answer: "Sell the package on one receipt with the number of visits. At each visit, issue a receipt at $0.00 that says which visit it was." },
     ],
     defaults: {
       businessName: "Luxe Hair Studio",
@@ -937,15 +1107,15 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
       addressLine2: "Miami, FL 33101",
       phone: "(305) 555-0171",
       taxLabel: "Sales Tax",
-      taxRate: 7.0,
-      tip: 12.0,
+      taxRate: 7,
+      tip: 32,
       cashier: "Stylist: Ana",
-      footerMessage: "Book your next visit online!",
+      footerMessage: "Next visit suggested in 6 weeks.",
       paperStyle: "minimal",
       items: [
-        { id: id(), name: "Women's Cut & Style", quantity: 1, price: 65.0 },
-        { id: id(), name: "Full Color Treatment", quantity: 1, price: 95.0 },
-        { id: id(), name: "Argan Oil Serum", quantity: 1, price: 28.0 },
+        { id: id(), name: "Women's Cut & Style", quantity: 1, price: 65.0, notTaxed: true },
+        { id: id(), name: "Full Color Treatment", quantity: 1, price: 95.0, notTaxed: true },
+        { id: id(), name: "Argan Oil Serum, 50 ml", quantity: 1, price: 28.0 },
       ],
     },
   },
@@ -954,35 +1124,67 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     name: "Auto Repair Receipt",
     shortName: "Auto",
     icon: "🔧",
-    // 2026-11-16: this page owns "mechanic receipt"; the how-to posts hand
-    // their readers here.
-    seoTitle: "Auto Repair & Mechanic Receipt Template — Parts & Labor",
+    seoTitle: "Auto Repair Receipt Template — Mechanic Parts & Labor",
     seoDescription:
-      `Make an auto repair or mechanic receipt with parts, labor, vehicle and warranty. Free watermarked PDF or PNG; Pro from ${PRO_FROM} a week removes the watermark.`,
+      "An auto repair receipt template with vehicle, mileage, labor hours, parts marked new or used, and warranty. For shops and mobile mechanics.",
     heading: "Auto Repair & Mechanic Receipt Template",
     intro:
-      "Build a mechanic shop receipt with parts, labor hours and shop fees. Useful for vehicle maintenance records, warranty documentation and resale history.",
-    useCases: [
-      "Vehicle maintenance history for resale",
-      "Warranty and insurance documentation",
-      "Fleet maintenance records",
-      "Small shop invoicing without a POS",
+      "Whether you run three bays or work out of a van, the customer needs the same four things in writing: the car, the labor, the parts and the warranty. This template keeps them in that order.",
+    leadAnswer:
+      "An auto repair receipt identifies the shop and the vehicle by year, make, model, plate or VIN and mileage. It lists labor as hours times the rate, then each part with its price and whether it was new, used or rebuilt, a subtotal for each group, the sales tax, the total, the payment method and the warranty on the work.",
+    fields: [
+      { name: "Vehicle and mileage", description: "Year, make, model, plate or VIN, and the odometer in and out. Without it the receipt could belong to any car." },
+      { name: "What the customer reported", description: "In their words: \"grinding noise when braking\". It helps if they come back." },
+      { name: "Labor", description: "Hours times your rate for each job, or a flat price if you quoted one." },
+      { name: "Parts", description: "In words a customer knows, with the condition: new, used, rebuilt. Add the part number if you want it traceable." },
+      { name: "Subtotals and tax", description: "Labor and parts totalled apart, because many states tax one and not the other." },
+      { name: "Warranty", description: "Months and miles, and whether it covers parts, labor or both." },
+      { name: "Authorized by", description: "Who approved the work and when, especially if the price went up during the job." },
     ],
-    faqs: [
-      {
-        question: "How do I show labor hours on an auto repair receipt?",
-        answer:
-          "Add a line item like 'Labor' with the quantity set to hours and the price set to your hourly rate — for example 2.5 × $95.00. List parts as separate items so the receipt clearly separates parts from labor, as service invoices normally do.",
-      },
+    howToSteps: [
+      "Open the auto repair template and enter the car first, reading the mileage off the dash.",
+      "Under Labor, add a line per job with the hours as the quantity and your rate as the price.",
+      "Under Parts, list everything you fitted and say whether each part is new, used or rebuilt.",
+      "Set the tax rate and tick \"Not taxed\" on the labor lines if your state does not tax labor.",
+      `Write the warranty in the footer and hand over the receipt with the keys. Pro, from ${PRO_TERMS}, takes the watermark off.`,
     ],
     guidance: [
       {
-        heading: "What a mechanic receipt includes",
+        heading: "The sample job: front brakes and an oil change",
         body:
-          "Parts and labor on separate lines: each part with its name and price, and labor as hours times the shop's hourly rate. The vehicle it was done on, by year, make and model with the VIN or plate, so the receipt can only belong to one car. Add the mileage at the time of service if you record it. Then the warranty the shop gives on the work, which on the sample sits in the footer: 12 months or 12,000 miles on parts and labor.\n\n" +
-          `Put the vehicle details in a line of their own, and the warranty in the footer. The free download carries a watermark; a clean copy needs Pro from ${PRO_TERMS}.`,
+          "The Civic had 1.5 hours of brake labor and half an hour for the oil change, both at $95.00, so labor is $190.00. The parts are a set of new front pads at $89.00, five quarts of synthetic oil at $8.99 and a filter at $12.50, which is $146.45. The subtotal is $336.45, the tax at 7.5% is $25.23 and the total is $361.68. The sample taxes every line. Where repair labor is not taxed, tick \"Not taxed\" on the two labor lines and only the parts are counted.",
+      },
+      {
+        heading: "What a repair invoice must show in California",
+        body:
+          "California has some of the most detailed rules, and they make a good checklist anywhere. {cite:ca-ccr-3356|State regulations} require each service and each part to be listed with its price, each part to be described as new, used, reconditioned or rebuilt, and labor and parts to have separate subtotals. The shop's registration number goes on it too.\n\n" +
+          "The {cite:ca-bar-wir|Bureau of Automotive Repair} adds that a charge for generic \"shop supplies\" is not allowed. List what you actually used, such as \"brake cleaner, 1 can\". It also expects free and warranty repairs to be written up.",
+      },
+      {
+        heading: "Mobile mechanics and cash jobs",
+        body:
+          "You have no counter, so the receipt has to say more. Add the place where the work was done, even if it is a parking lot, and put any call-out charge on its own line. When you are paid in cash, write \"cash\", ask the customer to sign your copy, and make the receipt before you pack up.\n\n" +
+          "If they pay part now, show what is left and when it is due. If they brought their own part, list it at $0.00 as \"customer supplied\" and say in the warranty that you cover only the fitting. Number every job in one series, such as 2026-001. Those numbers are how you will find the job when the car comes back in the spring.",
+      },
+      {
+        heading: "Receipts that build a service history",
+        body:
+          "Routine visits are worth writing up in full. An oil change at $79.99, an air filter at $24.99 and a tire rotation at $19.99 look minor, but with the date and mileage they show a later buyer that the car was looked after. They also show when the next service is due. If you only do oil changes, the {link:/templates/oil-change-receipt|oil change receipt} is shorter.",
       },
     ],
+    useCases: [
+      "Independent garages without shop software",
+      "Mobile mechanics working in driveways and lots",
+      "Fleet owners tracking work by vehicle",
+      "Warranty and comeback records",
+    ],
+    faqs: [
+      { question: "Is a mechanic receipt the same as an invoice?", answer: "An invoice asks for payment and a receipt confirms it. Many shops use one document for both: they hand over the invoice and mark it paid, with the date and method." },
+      { question: "Do I have to give back the old parts?", answer: "Rules vary by state. In California a customer who asks when they authorize the work can have the replaced parts back, apart from parts returned under warranty or for a core charge." },
+      { question: "How do I charge for diagnosis?", answer: "Give it a line of its own, such as \"Diagnosis, brake noise, 1 hr\". If you waive the fee when the customer goes ahead with the repair, add a negative line so they can see it." },
+      { question: "Can I put a tow on the repair receipt?", answer: "Keep it separate. Use the towing receipt template for the tow; California requires a separate document for it." },
+    ],
+    sources: ["ca-ccr-3356", "ca-bar-wir"],
     defaults: {
       businessName: "Precision Auto Care",
       addressLine1: "1500 Industrial Parkway",
@@ -991,12 +1193,27 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
       taxLabel: "Sales Tax",
       taxRate: 7.5,
       register: "Bay 2",
-      footerMessage: "12-month / 12,000-mile warranty on parts & labor.",
+      footerMessage: "Warranty: 12 months or 12,000 miles, parts and labor.",
       paperStyle: "modern",
+      sections: [
+        {
+          title: "Vehicle",
+          rows: [
+            { label: "Vehicle", value: "2019 Honda Civic LX" },
+            { label: "Plate", value: "OH JKL 4827" },
+            { label: "Mileage in / out", value: "61,204 / 61,209" },
+            { label: "Reported", value: "Grinding when braking" },
+          ],
+        },
+      ],
       items: [
-        { id: id(), name: "Synthetic Oil Change", quantity: 1, price: 69.95 },
-        { id: id(), name: "Brake Pads (Front Set)", quantity: 1, price: 89.0 },
-        { id: id(), name: "Labor (hrs)", quantity: 1.5, price: 95.0 },
+        { id: id(), name: "LABOR", quantity: 1, price: 0, heading: true },
+        { id: id(), name: "Front Brakes (hrs)", quantity: 1.5, price: 95.0 },
+        { id: id(), name: "Oil Change (hrs)", quantity: 0.5, price: 95.0 },
+        { id: id(), name: "PARTS", quantity: 1, price: 0, heading: true },
+        { id: id(), name: "Front Brake Pads, new", quantity: 1, price: 89.0 },
+        { id: id(), name: "Synthetic Oil 5W-30 (qt)", quantity: 5, price: 8.99 },
+        { id: id(), name: "Oil Filter, new", quantity: 1, price: 12.5 },
       ],
     },
   },
@@ -1636,38 +1853,87 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     name: "Parking Receipt",
     shortName: "Parking",
     icon: "🅿️",
-    seoTitle: "Free Parking Receipt Generator — Parking Ticket Maker",
+    seoTitle: "Parking Receipt Template — Time In, Time Out & Rate",
     seoDescription:
-      "Generate a parking garage or lot receipt with entry time, duration and rate. Free parking receipt maker with watermarked PDF & PNG download.",
-    heading: "Parking Receipt Generator",
+      "A parking receipt template with entry and exit times, hours, rate and space. For garages, lots, event parking and monthly permits.",
+    heading: "Parking Receipt Template",
     intro:
-      "Create a parking garage or surface lot receipt with duration, rate and location. Use it to issue receipts for a lot or garage you run, or to keep your own record of what you paid.",
-    useCases: [
-      "Receipts for a lot or garage operator",
-      "Airport parking documentation",
-      "Monthly parking records",
-      "Parking app and kiosk mockups",
+      "For garages, private lots, event parking and monthly spaces. The entry and exit times print above the charge, so the hours billed explain themselves.",
+    leadAnswer:
+      "A parking receipt shows the garage or lot and its address, the date, the time in and the time out, the hours charged and the rate, the total and how it was paid. A monthly permit shows the period covered and the space number instead of times. A plate number is optional but settles most disputes.",
+    fields: [
+      { name: "Location", description: "The street address and the level or lot. A company name alone does not say where the car was." },
+      { name: "Time in and time out", description: "The two times that decide the price. Show the length of stay as well." },
+      { name: "Rate", description: "First hours, extra hours and the daily maximum, or the flat event price." },
+      { name: "Plate or space number", description: "Links the payment to a car. Useful when a paid car gets a ticket." },
+      { name: "Operator contact", description: "A phone number for lost tickets and wrong charges." },
     ],
-    faqs: [
+    howToSteps: [
+      "Load the parking template and set the lot's name and address.",
+      "Enter the time in and time out from the ticket or your log.",
+      "Add the first period as one line and the extra hours as another, with the hours as the quantity.",
+      "For a monthly space, replace both lines with \"Monthly parking, December, space 14\".",
+      `Print it on receipt paper or send the PDF. The free one is watermarked; with Pro, from ${PRO_TERMS}, it is not.`,
+    ],
+    guidance: [
       {
-        question: "What does a parking receipt show?",
-        answer:
-          "The facility name and address, the date, the time in and out or the duration, the amount paid and the payment method. For an expense claim, use the receipt the lot gave you, or your card statement with your employer's missing-receipt form.",
+        heading: "How the sample stay is charged",
+        body:
+          "The car came in at 9:04 AM and left at 1:52 PM, a stay of 4 hours 48 minutes. The first two hours cost $14.00. The remaining 2 hours 48 minutes count as three more hours at $6.00, or $18.00, so the total is $32.00. This garage rounds up to the next hour. If yours bills by the half hour, change the quantity and the line name together.",
+      },
+      {
+        heading: "Hourly, event and monthly receipts",
+        body:
+          "Hourly parking needs the times. A client visit of three hours at $7.00 an hour is one line, 3 x $7.00, and comes to $21.00. Event parking needs only the date, the event and the flat price. Monthly parking needs the period, the space, and whether the payment is for the month ahead or the month just ended. If you take a key-card deposit, list it apart from the rent.",
+      },
+      {
+        heading: "Do you need a parking receipt for taxes?",
+        body:
+          "Often not, if the amount is small. {cite:irs-pub-463|IRS Publication 463} does not require a receipt for a business expense under $75 unless it is lodging. You still need a record of the amount, the date, the place and the business reason. Employers can be stricter. If yours is, use the receipt from the machine or the parking app, because one you made yourself does not show that the garage was paid.",
+      },
+      {
+        heading: "Running a small lot by hand",
+        body:
+          "If you rent out a driveway or manage a church lot on match days, number the receipts and keep a copy of each. Write the plate on it. At the end of the day the last number less the first, plus one, gives the cars you should have been paid for, and you can count the cash against it.",
       },
     ],
+    useCases: [
+      "Garages and private lots without a ticket machine",
+      "Event and stadium parking at a flat price",
+      "Monthly spaces and driveway rentals",
+      "Test screens for a parking app",
+    ],
+    faqs: [
+      { question: "How do I write a receipt for monthly parking?", answer: "Use one line with the month, the space number and the price, for example \"Parking, December 2026, space 14\". Add the tenant's name and the plate so the receipt can be matched to the car." },
+      { question: "What if the parking ticket was lost?", answer: "Many garages charge the daily maximum. Print \"Lost ticket, daily maximum\" as the line, so the driver knows why the amount is higher than the hours." },
+      { question: "Is there tax on parking?", answer: "Some cities tax it and some do not. The sample is at 0%. If your city has a parking tax, enter its rate and name it on the tax line." },
+      { question: "Where do I get a receipt for street parking?", answer: "From the meter or the city's parking app, which keeps past sessions under your account. A receipt made here cannot stand in for one of those." },
+    ],
+    sources: ["irs-pub-463"],
     defaults: {
-      businessName: "CityPark Garage — Level 2",
-      addressLine1: "300 Downtown Crossing",
+      businessName: "CityPark Garage",
+      addressLine1: "300 Downtown Crossing, Level 2",
       addressLine2: "Boston, MA 02108",
       phone: "(617) 555-0150",
       taxLabel: "City Tax",
       taxRate: 0,
       register: "Exit Lane 1",
-      footerMessage: "Lost ticket pays daily maximum.",
+      footerMessage: "Lost ticket pays the daily maximum.",
       paperStyle: "minimal",
+      sections: [
+        {
+          title: "Stay",
+          rows: [
+            { label: "Time in", value: "9:04 AM" },
+            { label: "Time out", value: "1:52 PM" },
+            { label: "Length", value: "4 hr 48 min" },
+            { label: "Plate", value: "MA 7TR 419" },
+          ],
+        },
+      ],
       items: [
-        { id: id(), name: "Parking 0-2 Hours", quantity: 1, price: 14.0 },
-        { id: id(), name: "Each Additional Hour", quantity: 3, price: 6.0 },
+        { id: id(), name: "First 2 Hours", quantity: 1, price: 14.0 },
+        { id: id(), name: "Each Extra Hour", quantity: 3, price: 6.0 },
       ],
     },
   },
@@ -1839,40 +2105,89 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     name: "Cash Receipt",
     shortName: "Cash",
     icon: "💵",
-    seoTitle: "Free Cash Receipt Generator — Cash Payment Receipt Maker",
+    seoTitle: "Cash Receipt Template — Fill In, Print or Save as PDF",
     seoDescription:
-      "Make a cash payment receipt with amount, payer and purpose. Free cash receipt template — watermarked PDF or PNG download. No sign-up to start.",
-    heading: "Cash Receipt Generator",
+      "A cash receipt template with who paid, what for, the amount in words and the change given. Filled sample, plus petty cash slips and how to balance the box.",
+    heading: "Cash Receipt Template",
     intro:
-      "Create a simple cash receipt that records a payment made in cash: the amount, who paid, what it was for and the date. Ideal for any transaction where cash changed hands and both sides want a record.",
-    useCases: [
-      "Documenting a cash payment between two parties",
-      "Small businesses giving customers cash proof of payment",
-      "Recording deposits, fees or one-off payments",
-      "Petty cash and reimbursement records",
+      "Cash leaves no bank record, so the receipt is the only paper both sides have. Fill in who paid, what it was for and how much changed hands, then print two copies or send a PDF.",
+    leadAnswer:
+      "A cash receipt records that one person received cash from another. It needs a receipt number, the date, who paid, who received the money, what it was for, the amount in figures and in words, and the word cash. The person who took the money signs it. The payer keeps one copy and the receiver keeps the other.",
+    fields: [
+      { name: "Receipt number", description: "One running series, such as 2026-041. If a receipt is spoiled, mark it void and keep it, so the series has no holes." },
+      { name: "Received from", description: "The full name of the person or business who handed over the money. This is the line people most often forget." },
+      { name: "Received by", description: "Your name or business name, with a phone number or address. The signature goes here." },
+      { name: "What it was for", description: "Specific enough to make sense next year: \"Lawn mowing, 3 visits in November\", not \"services\"." },
+      { name: "Amount in figures and words", description: "Writing \"one hundred fifty dollars\" beside $150.00 makes the figure hard to alter later." },
+      { name: "Cash tendered and change", description: "What was handed over and what went back. Leave it out when the exact amount was paid." },
+      { name: "Balance left", description: "If this is a part payment, say how much is still owed." },
     ],
-    faqs: [
+    howToSteps: [
+      "Count the cash with the payer watching, before you write anything.",
+      "Open the cash template and enter your name or business, the date and the next receipt number.",
+      "Put the payer's name in the received-from row and the amount in words below it.",
+      "Add one line for each thing the money paid for, and enter the cash tendered so the change prints.",
+      `Print two copies, sign both and hand one over. Printing the free version leaves a watermark on it; Pro takes that off from ${PRO_TERMS}.`,
+    ],
+    guidance: [
       {
-        question: "How do I write a cash receipt?",
-        answer:
-          "Enter who received the payment as the business name, add a line item describing what the payment was for, set the amount, choose Cash as the payment method, and date it. Download the PDF and give a copy to the payer.",
+        heading: "The sample, line by line",
+        body:
+          "Greenway Lawn Care was paid for three November visits at $50.00 each, so the receipt totals $150.00. J. Carter handed over $160.00 and got $10.00 back. The dates of the visits are in the item name, which settles the question of which month was paid if it ever comes up.",
+      },
+      {
+        heading: "Petty cash slips: the same receipt, used inside an office",
+        body:
+          "A petty cash slip, or voucher, is filled in each time money leaves the petty cash box. Use this template with the shop's name as the payee and add two rows: the expense category and who approved it. Write what was actually spent, not what was handed out, and staple the store's receipt to the slip. Nobody should approve their own.\n\n" +
+          "The box is easy to check because the cash plus the slips must always equal the fixed amount you started with. Say the fund is $200.00 and the month's slips are parking $12.00, coffee and milk $23.60, postage $18.40 and a courier taxi $31.00. That is $85.00 of slips, so there should be $115.00 in the box. To top it up, put $85.00 back in and file the slips. If the count is out, look for a missing slip or change that never came back, then record the difference as \"cash over or short\".",
+      },
+      {
+        heading: "When a cash payment is over $10,000",
+        body:
+          "A US business that receives more than $10,000 in cash in one transaction, or in related ones, generally has to file {cite:irs-form-8300|Form 8300} within 15 days. It must also send a written statement by January 31 of the next year to each person named on the form. A cash receipt does not replace either step.",
+      },
+      {
+        heading: "Deposits and part payments",
+        body:
+          "Say which it is on the item line: \"Deposit, kitchen table, balance $400.00 due on delivery\". Give a new receipt with a new number for the final payment rather than editing the first one. If a deposit is non-refundable, write that down before the money changes hands.",
       },
     ],
+    useCases: [
+      "Tradespeople and home services paid in cash",
+      "Deposits and part payments between two people",
+      "Petty cash slips for a small office",
+      "Clubs, classes and events that take cash at the door",
+    ],
+    faqs: [
+      { question: "Does a cash receipt need a signature?", answer: "The signature of the person who received the money is what makes it useful, because there is no card slip or transfer to back it up. Print the receipt and sign it, or sign both copies by hand." },
+      { question: "Who keeps the original cash receipt?", answer: "The payer keeps the original and the person who received the cash keeps the copy. If you send a PDF, keep the same file with the same number." },
+      { question: "Is a petty cash voucher the same as a cash receipt?", answer: "The layout is the same but the job differs. A cash receipt is given to someone who paid you. A petty cash voucher stays inside the business and shows where its own cash went." },
+      { question: "How do I write a receipt for cash without a business?", answer: "Use your own name in place of the business name and add a phone number. Two private people can use a cash receipt for a used item, a loan repayment or shared costs." },
+    ],
+    sources: ["irs-form-8300"],
     defaults: {
-      businessName: "Cash Payment Receipt",
-      addressLine1: "",
-      addressLine2: "",
-      phone: "",
+      businessName: "Greenway Lawn Care",
+      addressLine1: "118 Orchard Lane",
+      addressLine2: "Dayton, OH 45402",
+      phone: "(937) 555-0142",
       taxLabel: "Tax",
       taxRate: 0,
-      cashier: "Received from: J. Carter",
-      footerMessage: "Paid in cash — received with thanks.",
+      footerMessage: "Received by: ____________________",
       paymentMethod: "Cash",
+      amountTendered: 160,
       showBarcode: false,
       paperStyle: "minimal",
-      items: [
-        { id: id(), name: "Payment for services rendered", quantity: 1, price: 150.0 },
+      sections: [
+        {
+          title: "Cash received",
+          rows: [
+            { label: "Received from", value: "J. Carter" },
+            { label: "Amount in words", value: "One hundred fifty dollars" },
+            { label: "Balance left", value: "None, paid in full" },
+          ],
+        },
       ],
+      items: [{ id: id(), name: "Lawn mowing (Nov 4, 11, 18)", quantity: 3, price: 50.0 }],
     },
   },
   {
@@ -3640,36 +3955,75 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     name: "Sales Receipt",
     shortName: "Sales",
     icon: "🛍️",
-    seoTitle: "Free Sales Receipt Generator — Itemized Sales Receipt Maker",
+    seoTitle: "Sales Receipt Template — For Shops, Markets & Sellers",
     seoDescription:
-      "Create an itemized sales receipt for any product sale with tax and payment details. Free sales receipt template — watermarked PDF or PNG download.",
-    heading: "Sales Receipt Generator",
+      "A sales receipt template for goods paid on the spot: items, quantity, discount, sales tax and payment. Filled market stall sample, plus used-item sales.",
+    heading: "Sales Receipt Template",
     intro:
-      "Create a general-purpose sales receipt for any product or service sale, with itemized lines, tax, discount and payment method. Flexible enough for market stalls, online sellers, pop-ups and side businesses.",
+      "Use this when goods and money change hands at the same moment: a market stall, a pop-up, a small shop or a private sale. If the customer will pay later, you want an invoice instead.",
+    leadAnswer:
+      "A sales receipt is given when a customer pays in full at the time of the sale. It shows the seller, the date, a receipt number, each item with its quantity and price, any discount, the sales tax, the total and how it was paid. An invoice is sent before payment; a sales receipt is given after it.",
+    fields: [
+      { name: "Seller", description: "Business name and a way to reach you. A market seller with no shop can use an email address and a town." },
+      { name: "Receipt number and date", description: "One series for all sales. The date starts your return period." },
+      { name: "Items", description: "Name, quantity and unit price. Add size or color where you stock more than one." },
+      { name: "Discount", description: "Shown as its own line, so the full price and the saving are both visible." },
+      { name: "Sales tax", description: "The rate and the amount. You need a permit in most states before you may collect it." },
+      { name: "Payment and return terms", description: "Cash, card or app, then your return rule in one short sentence." },
+    ],
+    howToSteps: [
+      "Open the sales template and type your business name and contact details.",
+      "Add one line per product, with the quantity and the price for one.",
+      "Enter any discount in the discount field rather than lowering the prices.",
+      "Set the tax rate for the place where the sale happens, which at a market is the market's address.",
+      `Print it, or text the PDF to the buyer. If the watermark bothers you, Pro removes it from ${PRO_TERMS}.`,
+    ],
+    guidance: [
+      {
+        heading: "A market stall sale, worked out",
+        body:
+          "Riverside Goods sells two candles at $16.00, three bars of soap at $6.50 and one gift wrap at $3.50. The subtotal is $55.00, tax at 7% is $3.85 and the customer pays $58.85. The soap shows as 3 x $6.50, not as one line of $19.50, so a customer who returns a single bar knows what they are owed.",
+      },
+      {
+        heading: "Sales receipt, invoice or bill of sale?",
+        body:
+          "Choose by when the money arrives. Paid now: a sales receipt. Paid later: an {link:/templates/invoice|invoice}, followed by a {link:/templates/payment-receipt|payment receipt}. For a car, a boat or anything else with a title, use your state's bill of sale form, because the buyer needs it to register the vehicle.",
+      },
+      {
+        heading: "Selling a used item privately",
+        body:
+          "Two private people can use this template for a bike, a phone or a sofa. Put your name as the seller, describe the item closely enough to recognize it (brand, model, color, serial number) and write \"used, sold as seen\" if there is no warranty. Both sign, both keep a copy. The serial number is the most useful line on the page if the item is ever stolen or disputed.",
+      },
+      {
+        heading: "Services sold over the counter",
+        body:
+          "It also suits small services that are finished before the customer leaves. A car wash might list a premium wash at $18.00, an interior vacuum at $8.00 and a tire shine at $5.00, for $31.00. Someone who drives for a living and washes the car weekly will want that split, since it goes in their vehicle costs.",
+      },
+    ],
     useCases: [
-      "Independent sellers and market vendors",
-      "Online resellers shipping with a receipt",
-      "Pop-up shops and craft fairs",
-      "General proof of sale and bookkeeping",
+      "Market stalls, craft fairs and pop-up shops",
+      "Small shops without a register",
+      "Private sales of used goods",
+      "Car washes and other pay-now services",
     ],
     faqs: [
-      {
-        question: "Can I use a sales receipt as proof of purchase?",
-        answer:
-          "Yes — an itemized sales receipt showing the seller, date, items, amounts and payment method is a standard proof of purchase. Keep it with your card or bank statement for the strongest record.",
-      },
+      { question: "Is a sales receipt the same as an invoice?", answer: "No. An invoice asks for money and has a due date. A sales receipt confirms the money has been received, so it shows a payment method and no due date." },
+      { question: "Do I have to charge sales tax at a craft fair?", answer: "In most states with a sales tax, yes, if what you sell is taxable, and you usually need a permit first. The rate is normally the one for the fair's location. Your state's revenue department can confirm both." },
+      { question: "Can I use this for a sale made in an app?", answer: "Yes, for goods you sold and were paid for by a payment app. Put the app's name as the payment method and the buyer's name in a note." },
+      { question: "Can I make a receipt for something I bought in a store?", answer: "Only as a note for yourself. For a return, a warranty or a claim you need the store's own receipt, which its customer service desk or app can often look up." },
     ],
     defaults: {
       businessName: "Riverside Goods",
-      addressLine1: "78 Market Street",
+      addressLine1: "78 Market Street, Stall 12",
       addressLine2: "Savannah, GA 31401",
       phone: "(912) 555-0173",
       taxLabel: "Sales Tax",
-      taxRate: 7.0,
-      footerMessage: "Thank you for your purchase!",
+      taxRate: 7,
+      footerMessage: "Returns within 14 days with this receipt.",
       paperStyle: "thermal",
       items: [
         { id: id(), name: "Handmade Candle", quantity: 2, price: 16.0 },
+        { id: id(), name: "Lavender Soap Bar", quantity: 3, price: 6.5 },
         { id: id(), name: "Gift Wrap", quantity: 1, price: 3.5 },
       ],
     },
@@ -3679,38 +4033,76 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     name: "Itemized Receipt",
     shortName: "Itemized",
     icon: "📝",
-    seoTitle: "Free Itemized Receipt Generator — Detailed Receipt Maker",
+    seoTitle: "Itemized Receipt Template — Every Item, Tax & Total",
     seoDescription:
-      "Create a fully itemized receipt listing every product, quantity and price with tax. Free itemized receipt maker for expenses — watermarked PDF & PNG.",
-    heading: "Itemized Receipt Generator",
+      "An itemized receipt template that shows quantity, unit price, line totals and tax, with the math done for you. Good and bad item lines compared.",
+    heading: "Itemized Receipt Template",
     intro:
-      "Create a fully itemized receipt that breaks out every product or service with its quantity and price. Many expense policies ask for an itemized receipt rather than just a total, so a business that itemizes saves its customers a question.",
-    useCases: [
-      "Itemized receipts for a business's customers",
-      "Your own record of what each item cost",
-      "Detailed bookkeeping records",
-      "Splitting shared costs accurately",
+      "An itemized receipt lets someone who was not there check what was bought. Enter each item once; the line totals, subtotal and tax are worked out for you.",
+    leadAnswer:
+      "An itemized receipt lists every product or service on its own line with a quantity, a unit price and a line total. Below that come the subtotal, any discount, the tax rate and amount, and the total. A card slip or a one-line receipt that shows only the amount paid is not itemized.",
+    fields: [
+      { name: "Description", description: "Clear to a stranger. \"Printer paper, letter, 500 sheets\" works. \"Item 4\" and a bare stock code do not." },
+      { name: "Quantity and unit", description: "How many, and of what: boxes, hours, pounds or feet." },
+      { name: "Unit price and line total", description: "Both. The line total should equal the two numbers before it." },
+      { name: "Subtotal", description: "The line totals added up, before discount and tax." },
+      { name: "Discount", description: "A line of its own, taken off before tax in most cases." },
+      { name: "Tax", description: "The rate and the amount. If some items are untaxed, mark which." },
     ],
-    faqs: [
+    howToSteps: [
+      "Open the itemized template and enter the seller's details, the date and a receipt number.",
+      "Type each item with its unit in the name, then its quantity and unit price.",
+      "Tick \"Not taxed\" on exempt items so tax is charged only where it applies.",
+      "Compare the line count with the goods or the order, then check the total.",
+      `Download the PDF or PNG. Free files carry a watermark, and Pro removes it from ${PRO_TERMS}.`,
+    ],
+    guidance: [
       {
-        question: "Why do expense policies require an itemized receipt?",
-        answer:
-          "An itemized receipt shows exactly what was purchased, which lets approvers verify that each line is eligible under the policy (for example, excluding alcohol or personal items). A total-only receipt doesn't provide that detail, so many systems reject it.",
+        heading: "Checking the arithmetic on the sample",
+        body:
+          "Three reams of paper at $5.99 are $17.97. Two packs of pens at $4.49 are $8.98. With sticky notes at $6.99 and a stapler at $9.99, the subtotal is $43.93. Tax at 8.25% is $3.62, so the total is $47.55. Anyone can repeat those steps from the paper alone, and that is the test of an itemized receipt.",
+      },
+      {
+        heading: "Lines that work and lines that get questioned",
+        body:
+          "Weak: \"Materials, $210.00\". Better: \"2x4 pine stud, 8 ft, 24 at $4.25\" and \"Deck screws, 5 lb box, 3 at $36.00\". Weak: \"Dinner, $180.00\". Better: each dish and drink on its own line, because an employer who does not pay for alcohol has to be able to see it. Weak: \"Consulting\". Better: \"Consulting, Nov 3 to 7, 6 hrs at $90.00\".",
+      },
+      {
+        heading: "When some items are taxed and others are not",
+        body:
+          "This is where home-made receipts usually go wrong. Tax belongs on the taxed lines only, not on the subtotal. Suppose a customer buys $30.00 of taxed goods and $20.00 of exempt goods at 8%. The tax is $2.40, not $4.00. If a sale is exempt because the buyer gave you a resale certificate, say so on the receipt, so a zero does not look like a mistake.",
+      },
+      {
+        heading: "Why people ask for one",
+        body:
+          "A card slip proves that money was spent. It does not say on what. Employers, insurers and clients billed at cost all need the second part, so businesses that itemize by default save themselves the follow-up email. If you have only a card slip, ask the business for its itemized receipt; most can reprint it from the card number and date.",
       },
     ],
+    useCases: [
+      "Businesses whose customers claim expenses",
+      "Contractors billing materials at cost",
+      "Sales that mix taxed and untaxed goods",
+      "Splitting one purchase between several people",
+    ],
+    faqs: [
+      { question: "What is the difference between an itemized receipt and a credit card receipt?", answer: "A credit card receipt shows the merchant, the date and the amount charged. An itemized receipt also shows each thing that was bought, with its price." },
+      { question: "Does an itemized receipt have to show tax?", answer: "If tax was charged, show the rate and the amount on a separate line. If none was charged, a line at 0% or a short note is clearer than leaving it out." },
+      { question: "How do I itemize services?", answer: "Use the hours or visits as the quantity and the rate as the price, and put the dates in the description. Add materials as separate lines." },
+      { question: "Can I itemize a receipt for a store that only gave me a total?", answer: "You can list the items for your own budget, but it will not be the store's receipt. Ask the store for an itemized copy if someone else has to accept it." },
+    ],
     defaults: {
-      businessName: "Office Supply Depot",
-      addressLine1: "44 Commerce Drive",
+      businessName: "Commerce Street Stationers",
+      addressLine1: "44 Commerce Street",
       addressLine2: "Dallas, TX 75201",
       phone: "(214) 555-0160",
       taxLabel: "Sales Tax",
       taxRate: 8.25,
-      footerMessage: "Itemized receipt — keep for your records.",
+      footerMessage: "Itemized receipt. Keep for your records.",
       paperStyle: "thermal",
       items: [
-        { id: id(), name: "Printer Paper A4 (Ream)", quantity: 3, price: 5.99 },
-        { id: id(), name: "Ballpoint Pens 12ct", quantity: 2, price: 4.49 },
-        { id: id(), name: "Sticky Notes 4pk", quantity: 1, price: 6.99 },
+        { id: id(), name: "Printer Paper, 500 sheets", quantity: 3, price: 5.99 },
+        { id: id(), name: "Ballpoint Pens, 12 ct", quantity: 2, price: 4.49 },
+        { id: id(), name: "Sticky Notes, 4 pk", quantity: 1, price: 6.99 },
         { id: id(), name: "Stapler", quantity: 1, price: 9.99 },
       ],
     },
@@ -4043,38 +4435,87 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     name: "Handyman Receipt",
     shortName: "Handyman",
     icon: "🔨",
-    seoTitle: "Free Handyman Receipt Generator — Contractor Receipt Maker",
+    seoTitle: "Handyman Receipt Template — Labor, Materials & Job Address",
     seoDescription:
-      "Create a handyman receipt with labor, materials and tax. Free receipt maker for home services — download as PDF or PNG with no sign-up.",
-    heading: "Handyman & Contractor Receipt Generator",
+      "A handyman receipt template with job address, hours, materials, deposit and guarantee. Filled drywall repair sample you can edit for any small job.",
+    heading: "Handyman Receipt Template",
     intro:
-      "Create a handyman or contractor receipt that separates labor, materials and tax. Ideal for independent tradespeople giving customers a professional record and for homeowners tracking home-improvement costs.",
-    useCases: [
-      "Independent handymen issuing receipts",
-      "Home repair and improvement records",
-      "Landlord maintenance documentation",
-      "Customer proof of completed work",
+      "Small jobs are agreed on a doorstep and forgotten by the next month. This receipt fixes the address, the work, the hours and the materials on one page, for you and for the homeowner.",
+    leadAnswer:
+      "A handyman receipt shows your name and phone number, the customer and the job address, what was done and on which day, labor as hours times your rate or a flat price, each material with its cost, any deposit taken off, the total, how it was paid and how long you guarantee the work.",
+    fields: [
+      { name: "Job address", description: "Where the work was done. Landlords and property managers need it to file the cost against the right unit." },
+      { name: "Work done", description: "What changed, in plain words: \"Patched and repainted 2 ft hole, hallway wall\"." },
+      { name: "Labor", description: "Hours and rate, or \"flat price\" if that is what you quoted. Say if it covers two people." },
+      { name: "Materials", description: "What you bought and the price you charge for it. Keep the store receipt behind your copy." },
+      { name: "Trip or minimum charge", description: "If you have one, name it. Hidden in the labor, it looks like slow work." },
+      { name: "Guarantee", description: "How long and what it covers, such as workmanship but not the customer's own parts." },
     ],
-    faqs: [
+    howToSteps: [
+      "Open the handyman template and enter the customer's name and the job address.",
+      "Describe the finished work in a sentence the owner will understand next year.",
+      "Add your labor, then the materials one by one, including the small ones.",
+      "Take off any deposit and enter how the balance was paid.",
+      `Send the PDF from your phone before you drive away. Pro gives customers a copy with no watermark, from ${PRO_TERMS}.`,
+    ],
+    guidance: [
       {
-        question: "How do I separate labor and materials on the receipt?",
-        answer:
-          "Add a line item for labor with the quantity set to hours and the price set to your hourly rate, then list each material as its own line. This mirrors how professional service invoices break out labor from parts, which customers and tax records expect.",
+        heading: "The sample job",
+        body:
+          "Three hours of labor at $65.00 come to $195.00. Drywall, tape and compound cost $48.50 and a gallon of paint $32.00, so the job is $275.50 before tax. The sample adds 7.25% tax, $19.97, for a total of $295.47. Whether you charge tax on repairs, on materials only or not at all depends on your state, so set that before you use it.",
+      },
+      {
+        heading: "Do you mark up materials?",
+        body:
+          "Many handymen do, to cover the drive to the store and the money tied up. If you do, charge one price for the material and leave it there. If you promised materials at cost, the price must match the store receipt, and it is a good idea to attach a photo of it. What causes trouble is saying \"at cost\" and charging more.",
+      },
+      {
+        heading: "License limits: a California example",
+        body:
+          "Many states let you do small jobs without a contractor license, up to a limit. In California, {cite:ca-cslb-license|the state license board} says a job needs a licensed contractor when labor and materials together reach $1,000, when a building permit is required, or when you use helpers. Splitting one bigger job into several receipts to stay below the limit is not allowed. If you are unlicensed, do not write \"licensed\" anywhere on the receipt.",
+      },
+      {
+        heading: "Working for landlords",
+        body:
+          "A landlord often pays from an office and never sees the job. Put the unit number in the address, use one receipt per unit, and add the tenant's report and the date you finished. If you visit six units in a day, six short receipts are more useful to them than a long one.",
       },
     ],
+    useCases: [
+      "Independent handymen paid on the day",
+      "Repairs in rental units, one receipt per unit",
+      "Homeowners filing home improvement costs",
+      "Odd jobs: assembly, mounting, gutter cleaning",
+    ],
+    faqs: [
+      { question: "Should a handyman give a receipt or an invoice?", answer: "If you are paid on the spot, a receipt. If the customer pays later, send an invoice first and a receipt when the money arrives." },
+      { question: "How do I receipt a job done over several days?", answer: "Use one labor line per day with its date and hours. Take a deposit or a part payment on its own receipt, and subtract it on the last one." },
+      { question: "Do I need the customer's signature?", answer: "It is not required for a receipt, but a signature under the words \"work completed\" is helpful if they pay in cash or raise a problem later." },
+      { question: "What if the customer supplied the parts?", answer: "List them at $0.00 as \"customer supplied\". It shows you fitted them and that your guarantee covers the work, not the part." },
+    ],
+    sources: ["ca-cslb-license"],
     defaults: {
       businessName: "Reliable Home Repairs",
-      addressLine1: "Licensed & Insured",
+      addressLine1: "Sam Whitfield, Handyman",
       addressLine2: "Charlotte, NC 28202",
       phone: "(704) 555-0166",
       taxLabel: "Sales Tax",
       taxRate: 7.25,
-      footerMessage: "90-day workmanship guarantee. Thank you!",
+      footerMessage: "Workmanship guaranteed for 90 days.",
       paperStyle: "modern",
+      sections: [
+        {
+          title: "Job",
+          rows: [
+            { label: "Customer", value: "L. Bennett" },
+            { label: "Address", value: "2210 Selwyn Ave, Unit 3" },
+            { label: "Work done", value: "Patched and painted hallway wall" },
+          ],
+        },
+      ],
       items: [
         { id: id(), name: "Labor (hrs)", quantity: 3, price: 65.0 },
-        { id: id(), name: "Drywall & Supplies", quantity: 1, price: 48.5 },
-        { id: id(), name: "Paint (Gal)", quantity: 1, price: 32.0 },
+        { id: id(), name: "Drywall, Tape & Compound", quantity: 1, price: 48.5 },
+        { id: id(), name: "Interior Paint (gal)", quantity: 1, price: 32.0 },
       ],
     },
   },
@@ -4083,39 +4524,89 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     name: "Tutoring Receipt",
     shortName: "Tutoring",
     icon: "📚",
-    seoTitle: "Free Tutoring Receipt Generator — Tutor Payment Receipt Maker",
+    seoTitle: "Tutoring Receipt Template — Student, Sessions & Rate",
     seoDescription:
-      "Create a tutoring receipt with sessions, hours and rate. Free receipt maker for tutors and parents — download as PDF or PNG. No sign-up to start.",
-    heading: "Tutoring Receipt Generator",
+      "A tutoring receipt template with student, subject, session dates, hours and rate. Includes lesson packages and what parents can and cannot claim.",
+    heading: "Tutoring Receipt Template",
     intro:
-      "Create a tutoring receipt showing sessions, hours and rate for academic or test-prep tutoring. Independent tutors use it to bill families professionally; parents use it for education expense records.",
-    useCases: [
-      "Independent tutors issuing client receipts",
-      "Parents' own records of lesson payments",
-      "Test-prep and lesson payment tracking",
-      "Receipts for lesson packages and terms",
+      "Parents pay for tutoring weekly and look for the paperwork once a year. One receipt a month, with the student's name and every session date on it, saves both of you the search.",
+    leadAnswer:
+      "A tutoring receipt shows the tutor's name and contact details, the student's name, the subject, the date and length of each session, the rate, the total, and how and when it was paid. If the family bought a package, it also shows how many sessions have been used and how many are left.",
+    fields: [
+      { name: "Tutor", description: "Your name or business name, email and phone. Add a tax number only when a parent needs it for a form." },
+      { name: "Student and parent", description: "The student who was taught and the adult who paid. They are often different people." },
+      { name: "Subject and level", description: "\"Algebra II\" or \"SAT prep\", one line for each if you teach more than one." },
+      { name: "Session dates and length", description: "Every date, with the minutes or hours. This is what a parent checks." },
+      { name: "Rate", description: "Per hour or per session, times the number of them." },
+      { name: "Package balance", description: "Sessions bought, used and left." },
     ],
-    faqs: [
+    howToSteps: [
+      "At the end of the month, open the tutoring template and enter the student and the parent.",
+      "Put the session dates in the lesson block, copied from your calendar.",
+      "Add one line per subject, with the hours as the quantity and your rate as the price.",
+      "Add books or practice tests as separate lines and enter the payment method.",
+      `Email the PDF to the parent. A version with no watermark needs Pro, from ${PRO_TERMS}.`,
+    ],
+    guidance: [
       {
-        question: "How do I bill for multiple tutoring sessions on one receipt?",
-        answer:
-          "Add a line item such as 'Math Tutoring' with the quantity set to the number of hours or sessions and the price set to your per-hour or per-session rate. You can list different subjects as separate lines so the receipt clearly shows what each charge covers.",
+        heading: "One month on one page",
+        body:
+          "In the sample, a student had four hours of algebra at $45.00 and two hours of SAT prep at $60.00. That is $180.00 plus $120.00, or $300.00. The six dates are printed above the lines. If the parent remembers five lessons, you can both look at the dates instead of guessing.",
+      },
+      {
+        heading: "Can parents claim tutoring on their taxes?",
+        body:
+          "Usually not. The child and dependent care credit is for care, and {cite:irs-pub-503|IRS Publication 503} says plainly that summer school and tutoring programs are not care, even when the parent is at work during the lesson. Do not promise families otherwise.\n\n" +
+          "There are narrower cases, such as teaching a doctor recommends for a child with a learning disability, which a parent should take to a tax professional. For those, a receipt with the dates, the subject and your details is the starting point.",
+      },
+      {
+        heading: "Selling lesson packages",
+        body:
+          "Give a receipt on the day the package is sold: \"10 x 60-min math lessons\", the price, and the date they expire. After that, use a monthly statement at $0.00 with the balance: \"Used 3 of 10\". Decide in advance what happens if a family stops halfway, and print that rule on the first receipt.",
+      },
+      {
+        heading: "Your side of the paper",
+        body:
+          "Money you earn from tutoring is taxable income, including what arrives by payment app or in cash. A numbered receipt for every payment gives you the year's total by adding up one folder. Record what you spend on books, software and travel too, since those are usually business costs.",
       },
     ],
+    useCases: [
+      "Private tutors billing families monthly",
+      "Test prep courses and lesson packages",
+      "Music, language and coding teachers",
+      "Tutoring centers with several students",
+    ],
+    faqs: [
+      { question: "Should I put my Social Security number on a tutoring receipt?", answer: "No. If a parent needs a tax number, get a free Employer Identification Number from the IRS and use that instead." },
+      { question: "How do I write a receipt for two children?", answer: "Start each line with the child's first name, or make one receipt per child if the parents split the cost." },
+      { question: "How do I show a missed lesson?", answer: "If you charge for it, add a line such as \"Late cancellation, Nov 12\" with the fee. If you do not, leave the date off so the hours match." },
+      { question: "Do I need to charge sales tax on tutoring?", answer: "In most states private tutoring is not taxed, so the template starts at 0%. Books and materials you sell can be different." },
+    ],
+    sources: ["irs-pub-503"],
     defaults: {
       businessName: "Bright Minds Tutoring",
-      addressLine1: "Private Tutor",
+      addressLine1: "S. Patel, Private Tutor",
       addressLine2: "Boston, MA 02116",
       phone: "(617) 555-0190",
       taxLabel: "Tax",
       taxRate: 0,
-      cashier: "Tutor: S. Patel",
-      footerMessage: "Next session booked — see you then!",
+      footerMessage: "Next lesson: Tuesday, 4:30 PM.",
       paymentMethod: "Mobile Payment",
       paperStyle: "minimal",
+      sections: [
+        {
+          title: "Lessons in November",
+          rows: [
+            { label: "Student", value: "Maya R." },
+            { label: "Paid by", value: "Elena R. (parent)" },
+            { label: "Algebra II", value: "Nov 3, 10, 17, 24 (1 hr each)" },
+            { label: "SAT prep", value: "Nov 7, 21 (1 hr each)" },
+          ],
+        },
+      ],
       items: [
-        { id: id(), name: "Algebra Tutoring (hrs)", quantity: 4, price: 45.0 },
-        { id: id(), name: "SAT Prep Session (hrs)", quantity: 2, price: 60.0 },
+        { id: id(), name: "Algebra II Tutoring (hrs)", quantity: 4, price: 45.0 },
+        { id: id(), name: "SAT Prep (hrs)", quantity: 2, price: 60.0 },
       ],
     },
   },
@@ -4124,40 +4615,88 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     name: "Cleaning Service Receipt",
     shortName: "Cleaning",
     icon: "🧹",
-    // 2026-11-16: "house cleaning receipt template" first; dry cleaning stays
-    // on /templates/dry-cleaning-receipt and the two link each other.
-    seoTitle: "House Cleaning Receipt Template — Free Cleaning Receipt Generator",
+    seoTitle: "Cleaning Service Receipt Template — House & Office",
     seoDescription:
-      "Create a cleaning service receipt with services, hours and tax. Free receipt maker for house cleaners and clients — watermarked PDF & PNG, no sign-up.",
-    heading: "Cleaning Service Receipt Template & Generator",
+      "A house cleaning receipt template with rooms, visits, extras and supplies. Also covers office cleaning and dry cleaning tickets, with filled examples.",
+    heading: "Cleaning Service Receipt Template",
     intro:
-      "Create a house-cleaning or commercial-cleaning receipt with itemized services, hours and tax. Independent cleaners use it to give clients a professional record; clients use it for expense and reimbursement tracking.",
-    useCases: [
-      "Independent house cleaners issuing receipts",
-      "Recurring service payment records",
-      "Move-in / move-out cleaning documentation",
-      "Office cleaning expense tracking",
+      "For house cleaners, small cleaning companies and laundries. It records the address, the visit date and what was cleaned, so a client who was at work can see what they paid for.",
+    leadAnswer:
+      "A cleaning service receipt shows the cleaner's name and phone number, the client and the address cleaned, the date of each visit, the type of clean, extras such as windows or the oven on their own lines, the total and the payment method. For regular clients, one receipt a month can cover every visit if each date is listed.",
+    fields: [
+      { name: "Address cleaned", description: "It may differ from the billing address, for example with a rental or an office." },
+      { name: "Visit date", description: "Each visit, not only the date of payment." },
+      { name: "Type of clean", description: "Standard, deep, move-out or after building work. They take different times and have different prices." },
+      { name: "Extras", description: "Inside windows, oven, fridge, laundry. Priced and listed one by one." },
+      { name: "Hours or flat price", description: "Use whichever you quoted. For hours, include how many people came." },
+      { name: "Supplies", description: "A line only if you charge for them. Otherwise write \"supplies included\"." },
     ],
-    faqs: [
+    howToSteps: [
+      "Open the cleaning template and add your name, phone and insurance line.",
+      "Enter the client and the address that was cleaned.",
+      "Add the clean as a flat price, or set the quantity to hours or visits.",
+      "Add extras as separate lines, then the payment method.",
+      `Leave a printed copy or send the PDF. Pro, from ${PRO_TERMS}, prints without a watermark.`,
+    ],
+    guidance: [
       {
-        question: "How do I show recurring cleaning visits on a receipt?",
-        answer:
-          "Use a line item like 'Standard Clean' with the quantity set to the number of visits and the price set to your per-visit rate, or list each dated visit separately. Add extras such as deep cleaning or window washing as their own lines.",
+        heading: "The sample clean",
+        body:
+          "A standard clean of a two-bedroom home is $120.00 and the inside of the windows is $35.00, so the client pays $155.00. There is no tax line, because the sample is a home in Florida. The rooms are listed above the prices, which answers the question \"did you do the guest bathroom?\" before it is asked.",
+      },
+      {
+        heading: "Homes and offices can be taxed differently",
+        body:
+          "Florida shows why the type of building matters. Under {cite:fl-cleaning-rule|the state's cleaning services rule}, cleaning inside a nonresidential building, such as an office, is taxable, while cleaning a home is not. A cleaner there with both kinds of client needs tax on one receipt and none on the other. Your state may treat both the same, so check once and save a version for each.",
+      },
+      {
+        heading: "Regular clients: weekly or monthly?",
+        body:
+          "If a client pays at each visit, give a receipt at each visit. If they pay monthly, make one receipt with a line per date: \"Standard clean, Nov 5\", \"Standard clean, Nov 12\" and so on. A line that only says \"4 cleans\" cannot show that one was skipped for a holiday.",
+      },
+      {
+        heading: "Dry cleaning and laundry tickets",
+        body:
+          "A dry cleaner's paper does two jobs: it is a claim ticket at drop-off and a receipt at pickup. List garments by type and service, with any stain or damage you noticed. Five laundered shirts at $3.50, a two-piece suit at $18.00 and a hem at $12.00 come to $47.50. Add the ready-by date and a ticket number, and write \"paid\" with the date when the clothes are collected.",
       },
     ],
+    useCases: [
+      "Independent house cleaners",
+      "Office and shop cleaning contracts",
+      "Move-out cleans that a tenant shows a landlord",
+      "Dry cleaning and alteration tickets",
+    ],
+    faqs: [
+      { question: "What should a move-out cleaning receipt say?", answer: "The full address with the unit, the date, the words \"move-out clean\" and a list of what was cleaned, including the oven, fridge and carpets. A tenant can then show the landlord exactly what was done." },
+      { question: "How do I receipt a client who pays through an app?", answer: "Choose Mobile Payment and add the app's name and the payment date in a note. The app shows money moving, and your receipt says what it was for." },
+      { question: "Do I list my helpers?", answer: "Names are not needed. If you bill by the hour, show the number of people, such as \"2 cleaners x 3 hrs\", so the hours make sense." },
+      { question: "Should I add a cancellation fee to a receipt?", answer: "Only when it was charged. Give it its own line with the date of the missed visit." },
+    ],
+    sources: ["fl-cleaning-rule"],
     defaults: {
       businessName: "Spotless Home Cleaning",
       addressLine1: "Insured Cleaning Service",
       addressLine2: "Tampa, FL 33602",
       phone: "(813) 555-0155",
       taxLabel: "Sales Tax",
-      taxRate: 7.5,
-      footerMessage: "Thank you — your next clean is on us if you're not satisfied!",
+      taxRate: 0,
+      footerMessage: "Something missed? Call within 24 hours.",
       paymentMethod: "Mobile Payment",
       paperStyle: "modern",
+      sections: [
+        {
+          title: "Visit",
+          rows: [
+            { label: "Client", value: "K. Osei" },
+            { label: "Address", value: "915 Bayshore Ct, Apt 6" },
+            { label: "Rooms", value: "2 bed, 2 bath, kitchen, living" },
+            { label: "Supplies", value: "Included" },
+          ],
+        },
+      ],
       items: [
         { id: id(), name: "Standard Home Clean", quantity: 1, price: 120.0 },
-        { id: id(), name: "Interior Windows", quantity: 1, price: 35.0 },
+        { id: id(), name: "Inside Windows", quantity: 1, price: 35.0 },
       ],
     },
   },
@@ -4166,21 +4705,62 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     name: "Fast Food Receipt",
     shortName: "Fast Food",
     icon: "🍔",
-    seoTitle: "Free Fast Food Receipt Generator — Burger & Combo Receipts",
+    seoTitle: "Fast Food Receipt Template with a Large Order Number",
     seoDescription:
-      "Make an editable fast food receipt online: burgers, combos, fries and drinks with tax. Download as PDF or PNG in seconds. Free, free to build and preview.",
-    heading: "Fast Food Receipt Generator",
+      "A fast food receipt template with a big order number, combos, changes like \"no onion\", tax and payment. For food trucks, takeaways and counters.",
+    heading: "Fast Food Receipt Template",
     intro:
-      "Create an editable fast food or drive-thru receipt with combo meals, add-ons, fountain drinks and sales tax. Use it for a food truck or small takeaway's own receipts, your own spending records, or design mockups.",
+      "A counter receipt is built around the order number. This one prints it large, keeps combos on one line and puts changes under the item, so the kitchen and the customer read the same thing.",
+    leadAnswer:
+      "A fast food receipt has a large order number, the date and time, whether the order is dine-in, takeaway or drive-thru, each item or combo with its size and changes, the subtotal, the tax, the total and the payment method. The order number is for calling the food and usually restarts each day.",
+    fields: [
+      { name: "Order number", description: "Printed large. This is what gets called, so keep it to two or three digits." },
+      { name: "Order type", description: "Dine-in, takeaway, delivery or drive-thru. It tells the counter how to pack it." },
+      { name: "Combos", description: "One line at the combo price, with the side and drink listed below it." },
+      { name: "Changes", description: "\"No onion\" or \"extra cheese +$0.80\", printed under the item they belong to." },
+      { name: "Sizes", description: "In the item name: Fries (L). It is the detail that is most often wrong in the bag." },
+      { name: "Receipt number", description: "Separate from the order number. It never repeats, so it is the one for your books." },
+    ],
+    howToSteps: [
+      "Open the fast food template and enter your truck or counter's name and today's location.",
+      "Change the large order number, and write dine-in or to go in the Cashier line.",
+      "Add combos and single items, with changes under the item.",
+      "Set the prepared-food tax rate for the place you are selling.",
+      `Show the number on the phone screen or print it. Printing without a watermark needs Pro, from ${PRO_TERMS}.`,
+    ],
+    guidance: [
+      {
+        heading: "Order 47, line by line",
+        body:
+          "The sample order is a double cheeseburger combo at $8.99 with no onion, ten nuggets at $5.49, a large fries at $3.29 and two large drinks at $2.49. That is $22.75. Tax at 7.5% adds $1.71 and the total is $24.46. The \"no onion\" is printed under the burger. Written anywhere else on the receipt, it would be missed.",
+      },
+      {
+        heading: "Order numbers and receipt numbers do different jobs",
+        body:
+          "Restart the order number every day or every shift, so staff call \"47\" and not \"20,847\". Give the receipt itself a second number that only goes up. Without it, two receipts marked 47 from different days look the same when you add up the week.",
+      },
+      {
+        heading: "How combos should print",
+        body:
+          "Two value baskets at $9.29 are one line with a quantity of 2, because each basket already includes a side and a drink. A dessert bought with them is a separate line. If a customer upgrades the drink, show the upgrade as an add-on with its own price. When part of a combo has to be refunded, that detail shows what the customer paid for it.",
+      },
+      {
+        heading: "A food truck order that several people share",
+        body:
+          "Three al pastor tacos at $3.50, a carne asada quesadilla at $9.00 and two large horchatas at $3.00 come to $25.50. With quantities on the lines, friends can settle up from the receipt: two tacos and a drink cost one person $10.00. Cash orders should show the amount handed over and the change, because a line forms while you argue about a twenty.",
+      },
+    ],
     useCases: [
-      "Track drive-thru spending in a budget",
-      "Receipts for a food truck or small takeaway",
-      "Bookkeeping for daily meal spending",
-      "Props for film, TV and advertising",
+      "Food trucks and market stalls",
+      "Takeaway counters without a till printer",
+      "School, church and sports club food stands",
+      "Test orders for a menu or kitchen app",
     ],
     faqs: [
-      { question: "How do I make a fast food receipt?", answer: "Pick the fast food template, set the restaurant name and location, add each item and combo with its price, set the local tax rate, then download as PDF or PNG. It takes under a minute." },
-      { question: "Can I add combo meals and add-ons?", answer: "Yes. Add any number of line items — combos, sides, drinks and add-ons — each with its own quantity and price. The subtotal, tax and total update automatically." },
+      { question: "How do I add an order number to the receipt?", answer: "The template already has a large number near the end of the receipt. Click it and type yours. The receipt number is a separate field, with the date and time." },
+      { question: "How do I show \"no pickles\" or extra cheese?", answer: "Open the item and add a change. Free changes print as text under the item, and paid ones add their price to the line." },
+      { question: "Is takeaway food taxed?", answer: "In many states hot prepared food is taxed even when it is taken away, and some places add a local meals tax. Use the rate for the place you are parked." },
+      { question: "I lost a receipt from a burger chain. Can I use this?", answer: "Not for a claim or a refund. Look in the chain's app, which keeps past orders, or ask the restaurant with the card digits and time. This template is for your own counter or your own notes." },
     ],
     defaults: {
       businessName: "Burger Junction",
@@ -4189,12 +4769,14 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
       phone: "(614) 555-0193",
       taxLabel: "Sales Tax",
       taxRate: 7.5,
-      footerMessage: "Thanks — come back soon!",
+      cashier: "Counter 2, to go",
+      orderNumber: "47",
+      footerMessage: "Wrong order? Show us this receipt.",
       paperStyle: "thermal",
       items: [
-        { id: id(), name: "Double Cheeseburger Combo", quantity: 1, price: 8.99 },
-        { id: id(), name: "Chicken Nuggets 10pc", quantity: 1, price: 5.49 },
-        { id: id(), name: "Large Fries", quantity: 1, price: 3.29 },
+        { id: id(), name: "Double Cheeseburger Combo", quantity: 1, price: 8.99, modifiers: ["No onion", "Medium fries, cola"] },
+        { id: id(), name: "Chicken Nuggets, 10 pc", quantity: 1, price: 5.49 },
+        { id: id(), name: "Fries (L)", quantity: 1, price: 3.29 },
         { id: id(), name: "Soft Drink (L)", quantity: 2, price: 2.49 },
       ],
     },
@@ -4386,23 +4968,63 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     slug: "hardware-store-receipt",
     name: "Hardware Store Receipt",
     shortName: "Hardware",
-    icon: "🔨",
-    // 2026-11-18: "hardware receipt" first — the page ranks ~9 for it.
-    seoTitle: "Hardware Receipt Template — Hardware Store Receipt Generator",
+    icon: "🔩",
+    seoTitle: "Hardware Store Receipt Template — Lumber, Tools & Paint",
     seoDescription:
-      `Make a hardware store receipt with tools, lumber, paint and supplies plus tax. Watermarked PDF or PNG is free; Pro from ${PRO_FROM} a week removes it.`,
-    heading: "Hardware Receipt Template & Generator",
+      "A hardware store receipt template with SKUs, lumber by the piece or board foot, job name and tax. Filled sample for supply counters and contractors.",
+    heading: "Hardware Store Receipt Template",
     intro:
-      `Create an editable hardware or home-improvement store receipt with tools, building materials, paint and supplies. Use it for a hardware store's own receipts, contractor job costing and bookkeeping. Fill it in on the editor; the PDF or PNG download is free with a watermark, and Pro removes it from ${PRO_TERMS}.`,
+      "Hardware counters sell by the piece, the pound, the foot and the box, often on one ticket. This template prints the unit next to every quantity and has room for a job name, which contractors ask for.",
+    leadAnswer:
+      "A hardware store receipt lists each item with its size or stock number, the quantity and its unit (each, box, pound, foot or board foot), the unit price and the line total, followed by tax and payment. For trade customers it also carries the job name or purchase order, so the cost can be booked to the right project.",
+    fields: [
+      { name: "Item and size", description: "\"Deck screw #8 x 2-1/2 in\" can be bought again. \"Screws\" cannot." },
+      { name: "Stock number", description: "Your SKU, so a return is matched to the shelf without a search." },
+      { name: "Unit", description: "Each, box, lb, ft or bf. A quantity with no unit is the usual cause of a wrong charge." },
+      { name: "Job name or PO", description: "What the contractor calls the project. It lets them sort a month of tickets." },
+      { name: "Trade discount", description: "The percentage or amount off, on its own line." },
+      { name: "Returns", description: "Your time limit, and what cannot come back, such as cut lumber and tinted paint." },
+    ],
+    howToSteps: [
+      "Open the hardware template and enter the store name, address and return policy.",
+      "Add each item with its size, and put the unit in the unit field.",
+      "Enter the customer's job name or purchase order number.",
+      "Apply any trade discount and set the local tax rate.",
+      `Print it for the counter or email it to the office. Pro, from ${PRO_TERMS}, removes the watermark on both.`,
+    ],
+    guidance: [
+      {
+        heading: "The sample ticket",
+        body:
+          "A drill kit at $99.00, eight 8 ft 2x4s at $3.78, two gallons of paint at $29.98 and a pound of drywall screws at $8.47 come to $197.67. Tax at 8% is $15.81, for a total of $213.48. The job name \"Unit 4 remodel\" is printed at the top, so the buyer's office knows where to book it.",
+      },
+      {
+        heading: "Selling lumber by the board foot",
+        body:
+          "Framing lumber is usually priced per piece and hardwood by the board foot. To get board feet, multiply thickness by width in inches by length in feet, then divide by 12. A 2 x 4 that is 8 ft long is 2 x 4 x 8 / 12, or 5.33 board feet. A hardwood board 1 in thick, 8 in wide and 9 ft long is 6 board feet, so at $7.50 a board foot it costs $45.00. Put 6 in the quantity, bf in the unit and $7.50 as the price.",
+      },
+      {
+        heading: "Contractors: billing the materials on",
+        body:
+          "A contractor can use this layout to show a client what went into a job. Keep it honest about what it is: your materials list, on your letterhead, with the store's own receipts attached. If you mark materials up, use your price and do not call it the store price. For the labor side, the {link:/templates/handyman-receipt|handyman receipt} fits better.",
+      },
+      {
+        heading: "Tax-exempt and resale purchases",
+        body:
+          "Some buyers do not pay sales tax: a business buying to resell, a school or a farm, depending on the state. Keep their certificate on file, untick tax on the sale and print the reason, for example \"Resale certificate on file\". Without the note, a ticket with no tax looks like an error in your next audit.",
+      },
+    ],
     useCases: [
-      "Job-costing and contractor expense records",
-      "Receipts for a lumber yard or supply counter",
-      "Sample receipts for staff training",
-      "Bookkeeping for a trades business",
+      "Independent hardware stores and lumber yards",
+      "Supply counters selling on account",
+      "Contractors listing job materials for a client",
+      "Staff training with sample tickets",
     ],
     faqs: [
-      { question: "Can I add materials sold by length or weight?", answer: "Yes. Use the quantity field for board feet, pounds or units, and set the unit price — totals calculate automatically." },
-      { question: "Can a contractor use this for job materials?", answer: "Yes. A contractor or supplier can itemize the materials sold to a client, or keep a record of a job's materials for their own books. It is not a store-issued receipt, so it is not proof of purchase for a return or an expense claim." },
+      { question: "Can I sell by weight or length?", answer: "Yes. Enter the pounds or feet as the quantity, including decimals, and the price per unit. The line total is worked out for you." },
+      { question: "How do I put a job name on the receipt?", answer: "Use the job block at the top of the template. Rename its rows to suit you, for example PO number, site or crew." },
+      { question: "How do I receipt a tool rental?", answer: "Use one line for the days and one for the deposit note. For a machine with hours or fuel to record, the car rental template already has those rows." },
+      { question: "Can a contractor use this to return items to a store?", answer: "No. The store needs its own receipt, or it can often find the purchase from the card or the account used." },
     ],
     defaults: {
       businessName: "Cornerstone Hardware",
@@ -4410,14 +5032,24 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
       addressLine2: "Denver, CO 80216",
       phone: "(303) 555-0188",
       taxLabel: "Sales Tax",
-      taxRate: 8.0,
-      footerMessage: "Returns with receipt within 90 days.",
+      taxRate: 8,
+      register: "Pro Counter",
+      footerMessage: "Returns within 90 days. No returns on cut lumber or tinted paint.",
       paperStyle: "thermal",
+      sections: [
+        {
+          title: "Job",
+          rows: [
+            { label: "Customer", value: "Hale Contracting" },
+            { label: "Job name", value: "Unit 4 remodel" },
+          ],
+        },
+      ],
       items: [
-        { id: id(), name: "Cordless Drill Kit", quantity: 1, price: 99.0 },
-        { id: id(), name: "2x4 Lumber 8ft", quantity: 8, price: 3.78 },
-        { id: id(), name: "Interior Paint (Gallon)", quantity: 2, price: 29.98 },
-        { id: id(), name: "Drywall Screws 1lb", quantity: 1, price: 8.47 },
+        { id: id(), name: "Cordless Drill Kit", quantity: 1, price: 99.0, sku: "204418" },
+        { id: id(), name: "2x4 Lumber, 8 ft", quantity: 8, price: 3.78, sku: "161640" },
+        { id: id(), name: "Interior Paint (gal)", quantity: 2, price: 29.98, sku: "330172" },
+        { id: id(), name: "Drywall Screws, 1 lb", quantity: 1, price: 8.47, sku: "118025" },
       ],
     },
   },
@@ -4426,21 +5058,62 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     name: "Pet Store Receipt",
     shortName: "Pet Store",
     icon: "🐾",
-    seoTitle: "Free Pet Store Receipt Generator — Pet Supplies Receipts",
+    seoTitle: "Pet Store Receipt Template — Food, Supplies & Grooming",
     seoDescription:
-      "Create an editable pet store receipt with food, supplies and grooming plus tax. Download as PDF or PNG instantly. Free pet store receipt maker, free to build and preview.",
-    heading: "Pet Store Receipt Generator",
+      "A pet store receipt template for food, litter, toys, grooming and boarding, with the pet's name and bag sizes. Filled sample for shops and groomers.",
+    heading: "Pet Store Receipt Template",
     intro:
-      "Make an editable pet store receipt with pet food, toys, supplies and grooming services. Use it for a pet shop's own receipts, your own records, bookkeeping or props.",
+      "Pet shops sell products and services on the same ticket: a bag of food, a toy and a nail trim. This template keeps both and adds the pet's name, which groomers and boarding clients look for.",
+    leadAnswer:
+      "A pet store receipt lists products such as food and litter with their brand and size, services such as grooming or a nail trim, the pet's name when a service was done, the tax, the total and the payment method. For boarding it also shows the drop-off and pickup dates and the number of nights.",
+    fields: [
+      { name: "Product, brand and size", description: "\"Dry dog food, chicken, 30 lb\". The size and recipe matter if there is a recall or a return." },
+      { name: "Pet's name and type", description: "For services. A family with three dogs needs to know which one was groomed." },
+      { name: "Services", description: "Bath, haircut, nail trim, with the groomer's name in the Cashier field." },
+      { name: "Boarding dates", description: "Drop-off, pickup and nights, with any extras such as walks or medicine." },
+      { name: "Autoship or loyalty discount", description: "A separate line, so the shelf price stays visible." },
+      { name: "Return policy", description: "Opened food, live animals and worn items often have their own rules. Print them." },
+    ],
+    howToSteps: [
+      "Open the pet store template and put in your shop's details.",
+      "Add products with their brand and size, then services with the pet's name.",
+      "Set your tax rate and untick tax on anything your state exempts.",
+      "Write the return rule for food and live animals in the footer.",
+      `Print or send the receipt. The free version is watermarked, and Pro from ${PRO_TERMS} is clean.`,
+    ],
+    guidance: [
+      {
+        heading: "The sample sale",
+        body:
+          "A 30 lb bag of dog food at $54.99, a 20 lb box of litter at $16.99, two chew toys at $7.99 and a nail trim for Biscuit at $12.00 come to $99.96. Tax at 8.25% is $8.25 and the total is $108.21. The sample taxes every line. If your state does not tax grooming, tick \"Not taxed\" on the nail trim.",
+      },
+      {
+        heading: "Grooming and boarding receipts",
+        body:
+          "For a groom, write the pet's name, the breed or size that set the price, and anything you noticed, such as a hot spot or a torn nail. Owners forget what they were told at the door. For boarding, use the nights as the quantity: \"Boarding, medium dog, 4 nights\" at $38.00 is $152.00. If you charge a holiday rate, put those nights on a line of their own.",
+      },
+      {
+        heading: "Selling an animal",
+        body:
+          "A receipt for a live animal should describe it well enough to identify: species, breed or type, sex, color, date of birth if known, and a microchip or ring number. Many states set rules for pet sellers, such as health papers or a return period, and these go beyond a receipt. Check them, hand over the papers with the receipt, and list what you gave.",
+      },
+      {
+        heading: "Food recalls and batch numbers",
+        body:
+          "When a pet food is recalled, the notice names a product, a size and a lot code. If the receipt already shows the product and size, you can work out who to call. Shops that sell by subscription or loose from a bin should also note the lot code. It takes a few seconds and it is the only way to trace food once the bag is gone.",
+      },
+    ],
     useCases: [
-      "Pet-care and supply expense documentation",
-      "Grooming and daycare receipts for clients",
-      "Bookkeeping for a pet shop or groomer",
-      "Issue receipts for a pet shop's own sales",
+      "Independent pet shops and feed stores",
+      "Groomers and mobile grooming vans",
+      "Boarding kennels and dog sitters",
+      "Tracking what a pet costs in a year",
     ],
     faqs: [
-      { question: "Can I add grooming or services?", answer: "Yes — add grooming, boarding or vet services as line items alongside products. Everything totals together." },
-      { question: "Can I change the currency?", answer: "Yes, the builder supports multiple currencies and custom tax labels like VAT or GST." },
+      { question: "Can one receipt cover products and grooming?", answer: "Yes. Add both as lines. Put the pet's name on the grooming line so the two are easy to tell apart." },
+      { question: "Is pet food taxed?", answer: "In most states with a sales tax, pet food is taxed even though groceries for people may not be. Check your state's list before you mark it exempt." },
+      { question: "Which template should a vet use?", answer: "The veterinary receipt template. It has lines for the exam, vaccines, lab work and medicine, which is what a pet insurer looks for." },
+      { question: "How do I receipt dog walking or pet sitting?", answer: "Use the visits as the quantity, list the dates, and add the pet's name and the address. A monthly receipt works well for regular walks." },
     ],
     defaults: {
       businessName: "Happy Tails Pet Supply",
@@ -4449,13 +5122,13 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
       phone: "(512) 555-0173",
       taxLabel: "Sales Tax",
       taxRate: 8.25,
-      footerMessage: "Give your pet a treat on us — thank you!",
+      footerMessage: "Unopened food can be returned within 30 days.",
       paperStyle: "thermal",
       items: [
-        { id: id(), name: "Dry Dog Food 30lb", quantity: 1, price: 54.99 },
-        { id: id(), name: "Cat Litter 20lb", quantity: 1, price: 16.99 },
+        { id: id(), name: "Dry Dog Food, 30 lb", quantity: 1, price: 54.99 },
+        { id: id(), name: "Cat Litter, 20 lb", quantity: 1, price: 16.99 },
         { id: id(), name: "Chew Toy", quantity: 2, price: 7.99 },
-        { id: id(), name: "Nail Trim Service", quantity: 1, price: 12.0 },
+        { id: id(), name: "Nail Trim (Biscuit)", quantity: 1, price: 12.0 },
       ],
     },
   },
@@ -4464,22 +5137,64 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     name: "Liquor Store Receipt",
     shortName: "Liquor Store",
     icon: "🍾",
-    seoTitle: "Free Liquor Store Receipt Generator — Wine & Spirits Receipts",
+    seoTitle: "Liquor Store Receipt Template — Wine, Beer & Spirits",
     seoDescription:
-      "Make an editable liquor store receipt with wine, beer and spirits plus tax. Download as PDF or PNG. Free liquor store receipt maker, no sign-up needed.",
-    heading: "Liquor Store Receipt Generator",
+      "Make a liquor store receipt with bottle sizes, packs, case discounts, container deposits and tax. Filled wine shop sample you can edit.",
+    heading: "Liquor Store Receipt Template",
     intro:
-      "Create an editable liquor, wine or spirits store receipt with bottles, cases and applicable taxes. Useful for event expense records, bookkeeping or props.",
+      "A receipt for wine shops, beer stores and spirits counters. Each line carries the bottle size, packs count as packs, and deposits and case discounts have a place of their own.",
+    leadAnswer:
+      "A liquor store receipt lists each bottle or pack by name and size, such as Bourbon 750ml or IPA 6-pack, with the quantity and price, then any case discount, container deposit and sales tax. Many shops also print an age reminder and the cashier's number, since alcohol sales are checked at the till.",
+    fields: [
+      { name: "Product and size", description: "The size belongs in the name. A 750ml, a 1L and a 1.75L of the same bourbon are three different prices." },
+      { name: "Pack count", description: "Count packs, not cans. A quantity of 2 beside \"IPA 6-pack\" is twelve cans." },
+      { name: "Vintage", description: "For wine, the year tells two bottles with the same label apart." },
+      { name: "Case or mixed-six discount", description: "A negative line, so the customer sees what the deal saved." },
+      { name: "Container deposit", description: "Charged in states with a bottle bill. It is refundable, so it is kept out of the item price." },
+      { name: "Sales tax", description: "One rate for the sale in the template. Some states and cities set a separate rate for alcohol." },
+    ],
+    howToSteps: [
+      "Open the liquor store template and enter your shop's name and address.",
+      "Add each product with its size. Use the quantity for bottles or packs.",
+      "Enter a case discount as a line with a minus price, such as -11.40.",
+      "In a deposit state, add a deposit line with the number of containers as its quantity, and tick \"Not taxed\" if your state leaves deposits untaxed.",
+      `Set the tax rate for your city, then print or save it. The free download is watermarked; Pro, from ${PRO_TERMS}, is not.`,
+    ],
+    guidance: [
+      {
+        heading: "Reading the sample receipt",
+        body:
+          "Two bottles of Cabernet Sauvignon at $18.99 make $37.98. With a six-pack of IPA at $11.99 and a 750ml bourbon at $34.99, the subtotal is $84.96. Tax at 10.25% adds $8.71 and the total is $93.67. Every line shows a size, so the receipt can be checked against the bag.",
+      },
+      {
+        heading: "Buying for a party and splitting the cost",
+        body:
+          "A host's receipt for a birthday might show two 750ml Cabernets at $16.99, two IPA six-packs at $12.49 and a bourbon at $34.99, or $93.95 before tax. Between five people that is $18.79 each. If only three of them drank the bourbon, split that line among the three and the other two lines among everyone. You can only do that when the receipt is itemized.",
+      },
+      {
+        heading: "Bottle deposits, using Iowa as the example",
+        body:
+          "Some states add a refundable deposit to drink containers. {cite:iowa-bottle-deposit|Iowa's bottle deposit law} covers carbonated and alcoholic drinks at five cents each, returned when the empties come back. Two six-packs there would carry a line of 12 containers at $0.05, or $0.60. The states that do this set their own amounts and lists of drinks, so use your state's figures.",
+      },
+      {
+        heading: "Cases, mixed sixes and returns",
+        body:
+          "A case of wine is twelve bottles. List the bottles at full price and put the case discount below them, because a customer who brings one back is owed the discounted price. Say 12 bottles at $9.50 come to $114.00 and the shop takes off 10%: a line of -$11.40 leaves $102.60, or $8.55 a bottle. Print your return rule in the footer, since many states limit returns of alcohol.",
+      },
+    ],
     useCases: [
-      "Event and hospitality expense documentation",
-      "Bookkeeping for a wine shop or bar",
-      "Your own record of a purchase",
-      "Film and TV props",
+      "Wine shops, beer stores and spirits counters",
+      "Tasting rooms and breweries selling bottles to go",
+      "Party and event purchases shared by a group",
+      "Stock bought in for a bar, for the bar's books",
     ],
     faqs: [
-      { question: "Can I add bottle deposits or excise tax?", answer: "Yes — add deposits as a line item and use the custom tax label and rate for any excise or sales tax that applies." },
-      { question: "Can I itemize a mixed case?", answer: "Yes, list each bottle separately or add a single 'Mixed Case' line — whichever matches your need." },
+      { question: "Why do some receipts tax alcohol at a different rate?", answer: "Some states and cities set a special rate for alcohol on top of, or in place of, the normal sales tax. If you sell other goods too, add a second tax line in the editor so each rate shows." },
+      { question: "Is federal excise tax shown on a store receipt?", answer: "Usually not. It is paid by the producer or importer and is already inside the shelf price, so a store receipt normally shows only sales tax." },
+      { question: "How do I list a mixed six-pack?", answer: "Either one line named \"Mixed 6-pack\" at the pack price, or six lines and a discount line. The second takes longer but helps your stock count." },
+      { question: "Should the receipt show the customer's age or ID?", answer: "Do not print a date of birth or ID number. A short line such as \"ID checked\" is enough for the shop's own record." },
     ],
+    sources: ["iowa-bottle-deposit"],
     defaults: {
       businessName: "Vine & Barrel Wine & Spirits",
       addressLine1: "412 Cellar Street",
@@ -4487,7 +5202,8 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
       phone: "(312) 555-0150",
       taxLabel: "Sales Tax",
       taxRate: 10.25,
-      footerMessage: "Please enjoy responsibly. Must be 21+.",
+      cashier: "Cashier 04",
+      footerMessage: "Must be 21 or older. Please enjoy responsibly.",
       paperStyle: "thermal",
       items: [
         { id: id(), name: "Cabernet Sauvignon 750ml", quantity: 2, price: 18.99 },
@@ -4501,34 +5217,90 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     name: "Car Rental Receipt",
     shortName: "Car Rental",
     icon: "🚗",
-    seoTitle: "Free Car Rental Receipt Generator — Rental Car Receipts",
+    seoTitle: "Car Rental Receipt Template — Daily Rate, Fuel & Mileage",
     seoDescription:
-      "Create an editable car rental receipt with daily rate, insurance, fuel and taxes. Download as PDF or PNG. Free rental car receipt maker, no sign-up needed.",
-    heading: "Car Rental Receipt Generator",
+      "A car rental receipt template with days, odometer out and in, fuel level, damage waiver and tax. Filled sample for small rental fleets.",
+    heading: "Car Rental Receipt Template",
     intro:
-      "Make an editable rental car receipt with daily rates, insurance, fuel charges, fees and taxes. Use it to issue receipts for a car or equipment rental business, or to keep your own trip records.",
+      "Made for a small rental fleet that has to close out a car at the counter: rental days, the odometer and fuel at pickup and return, optional cover, and the tax. Renters can use the same layout to log what a trip cost.",
+    leadAnswer:
+      "A car rental receipt identifies the renter, the agreement number and the car, then shows the pickup and return times, the odometer and fuel level at each end, the daily rate times the days, any optional cover, fuel or mileage charges, the tax and the total. The security deposit is listed separately because it is not part of the price.",
+    fields: [
+      { name: "Agreement number and renter", description: "The contract number links the receipt to the signed rental agreement." },
+      { name: "Vehicle", description: "Make, model and plate, plus your fleet number if you use one." },
+      { name: "Out and in", description: "Date and time the car left and came back. Most price disputes are about an extra day." },
+      { name: "Odometer and fuel", description: "The reading and the tank level at both ends. They support any mileage or refueling charge." },
+      { name: "Rate and days", description: "The number of days times the daily rate, or weeks and days on longer rentals." },
+      { name: "Optional cover", description: "A collision damage waiver or liability cover the renter accepted, charged by the day." },
+      { name: "Deposit", description: "What was held on the card and what was released. Keep it in the notes, not in the total." },
+    ],
+    howToSteps: [
+      "Open the car rental template when the car comes back and enter the agreement number.",
+      "Fill in the return time, the odometer and the fuel gauge while you are standing at the car.",
+      "Set the quantity to the billed days for the car, and again for the cover if it was taken.",
+      "Add fuel, extra miles, tolls or cleaning as separate lines with the reason in the name.",
+      `Set your local rental tax and send the PDF. For receipts with no watermark on them, Pro starts from ${PRO_TERMS}.`,
+    ],
+    guidance: [
+      {
+        heading: "Closing out the sample rental",
+        body:
+          "The SUV went out for four days at $62.00, which is $248.00. The renter took the damage waiver at $19.99 a day, or $79.96, and prepaid a tank of fuel for $48.00. That makes $375.96 before tax. At 11.5% the tax is $43.24 and the total is $419.20. The car covered 412 miles, and because the rate includes unlimited miles, no mileage line appears.",
+      },
+      {
+        heading: "Days, half days and late returns",
+        body:
+          "Many rental companies bill in 24-hour periods from the pickup time, not by calendar day. A car taken at 10 AM on Monday and returned at 9 AM on Friday is four days. State your grace period in the agreement and, if a late charge applies, name it: \"Late return, 3 hrs at $12.00\". A bare extra day on the bill is what makes people call their bank.",
+      },
+      {
+        heading: "Mileage and fuel charges people accept",
+        body:
+          "Show the working in the line itself. For a plan with 150 miles a day over four days, a car that did 700 miles went 100 over, so the line reads \"Extra miles, 100 at $0.25\" and comes to $25.00. For fuel, write what was missing: \"Refuel, 1/4 tank, 4 gal at $5.50\". Both can be checked against the readings at the top of the receipt.",
+      },
+      {
+        heading: "The deposit is not income",
+        body:
+          "A hold on a card is money you may give back, so it should never raise the total. Put it in the notes: \"$250.00 deposit released on return\". If you keep part of it for damage, add that amount as a line, say what it repaired, and note the balance you released.",
+      },
+    ],
     useCases: [
-      "Return receipts for a small rental fleet",
-      "Rental app and booking mockups",
-      "Personal travel and trip records",
-      "Issue receipts for a car or equipment rental business",
+      "Small car, van and scooter rental fleets",
+      "Private car sharing between a car owner and a renter",
+      "Equipment and trailer rental by the day",
+      "Logging the full cost of a road trip",
     ],
     faqs: [
-      { question: "Can I add insurance and fees?", answer: "Yes — add daily insurance, young-driver fees, airport surcharges and a fuel charge as separate line items." },
-      { question: "Can I show the number of rental days?", answer: "Yes, set the quantity to the number of days and the daily rate as the price; the line total multiplies automatically." },
+      { question: "What is the difference between a rental agreement and a rental receipt?", answer: "The agreement is signed before the car leaves and sets the terms. The receipt is made when the car comes back and shows the final charges." },
+      { question: "How do I bill a weekly rate?", answer: "Use one line for the week and another for the extra days, such as 1 week at $310.00 and 2 days at $62.00." },
+      { question: "Can I use this for trailers or equipment?", answer: "Yes. Swap the odometer for an hour meter or remove the row, and use the serial number in place of the plate." },
+      { question: "I rented from a big company and need the receipt. Can I make it here?", answer: "Get it from them. Rental companies let you look up a past rental on their website with the agreement number and your last name. A copy made here is only for your own notes." },
     ],
     defaults: {
       businessName: "FreedomDrive Car Rental",
       addressLine1: "1 Airport Terminal Blvd",
       addressLine2: "Orlando, FL 32827",
       phone: "(407) 555-0128",
-      taxLabel: "Tax & Fees",
+      taxLabel: "Rental Tax",
       taxRate: 11.5,
-      footerMessage: "Thank you for renting with us. Safe travels!",
+      footerMessage: "$250.00 deposit released on return.",
+      paymentMethod: "Credit Card",
       paperStyle: "modern",
+      sections: [
+        {
+          title: "Rental",
+          rows: [
+            { label: "Agreement", value: "RA-20418" },
+            { label: "Renter", value: "P. Nguyen" },
+            { label: "Vehicle", value: "Midsize SUV, plate QRT-482" },
+            { label: "Out / in", value: "Mon 10:05 AM / Fri 9:20 AM" },
+            { label: "Odometer", value: "18,240 / 18,652 (412 mi)" },
+            { label: "Fuel", value: "Full / 1/4" },
+          ],
+        },
+      ],
       items: [
-        { id: id(), name: "Midsize SUV — Daily Rate", quantity: 4, price: 62.0 },
-        { id: id(), name: "Collision Damage Waiver (day)", quantity: 4, price: 19.99 },
+        { id: id(), name: "Midsize SUV (days)", quantity: 4, price: 62.0 },
+        { id: id(), name: "Damage Waiver (days)", quantity: 4, price: 19.99 },
         { id: id(), name: "Prepaid Fuel", quantity: 1, price: 48.0 },
       ],
     },
@@ -4538,38 +5310,95 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     name: "Airline Ticket Receipt",
     shortName: "Airline",
     icon: "✈️",
-    // 2026-11-19: "Airline Receipt Template" first — the page sits at ~8.3
-    // with 714 impressions in 28 days ("airline receipt", "airline ticket receipt").
-    seoTitle: "Airline Receipt Template — Flight Ticket Receipt Generator",
+    seoTitle: "Airline Receipt Generator — Flight Ticket Receipt Template",
     seoDescription:
-      `Make an airline ticket receipt with fare, taxes, baggage and seat fees. Watermarked PDF or PNG is free; Pro from ${PRO_FROM} a week removes it.`,
-    heading: "Airline Ticket Receipt Template & Generator",
+      "Make a flight receipt that separates the fare, the US taxes, the seat and the bag. Filled sample, with every tax line explained.",
+    heading: "Airline Receipt Generator & Flight Ticket Template",
     intro:
-      `Create an editable airline or flight ticket receipt with base fare, taxes, baggage, seat selection and booking fees. Use it for travel app mockups or your own record of a trip's costs. Fill it in on the editor; the PDF or PNG download is free with a watermark, and Pro removes it from ${PRO_TERMS}.`,
+      "Build a flight receipt line by line: the base fare, each government tax and fee, then the seat and the bag. It is made for travel agents who itemize a client's trip, for travel app mockups, and for your own log of what a flight cost.",
+    leadAnswer:
+      "An airline ticket receipt names the passenger, the ticket number, the booking reference and the flight, then breaks the price into the base fare, government taxes and airport fees, and optional extras such as a seat or checked bag. On a US domestic flight the usual lines are a 7.5% ticket tax, a segment tax, a passenger facility charge and the September 11 security fee.",
+    fields: [
+      { name: "Passenger and ticket number", description: "The traveller's name as booked. The ticket number is 13 digits, and the first three identify the airline." },
+      { name: "Booking reference", description: "Six letters and numbers, also called the record locator or PNR. It finds the booking; the ticket number proves which ticket was paid for." },
+      { name: "Route, flight and date", description: "Airport codes, flight number, travel date and cabin. Put each flight on its own row when the trip has a connection." },
+      { name: "Base fare", description: "What the airline charges for the seat before any government tax or airport fee." },
+      { name: "Taxes and airport fees", description: "One line each, with the amount. They are set by governments and airports, so they do not move with the airline's own prices." },
+      { name: "Optional extras", description: "Seat selection, checked bags, early boarding and Wi-Fi, listed apart from the fare because the traveller chose them." },
+    ],
+    howToSteps: [
+      "Open the airline template. It loads with a one-way JFK to LAX trip, already broken into fare, taxes and extras.",
+      "Replace the passenger, ticket number, booking reference and flight in the trip block.",
+      "Enter the base fare, then each tax as its own line. Leave the tax rate at 0%, because the taxes are already listed.",
+      "Add the bag and the seat last, so the optional costs sit together.",
+      `Check the total against the payment, then download it. The free file has a watermark; Pro removes it from ${PRO_TERMS}.`,
+    ],
+    guidance: [
+      {
+        heading: "The four US tax lines, worked through",
+        body:
+          "The sample is a one-way domestic flight with a $214.00 fare and a $22.00 seat. {cite:irs-pub-510|IRS Publication 510} sets the ticket tax at 7.5% of what is paid for the transportation, and it counts seat selection as part of that amount. So the tax is 7.5% of $236.00, which is $17.70. The same publication puts the 2026 domestic segment tax at $5.30.\n\n" +
+          "Two fees follow. The {cite:faa-pfc|FAA} caps the passenger facility charge at $4.50 per flight segment. The {cite:tsa-security-fee|TSA} sets the September 11 security fee at $5.60 per one-way trip. The checked bag adds $35.00, and Publication 510 says the ticket tax does not apply to excess baggage. The total is $304.10.",
+      },
+      {
+        heading: "What changes on a round trip or a connection",
+        body:
+          "The segment tax and the facility charge are counted per flight segment, so a connection adds both again. The FAA allows at most two facility charges on a one-way trip and four on a round trip, or $18.00 in all. The security fee is counted per one-way trip, and TSA caps it at $11.20 for a round trip. International flights use different taxes, set by each country on the route.",
+      },
+      {
+        heading: "Why extras belong on their own lines",
+        body:
+          "Take a $119.00 fare from JFK to FLL with $45.00 for extra legroom and $35.00 for a bag. As one figure, $199.00 looks like an expensive ticket. Split into three lines, anyone checking the trip can approve the fare and ask about the legroom. Travel agents who itemize this way get fewer questions back from clients.",
+      },
+      {
+        heading: "If you need the airline's own receipt",
+        body:
+          "A receipt made here does not come from an airline and will not match a ticket in its system. For a work claim, a tax file or a refund, look the trip up on the airline's website with the ticket number or booking reference and download the receipt there. If you booked through a travel site, its confirmation email shows both numbers.",
+      },
+    ],
     useCases: [
-      "Fare breakdowns for a travel agent's clients",
-      "Sample airline receipts for travel app mockups",
-      "Personal trip records and budgeting",
-      "Keep your own record of flights and fees",
+      "Travel agents itemizing a client's trip",
+      "Screens and test data for a travel or expense app",
+      "A personal log of what each flight really cost",
+      "Teaching how a ticket price is built up",
     ],
     faqs: [
-      { question: "Can I add baggage and seat fees?", answer: "Yes — add checked-bag, seat-selection and booking fees as separate line items along with the base fare and taxes." },
-      { question: "Can I set a different currency?", answer: "Yes, the builder supports 10 currencies and a custom tax label for international fares." },
+      { question: "What is the difference between a ticket number and a booking reference?", answer: "The ticket number has 13 digits and belongs to one paid ticket. The booking reference has six characters and opens the whole reservation, which can hold several passengers and tickets." },
+      { question: "Is an itinerary the same as a flight receipt?", answer: "No. An itinerary shows when and where you fly. A receipt shows what was paid, how it was split between fare, taxes and extras, and the payment method." },
+      { question: "Is there sales tax on a plane ticket?", answer: "US domestic tickets carry the federal ticket and segment taxes instead of an ordinary sales tax line. That is why the template's tax rate stays at 0% and the taxes are entered as items." },
+      { question: "Can I make a receipt in another currency?", answer: "Yes. Change the currency in the editor, then replace the US tax lines with the ones on your own ticket." },
     ],
+    sources: ["irs-pub-510", "faa-pfc", "tsa-security-fee"],
     defaults: {
       businessName: "SkyHigh Airlines",
-      addressLine1: "Booking Ref: XK7P2Q",
-      addressLine2: "JFK to LAX · Economy",
+      addressLine1: "E-Ticket Receipt",
+      addressLine2: "",
       phone: "",
-      taxLabel: "Taxes & Carrier Fees",
+      taxLabel: "Tax",
       taxRate: 0,
       footerMessage: "Thank you for flying SkyHigh.",
+      paymentMethod: "Credit Card",
       paperStyle: "modern",
+      sections: [
+        {
+          title: "Trip",
+          rows: [
+            { label: "Passenger", value: "Rivera / Jordan" },
+            { label: "Ticket no.", value: "000 2417 583 906" },
+            { label: "Booking ref.", value: "XK7P2Q" },
+            { label: "Flight", value: "SH 418, JFK to LAX" },
+            { label: "Cabin / seat", value: "Economy / 14C" },
+          ],
+        },
+      ],
       items: [
         { id: id(), name: "Base Fare (JFK-LAX)", quantity: 1, price: 214.0 },
-        { id: id(), name: "Taxes & Carrier Fees", quantity: 1, price: 58.4 },
+        { id: id(), name: "Seat Selection 14C", quantity: 1, price: 22.0 },
+        { id: id(), name: "US Ticket Tax (7.5%)", quantity: 1, price: 17.7 },
+        { id: id(), name: "US Segment Tax", quantity: 1, price: 5.3 },
+        { id: id(), name: "Passenger Facility Charge", quantity: 1, price: 4.5 },
+        { id: id(), name: "September 11 Security Fee", quantity: 1, price: 5.6 },
         { id: id(), name: "Checked Bag", quantity: 1, price: 35.0 },
-        { id: id(), name: "Seat Selection", quantity: 1, price: 22.0 },
       ],
     },
   },
@@ -4615,22 +5444,64 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     name: "Gym Membership Receipt",
     shortName: "Gym",
     icon: "🏋️",
-    seoTitle: "Free Gym Membership Receipt Generator — Fitness Receipts",
+    seoTitle: "Gym Membership Receipt Template — Dues, Fees & Classes",
     seoDescription:
-      "Make an editable gym or fitness membership receipt with dues, classes and fees. Download as PDF or PNG. Free gym receipt maker, free to build and preview.",
-    heading: "Gym Membership Receipt Generator",
+      "A gym membership receipt template with member number, billing period, joining fee, personal training and class packs. Filled sample for gyms and studios.",
+    heading: "Gym Membership Receipt Template",
     intro:
-      "Create an editable gym or fitness studio membership receipt with monthly dues, class packs, personal training and initiation fees. Use it for a gym or studio's own receipts, or your own membership records.",
+      "Members rarely question the price. They question the period: what month was that, and why was I charged twice? This template prints the billing period and the next payment date where they can be seen.",
+    leadAnswer:
+      "A gym membership receipt shows the gym, the member's name and number, the period the payment covers, the monthly dues, one-time charges such as a joining fee on their own line, extras such as personal training, the total and the next billing date. Keeping one-time and repeating charges apart is what makes it easy to check.",
+    fields: [
+      { name: "Member and number", description: "The name on the membership, plus the number at the front desk." },
+      { name: "Billing period", description: "From and to dates, such as Dec 1 to Dec 31. \"Monthly dues\" alone is not enough." },
+      { name: "Dues", description: "The plan name and price: Off-Peak, Full Access, Family." },
+      { name: "One-time fees", description: "Joining, key card or annual maintenance fee. Mark them as one-time." },
+      { name: "Training and class packs", description: "Sessions bought, with the trainer's name and an expiry date." },
+      { name: "Next payment", description: "The date and amount of the next charge, and how to cancel." },
+    ],
+    howToSteps: [
+      "Open the gym template and add your studio's name and address.",
+      "Enter the member, the plan and the exact billing period.",
+      "Put the dues first, then training or classes, then one-time fees.",
+      "Add the next payment date to the membership block.",
+      `Email it on billing day. For a studio sending these monthly, Pro from ${PRO_TERMS} removes the watermark.`,
+    ],
+    guidance: [
+      {
+        heading: "A first-month receipt, explained",
+        body:
+          "The first bill is the one that surprises people. In the sample it holds one month of dues at $49.99, three personal training sessions at $55.00, which is $165.00, and a $25.00 joining fee, for $239.99. Next month's bill is only $49.99. Because the next payment is printed on the receipt, the member knows that the high figure will not repeat.",
+      },
+      {
+        heading: "Joining part-way through a month",
+        body:
+          "Work out the daily rate and charge the days that are left. Someone who joins on December 17 has 15 days including that day. At $49.99 for a 31-day month, that is 49.99 / 31 x 15, or $24.19. Write it as \"Dues, Dec 17 to 31 (15 days)\". A line that shows its dates needs no phone call.",
+      },
+      {
+        heading: "Can a member claim the gym as a medical expense?",
+        body:
+          "Rarely. The {cite:irs-wellness-faq|IRS} says a gym membership counts as a medical expense only when it was bought for the sole purpose of treating a specific disease a doctor has diagnosed, or affecting a structure or function of the body, such as prescribed therapy for an injury. Joining for general health does not count. Members may still ask you for a receipt with their name, the dates and the amount, so include all three.",
+      },
+      {
+        heading: "Freezes, refunds and cancellations",
+        body:
+          "Issue a document for these too. For a freeze, a $0.00 receipt with the frozen dates, or the small holding fee if you charge one. For a refund, a receipt with a negative line that names the original payment date. For a cancellation, a final receipt that says \"membership ended\" with the last day of access. The member will keep it, and it is your evidence too if the bank asks about a dispute.",
+      },
+    ],
     useCases: [
-      "Receipts for a studio's members",
-      "Personal budgeting and membership records",
-      "Bookkeeping for a gym or studio",
-      "Class-pack and drop-in receipts",
+      "Independent gyms and CrossFit boxes",
+      "Yoga, pilates and dance studios",
+      "Personal trainers selling session packs",
+      "Drop-in and day-pass sales",
     ],
     faqs: [
-      { question: "Can I show monthly dues?", answer: "Yes — add the monthly membership as a line item, plus any class packs, training sessions or fees." },
-      { question: "Can I add a payment method?", answer: "Yes, the builder lets you show cash, card (with last four digits) or other payment methods." },
+      { question: "How do I receipt a class pack?", answer: "Sell it as one line with the number of classes and the expiry date, such as \"10-class pack, valid to June 30\". Track the classes used in your booking list or on later $0.00 receipts." },
+      { question: "My employer pays part of my gym. What do they need?", answer: "Usually the gym's own receipt with your name, the period and the amount paid. Ask the front desk or download it from the member app; one you make yourself is not issued by the gym." },
+      { question: "Should an annual fee be spread over the months?", answer: "On the receipt, no. Show it in the month it was charged, named \"Annual fee 2026\", so members can find it." },
+      { question: "Is a gym membership taxed?", answer: "It depends on the state and sometimes the city. The template starts at 0%. Set your rate once you have checked." },
     ],
+    sources: ["irs-wellness-faq"],
     defaults: {
       businessName: "Iron Peak Fitness",
       addressLine1: "55 Strength Avenue",
@@ -4638,13 +5509,24 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
       phone: "(602) 555-0181",
       taxLabel: "Tax",
       taxRate: 0,
-      footerMessage: "See you at the gym — let's go!",
+      footerMessage: "Freeze or cancel any time at the front desk.",
       paymentMethod: "Credit Card",
       paperStyle: "modern",
+      sections: [
+        {
+          title: "Membership",
+          rows: [
+            { label: "Member", value: "C. Alvarez, #10482" },
+            { label: "Plan", value: "Full Access" },
+            { label: "Period", value: "Dec 1 to Dec 31" },
+            { label: "Next payment", value: "Jan 1, $49.99" },
+          ],
+        },
+      ],
       items: [
-        { id: id(), name: "Monthly Membership", quantity: 1, price: 49.99 },
-        { id: id(), name: "Personal Training (3 sessions)", quantity: 3, price: 55.0 },
-        { id: id(), name: "Initiation Fee", quantity: 1, price: 25.0 },
+        { id: id(), name: "Monthly Dues", quantity: 1, price: 49.99 },
+        { id: id(), name: "Personal Training (session)", quantity: 3, price: 55.0 },
+        { id: id(), name: "Joining Fee (one-time)", quantity: 1, price: 25.0 },
       ],
     },
   },
@@ -4808,22 +5690,65 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     name: "Spa Receipt",
     shortName: "Spa",
     icon: "💆",
-    seoTitle: "Free Spa Receipt Generator — Massage & Spa Receipts",
+    seoTitle: "Spa Receipt Template — Massage & Treatment Receipts",
     seoDescription:
-      "Create an editable spa or massage receipt with treatments, add-ons and gratuity. Download as PDF or PNG. Free spa receipt maker, no sign-up needed.",
-    heading: "Spa Receipt Generator",
+      "Make a spa or massage receipt with timed treatments, therapist, retail products, packages, gift cards and tip. Filled day spa sample to edit.",
+    heading: "Spa & Massage Receipt Template",
     intro:
-      "Make an editable spa, massage or wellness receipt with treatments, add-ons, packages and gratuity. Use it for a spa's own receipts, gift records or your own records.",
+      "For day spas, massage therapists and wellness studios: list each treatment with its length, name the therapist, and keep products, packages and the tip apart so the client can read the bill in one look.",
+    leadAnswer:
+      "A spa receipt lists each treatment with its length and price, the therapist who gave it, any products bought to take home, then the tax, the tip and the total. If the visit was paid from a package or a gift card, it also shows how much was used and how much is left.",
+    fields: [
+      { name: "Treatment and length", description: "\"Swedish Massage, 60 min\". Length decides the price at most spas, so it belongs in the line." },
+      { name: "Therapist", description: "Who gave the treatment. It helps the client rebook, and it tells you who the tip is for." },
+      { name: "Add-ons", description: "Aromatherapy, hot stones or a scalp treatment, each on its own line instead of folded into the massage price." },
+      { name: "Retail products", description: "Oils, creams and candles. Many places tax goods but not the treatment, so keep them separate." },
+      { name: "Tip or service charge", description: "A tip is the client's choice. A percentage the spa adds itself is a service charge and should be named that." },
+      { name: "Package or gift card balance", description: "Sessions used and sessions left, or the gift card amount before and after." },
+    ],
+    howToSteps: [
+      "Load the spa template and add your studio's name, address and booking phone.",
+      "Enter each treatment with its minutes in the name, and put the therapist in the Cashier field.",
+      "Add products as separate lines. Tick \"Not taxed\" on the treatments if your state taxes only goods.",
+      "Enter the tip in the tip field so it stays out of the taxable amount.",
+      `Email the PDF after the visit. A copy without the watermark needs Pro, from ${PRO_TERMS}.`,
+    ],
+    guidance: [
+      {
+        heading: "How the sample visit adds up",
+        body:
+          "The client had a 60-minute Swedish massage at $110.00, an aromatherapy add-on at $20.00 and an express facial at $65.00, which is $195.00 of treatments. A $28.00 body oil is the only taxed line, so 8.6% tax adds $2.41. The tip is 20% of the treatments, $39.00, and the total is $264.41. The oil is left out of the tip, which is how many clients work it out.",
+      },
+      {
+        heading: "Tip or service charge?",
+        body:
+          "Spas often add 18% or 20% for couples and groups. {cite:irs-rr-2012-18|IRS Revenue Ruling 2012-18} treats an amount the business sets, with no say from the customer, as a service charge and not a tip. The difference matters in payroll, because the IRS treats service charges paid out to staff as wages. On the receipt, call it \"Service charge (20%)\" and leave the tip line free, so nobody tips twice by mistake.",
+      },
+      {
+        heading: "Packages and gift cards",
+        body:
+          "When someone buys five massages, issue one receipt for the full price and write what they bought: \"5 x 60-min massage, valid to December 2027\". At each visit, issue a receipt with the treatment at $0.00 and a note such as \"Session 2 of 5\". That keeps the sale from being counted twice.\n\n" +
+          "For a gift card, sell it as one line with its value. When it is used, charge the treatment at full price, choose Gift Card as the payment method, and note what remains on the card.",
+      },
+      {
+        heading: "Massage as a medical expense",
+        body:
+          "Some clients ask for a receipt for a health spending account. Whether a massage qualifies depends on the plan and on a medical reason for it, which a receipt cannot create. What you can do is print what they will be asked for: the date, the exact treatment and its length, the therapist's name and license number, and the amount paid.",
+      },
+    ],
     useCases: [
-      "Gift records for a treatment you paid for",
-      "Bookkeeping for a spa or massage studio",
-      "Your own record of a treatment",
-      "Gift and package receipts for clients",
+      "Day spas and massage studios",
+      "Mobile massage therapists billing at a client's home",
+      "Package and gift card sales",
+      "Couples and group bookings with a service charge",
     ],
     faqs: [
-      { question: "Can I add gratuity?", answer: "Yes — the builder has a dedicated tip field, or you can add gratuity as its own line item." },
-      { question: "Can I list packages?", answer: "Yes, add a spa package as one line or itemize each treatment — whatever you prefer." },
+      { question: "Is the tip taxed on a spa receipt?", answer: "A tip the client chooses freely is entered in the tip field, and the template adds it after tax. A mandatory service charge can be treated differently, so check your state's rule before you leave tax off it." },
+      { question: "How do I show two people on one bill?", answer: "Put each person's name at the start of their lines, such as \"Dana: Hot Stone Massage, 90 min\". If they pay separately, make two receipts with their own numbers." },
+      { question: "Can I add a therapist's license number?", answer: "Yes. Put it beside the name in the Cashier field, for example \"M. Ortiz, LMT 12345\"." },
+      { question: "Should I use the spa or the salon template?", answer: "Use this one for timed treatments, packages and gift cards. The salon template is set up for haircuts, color and chair renters." },
     ],
+    sources: ["irs-rr-2012-18"],
     defaults: {
       businessName: "Serenity Day Spa",
       addressLine1: "88 Tranquil Way",
@@ -4831,13 +5756,15 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
       phone: "(480) 555-0145",
       taxLabel: "Sales Tax",
       taxRate: 8.6,
-      footerMessage: "Relax, recharge, return soon.",
-      tip: 25,
+      cashier: "Therapist: M. Ortiz",
+      footerMessage: "Rest, drink water, and see you soon.",
+      tip: 39,
       paperStyle: "modern",
       items: [
-        { id: id(), name: "60-Min Swedish Massage", quantity: 1, price: 110.0 },
-        { id: id(), name: "Aromatherapy Add-On", quantity: 1, price: 20.0 },
-        { id: id(), name: "Express Facial", quantity: 1, price: 65.0 },
+        { id: id(), name: "Swedish Massage, 60 min", quantity: 1, price: 110.0, notTaxed: true },
+        { id: id(), name: "Aromatherapy Add-On", quantity: 1, price: 20.0, notTaxed: true },
+        { id: id(), name: "Express Facial, 30 min", quantity: 1, price: 65.0, notTaxed: true },
+        { id: id(), name: "Lavender Body Oil", quantity: 1, price: 28.0 },
       ],
     },
   },
@@ -4884,36 +5811,93 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     name: "Towing Receipt",
     shortName: "Towing",
     icon: "🚙",
-    seoTitle: "Free Towing Receipt Generator — Tow Truck Service Receipts",
+    seoTitle: "Towing Receipt Template — Tow Truck Receipt with Mileage",
     seoDescription:
-      "Create an editable towing receipt with hook-up, mileage and storage fees. Download as PDF or PNG. Free tow truck receipt maker, free to build and preview.",
-    heading: "Towing Receipt Generator",
+      "A tow truck receipt template with the vehicle, pickup and drop-off, hook-up, mileage and after-hours lines. Filled sample and what a Texas tow ticket must show.",
+    heading: "Towing Receipt Template",
     intro:
-      "Make an editable towing or roadside-assistance receipt with hook-up fees, mileage, storage and labor. Use it for a towing company's own receipts, or your own record of a tow.",
+      "Give the customer a receipt before the truck leaves: the vehicle, where it was picked up, where it went and each charge on its own line. It also works as your own record of a tow you paid for.",
+    leadAnswer:
+      "A towing receipt shows the tow company and its phone and license numbers, the driver, the vehicle by make, model, plate or VIN, the pickup and drop-off places with times, and each charge on its own line: hook-up, loaded miles, after-hours, winching and storage. It ends with the total and how it was paid.",
+    fields: [
+      { name: "Company, driver and license numbers", description: "The licensed name of the company, a phone number that is answered, and the numbers your state gives the company and the operator." },
+      { name: "Vehicle", description: "Year, make, model and color, with the plate and state. Add the VIN when there is no plate." },
+      { name: "Pickup and drop-off", description: "The address or mile marker where the vehicle was hooked up, where it was left, and the time of each." },
+      { name: "Hook-up fee", description: "The flat charge for attending and loading. Say in the line whether it was a flatbed or wheel-lift." },
+      { name: "Loaded miles", description: "Miles driven with the vehicle on the truck, times the per-mile rate. State the free miles if some are included." },
+      { name: "Extra work", description: "Winching, dollies, a lockout, a jump start or after-hours service. Each has its own price and line." },
+      { name: "Storage", description: "Days at the daily rate, with the first and last date, so the customer can count them." },
+    ],
+    howToSteps: [
+      "Open the towing template and set your company name, phone and license numbers once.",
+      "Enter the vehicle, the plate and the two locations. Read the plate off the car, not off the call notes.",
+      "Set the mileage line's quantity to the loaded miles and its price to your rate per mile.",
+      "Add storage as a quantity of days, and any winching or after-hours charge as its own line.",
+      `Send the PDF from the cab or print it at the yard. The clean version is part of Pro, from ${PRO_TERMS}; the free one is watermarked.`,
+    ],
+    guidance: [
+      {
+        heading: "The sample tow, added up",
+        body:
+          "A Ford Escape is towed at 9:40 PM from a highway shoulder to a repair shop 12 miles away. The hook-up is $85.00, the 12 loaded miles at $4.50 come to $54.00 and the after-hours charge is $35.00, for a total of $174.00. The miles and the rate both show, so the customer can check the largest variable charge without calling you.",
+      },
+      {
+        heading: "What Texas asks for on a tow ticket",
+        body:
+          "Rules differ by state, and they are strictest when the owner did not ask for the tow. In Texas a nonconsent tow needs a tow ticket that itemizes each charge, using the same fee names as the schedule the company has filed. {cite:tx-tdlr-towing|The state licensing department} says it must carry the company's licensed name, a listed phone number, its registration number and the operator's license number. The owner gets a copy if present.\n\n" +
+          "Look up your own state's rule before you set up a template for private-property or police tows.",
+      },
+      {
+        heading: "Storage and impound lines",
+        body:
+          "Storage causes more arguments than towing, because the bill grows every day. Print the date in, the date out, the number of days and the daily rate. In Texas, a storage lot that charges an impoundment fee must state on the bill exactly which services it covers and the dates they were done. That is a sensible habit anywhere.",
+      },
+      {
+        heading: "Tow and repair on the same day",
+        body:
+          "If your shop tows and repairs, issue two documents. {cite:ca-bar-wir|California's Bureau of Automotive Repair} says towing fees must be on a separate document and may not be put on the repair estimate or invoice. For the work in the shop, use the {link:/templates/auto-repair|auto repair receipt template}.",
+      },
+    ],
     useCases: [
-      "Receipts for a tow operator's customers",
+      "Tow operators giving a receipt at the roadside",
+      "Storage and impound charges by the day",
+      "Roadside help: jump starts, lockouts, tire changes",
       "Your own record of a tow you paid for",
-      "Bookkeeping for a towing company",
-      "Storage and impound fee receipts",
     ],
     faqs: [
-      { question: "Can I bill mileage?", answer: "Yes — set the quantity to the number of miles and the per-mile rate as the price; the line total multiplies automatically." },
-      { question: "Can I add storage fees?", answer: "Yes, add daily storage as its own line item along with the hook-up and labor charges." },
+      { question: "What is a hook-up fee?", answer: "It is the flat charge for coming out and loading the vehicle, before any miles are counted. Some companies include the first few miles in it. If yours does, say so on the line." },
+      { question: "Do I charge for the miles driven to reach the car?", answer: "Many companies bill only loaded miles, which are the miles with the vehicle on the truck. If you also charge to get there, list it as a separate line named travel to pickup." },
+      { question: "Will my insurer or roadside club accept a receipt I made?", answer: "Ask for the tow company's own itemized receipt. A copy you typed yourself is fine for your records, but a claim needs the document the company issued." },
+      { question: "Should a towing receipt show sales tax?", answer: "That depends on the state and on what else is on the bill. The sample leaves the rate at 0%. Check with your state's tax office before you add one." },
     ],
+    sources: ["tx-tdlr-towing", "ca-bar-wir"],
     defaults: {
       businessName: "Rapid Response Towing",
       addressLine1: "640 Recovery Road",
       addressLine2: "Houston, TX 77003",
       phone: "(713) 555-0190",
       taxLabel: "Tax",
-      taxRate: 8.25,
-      footerMessage: "Drive safe out there. Thank you!",
+      taxRate: 0,
+      cashier: "Operator: D. Reyes",
+      register: "Truck 7",
+      footerMessage: "Questions about this tow? Call the number above.",
       paymentMethod: "Credit Card",
       paperStyle: "thermal",
+      sections: [
+        {
+          title: "Vehicle and tow",
+          rows: [
+            { label: "Vehicle", value: "2018 Ford Escape, gray" },
+            { label: "Plate", value: "TX ABC-1234" },
+            { label: "Picked up", value: "I-10 E, mile 771, 9:40 PM" },
+            { label: "Dropped off", value: "Bayou Auto Shop, 10:25 PM" },
+          ],
+        },
+      ],
       items: [
-        { id: id(), name: "Hook-Up Fee", quantity: 1, price: 85.0 },
-        { id: id(), name: "Mileage (mi)", quantity: 12, price: 4.5 },
-        { id: id(), name: "After-Hours Surcharge", quantity: 1, price: 35.0 },
+        { id: id(), name: "Hook-Up Fee (flatbed)", quantity: 1, price: 85.0 },
+        { id: id(), name: "Loaded Miles", quantity: 12, price: 4.5 },
+        { id: id(), name: "After-Hours Service", quantity: 1, price: 35.0 },
       ],
     },
   },
@@ -4959,21 +5943,63 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     name: "Florist Receipt",
     shortName: "Florist",
     icon: "💐",
-    seoTitle: "Free Florist Receipt Generator — Flower Shop Receipts",
+    seoTitle: "Florist Receipt Template — Flowers, Delivery & Card Note",
     seoDescription:
-      "Create an editable florist or flower shop receipt with arrangements, delivery and tax. Download as PDF or PNG. Free florist receipt maker, no sign-up needed.",
-    heading: "Florist Receipt Generator",
+      "A florist receipt template with arrangement, vase, delivery date, recipient and card message. Covers wedding deposits. Filled flower shop sample.",
+    heading: "Florist Receipt Template",
     intro:
-      "Make an editable florist or flower shop receipt with arrangements, bouquets, vases and delivery. Use it for a flower shop's own receipts, gift and event records, or bookkeeping.",
+      "Flowers are usually paid for by one person and received by another. This template holds both names, the delivery date and the card message, next to the arrangement and its price.",
+    leadAnswer:
+      "A florist receipt shows the shop, the buyer, each arrangement with its size, extras such as a vase or chocolates, the delivery fee, the tax and the total. For a delivery it also shows the recipient, the address, the delivery date and the exact card message. Wedding and event orders add the deposit paid and the balance due.",
+    fields: [
+      { name: "Arrangement", description: "Name, size and main flowers: \"Deluxe seasonal bouquet, roses and ranunculus\"." },
+      { name: "Buyer", description: "Who paid. Their copy shows prices; the recipient's card does not." },
+      { name: "Recipient and address", description: "With a phone number for the driver if you have one." },
+      { name: "Delivery date and window", description: "The date matters more than the order date, above all around holidays." },
+      { name: "Card message", description: "Word for word, so a spelling question can be settled." },
+      { name: "Substitution note", description: "Whether you may swap a flower that is out of season." },
+    ],
+    howToSteps: [
+      "Open the florist template and add the shop's name, address and phone.",
+      "Enter the arrangement, then the vase and any gifts as separate lines.",
+      "Fill in the recipient, the delivery date and the card message, and read the message back to the buyer.",
+      "Add the delivery fee as the last line and set the tax rate.",
+      `Send the PDF to the buyer, not to the recipient. Pro, from ${PRO_TERMS}, removes the watermark.`,
+    ],
+    guidance: [
+      {
+        heading: "The sample order",
+        body:
+          "A deluxe seasonal bouquet at $64.99, a glass vase at $14.99 and same-day delivery at $12.00 come to $91.98. The sample shop is in Oregon, which has no sales tax, so nothing is added. Keeping the vase apart from the flowers matters if the vase arrives broken, because you know what to refund.",
+      },
+      {
+        heading: "Weddings and events",
+        body:
+          "Event work needs at least two receipts. When the couple books, give a receipt for the deposit with the event date, the order total and the balance. Suppose the order is $2,400.00 and the deposit is 30%: the first receipt is for $720.00 and shows $1,680.00 due by a named date.\n\n" +
+          "On the final receipt, list what was delivered, such as one bridal bouquet, five bridesmaid bouquets, eight centerpieces and setup, then subtract the deposit. If the guest count changes the number of centerpieces, the quantities make the new total easy to follow.",
+      },
+      {
+        heading: "Which tax rate applies to a delivery?",
+        body:
+          "Flowers sold in one town are often delivered in another. In many states the rate follows the place of delivery, and in some the shop's own address decides. Florist orders passed to a second shop can have their own rule. Ask your state's tax office once, then write the answer beside the till. The delivery fee may be taxed too.",
+      },
+      {
+        heading: "Sympathy and business orders",
+        body:
+          "For a funeral, add the name of the person being remembered, the funeral home and the time of the service, since a late delivery cannot be put right. For a company account, add the purchase order number and the person who ordered. Send the receipt to the office; a price must never travel with the flowers.",
+      },
+    ],
     useCases: [
-      "Gift and event flower expense records",
-      "Delivery receipts for a flower shop",
-      "Bookkeeping for a flower shop",
-      "Your own record of flowers you sent",
+      "Flower shops taking phone and walk-in orders",
+      "Home florists and market flower stalls",
+      "Wedding and event flowers with a deposit",
+      "Weekly flowers for offices and restaurants",
     ],
     faqs: [
-      { question: "Can I add a delivery fee and card message?", answer: "Yes — add the delivery fee as a line item and include the gift-card message in a note section if you like." },
-      { question: "Can I itemize an arrangement?", answer: "Yes, list each arrangement or a single custom bouquet line — both work." },
+      { question: "Should the recipient see the receipt?", answer: "No. Put only the card with the flowers and send the receipt to the buyer. If you have to include paper for the driver, leave the prices off." },
+      { question: "How do I receipt a flower subscription?", answer: "For a prepaid plan, use one line with the number of deliveries and the dates. For weekly billing, make one receipt a month and list every delivery date." },
+      { question: "Can I list each stem?", answer: "Yes, for loose flowers: use the stems as the quantity, such as 12 roses at $3.50. For arrangements, one line with the size is clearer." },
+      { question: "What if a flower was substituted?", answer: "Write the change on the line, for example \"peonies replaced with garden roses\". If the new flower costs less, add a discount line for the difference." },
     ],
     defaults: {
       businessName: "Petal & Stem Florist",
@@ -4982,8 +6008,19 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
       phone: "(503) 555-0124",
       taxLabel: "Sales Tax",
       taxRate: 0,
-      footerMessage: "Thank you — wishing you bloom and joy!",
+      footerMessage: "Change the water every two days.",
       paperStyle: "modern",
+      sections: [
+        {
+          title: "Delivery",
+          rows: [
+            { label: "Ordered by", value: "T. Morgan" },
+            { label: "Deliver to", value: "Ruth Ellison, 14 Alder St" },
+            { label: "Date", value: "Fri, Dec 4, by 1 PM" },
+            { label: "Card", value: "Happy 70th, Mom. Love, Tess" },
+          ],
+        },
+      ],
       items: [
         { id: id(), name: "Seasonal Bouquet (Deluxe)", quantity: 1, price: 64.99 },
         { id: id(), name: "Glass Vase", quantity: 1, price: 14.99 },
@@ -5116,17 +6153,17 @@ type FigureKind = "card-present" | "business-expense";
 
 const FIGURE_BY_SLUG: Record<string, FigureKind> = {};
 for (const slug of [
-  "grocery-store", "retail-store", "clothing-store-receipt", "electronics-store-receipt",
-  "hardware-store-receipt", "pet-store-receipt", "liquor-store-receipt", "pharmacy",
-  "fast-food-receipt", "pizza-receipt", "coffee-shop", "bar", "salon", "barber-receipt",
-  "spa-receipt", "dry-cleaning-receipt", "florist-receipt", "catering-receipt",
-  "gym-membership-receipt",
+  "grocery-store", "retail-store", "clothing-store-receipt", 
+  "pharmacy",
+  
+  
+  
 ]) FIGURE_BY_SLUG[slug] = "card-present";
 for (const slug of [
-  "hotel", "airline-receipt", "car-rental-receipt", "taxi", "parking", "gas-station",
-  "invoice", "sales-receipt", "itemized-receipt", "proof-of-purchase", "cash-receipt",
-  "auto-repair", "towing-receipt", "handyman-receipt", "cleaning-service-receipt",
-  "tutoring-receipt", "childcare-receipt",
+  "taxi", "gas-station",
+  "invoice", 
+  
+  "childcare-receipt",
 ]) FIGURE_BY_SLUG[slug] = "business-expense";
 
 export interface SourcedFigure {
