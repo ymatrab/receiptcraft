@@ -503,6 +503,106 @@ export const SOURCES = S({
     supports:
       "Three lodging tax zones since May 1, 2025 (11.75%, 12.75%, 13.75%) and the rule that the tourism assessment is a separate folio line.",
   },
+  "nyc-tlc-fares": {
+    id: "nyc-tlc-fares",
+    title: "Taxi Fare",
+    publisher: "New York City Taxi and Limousine Commission",
+    url: "https://www.nyc.gov/site/tlc/passengers/taxi-fare.page",
+    jurisdiction: "US-NY",
+    verifiedAt: "2026-12-24",
+    supports:
+      "The metered rate ($3.00 initial charge, 70 cents per 1/5 mile or 60 seconds in slow traffic) and each surcharge.",
+  },
+  "irs-written-ack": {
+    id: "irs-written-ack",
+    title: "Charitable contributions: Written acknowledgments",
+    publisher: "Internal Revenue Service",
+    url: "https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-contributions-written-acknowledgments",
+    jurisdiction: "US",
+    verifiedAt: "2026-12-24",
+    supports:
+      "What an acknowledgment for a gift of $250 or more must contain, including a description but not value of non-cash gifts.",
+  },
+  "irs-quid-pro-quo": {
+    id: "irs-quid-pro-quo",
+    title: "Charitable contributions: Quid pro quo contributions",
+    publisher: "Internal Revenue Service",
+    url: "https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-contributions-quid-pro-quo-contributions",
+    jurisdiction: "US",
+    verifiedAt: "2026-12-24",
+    supports:
+      "The disclosure required when a donor pays more than $75 and receives something in return, and the $10 penalty per contribution up to $5,000.",
+  },
+  "irs-pub-526": {
+    id: "irs-pub-526",
+    title: "Publication 526: Charitable Contributions",
+    publisher: "Internal Revenue Service",
+    url: "https://www.irs.gov/publications/p526",
+    jurisdiction: "US",
+    verifiedAt: "2026-12-24",
+    supports:
+      "The records a donor must keep, the good used condition rule, and when an acknowledgment counts as on time.",
+  },
+  "irs-pub-502": {
+    id: "irs-pub-502",
+    title: "Publication 502: Medical and Dental Expenses",
+    publisher: "Internal Revenue Service",
+    url: "https://www.irs.gov/publications/p502",
+    jurisdiction: "US",
+    verifiedAt: "2026-12-24",
+    supports:
+      "Veterinary fees are generally not medical expenses; the care of a guide dog or other service animal can be.",
+  },
+  "nationwide-pet-claims": {
+    id: "nationwide-pet-claims",
+    title: "Submit a claim",
+    publisher: "Nationwide Pet Insurance",
+    url: "https://www.petinsurance.com/submit-claim/",
+    jurisdiction: "US",
+    verifiedAt: "2026-12-24",
+    supports:
+      "All claims require legible paid invoices, and a missing diagnosis or itemized invoice sends a claim back.",
+  },
+  "irs-gift-tax-faq": {
+    id: "irs-gift-tax-faq",
+    title: "Frequently asked questions on gift taxes",
+    publisher: "Internal Revenue Service",
+    url: "https://www.irs.gov/businesses/small-businesses-self-employed/frequently-asked-questions-on-gift-taxes",
+    jurisdiction: "US",
+    verifiedAt: "2026-12-24",
+    supports:
+      "The $19,000 annual exclusion for 2025 and 2026, and that an interest-free loan may be a gift.",
+  },
+  "govuk-invoices": {
+    id: "govuk-invoices",
+    title: "Invoices: what they must include",
+    publisher: "GOV.UK",
+    url: "https://www.gov.uk/invoicing-and-taking-payment-from-customers/invoices-what-they-must-include",
+    jurisdiction: "UK",
+    verifiedAt: "2026-12-24",
+    supports:
+      "The list every UK invoice must carry, and the extra details for sole traders and limited companies.",
+  },
+  "govuk-cis": {
+    id: "govuk-cis",
+    title: "What you must do as a CIS subcontractor",
+    publisher: "GOV.UK",
+    url: "https://www.gov.uk/what-you-must-do-as-a-cis-subcontractor/invoice-contractors-for-your-work",
+    jurisdiction: "UK",
+    verifiedAt: "2026-12-24",
+    supports:
+      "Contractors deduct 20% from registered subcontractors and 30% from unregistered ones, as advance payments towards tax and National Insurance.",
+  },
+  "ita-commercial-invoice": {
+    id: "ita-commercial-invoice",
+    title: "Commercial Invoice",
+    publisher: "International Trade Administration",
+    url: "https://www.trade.gov/commercial-invoice",
+    jurisdiction: "US",
+    verifiedAt: "2026-12-24",
+    supports:
+      "The commercial invoice is required for export and import clearance, and most countries accept the seller's own version.",
+  },
 });
 
 export type SourceId = keyof typeof SOURCES;

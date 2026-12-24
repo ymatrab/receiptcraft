@@ -143,6 +143,11 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
           "2. Coupons and loyalty savings: enter each saving in the item's discount field, or add an order discount under the totals, then turn on 'Show “You saved” after the total' to print the saving.\n\n" +
           "3. Untaxed food: tick 'Not taxed' on the exempt lines, and the sales tax is worked out on the taxable lines only.",
       },
+      {
+        heading: "Groceries outside the US",
+        body:
+          "A US receipt adds sales tax at the end. In Europe and Australia the shelf price already has the tax in it, so the items add up to the total and the tax appears as a note below. Two cartons of milk at €0.95, bread rolls at €0.99, a kilo of bananas at €1.49 and cheese at €2.99 come to €7.37, and €7.37 is what the shopper pays. Switch the currency and the setting for prices that already include tax, and keep item names in the local language.\n\nFruit sold by weight has a quantity like 0.84 and a price per kilogram. A quantity of 1 on that line means one kilogram, not one banana.",
+      },
     ],
     useCases: [
       "Receipts for a small grocery or market stall",
@@ -273,12 +278,12 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
       {
         heading: "Tip vs. service charge — keep them separate",
         body:
-          "A tip is voluntary and usually written in by the guest after tax, which is why the printed merchant copy leaves the 'Tip' and 'Total' lines blank while the customer copy shows suggested totals.\n\nA service charge (or 'auto-gratuity') is a mandatory percentage the restaurant adds itself — commonly 18–20% for parties of six or more — and prints as its own line before the total. The two are taxed and reported differently, so if the real receipt itemized a service charge, don't fold it into the tip field; add it as its own line labelled 'Service Charge (18%)'.\n\nThe IRS draws the same line. Under {cite:irs-rr-2012-18|Revenue Ruling 2012-18} an automatic gratuity the restaurant sets is a service charge rather than a tip, and {cite:irs-pub-531|Publication 531} treats tips separately from employer-set service charges. That is the reason the two get their own lines on a real check instead of being merged into one figure.",
+          "A tip is voluntary and usually written in by the guest after tax, which is why the printed merchant copy leaves the 'Tip' and 'Total' lines blank while the customer copy shows suggested totals.\n\nA service charge (or 'auto-gratuity') is a mandatory percentage the restaurant adds itself — commonly 18–20% for parties of six or more — and prints as its own line before the total. The two are taxed and reported differently, so keep a service charge out of the tip field and add it as its own line labelled 'Service Charge (18%)'.\n\nThe IRS draws the same line. Under {cite:irs-rr-2012-18|Revenue Ruling 2012-18} an automatic gratuity the restaurant sets is a service charge rather than a tip, and {cite:irs-pub-531|Publication 531} treats tips separately from employer-set service charges. That is the reason the two get their own lines on a real check instead of being merged into one figure.",
       },
       {
         heading: "How tax is applied to a restaurant bill",
         body:
-          "Sales tax on prepared food is charged on the food-and-drink subtotal, before the tip — the math reads subtotal → tax → tip → total. Tax is never charged on the tip itself.\n\nMany states tax restaurant meals at a higher 'prepared food' rate than groceries, and some cities add a separate meals tax on top. If you're recreating a real bill, match the tax to the subtotal shown on your card statement rather than guessing a round number.",
+          "Sales tax on prepared food is charged on the food-and-drink subtotal, before the tip — the math reads subtotal → tax → tip → total. Tax is never charged on the tip itself.\n\nMany states tax restaurant meals at a higher 'prepared food' rate than groceries, and some cities add a separate meals tax on top. Set the rate your own restaurant charges; the template works out the amount from the subtotal.",
       },
       {
         heading: "Splitting the check",
@@ -288,7 +293,17 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
       {
         heading: "Alcohol and separate bar tabs",
         body:
-          "Bars and many restaurants ring alcohol on a separate tab or under a different tax line, and expense policies often exclude alcohol from reimbursement. Itemize drinks as their own lines so an approver can see — and, if needed, subtract — them. A total-only receipt usually fails an itemization requirement: {cite:irs-pub-463|Publication 463} sets out what a receipt has to show to substantiate a business expense — the amount, the date, the place and what the expense was for.",
+          "Bars and many restaurants ring alcohol on a separate tab or under a different tax line, and many company expense policies do not cover it. Put drinks on their own lines so a guest on a work meal can see that amount separately. A total-only receipt usually fails an itemization requirement: {cite:irs-pub-463|Publication 463} sets out what a receipt has to show to substantiate a business expense — the amount, the date, the place and what the expense was for.",
+      },
+      {
+        heading: "Delivery and pizza orders",
+        body:
+          "A delivery order needs lines a dine-in check does not: the delivery fee, any service fee the app or the kitchen charges, and the driver's tip. Keep all three apart from the food so the customer can see what the meal itself cost.\n\nFor pizza, put the size and crust in the item name and use \"Priced add-ons\" for each paid topping, so a large pepperoni with extra cheese reads as one pizza and not two items. A carryout order simply leaves the delivery lines out.",
+      },
+      {
+        heading: "Catering by the head",
+        body:
+          "Caterers price by the guest. Put the package on one line, set the quantity to the guest count and the price to the rate per person: 40 guests at $28.00 is $1,120.00. Staff, linen and equipment hire follow as their own lines, because those do not change when three guests cancel.\n\nMost events are paid in two parts. Give a receipt for the deposit when the date is booked and a second one for the balance after the event, each showing the full price and what is still owed.",
       },
     ],
     faqs: [
@@ -515,6 +530,11 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
         body:
           "A pump receipt usually shows no tax added on top of the fuel line, because the price per gallon on the receipt is the price the driver paid. The template's tax line is set to 'Fuel Tax (incl.)' at 0% for that reason, so nothing is added to the total. If the receipt you are recording printed a separate tax line, or a car wash or shop item with its own tax, add it as its own line and set the rate to match.",
       },
+      {
+        heading: "Reading the receipt at a glance",
+        body:
+          "Two of the numbers look alike and mean different things. The quantity, 12.418, is a volume in gallons, not a count of items. The price beside it is for one gallon. Only the last figure is money paid. A driver who logs all three each time can see whether a rising fuel bill comes from the price or from driving more.\n\nOutside the US the unit is the liter. Change \"Gal\" in the item name and enter liters and the price per liter; the sum works the same way.",
+      },
     ],
     faqs: [
       {
@@ -563,65 +583,113 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     name: "Taxi & Rideshare Receipt",
     shortName: "Taxi",
     icon: "🚕",
-    // 2026-11-16: "uber receipt generator" is /brands/uber's; this page keeps
-    // the taxi and cab variant and links there (lib/sell-links.ts).
-    seoTitle: "Free Taxi Receipt Generator — Cab Receipt Template",
+    seoTitle: "Taxi Receipt Template — Cab Receipt with Fare and Tip",
     seoDescription:
-      "Make a taxi or rideshare trip receipt with fare, distance and tip. Free cab receipt maker with a watermarked PDF & PNG. No sign-up to start.",
-    heading: "Taxi, Cab & Rideshare Receipt Generator",
+      "Taxi receipt template for drivers and cab companies: metered fare, waiting time, surcharges, tolls and tip, with the cab number. PDF or PNG.",
+    heading: "Taxi Receipt Template",
     intro:
-      "Generate a taxi or private ride receipt with base fare, distance charges, wait time and tip. Use it to issue receipts if you drive a taxi or private-hire car, or to keep your own record of a ride.",
+      "Give a passenger a cab receipt that shows how the fare was reached: the starting charge, the distance, the time spent waiting, each surcharge, the tip and the total. Drivers and small car services issue it at the end of a trip; passengers can keep their own record of a ride with it.",
+    leadAnswer:
+      "A taxi receipt shows the company, the cab number and driver, the date, the pickup and drop-off points, the metered fare split into starting charge, distance and waiting time, any surcharges or tolls, the tip, the total and how it was paid. The sample is a New York trip with a $37.40 fare and a $7.00 tip, $44.40 in all.",
     useCases: [
-      "Receipts for a taxi or private-hire driver's fares",
-      "Your own record of a cash ride",
-      "Airport transfer documentation",
-      "Client billing for travel costs",
+      "Taxi and private-hire drivers giving passengers a receipt",
+      "Small car services billing an account customer",
+      "A passenger's own log of cash rides",
+      "Airport transfers priced at a flat fare",
     ],
-    faqs: [
-      {
-        question: "How do I make a receipt for a cash taxi ride?",
-        answer:
-          "Enter the taxi company name, the trip date and time, then add line items such as base fare, distance charge and airport surcharge. Add a tip if you gave one, select Cash as the payment method, and download the PDF for your own records.",
-      },
-      {
-        question: "Can I make a cab receipt for my own taxi business?",
-        answer:
-          "Yes. Put your company name, phone and cab or medallion number in the header, and your name on the driver line, then give each passenger a receipt for the fare they paid.",
-      },
+    fields: [
+      { name: "Company and phone", description: "The name on the door of the cab, with a number to call about lost property." },
+      { name: "Cab and driver", description: "The cab, medallion or license number goes in the Register ID field and the driver in the Cashier field." },
+      { name: "Pickup and drop-off", description: "Street or area for each end, with the times if the trip was long." },
+      { name: "Starting charge", description: "The amount on the meter before the car moves." },
+      { name: "Distance", description: "Miles or kilometers in the line name, with the amount the meter charged for them." },
+      { name: "Waiting time", description: "Minutes stopped or in slow traffic, on a line of its own." },
+      { name: "Surcharges and tolls", description: "One line each, named as your city names them." },
+      { name: "Tip and payment", description: "The tip is separate from the fare, followed by cash or the card's last four digits." },
+    ],
+    howToSteps: [
+      "Enter the cab company, phone number, cab number and driver.",
+      "Fill in the pickup and drop-off points.",
+      "Add the starting charge, the distance and any waiting time as three lines.",
+      "Add each surcharge or toll as its own line.",
+      "Enter the tip, choose the payment method and download the receipt.",
     ],
     guidance: [
       {
-        heading: "What goes on a taxi or cab receipt",
+        heading: "How the sample fare adds up",
         body:
-          "A cab receipt carries the company name and phone number, the cab or medallion number and the driver, the date, the pickup and drop-off points with their times, the distance, the fare, any tolls or surcharges, the tip and the total, with how it was paid. This template has a line for each: the cab number and driver sit in the header, and the fare is split into base fare, distance and wait time so a passenger can see how the total was reached.",
+          "The sample is an 8.2 mile weekday trip from Astoria to Downtown Brooklyn, priced with the {cite:nyc-tlc-fares|New York City metered rate}: $3.00 to start, then 70 cents for each fifth of a mile, or for each 60 seconds in slow traffic.\n\n• Starting charge: $3.00\n\n• Distance: 8.2 miles is 41 fifths of a mile, and 41 × $0.70 = $28.70\n\n• Slow traffic: 6 minutes × $0.70 = $4.20\n\n• MTA State Surcharge: $0.50\n\n• Improvement Surcharge: $1.00\n\nThe fare comes to $37.40. With a $7.00 tip the passenger pays $44.40. Your own city sets its own rates, so change the amounts and the line names to match the meter.",
       },
       {
-        heading: "Issuing receipts as a driver or cab company",
+        heading: "Surcharges belong on their own lines",
         body:
-          "If you drive a taxi or run a small car service, give every passenger a receipt, even for cash fares. Number them in order and keep a copy of each: they are your own record of what you took in, and they answer a passenger who asks later what a trip cost. Check your city's taxi rules for anything a receipt must show; they differ from place to place.",
+          "A passenger who sees one lump sum assumes the driver made it up. Named lines settle that. New York shows why it matters: the city lists $2.50 more for a trip on a weekday between 4pm and 8pm, $1.00 more between 8pm and 6am, and separate congestion charges for parts of Manhattan. Two identical trips can therefore cost different amounts, and only the lines explain the gap.\n\nTolls work the same way. Put the bridge or tunnel in the line name and enter what the passenger was charged for it.",
       },
       {
-        heading: "A filled taxi receipt sample",
+        heading: "Flat fares and airport runs",
         body:
-          "The sample is a Metro City Taxi trip in New York: a base fare of $3.50, 8.2 miles of distance at $19.68 and $2.50 of wait time, a subtotal of $25.68, then a $4.00 tip for a total of $29.68, with cab #4127 and the driver in the header. Change each line to your own trip and the total follows.",
+          "When the price was agreed in advance, leave out the distance and waiting lines. Write one line that names the trip, such as \"Flat fare, airport to downtown hotel\", with the agreed price, then add tolls and the tip below it if they were extra. If the toll was included in the price, say so in the line name so nobody is asked for it twice.",
+      },
+      {
+        heading: "Receipts for cash passengers",
+        body:
+          "A card payment leaves a trace and a cash fare does not, so the receipt is the only record either side has. Number your receipts in order and keep a copy of each one. The run of numbers doubles as your list of the day's takings, and it answers a passenger who rings the next week about a bag left on the back seat.\n\nRides booked in an app are different. Uber and Lyft send their own trip receipt, and that is the one a passenger should keep. Our {link:/receipt-help/uber|guide to finding an Uber receipt} shows where it is.",
       },
     ],
+    faqs: [
+      {
+        question: "What should a taxi receipt include?",
+        answer:
+          "The company, cab number and driver, the date, the pickup and drop-off points, the starting charge, distance and waiting time, each surcharge or toll, the tip, the total and the payment method.",
+      },
+      {
+        question: "How do I write a receipt for a cash cab ride?",
+        answer:
+          "Enter the fare lines as they were on the meter, choose Cash as the payment method and number the receipt. Give the passenger one copy and keep the other.",
+      },
+      {
+        question: "Where do I put the cab number?",
+        answer: "In the Register ID field. It prints near the top, beside the driver's name in the Cashier field.",
+      },
+      {
+        question: "Should the tip be on the receipt?",
+        answer:
+          "Yes, on its own line under the fare. The passenger can then see what the trip cost and what they chose to add.",
+      },
+      {
+        question: "Can I use it for a private-hire or chauffeur booking?",
+        answer:
+          "Yes. Replace the metered lines with the agreed price or an hourly rate, and add the booking number.",
+      },
+    ],
+    sources: ["nyc-tlc-fares"],
     defaults: {
       businessName: "Metro City Taxi",
       addressLine1: "Licensed Taxi Operator",
       addressLine2: "New York, NY",
       phone: "(212) 555-0166",
-      taxLabel: "City Surcharge",
+      taxLabel: "Tax",
       taxRate: 0,
-      tip: 4.0,
+      tip: 7.0,
       cashier: "Driver: J. Alvarez",
       register: "Cab #4127",
-      footerMessage: "Thank you for riding with us.",
+      footerMessage: "Left something behind? Call us with the cab number.",
       paperStyle: "minimal",
+      sections: [
+        {
+          title: "Trip",
+          rows: [
+            { label: "Pickup", value: "Astoria, Queens" },
+            { label: "Drop-off", value: "Downtown Brooklyn" },
+          ],
+        },
+      ],
       items: [
-        { id: id(), name: "Base Fare", quantity: 1, price: 3.5 },
-        { id: id(), name: "Distance (8.2 mi)", quantity: 1, price: 19.68 },
-        { id: id(), name: "Wait Time", quantity: 1, price: 2.5 },
+        { id: id(), name: "Starting Charge", quantity: 1, price: 3.0 },
+        { id: id(), name: "Distance (8.2 mi)", quantity: 1, price: 28.7 },
+        { id: id(), name: "Slow Traffic (6 min)", quantity: 1, price: 4.2 },
+        { id: id(), name: "MTA State Surcharge", quantity: 1, price: 0.5 },
+        { id: id(), name: "Improvement Surcharge", quantity: 1, price: 1.0 },
       ],
     },
   },
@@ -806,6 +874,16 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
         heading: "How the tax line is worked out",
         body:
           "The tax line is the combined state, county and city rate applied to the taxable subtotal after discounts. This template's sample uses 10.25%, the combined rate in Chicago: $114.43 of goods carries $11.73 of tax. Use the rate for your own store's address, which you can find on your state revenue department's website.",
+      },
+      {
+        heading: "One expensive item and its extras",
+        body:
+          "An electronics sale often has one line that matters and a few small ones around it: earbuds at $249.00, an adapter at $19.00 and a two-year protection plan at $29.00, $297.00 before tax. Put the plan on its own line, because it has its own end date and is claimed separately. For anything with a serial number, write it in the SKU field so the receipt can be tied to that exact unit when a warranty claim comes up.",
+      },
+      {
+        heading: "Packs, pairs and states without sales tax",
+        body:
+          "Say in the item name what one unit is. \"Ballpoint pens, 12-pack\" with a quantity of 2 is 24 pens; without the pack size, someone will ask. If your shop is in a state with no sales tax, such as Oregon, set the rate to 0 and the tax line drops out of the sum.",
       },
     ],
     useCases: [
@@ -1295,6 +1373,16 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
         heading: "Mileage is the field that does the work",
         body:
           "Most manufacturers set the oil interval in miles and months, whichever comes first. A receipt with a date but no odometer reading cannot show the interval was kept, and that is the gap a dispute opens.\n\nWrite the reading at the time of service, not an estimate, and print the next-due mileage on the same receipt so the customer and the shop are working from the same number.",
+      },
+      {
+        heading: "Write the oil down in full",
+        body:
+          "\"Oil change\" on a receipt tells the next mechanic nothing. The useful version names the type, the grade and the amount: full synthetic 0W-20, five quarts. Add the filter's part number if you record it. A manufacturer sets the grade for each engine, so this line is how an owner shows the right oil went in.\n\nIf the customer asks for a different grade from the one in the manual, do the job and write their request on the receipt. It is their car, and the note protects both of you.",
+      },
+      {
+        heading: "The sample, line by line",
+        body:
+          "Five quarts at $8.99 come to $44.95. The filter is $12.99, labor is $24.99 and the disposal fee is $3.50, so the job is $86.43 before tax. The vehicle block above the items carries what makes it a service record: a 2021 Toyota Camry at 42,850 miles, next due at 47,850. For repairs beyond the service, use the {link:/templates/auto-repair|auto repair receipt}, which has separate parts and labor.",
       },
     ],
     sources: ["ftc-auto-warranties"],
@@ -2033,6 +2121,16 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
           `• Balance due for June: ${usd(1850 - 1200)}\n\n` +
           "When the rest arrives, issue a second receipt for that payment that names the same period and shows a balance of $0.00. One receipt per payment, each naming its period, keeps the ledger and the tenant's copies in step.",
       },
+      {
+        heading: "Rent receipts for HRA in India",
+        body:
+          "Salaried employees in India use rent receipts to support a claim for house rent allowance. The format adds a few things to the fields above:\n\n• The rent in rupees, with the period, for example \"Rent for October 2026\"\n\n• The landlord's name, address and signature on every receipt\n\n• The landlord's PAN when the rent for the year is above ₹1,00,000\n\n• A ₹1 revenue stamp, signed across, on a cash payment above ₹5,000. Payments by UPI, cheque or bank transfer leave their own record\n\nSwitch the currency to INR, and add rows for the PAN and the payment mode to the Payment block. The receipts go to your employer with Form 124, which took over from Form 12BB on 1 April 2026. The exemption is only open to people in the old tax regime, and payroll teams differ on what they accept, so ask yours before the deadline.",
+      },
+      {
+        heading: "Late fees and numbering",
+        body:
+          "Put a late fee on its own line under the rent. Folded into one figure, it looks like the rent went up. Number receipts so that a gap is easy to spot: unit, year and month works well, as in 4B-2026-06. Give the tenant one copy and keep the other.",
+      },
     ],
     sources: ["ca-civ-1499", "ny-rpl-235-e", "wa-rcw-59-18-063", "ma-mgl-186-15b", "irs-pub-527"],
     faqs: [
@@ -2290,8 +2388,18 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
         body:
           "A payment receipt is the payer's proof, and your copy is part of your own books. {cite:irs-pub-583|IRS Publication 583} lists receipts among the supporting documents for a business's gross receipts, so keep a copy of each one you issue, numbered in sequence, next to the invoice it settles.",
       },
+      {
+        heading: "Paid by Zelle, Cash App or Venmo",
+        body:
+          "The app shows that money moved between two people. It does not say what was sold, whether tax was included or whether this was a deposit. A receipt from you fills that in. Wait until the payment shows as completed, then copy the amount, the date and the transaction ID from the payment details, and write the app's name as the method.",
+      },
+      {
+        heading: "Loan repayments between friends and family",
+        body:
+          "Each time a payment comes in, the lender can give the borrower a receipt with the original loan, the payment number and the balance after it. For a $3,000.00 loan repaid at $250.00 a month, the fourth receipt reads: payment 4 of 12, $250.00 received, $2,000.00 still owed. The last one says $0.00 and \"paid in full\".\n\nThe set of receipts also shows the money was a loan. {cite:irs-gift-tax-faq|The IRS} says an interest-free or low-interest loan may count as a gift, and lists a yearly exclusion of $19,000 per person for 2026. For a larger sum, ask a tax professional.",
+      },
     ],
-    sources: ["irs-pub-583"],
+    sources: ["irs-pub-583", "irs-gift-tax-faq"],
     faqs: [
       {
         question: "How can I generate a payment receipt?",
@@ -2360,38 +2468,97 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     name: "Donation Receipt",
     shortName: "Donation",
     icon: "🎗️",
-    seoTitle: "Free Donation Receipt Generator — Charity Receipt Maker",
+    seoTitle: "Donation Receipt Template for Nonprofits and Churches",
     seoDescription:
-      "Create a donation receipt for nonprofits and charities. Show donor, amount and date for tax records. Free watermarked PDF & PNG, no sign-up needed.",
-    heading: "Donation Receipt Generator",
+      "Donation receipt template with the EIN, donor, date, amount and the goods-or-services statement the IRS asks for at $250. PDF or PNG.",
+    heading: "Donation Receipt Template",
     intro:
-      "Create a charitable donation receipt that records a gift to a nonprofit, including the donor, amount, date and organization details. Useful for charities acknowledging donations and for donors keeping tax records.",
+      "Thank a donor and give them the record they need in one document: your organization and its EIN, who gave, when, how much, and whether they got anything back. It works for a cash gift, a box of donated goods, a gala ticket or a church's year-end giving statement.",
+    leadAnswer:
+      "A donation receipt shows the organization's legal name, the donor, the date and the amount given, or a description of donated property without a value. For a single gift of $250 or more it must also say whether the donor received any goods or services in return. The sample records a $250.00 gift with that statement in the footer.",
     useCases: [
-      "Nonprofits acknowledging donor contributions",
-      "Donors keeping records for tax deductions",
-      "Fundraisers and community drives",
-      "In-kind and cash donation documentation",
+      "Charities acknowledging a gift of money",
+      "Churches preparing year-end giving statements",
+      "Receipts for donated goods, described without a value",
+      "Fundraising dinners where part of the ticket is a gift",
     ],
-    faqs: [
-      {
-        question: "What does a donation receipt need for tax purposes?",
-        answer:
-          "A donation receipt generally needs the organization's name, the donor's name, the date and amount of the contribution, and a statement about whether goods or services were provided in return. Tax rules vary by country, so confirm your local requirements before relying on it for a deduction.",
-      },
+    fields: [
+      { name: "Organization and EIN", description: "Your legal name as registered, the address, and the employer identification number so a donor can look you up." },
+      { name: "Donor", description: "The person or business that gave, spelled the way it appears on their tax return." },
+      { name: "Date received", description: "The day the gift reached you. It decides which tax year the gift falls in." },
+      { name: "Amount", description: "For money, the full amount given, before any card processing fee." },
+      { name: "Description of goods", description: "For property: what it was, how many and in what condition. Leave the value to the donor." },
+      { name: "Fund or purpose", description: "General fund, building fund, scholarship: whatever the donor asked for." },
+      { name: "Goods or services statement", description: "One sentence that says nothing was given in return, or describes what was and estimates its value." },
+      { name: "Receipt number and signature", description: "A number for your own books and the name of whoever signed." },
+    ],
+    howToSteps: [
+      "Enter the organization's legal name, address and EIN.",
+      "Add the donor's name and the date you received the gift.",
+      "Enter the amount, or describe the donated goods and enter 0 as the price.",
+      "Check that the statement in the footer is true for this gift, and change it if it is not.",
+      "Download the receipt, send it to the donor and file your copy.",
     ],
     guidance: [
       {
-        heading: "The $250 line, and the sentence that has to be on the receipt",
+        heading: "What the IRS asks for at $250",
         body:
-          "For a single contribution of $250 or more, a donor needs a written acknowledgement from the charity. {cite:irs-pub-1771|Publication 1771} sets out that threshold and the statement the acknowledgement carries about whether the organization provided any goods or services in return for the gift.\n\nThat second half is what the familiar line — that no goods or services were provided in exchange for the contribution — is doing on a donation receipt. It is not boilerplate. It is the statement the rule asks for, and a receipt that records the amount but omits it is incomplete for a donor who intends to claim the gift. This template prints it in the footer by default for exactly that reason.\n\nBelow $250 the written acknowledgement is not required, but a charity that issues one anyway spares the donor from reconstructing the gift months later from a bank line that says only 'transfer'.",
+          "A donor who gives $250 or more in one gift needs a written acknowledgment before they can deduct it. {cite:irs-written-ack|The IRS list} is short: the organization's name, the amount of cash or a description of the property, and a statement about goods or services. {cite:irs-pub-1771|Publication 1771} explains each part.\n\nThe statement is the part that gets left off. \"No goods or services were provided in exchange for this gift\" sounds like filler, yet a letter without it does not do its job. The template prints it in the footer, so it goes out unless you remove it.\n\nSmaller gifts do not need the letter, although donors still like to have one. Several small gifts are not added together to reach $250.",
       },
       {
-        heading: "A receipt records the gift — it does not make it deductible",
+        heading: "Wording for a gala, auction or benefit dinner",
         body:
-          "Whether a donation can actually be deducted turns on the organization's tax status and on the donor's own circumstances, neither of which a receipt establishes. A charity issuing receipts is documenting what it received; it is not certifying anyone's deduction.\n\nSo write the receipt to be accurate about the facts — who gave, how much, when, and what if anything was given back — and leave the question of deductibility to the donor and their own adviser. Tax rules also differ by country, and the threshold above is a US one.",
+          "When a donor pays more than $75 and gets something back, {cite:irs-quid-pro-quo|the IRS} requires you to tell them how much of the payment was a gift. Take a $150.00 dinner ticket where the meal is worth about $60.00:\n\n\"Your payment of $150.00 included a dinner with an estimated value of $60.00. The part of your payment above that value, $90.00, is your contribution.\"\n\nA charity that skips this can be charged $10 per contribution, up to $5,000 for one event or mailing. Use that sentence in place of the usual footer.",
+      },
+      {
+        heading: "Donated goods: describe them, do not price them",
+        body:
+          "The IRS asks for a description \"but not value\" when the gift is property. Working out what a used desk was worth is the donor's job, and a figure from you would be a guess with your letterhead on it.\n\nA useful description can be checked later. \"Eight men's shirts and two winter coats, good condition\" says something; \"bag of clothes\" does not. In this template, put each group of goods on its own line, use the quantity for the count and set the price to 0.\n\nDonors dropping off at a thrift store often get a blank dated slip. They can write their own list and keep it with the slip, as long as the list is clearly theirs and not made to look as if the store wrote it. {cite:irs-pub-526|Publication 526} says clothing and household items generally have to be in good used condition or better.",
+      },
+      {
+        heading: "Church giving statements",
+        body:
+          "Most church gifts are small and weekly, so one statement in January is more use than fifty slips. List each gift with its date and fund, total the money at the end, and keep donated goods apart from the total. Any single gift of $250 or more should stand out on its own line, because that is the one that needs the acknowledgment.\n\nIf the only thing a giver received was a religious benefit such as a service, say so: the IRS has its own wording for \"intangible religious benefits\". Loose cash in the plate cannot be credited to anyone. Record it as offering income and leave it off members' statements.",
+      },
+      {
+        heading: "When to send it",
+        body:
+          "Publication 526 says organizations typically send acknowledgments by January 31 of the following year. The donor's own deadline is earlier than it looks: they must have the letter by the day they file or by the due date of the return, whichever comes first. Sending the receipt when the gift arrives avoids the January rush.",
+      },
+      {
+        heading: "What to leave off",
+        body:
+          "Do not write \"this gift is tax deductible\". Whether a donor can deduct it depends on their return, which you have not seen. State what you know: your name, your EIN, your 501(c)(3) status if the IRS has recognized it, and the facts of the gift. A group still waiting for its determination letter should not print the status yet.\n\nThese are US rules, and this is general information, not tax advice. Other countries set their own.",
       },
     ],
-    sources: ["irs-pub-1771"],
+    faqs: [
+      {
+        question: "What does a donation receipt need for taxes?",
+        answer:
+          "For a gift of $250 or more: the organization's name, the cash amount or a description of the property, and a statement about whether goods or services were given in return. The date, the donor's name and the EIN belong on it too.",
+      },
+      {
+        question: "What is the wording for \"no goods or services\"?",
+        answer:
+          "\"No goods or services were provided in exchange for this contribution.\" Use it only when it is true. If the donor received something, describe it and give an honest estimate of its value.",
+      },
+      {
+        question: "Can a charity put a value on donated items?",
+        answer:
+          "It should not. The IRS asks for a description of the property without a value. The donor works out the value.",
+      },
+      {
+        question: "Does a donor need a receipt for a gift under $250?",
+        answer:
+          "Not a written acknowledgment, but they do need a record. For money, that is a bank record or a note from the charity with its name, the date and the amount.",
+      },
+      {
+        question: "Can one receipt cover a whole year?",
+        answer:
+          "Yes. A year-end statement can list every gift with its date and amount. Show each gift of $250 or more separately and include the goods-or-services statement.",
+      },
+    ],
+    sources: ["irs-written-ack", "irs-pub-1771", "irs-quid-pro-quo", "irs-pub-526"],
     defaults: {
       businessName: "Helping Hands Foundation",
       addressLine1: "501 Charity Way",
@@ -2399,12 +2566,24 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
       phone: "(303) 555-0188",
       taxLabel: "Tax",
       taxRate: 0,
-      cashier: "Donor: A. Thompson",
+      greeting: "DONATION RECEIPT",
+      cashier: "Received by: M. Ortega, Treasurer",
+      paymentMethod: "Check",
+      cardLastFour: "",
+      showBarcode: false,
       footerMessage: "No goods or services were provided in exchange for this gift.",
       paperStyle: "modern",
-      items: [
-        { id: id(), name: "Charitable Donation", quantity: 1, price: 250.0 },
+      sections: [
+        {
+          title: "Donor",
+          rows: [
+            { label: "Name", value: "A. Thompson" },
+            { label: "Fund", value: "General fund" },
+            { label: "Our EIN", value: "00-0000000" },
+          ],
+        },
       ],
+      items: [{ id: id(), name: "Charitable Donation", quantity: 1, price: 250.0 }],
     },
   },
   {
@@ -2476,12 +2655,52 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     ],
     guidance: [
       {
+        heading: "The sample invoice",
+        body:
+          "A design studio bills a coffee company for three pieces of work:\n\n• Logo design: $450.00\n\n• Brand style guide: $300.00\n\n• Revisions: 2 hours at $75.00 = $150.00\n\nThe amount due is $900.00 on Net 30 terms. Each line says what was delivered, so whoever approves the bill does not have to ask. \"Design work, $900\" would get the same money, but later.",
+      },
+      {
+        heading: "Numbering invoices",
+        body:
+          "Pick a pattern and never repeat a number. INV-1001, INV-1002 is enough for most people. If you bill many clients, add the year: 2026-041. Start above 1 if you like, but do not skip numbers, because a gap looks like a missing sale. A cancelled invoice keeps its number and gets a {link:/templates/credit-note|credit note}.",
+      },
+      {
+        heading: "Payment terms that get read",
+        body:
+          "\"Net 30\" means 30 days from the invoice date, and plenty of clients read it as \"some time next month\". Print the actual due date beside it. \"Due on receipt\" suits small jobs and new clients. Agree the terms before the work starts and repeat them here; an invoice is a poor place to announce a late fee for the first time.\n\nSend the PDF with the number, amount and due date in the subject line: \"Invoice INV-1043, $900.00, due November 22\". The person paying may never open the message itself.",
+      },
+      {
+        heading: "Deposits, stages and retainers",
+        body:
+          "Three situations need more than one invoice:\n\n• Deposit. Bill it before you start, with the full job price on the page. On an $8,400.00 job with 40% up front, the first invoice asks for $3,360.00 and the final one lists the whole job, takes off the deposit and asks for $5,040.00.\n\n• Progress billing. For a long job, list each phase with its price and the percentage finished. Bill what has been earned so far, minus what you billed before and anything the contract lets the client hold back.\n\n• Retainer. Bill the agreed amount in advance, then send a statement each month that shows the hours used and the balance left. Say what happens to unused money.",
+      },
+      {
+        heading: "When the client has not paid",
+        body:
+          "Most late invoices are lost, not refused, so start gently. A reminder on the due date can be two lines with the invoice attached again. A week later, ask whether anything is holding it up. If a month passes, send a final notice: the invoice number, the amount, the original due date, a new date about ten days away and what you will do after it. Only name a step you are prepared to take.",
+      },
+      {
+        heading: "Invoices in the UK",
+        body:
+          "{cite:govuk-invoices|GOV.UK} lists what an invoice must include: a unique number, your name, address and contact details, the customer's name and address, a clear description, the supply date, the invoice date, the amounts, VAT if it applies and the total. A sole trader also has to show their own name along with any business name. Do not add VAT unless you are registered for it.\n\nSubcontractors in construction should put labour and materials on separate lines. Under the Construction Industry Scheme, {cite:govuk-cis|a contractor deducts 20%} from a registered subcontractor's payments, or 30% if you have not registered, and passes it to HMRC.",
+      },
+      {
+        heading: "Tax invoices in Australia",
+        body:
+          "The {cite:ato-tax-invoices|ATO} asks for a document that is clearly a tax invoice, with your name and ABN, the date, what was sold with quantity and price, and the GST. For sales of $1,000 or more, it must also show the buyer's identity or ABN. If a customer asks for one, {cite:ato-tax-invoices-when|you have 28 days} to provide it, unless the sale was $82.50 or less with GST. Rename the heading to TAX INVOICE and the tax line to GST at 10%.",
+      },
+      {
+        heading: "Shipping goods: packing slips and customs",
+        body:
+          "A packing slip travels in the box and lists what was ordered and what was shipped, usually with no prices. The invoice goes to whoever pays.\n\nGoods that cross a border need a commercial invoice. {cite:ita-commercial-invoice|The International Trade Administration} says customs in the buyer's country uses it to work out duties and taxes, and that most countries accept the seller's own version. Add to each line the country of origin and tariff code, and state the currency, the delivery terms and the reason for export. Write what the thing is: \"stoneware mugs, glazed\", not \"gifts\".",
+      },
+      {
         heading: "Keep a copy of every invoice",
         body:
           "An invoice is a business record as well as a bill. {cite:irs-pub-583|IRS Publication 583} lists invoices among the supporting documents for a business's gross receipts, so keep a copy of each one you issue, paid or not, with the number sequence unbroken.",
       },
     ],
-    sources: ["irs-pub-583"],
+    sources: ["irs-pub-583", "govuk-invoices", "govuk-cis", "ato-tax-invoices", "ato-tax-invoices-when", "ita-commercial-invoice"],
     faqs: [
       {
         question: "What should an invoice include?",
@@ -2502,6 +2721,16 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
         question: "Can I use it for an unpaid invoice?",
         answer:
           "Yes. It starts as a bill showing the amount due and the due date. You only mark it paid after the money arrives.",
+      },
+      {
+        question: "How do I invoice as a freelancer or 1099 contractor?",
+        answer:
+          "Use your own name or business name, the client's details, an invoice number, the work done with hours or a flat price, and how to pay you. Give the client your taxpayer ID on Form W-9 instead of printing it on each invoice.",
+      },
+      {
+        question: "Can I send an invoice before the work is done?",
+        answer:
+          "Yes, if you agreed to it: a deposit, a stage payment or a retainer. For a price the client has not accepted yet, send an estimate or a pro forma invoice.",
       },
     ],
     defaults: {
@@ -2628,6 +2857,21 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
           `A painter prices a living room, hallway and two bedrooms:\n\n` +
           ESTIMATE_LINES.map((l) => `• ${l.name}: ${l.quantity} at ${usd(l.price)} = ${usd(l.quantity * l.price)}`).join("\n\n") +
           `\n\nEstimate total: ${usd(ESTIMATE_TOTAL)}, with no sales tax charged on this job. The terms ask for a ${ESTIMATE_DEPOSIT_PCT}% deposit of ${usd((ESTIMATE_TOTAL * ESTIMATE_DEPOSIT_PCT) / 100)} to book the dates, with the balance due on completion, and the price holds for 30 days. This is the estimate the template loads with.`,
+      },
+      {
+        heading: "Writing a quote the client can accept",
+        body:
+          "A quote holds you to the price, so spend your effort on the edges of the job. Three lines prevent most arguments:\n\n• What is included: \"walls and trim in three bedrooms, two coats\"\n\n• What is not: \"ceilings and moving furniture\"\n\n• How long the price stands, with a date\n\nGive the quote a number and a place to sign, or ask the client to reply \"accepted\" with that number. If they come back with changes, issue a new version with its own number so there is no doubt which price was agreed.",
+      },
+      {
+        heading: "When the job changes halfway",
+        body:
+          "Extra work found behind a wall is where estimates turn sour. Stop, price it and get a yes in writing before you carry on. A short revised estimate that lists only the added lines and the new total is enough. The final invoice can then show the approved lines, the approved extras and the deposit already paid.",
+      },
+      {
+        heading: "From estimate to invoice",
+        body:
+          "Copy the accepted lines into the {link:/templates/invoice|invoice template}, give the invoice its own number and quote the estimate number on it. For the painting job above, the invoice would show $3,217.50, take off the $804.38 deposit and ask for $2,413.12. Swap \"valid until\" for a due date.",
       },
     ],
     faqs: [
@@ -2757,6 +3001,11 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
         heading: "Which India template to use",
         body:
           "Use this bill for goods and services you sell with GST. A rent receipt for HRA has its own format, with the landlord's PAN and a revenue stamp, in the India rent receipt template. A petrol pump bill, with the nozzle, rate per litre and vehicle number, has its own fuel bill template.",
+      },
+      {
+        heading: "Numbering bills through the year",
+        body:
+          "The number can have up to sixteen characters and must not repeat within the financial year, so build the year into it: 2026-27/0148 is twelve characters. Start a new series on 1 April. If you bill from two shops, give each its own letter so both can run at once without a clash.",
       },
     ],
     faqs: [
@@ -2903,6 +3152,16 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
         body:
           "An invoice is a business record as well as a bill. {cite:irs-pub-583|IRS Publication 583} lists invoices among the supporting documents for a business's gross receipts, so keep a copy of each one you issue, paid or not, with the number sequence unbroken.",
       },
+      {
+        heading: "A water heater job, line by line",
+        body:
+          "The sample bills a water heater replacement in Tampa:\n\n• Service call: $89.00\n\n• Labor: 2.5 hours at $115.00 = $287.50\n\n• 40-gallon water heater: $649.00\n\n• Supply lines and fittings: $42.50\n\nThe amount due is $1,068.00 on Net 15 terms. Add the heater's model and serial number under the item, since the maker will ask for both if the tank fails under warranty. If you waive the service call when the customer goes ahead, keep the line and set it to 0: people like to see what they were not charged.",
+      },
+      {
+        heading: "Emergency and after-hours calls",
+        body:
+          "A burst pipe at midnight costs more, and the bill is where that gets disputed. Put the after-hours rate in the line name, \"Labor, after-hours (hrs)\", with the time you arrived and left in the notes. Tell the customer the rate on the phone before you set off, and send a photo of the finished work with the invoice.",
+      },
     ],
     sources: ["irs-pub-583"],
     faqs: [
@@ -2925,6 +3184,11 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
         question: "Do I need my license number on the invoice?",
         answer:
           "Where your state licenses plumbers, showing it is good practice and some jurisdictions expect it. It tells the customer who is responsible for the work.",
+      },
+      {
+        question: "What if the customer pays on the spot?",
+        answer:
+          "Mark the invoice paid and choose the payment method. The same document becomes the receipt, so there is nothing else to write.",
       },
     ],
     defaults: {
@@ -3051,6 +3315,16 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
         heading: "Record the serial number",
         body:
           "Manufacturer warranties on compressors, coils and furnaces are claimed by serial number, and the claim usually asks for proof of the service. An invoice that names the unit and what was done to it is that proof, for you and for the customer.",
+      },
+      {
+        heading: "A capacitor repair, line by line",
+        body:
+          "The sample is a no-cooling call in Charlotte:\n\n• Diagnostic visit: $95.00\n\n• Labor: 2 hours at $125.00 = $250.00\n\n• Dual run capacitor: $68.00\n\n• R-410A refrigerant: 2 pounds at $85.00 = $170.00\n\nThe amount due is $583.00. Someone reading this a year later can tell that the unit was low on refrigerant as well as short of a capacitor, which points to a leak worth finding.",
+      },
+      {
+        heading: "Maintenance visits and installations",
+        body:
+          "A tune-up has few parts, so the value is in what you checked. List it: coil cleaned, drain cleared, temperature drop measured. If the customer has a service plan, show the normal price and the plan discount.\n\nAn installation needs more room. Give the equipment its own lines with model and serial numbers, and put labor, the permit and removal of the old unit on others. Large jobs usually start with a deposit; take it off the final invoice and show the balance.",
       },
     ],
     sources: ["epa-section-608"],
@@ -3214,6 +3488,11 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
         heading: "Pro forma invoices for customs",
         body:
           "When there is no sale, such as free samples, replacement parts or goods sent ahead of payment, customs still need a value for the shipment. A pro forma invoice gives one. Use the same detail as a commercial invoice: a full description of each item, quantity, unit value, country of origin, and the reason for export, for example 'Sample, no commercial value'.",
+      },
+      {
+        heading: "Where it sits in the paperwork",
+        body:
+          "Quote, pro forma invoice, commercial invoice, receipt: each step is firmer than the one before. The quote gives a price. The pro forma sets out the whole sale. The commercial invoice is the real bill and the one customs relies on. The receipt says the money arrived. A pro forma never proves payment, so when the deposit comes in, send a {link:/templates/payment-receipt|payment receipt} for it.",
       },
     ],
     sources: ["hmrc-vat-700-pro-forma"],
@@ -3379,6 +3658,11 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
         body:
           "A supplier invoiced a café on invoice INV-1042 for mugs and espresso cups. Six mugs arrived broken, and the cups were billed at $5.25 instead of the agreed $4.75. The credit note lists:\n\n• 6 ceramic mugs, returned damaged, at $8.50 = $51.00\n\n• 24 espresso cups, price correction of $0.50 each = $12.00\n\nSubtotal credited: $51.00 + $12.00 = $63.00. Sales tax at the 8% rate the invoice charged: $63.00 × 0.08 = $5.04. Total credit: $63.00 + $5.04 = $68.04. The café deducts $68.04 from what it owes on INV-1042, or, if it has already paid, the supplier refunds it.",
       },
+      {
+        heading: "Partial, full or for next time",
+        body:
+          "A credit note can do three things, and it should say which:\n\n• Lower an unpaid invoice, so the customer pays the difference\n\n• Cancel an invoice completely, line by line, when it should never have gone out\n\n• Stand as credit on the account for a future order, when the invoice is already paid\n\nNumber credit notes in their own series, such as CN-0007, so nobody mistakes one for a bill. If the invoice has not been sent yet, there is nothing to credit: just correct it.",
+      },
     ],
     sources: ["hmrc-vat-700-credit-notes"],
     faqs: [
@@ -3540,6 +3824,11 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
         heading: "Worked example: a monthly statement",
         body:
           "A design studio bills a client on account. On October 1 the client owed $1,250.00 from September. In October the studio issued INV-2048 for the monthly retainer, $1,800.00, and INV-2061 for 6 extra design hours at $95.00 = $570.00. The client paid $1,250.00 on October 12.\n\nBalance due on October 31: $1,250.00 + $1,800.00 + $570.00 − $1,250.00 = $2,370.00. September's balance is paid, so the whole $2,370.00 is current (0–30 days) and nothing is overdue.",
+      },
+      {
+        heading: "Preparing one without mistakes",
+        body:
+          "Work in this order. Copy last month's closing balance as the opening balance. Add every invoice, payment and credit in date order. Check that the closing balance equals the invoices still open in your books; if it does not, find out why before the customer does. Then split the balance by age.\n\nCount the age from the due date if your invoices have one, and say on the statement which date you used. When a payment names an invoice, set it against that invoice. When it does not, most businesses clear the oldest one first.",
       },
     ],
     faqs: [
@@ -3872,6 +4161,16 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
         heading: "Worked example: two therapy sessions",
         body:
           "A licensed counselor sees a client twice in October, on October 7 and October 21, for 60-minute psychotherapy sessions (CPT 90837) at $180.00 each, treating generalized anxiety disorder (ICD-10 F41.1), in the office (place of service 11). The superbill lists two lines: 2 × $180.00 = $360.00. The client paid $360.00 by card on the day of each session, so the balance is $0.00. The client submits it with the insurer's claim form, and the insurer reimburses whatever the plan's out-of-network benefit allows.",
+      },
+      {
+        heading: "Superbill, receipt or claim form",
+        body:
+          "A receipt shows that the patient paid. A superbill shows that too, and adds the codes an insurer needs to pay the patient back. A claim is what a provider sends to the insurer directly, usually when the practice is in network. A patient who only wants a record for an HSA can often use an itemized {link:/templates/medical-receipt|medical receipt} with no codes on it.",
+      },
+      {
+        heading: "Telehealth visits",
+        body:
+          "Place of service changes when the visit was online. Code 11 means the office. Code 10 is telehealth with the patient at home, and 02 is telehealth with the patient somewhere else. Some insurers also ask for a modifier on the procedure code, so check with the plan before the first claim instead of after a rejection.",
       },
     ],
     faqs: [
@@ -4221,6 +4520,16 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
         body:
           `Download a PDF to attach to your email, or a PNG to paste into the body of the message. Both are rendered at 3x resolution, so they stay sharp on a phone and when printed. The free download carries a watermark; Pro removes it from ${PRO_TERMS}.`,
       },
+      {
+        heading: "The sample order, added up",
+        body:
+          "Two cedar candles at $24.00 are $48.00, a linen tea towel set is $18.50 and shipping is $6.95. That is $73.45 before tax. Shipping has its own line because customers ask about it, and because some states tax it and others do not.",
+      },
+      {
+        heading: "A subject line people can find later",
+        body:
+          "Your customer will search their inbox for this one day, probably for a return. Put the shop name, the word receipt and the order number in the subject, such as \"Your receipt from Fern & Wick, order 1048\". Write the total in the body as well as in the attachment, so it shows up in the search result. Never ask for a card number or a password in a receipt email: that is what scam emails do.",
+      },
     ],
     faqs: [
       {
@@ -4393,6 +4702,21 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
         body:
           "Write the period of care on the receipt, not only the date paid. Dependent-care FSA plans generally reimburse care once it has been provided, so a receipt that names the days answers the first question a claim reviewer asks.\n\n" +
           "This template's sample charges 5 full days at $55, a total of $275, with no sales tax. Use hours for a babysitter paid by the hour, or weeks for a weekly rate, so the line shows how the total was reached.",
+      },
+      {
+        heading: "A month of babysitting on one receipt",
+        body:
+          "A sitter paid by the hour can give one receipt a month, with a line for each week:\n\n• Oct 5 to 9: 12 hours at $20.00 = $240.00\n\n• Oct 12 to 16: 12 hours at $20.00 = $240.00\n\n• Oct 19 to 23: 10 hours at $20.00 = $200.00\n\n• Oct 26 to 30: 12 hours at $20.00 = $240.00\n\nThat is 46 hours and $920.00. The dates matter more than the hours: they show the care fell in the period the parent is claiming for.",
+      },
+      {
+        heading: "Keep your Social Security number off weekly receipts",
+        body:
+          "A sitter does not have to print it every time. Give it once a year on Form W-10, or on a single year-end statement, and fewer copies end up in kitchen drawers. If a sitter will not share it, Publication 503 lets the parent still claim by showing they asked, so parents should keep that request in writing.",
+      },
+      {
+        heading: "Payments that do not count",
+        body:
+          "Some care cannot be claimed however good the receipt is. Publication 503 leaves out payments to the parent's spouse, to their own child under 19, and to someone they claim as a dependent. The care also has to be so the parent can work or look for work. After-school care qualifies; a sitter for date night does not.",
       },
     ],
     sources: ["irs-pub-503"],
@@ -5650,24 +5974,81 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
     name: "Veterinary Receipt",
     shortName: "Veterinary",
     icon: "🐶",
-    seoTitle: "Free Veterinary Receipt Generator — Vet Bill & Invoice",
+    seoTitle: "Vet Receipt Template — Itemized Veterinary Bill",
     seoDescription:
-      "Make an editable veterinary receipt with exams, vaccines and treatments. Download as PDF or PNG. Free vet receipt maker, no sign-up needed.",
-    heading: "Veterinary Receipt Generator",
-    // 2026-12-02: intro and uses now match this page's own insurance FAQ
-    // (SEO audit 2026-11-27): a clinic's receipts or your own records.
+      "Vet receipt template for clinics and mobile vets: patient, owner, exam, vaccines, medication and any balance due, line by line. PDF or PNG.",
+    heading: "Vet Receipt Template",
     intro:
-      "Create an editable veterinary clinic receipt with wellness exams, vaccines, medications and procedures. It suits a clinic issuing receipts to its clients, or your own record of a vet bill you paid.",
+      "A receipt for a clinic, a mobile vet or a locum without billing software. It names the animal as well as the owner, lists every service on its own line and shows what was paid, so the client can follow the bill and find it again next year.",
+    leadAnswer:
+      "A vet receipt shows the practice and the vet, the owner, the patient's name, species and breed, the date of the visit, each exam, vaccine, test and medication with its price, the total and how it was paid. In the sample, a wellness visit for a Labrador named Biscuit comes to $175.00.",
     useCases: [
-      "Receipts for a veterinary clinic's clients",
-      "Your own record of a vet bill you paid",
-      "Bookkeeping for a veterinary clinic",
-      "Pet care budgeting",
+      "Clinics without their own billing software",
+      "Mobile vets who treat animals at home",
+      "Deposits taken before surgery or dental work",
+      "Rescues and shelters recording care they paid for",
+    ],
+    fields: [
+      { name: "Practice and vet", description: "Clinic name, address and phone, and the vet who saw the animal." },
+      { name: "Owner", description: "The person responsible for the bill." },
+      { name: "Patient", description: "Name, species and breed. A household with three cats needs to know which one this was." },
+      { name: "Exam", description: "The visit itself, on its own line, named by type: wellness, urgent or recheck." },
+      { name: "Vaccines and tests", description: "One line for each, with the vaccine named." },
+      { name: "Medication", description: "The product and how much was sent home, such as six monthly doses." },
+      { name: "Balance and next visit", description: "Anything still owed, and when the next vaccine or recheck is due." },
+    ],
+    howToSteps: [
+      "Enter the practice details and the vet's name.",
+      "Fill in the owner and the patient block.",
+      "Add the exam, then each vaccine, test and medication.",
+      "Set the tax rate if you charge tax on any line, and mark the others \"Not taxed\".",
+      "Choose the payment method, download the PDF and send it to the client.",
+    ],
+    guidance: [
+      {
+        heading: "The sample visit",
+        body:
+          "Biscuit, a five-year-old Labrador, comes in for a yearly check:\n\n• Wellness exam: $65.00\n\n• Rabies vaccine: $32.00\n\n• Flea and tick prevention, six monthly doses: $78.00\n\nThe total is $175.00, paid by card. The medication line says how many doses went home, which is what the owner will want to know in month seven. Whether products sold by a vet are taxed depends on your state, so the sample leaves the rate at zero for you to set.",
+      },
+      {
+        heading: "What pet insurers want to see",
+        body:
+          "An insurer pays from the clinic's own paperwork. {cite:nationwide-pet-claims|Nationwide}, for one, says every claim needs a legible paid invoice, and lists a missing diagnosis or itemized invoice among the reasons it goes back to a client. A card slip that says $175.00 is no help.\n\nSo a clinic does its clients a favor by naming the patient, itemizing each treatment, adding the diagnosis when there is one and showing that the bill was paid. An owner cannot supply this for the clinic: if your invoice is missing, ask the practice for a copy.",
+      },
+      {
+        heading: "Deposits before surgery",
+        body:
+          "Surgery and dental work often start with a deposit. Give a receipt for it that shows the estimate, the amount paid today and the balance: for example, estimate $900.00, deposit $300.00, balance $600.00. After the procedure, issue the final receipt with the itemized services and take the deposit off at the end. Two receipts, one story.",
+      },
+      {
+        heading: "Service animals and taxes",
+        body:
+          "Vet bills for a pet are a personal cost. {cite:irs-pub-502|IRS Publication 502} says veterinary fees generally cannot be included in medical expenses, with one exception: a guide dog or other service animal that assists a person with a disability. There, food, grooming and vet care that keep the animal fit for its work can count. A client in that position will ask for an itemized receipt, so name the animal on every one.",
+      },
     ],
     faqs: [
-      { question: "Can I use this for a pet insurance claim?", answer: "No. Pet insurers ask for the invoice the vet issued. If you lost it, ask the clinic for a copy; they keep records of every visit. This template is for a clinic's own receipts and for your own records." },
-      { question: "Can I list medications?", answer: "Yes — add exams, vaccines, medications and procedures as separate line items with their own prices." },
+      {
+        question: "What should a vet receipt include?",
+        answer:
+          "The practice and vet, the owner, the patient's name, species and breed, the date, each service with its price, the total, the payment method and any balance due.",
+      },
+      {
+        question: "Can I use this for a pet insurance claim?",
+        answer:
+          "Only if you are the clinic that treated the animal. Insurers want the invoice the vet issued. If you lost yours, ask the practice for a copy.",
+      },
+      {
+        question: "Is a vet receipt the same as a vet invoice?",
+        answer:
+          "An invoice asks for payment and a receipt confirms it. Many clinics take payment at the desk, so one itemized document marked paid does both jobs.",
+      },
+      {
+        question: "Can one receipt cover two animals?",
+        answer:
+          "It can, but one receipt per animal is easier for everyone. If you do combine them, add a heading with the animal's name above its lines.",
+      },
     ],
+    sources: ["nationwide-pet-claims", "irs-pub-502"],
     defaults: {
       businessName: "Paws & Claws Veterinary",
       addressLine1: "1450 Animal Care Drive",
@@ -5675,13 +6056,24 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
       phone: "(303) 555-0156",
       taxLabel: "Tax",
       taxRate: 0,
-      footerMessage: "Thank you for caring for your pet!",
+      cashier: "Dr. L. Moreno",
+      footerMessage: "Next rabies vaccine: see your certificate for the due date.",
       paymentMethod: "Credit Card",
       paperStyle: "modern",
+      sections: [
+        {
+          title: "Patient",
+          rows: [
+            { label: "Name", value: "Biscuit" },
+            { label: "Breed", value: "Labrador, 5 years" },
+            { label: "Owner", value: "Jordan Ellis" },
+          ],
+        },
+      ],
       items: [
         { id: id(), name: "Wellness Exam", quantity: 1, price: 65.0 },
         { id: id(), name: "Rabies Vaccine", quantity: 1, price: 32.0 },
-        { id: id(), name: "Flea & Tick Prevention (6mo)", quantity: 1, price: 78.0 },
+        { id: id(), name: "Flea & Tick Prevention (6 doses)", quantity: 1, price: 78.0 },
       ],
     },
   },
