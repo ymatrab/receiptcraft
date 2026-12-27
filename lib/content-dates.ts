@@ -81,7 +81,8 @@ export const CONTACT_UPDATED = "2026-11-20";
 // 2026-12-06: no longer offers "replacing lost or faded receipts" or "expense
 // documentation" as uses; says a made receipt is not proof of purchase.
 // 2026-12-24: dropped speed and shipping-time promises nobody had measured.
-export const ABOUT_UPDATED = "2026-12-24";
+// 2026-12-27: the "who's behind" card is headed by the company name.
+export const ABOUT_UPDATED = "2026-12-27";
 // 2026-10-24: the calculator's footer note said an account is needed to
 // download; downloading no longer needs one. /tools/receipt-calculator only —
 // CONTENT_UPDATED also stamps the split-payment checker, which did not change.
@@ -833,7 +834,8 @@ const linksChangedNov16 = (path: string) => contextLinksFor(path).length > 0;
 // 2026-11-16: /authors links /about from its body. Its own constant because
 // STATIC_UPDATED also stamps /blog and /contact, which did not change.
 // 2026-12-24: "hands-on experience" replaced by how the pages are actually made.
-export const AUTHORS_UPDATED = "2026-12-24";
+// 2026-12-27: names the company instead of a person; the guide count is gone.
+export const AUTHORS_UPDATED = "2026-12-27";
 // 2026-08-31: the CTA names a Pro template before the click.
 // 2026-09-01: the 73 policy guides are restored after a day away. They go back
 // with their original content, so this is the date the URL became reachable
@@ -889,7 +891,8 @@ export const LOST_RECEIPT_STUDY_UPDATED = "2026-12-24";
 // "monthly" promise is gone; "Responsible use" no longer lists replacing lost
 // receipts or expense documentation.
 // 2026-12-24: same change as /authors.
-export const POLICY_UPDATED = "2026-12-24";
+// 2026-12-27: names the company as the writer and reviewer.
+export const POLICY_UPDATED = "2026-12-27";
 // /create and /cookies both sat on STATIC_UPDATED, which also stamps /login,
 // /blog, /about, /contact, /authors, /privacy and /terms. Both changed on
 // 2026-08-29 — /create renders the homepage FAQ, and /cookies listed the

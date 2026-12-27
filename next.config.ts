@@ -67,6 +67,9 @@ const nextConfig: NextConfig = {
         destination: "/templates/payment-receipt",
         permanent: true,
       })),
+      // 2026-12-27: the site credits the company, not a person, so the personal
+      // author pages are gone.
+      { source: "/authors/:slug", destination: "/authors", permanent: true },
       // Pages merged into another one (lib/merged-pages.ts, 2026-12-24).
       ...mergedPagePairs().map(([source, destination]) => ({ source, destination, permanent: true })),
     ];

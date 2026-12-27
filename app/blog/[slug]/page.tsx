@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
-import { getPost, getPostSlugs, authorSlug, postContentUpdated, postLastModified } from "@/lib/sanity/queries";
+import { getPost, getPostSlugs, postContentUpdated, postLastModified } from "@/lib/sanity/queries";
 import { consolidationTarget } from "@/lib/consolidated-posts";
 import { isHiddenFromGoogle } from "@/lib/hidden-posts";
 import { isRemovedPost } from "@/lib/removed-posts";
@@ -291,16 +291,13 @@ export default async function BlogPostPage({
     description: post.seoDescription ?? post.excerpt,
     datePublished: post.publishedAt,
     dateModified,
-    // author.url pointed at /about, which describes the company rather than the
-    // person — the Person entity had nowhere to resolve to. It now points at the
-    // author's own page, which carries the matching Person block.
+    // Every article is credited to the company, never to a person (owner,
+    // 2026-12-27). Same Organization as the site-wide block in app/layout.tsx.
     author: {
-      "@type": post.authorName ? "Person" : "Organization",
-      name: post.authorName ?? SITE.name,
-      url: post.authorName
-        ? absoluteUrl(`/authors/${authorSlug({ slug: post.authorSlug, name: post.authorName })}`)
-        : SITE.url,
-      ...(post.authorJobTitle ? { jobTitle: post.authorJobTitle } : {}),
+      "@type": "Organization",
+      name: SITE.name,
+      legalName: SITE.legal.entity,
+      url: absoluteUrl("/authors"),
     },
     publisher: {
       "@type": "Organization",
@@ -468,16 +465,10 @@ export default async function BlogPostPage({
         )}
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{post.title}</h1>
         <div className="mt-3 flex items-center gap-2 text-sm text-slate-500">
-          {post.authorName && (
-            <Link
-              href={`/authors/${authorSlug({ slug: post.authorSlug, name: post.authorName })}`}
-              rel="author"
-              className="hover:text-indigo-600"
-            >
-              {post.authorName}
-            </Link>
-          )}
-          {post.authorName && post.publishedAt && <span>·</span>}
+          <Link href="/authors" rel="author" className="hover:text-indigo-600">
+            {SITE.legal.entity}
+          </Link>
+          {post.publishedAt && <span>·</span>}
           {post.publishedAt && (
             <time dateTime={post.publishedAt}>
               {new Date(post.publishedAt).toLocaleDateString()}

@@ -75,10 +75,10 @@ export default function AboutPage() {
             M
           </span>
           <div>
-            <p className="font-semibold text-slate-900">The {SITE.name} team</p>
+            <p className="font-semibold text-slate-900">{SITE.legal.entity}</p>
             <p className="text-sm text-slate-500">Product &amp; editorial</p>
             <p className="mt-2 text-sm leading-relaxed">
-              {SITE.name} is built and maintained by YUMA TECHNOLOGIES LLC, an
+              {SITE.name} is built and maintained by {SITE.legal.entity}, an
               independent software business in New Mexico. We write the guides on our{" "}
               <Link href="/blog" className="font-medium text-indigo-600 hover:underline">
                 blog

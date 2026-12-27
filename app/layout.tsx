@@ -77,6 +77,7 @@ const orgJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: SITE.name,
+  legalName: SITE.legal.entity,
   url: SITE.url,
   logo: `${SITE.url}/logo-1024.png`,
   email: SITE.email,

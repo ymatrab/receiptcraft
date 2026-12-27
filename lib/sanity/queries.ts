@@ -31,9 +31,6 @@ export interface BlogPost extends BlogPostStub {
   body?: unknown;
   seoTitle?: string;
   seoDescription?: string;
-  authorName?: string;
-  authorSlug?: string;
-  authorJobTitle?: string;
   faqs?: BlogPostFaq[];
 }
 
@@ -74,8 +71,7 @@ const SLUGS_QUERY = groq`*[${PUBLISHED}].slug.current`;
 
 const POST_QUERY = groq`*[${PUBLISHED} && slug.current == $slug][0]{
   _id, contentUpdatedAt, title, "slug": slug.current, excerpt, publishedAt, mainImage, body,
-  seoTitle, seoDescription, faqs, "category": category->title,
-  "authorName": author->name, "authorSlug": author->slug.current, "authorJobTitle": author->jobTitle
+  seoTitle, seoDescription, faqs, "category": category->title
 }`;
 
 /**
@@ -131,56 +127,4 @@ export async function isPostLive(slug: string): Promise<boolean> {
   } catch {
     return false;
   }
-}
-
-/* -------------------------------------------------------------------------- */
-/*  Authors                                                                   */
-/* -------------------------------------------------------------------------- */
-
-export interface Author {
-  name: string;
-  slug: string;
-  bio?: string;
-  jobTitle?: string;
-  sameAs?: string[];
-  postCount?: number;
-}
-
-/**
- * Slug for an author page.
- *
- * The `slug` field was added to the schema after the existing author document
- * was created, so it is empty until someone opens the Studio. Deriving it from
- * the name means author pages work immediately rather than 404ing on a field
- * nobody has filled in yet, and a slug set later simply takes precedence.
- */
-export function authorSlug(a: { slug?: string | null; name: string }): string {
-  if (a.slug) return a.slug;
-  return a.name
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
-
-const AUTHOR_FIELDS = `name, "slug": slug.current, bio, jobTitle, sameAs,
-  "postCount": count(*[${PUBLISHED} && references(^._id)])`;
-
-const AUTHORS_QUERY = groq`*[_type == "author"]{ ${AUTHOR_FIELDS} }`;
-
-export async function getAuthors(): Promise<Author[]> {
-  if (!sanityConfigured) return [];
-  try {
-    const rows: Author[] = await sanityClient.fetch(AUTHORS_QUERY);
-    return rows.map((a) => ({ ...a, slug: authorSlug(a) }));
-  } catch {
-    return [];
-  }
-}
-
-/** One author by slug, matching either the stored slug or the derived one. */
-export async function getAuthor(slug: string): Promise<Author | null> {
-  const all = await getAuthors();
-  return all.find((a) => a.slug === slug) ?? null;
 }

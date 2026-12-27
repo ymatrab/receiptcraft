@@ -56,11 +56,11 @@ export default function EditorialPolicyPage() {
       <div className="mt-8 space-y-5 leading-relaxed text-slate-600">
         <H2>Who writes and reviews</H2>
         <p>
-          Our guides and templates are written and reviewed by the{" "}
+          Our guides and templates are written and reviewed by{" "}
           <Link href="/authors" className="font-medium text-indigo-600 hover:underline">
-            {SITE.name} team
+            {SITE.legal.entity}
           </Link>
-          , working from
+          , the company that runs {SITE.name}, working from
           official sources: tax authorities, card networks and each store&apos;s
           own help pages. Every template is reviewed for accurate
           fields and layout before it is published.
