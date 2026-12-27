@@ -1,6 +1,6 @@
 /**
  * Blog posts removed from the site (2026-12-19). Their URLs answer 410 Gone
- * (middleware.ts), and every list, related-posts box and sitemap leaves them
+ * (next.config.ts, app/gone), and every list, related-posts box and sitemap leaves them
  * out (withoutConsolidated and isRetiredPost in lib/consolidated-posts.ts).
  *
  * All of them were already hidden from Google (lib/hidden-posts.ts, Dec 13–17)

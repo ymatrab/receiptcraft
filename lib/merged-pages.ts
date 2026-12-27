@@ -4,13 +4,13 @@
  * Unlike the deleted pages (lib/retired-pages.ts, 410), these had something a
  * reader might still want, and it now lives on the page they point at: 7
  * template pages, every worked sample (/examples) and the three /compare pages.
- * middleware.ts answers each old address with a permanent redirect, and
+ * next.config.ts answers each old address with a permanent redirect, and
  * liveHref() points our own links straight at the new page.
  *
  * Merged articles are in lib/consolidated-posts.ts, not here.
  *
  * Every target must be a page that answers 200: no chains. Framework-free with
- * no data imports, because middleware.ts loads this file on every request.
+ * no data imports, because next.config.ts loads this file at build time.
  */
 
 /** Template pages (/templates/<slug>). The builder can still open the layouts. */
@@ -377,4 +377,20 @@ export function mergedPageTarget(pathname: string): string | null {
   if (!m) return null;
   const map = m[1] === "templates" ? MERGED_TEMPLATES : m[1] === "examples" ? MERGED_SAMPLES : MERGED_COMPARISONS;
   return map.get(m[2]) ?? null;
+}
+
+/**
+ * Every merged address as [old path, new path], for the redirects in
+ * next.config.ts. mergedPageTarget() above answers from the same maps.
+ */
+export function mergedPagePairs(): [string, string][] {
+  const under = (dir: string, map: ReadonlyMap<string, string>) =>
+    [...map].map(([slug, to]): [string, string] => [`/${dir}/${slug}`, to]);
+  return [
+    ["/examples", "/templates"],
+    ["/examples/page/:page(\\d+)", "/templates"],
+    ...under("templates", MERGED_TEMPLATES),
+    ...under("examples", MERGED_SAMPLES),
+    ...under("compare", MERGED_COMPARISONS),
+  ];
 }

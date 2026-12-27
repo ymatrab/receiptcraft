@@ -1,4 +1,26 @@
 import type { NextConfig } from "next";
+import { mergedPagePairs } from "./lib/merged-pages";
+import { REMOVED_POSTS } from "./lib/removed-posts";
+import { removedPageSlugs } from "./lib/retired-pages";
+
+/**
+ * Deleted pages, sent to app/gone (410). Slugs are grouped into a few rules per
+ * section: one rule each would use up hundreds of routes, and one rule for all
+ * would pass the 4,096-character limit on a source.
+ */
+function goneRewrites() {
+  const sections = { blog: [...REMOVED_POSTS], ...removedPageSlugs() };
+  return Object.entries(sections).flatMap(([section, slugs]) => {
+    const rules = [];
+    for (let i = 0; i < slugs.length; i += 50) {
+      rules.push({
+        source: `/${section}/:slug(${slugs.slice(i, i + 50).join("|")})`,
+        destination: "/gone",
+      });
+    }
+    return rules;
+  });
+}
 
 // Security headers applied to every route. HSTS is already injected by Vercel's
 // edge; we re-declare it here so the policy is owned by the app and survives a
@@ -45,7 +67,12 @@ const nextConfig: NextConfig = {
         destination: "/templates/payment-receipt",
         permanent: true,
       })),
+      // Pages merged into another one (lib/merged-pages.ts, 2026-12-24).
+      ...mergedPagePairs().map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
+  },
+  async rewrites() {
+    return { beforeFiles: goneRewrites(), afterFiles: [], fallback: [] };
   },
 };
 

@@ -197,12 +197,11 @@ const portableComponents: PortableTextComponents = {
   },
 };
 
-// Kept well below the sitemap's hourly revalidate so a scheduled post's page can
-// never lag behind the sitemap advertising it. A not-yet-live slug is cached as
-// notFound() for at most this long, so once publishedAt passes, the stale 404
-// clears within minutes instead of up to an hour — and the /api/revalidate
-// webhook purges it immediately when Sanity actually publishes.
-export const revalidate = 300;
+// One hour, the same clock as the sitemap (it was 5 minutes until 2026-12-27,
+// which rebuilt busy posts up to 288 times a day). A newly scheduled post does
+// not wait for it: /api/cron/warm requests each new post until it answers 200,
+// and the /api/revalidate webhook purges the page when Sanity publishes.
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
   const slugs = await getPostSlugs();
@@ -274,7 +273,7 @@ export default async function BlogPostPage({
   // indexed URL and a live duplicate. See lib/consolidated-posts.ts.
   const consolidated = consolidationTarget(slug);
   if (consolidated) permanentRedirect(consolidated);
-  // Removed posts answer 410 from middleware.ts; this is the backstop.
+  // Removed posts answer 410 from next.config.ts (app/gone); this is the backstop.
   if (isRemovedPost(slug)) notFound();
 
   const post = await getPost(slug);

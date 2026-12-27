@@ -11,7 +11,7 @@ export const maxDuration = 60;
  * publish slot (see vercel.json — 10:xx for the 09:30Z posts, 14:xx for the
  * 14:00Z ones).
  *
- * Why this exists: /blog/[slug] is ISR with revalidate = 300. If a scheduled
+ * Why this exists: /blog/[slug] is ISR with revalidate = 3600. If a scheduled
  * post's URL is requested before its publishedAt — a forward cross-link from an
  * earlier post, a crawler, a manual check — Next caches that notFound(). Once
  * the post goes live, stale-while-revalidate serves the cached 404 to the first

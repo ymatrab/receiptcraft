@@ -5,10 +5,10 @@
  * real search with content of their own. Store pages with no clicks, no sales
  * and nothing written about that store were deleted, and so were the store
  * guides made from one shared text. Every deleted address answers 410 Gone
- * (middleware.ts), which tells crawlers the removal is deliberate.
+ * (next.config.ts, app/gone), which tells crawlers the removal is deliberate.
  *
- * Framework-free with no data imports: middleware.ts loads this file on every
- * request.
+ * Framework-free with no data imports: next.config.ts loads this file at build
+ * time.
  *
  * Deleting a slug here brings its page back, so do that only once the page has
  * researched content of its own.
@@ -99,4 +99,20 @@ export function isRemovedPage(pathname: string): boolean {
   if (m[1] === "examples") return REMOVED_EXAMPLES.has(m[2]);
   if (m[1] === "templates") return REMOVED_TEMPLATES.has(m[2]);
   return isRemovedGuide(m[2]);
+}
+
+/**
+ * The same pages as isRemovedPage(), as slugs per section, for the rewrites in
+ * next.config.ts that send them to app/gone.
+ */
+export function removedPageSlugs(): Record<string, string[]> {
+  const guides = [...REMOVED_GUIDE_BRANDS].flatMap((b) =>
+    ["lost-receipt", "receipt-copy", "return-policy", "refund-policy"].map((kind) => `${b}-${kind}`),
+  );
+  return {
+    brands: [...REMOVED_BRANDS],
+    "receipt-help": guides,
+    templates: [...REMOVED_TEMPLATES],
+    examples: [...REMOVED_EXAMPLES],
+  };
 }

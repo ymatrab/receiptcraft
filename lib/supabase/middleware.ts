@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { supabaseConfigured } from "./config";
 
 /**
- * Refreshes the Supabase auth session on every request and forwards the
+ * Refreshes the Supabase auth session on the pages middleware.ts matches and forwards the
  * refreshed cookies to both the browser and downstream Server Components.
  * Called from the root middleware.ts.
  *

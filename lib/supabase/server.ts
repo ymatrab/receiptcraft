@@ -7,7 +7,8 @@ import { cookies } from "next/headers";
  *
  * Note: writing cookies from a Server Component throws; that's expected and
  * safely ignored here because the middleware (middleware.ts) refreshes the
- * session on every request.
+ * session on the pages that read it. A new page that reads the session must be
+ * added to the matcher there.
  */
 export async function createClient() {
   const cookieStore = await cookies();

@@ -37,6 +37,12 @@ function load(): Promise<AccountStatus> {
     return Promise.resolve(cached.value);
   }
   if (inflight) return inflight;
+  // No Supabase session cookie means signed out: skip the request. Most page
+  // views are signed out, and each call is a billed function run. The cookie is
+  // readable here because @supabase/ssr does not mark it httpOnly.
+  if (!/(?:^|;\s*)sb-[^=;]*-auth-token/.test(document.cookie)) {
+    return Promise.resolve(ANON);
+  }
   inflight = fetch("/api/me")
     .then((r) => (r.ok ? r.json() : ANON))
     .catch(() => ANON)
