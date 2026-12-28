@@ -36,22 +36,9 @@ export interface DemoExample {
   receipt: DemoReceipt;
 }
 
+// 2026-12-28: the ride-hailing example (it named a real company) left the home
+// page's first screen, which now leads with small businesses and freelancers.
 export const AI_DEMOS: DemoExample[] = [
-  {
-    prompt: "Uber ride downtown, $18.40",
-    receipt: {
-      businessName: "Uber Technologies Inc.",
-      addressLine1: "1455 Market Street",
-      addressLine2: "San Francisco, CA 94103",
-      currency: "USD",
-      taxLabel: "Sales Tax",
-      taxRate: 8.875,
-      paymentMethod: "Credit Card",
-      items: [
-        { name: "Downtown Ride", quantity: 1, price: 18.4 },
-      ],
-    },
-  },
   {
     prompt: "Dinner for two at an Italian restaurant, two pastas, a bottle of wine, $86.50",
     receipt: {

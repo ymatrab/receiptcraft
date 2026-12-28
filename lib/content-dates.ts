@@ -1029,7 +1029,11 @@ export const PRICING_UPDATED = newest(CLEANUP_UPDATED, "2026-11-25", RENEWAL_TER
 // people to the store, and the comparison table admits rivals' store templates.
 // 2026-12-14 (audit fixes): the paper-style card and the comparison link quote
 // derived counts, "maths" became "math", and "small watermark" became "watermark".
-export const HOME_UPDATED = newest(CLEANUP_UPDATED, "2026-11-24", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07", RENEWAL_TERMS_UPDATED, "2026-12-14", STORE_TEMPLATE_CLAIMS_FIXED);
+// 2026-12-28: title, meta description, H1 and first screen lead with receipts
+// for small businesses and freelancers; the rival comparison table was removed;
+// business templates now come before the store row; the AI box's ride-hailing
+// example was dropped.
+export const HOME_UPDATED = newest(CLEANUP_UPDATED, "2026-11-24", PAYMENT_APPS_RETIRED_UPDATED, "2026-12-07", RENEWAL_TERMS_UPDATED, "2026-12-14", STORE_TEMPLATE_CLAIMS_FIXED, "2026-12-28");
 // 2026-08-31: free-tier limits changed — see STATIC_UPDATED above.
 // 2026-10-11: links to the new Google Docs templates page from under the intro.
 // 2026-10-18: lists the new pro forma invoice and credit note templates.
