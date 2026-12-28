@@ -329,9 +329,9 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
           "It's a mandatory percentage the restaurant adds for large parties — often 18–20% for six or more guests — printed as its own line before the total. Enter it in the tip field, or add a separate line item labelled 'Service Charge (18%)' if the original receipt itemized it that way.",
       },
       {
-        question: "Can I use a recreated restaurant receipt for a business-meal expense claim?",
+        question: "Can I use a restaurant receipt made here for a business-meal expense claim?",
         answer:
-          "Not as a substitute for the original. For a business-meal claim, submit the restaurant's own receipt, or your card-statement line with your company's missing-receipt form. A recreated receipt handed in as if it were the original misrepresents the document. This template is for your own records, or for issuing receipts if you run the restaurant.",
+          "No. A receipt made here is not a substitute for the restaurant's own receipt in an expense claim. For a business-meal claim, submit the original receipt the restaurant gave you, or your card-statement line with your company's missing-receipt form. This template is for your own records, or for issuing receipts if you run the restaurant.",
       },
     ],
     sources: ["irs-rr-2012-18", "irs-pub-531", "irs-pub-463"],
@@ -6599,7 +6599,7 @@ export function sourcedFigure(template: ReceiptTemplate): SourcedFigure | null {
       heading: `What a ${noun} receipt may show of your card`,
       body:
         `Federal law limits this, and the limit is specific. {cite:fcra-1681c-g|15 U.S.C. § 1681c(g)} bars any business that accepts cards from printing more than the last five digits of the card number, or the expiry date at all, on the receipt handed to the cardholder at the point of sale. Most merchants print four digits rather than five, which is inside the rule.\n\n` +
-        `It is why a genuine ${noun} receipt shows something like "VISA ****4821" and never the full number. A recreated receipt should follow the same convention — our builder takes only the last four digits for that reason. The rule governs the printed customer copy, so it is one of the few receipt details that is a legal requirement rather than a merchant's house style.`,
+        `It is why a genuine ${noun} receipt shows something like "VISA ****4821" and never the full number. A receipt you make should follow the same convention, which is why our builder takes only the last four card digits. The rule governs the printed customer copy, so it is one of the few receipt details that is a legal requirement rather than a merchant's house style.`,
       sources: ["fcra-1681c-g"],
     };
   }
