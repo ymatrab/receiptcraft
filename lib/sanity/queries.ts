@@ -18,7 +18,7 @@ export interface BlogPostStub {
    * Read it through `postLastModified`, never directly.
    */
   contentUpdatedAt?: string;
-  mainImage?: import("@sanity/image-url/lib/types/types").SanityImageSource;
+  mainImage?: import("@sanity/image-url").SanityImageSource;
   category?: string;
 }
 

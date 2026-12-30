@@ -606,8 +606,9 @@ export function reportAdPurchase(sessionId: string, value: number, currency: str
   } catch {
     /* storage blocked: report anyway, a duplicate beats a lost sale */
   }
-  window.uetq = window.uetq || [];
-  window.uetq.push("event", "purchase", { revenue_value: value, currency });
+  const uetq = window.uetq || ([] as unknown[]);
+  window.uetq = uetq;
+  uetq.push("event", "purchase", { revenue_value: value, currency });
 }
 
 /** Named helpers for the key funnel events, so call sites stay consistent. */

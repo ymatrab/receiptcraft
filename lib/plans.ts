@@ -69,13 +69,13 @@ export const PAPER_STYLE_COUNT = 4;
  * competitors offer.
  */
 export function freeAiPhrase(): string {
-  const n = FREE_LIMITS.aiGenerationsPerMonth;
+  const n: number = FREE_LIMITS.aiGenerationsPerMonth;
   return `${n} AI receipt generation${n === 1 ? "" : "s"} a month`;
 }
 
 /** "3 fonts · 1 paper style" — counted, not typed out. */
 export function freeStylingPhrase(): string {
-  const f = FREE_FONTS.length;
+  const f: number = FREE_FONTS.length;
   return `${f} font${f === 1 ? "" : "s"} · 1 paper style`;
 }
 
