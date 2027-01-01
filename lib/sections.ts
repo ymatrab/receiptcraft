@@ -146,6 +146,7 @@ export interface FooterSection extends BaseSection {
 export interface BarcodeSection extends BaseSection {
   type: "barcode";
   value: string;
+  customValue?: boolean; // typed by hand, so it stops following the receipt number
   showText?: boolean;
 }
 export interface QrSection extends BaseSection {
@@ -388,7 +389,7 @@ const SERVICE_PROFILES: ReceiptProfile[] = [
 
 /** Build a fresh, generic receipt document for "start from scratch". */
 export function blankDoc(): ReceiptDoc {
-  return buildBlank(todayISO(), nowHHMM(), randomReceiptNumber(), randomReceiptNumber());
+  return buildBlank(todayISO(), nowHHMM(), randomReceiptNumber());
 }
 
 /**
@@ -400,14 +401,13 @@ export function blankDoc(): ReceiptDoc {
  * to fill these in on the client.
  */
 export function blankDocSeed(): ReceiptDoc {
-  return buildBlank("", "", "", "");
+  return buildBlank("", "", "");
 }
 
 function buildBlank(
   date: string,
   time: string,
-  receiptNumber: string,
-  barcodeValue: string
+  receiptNumber: string
 ): ReceiptDoc {
   const d: RuleStyle = "dashed";
   return {
@@ -442,7 +442,7 @@ function buildBlank(
       },
       { id: uid(), type: "payment", divider: d, method: "Card", cardType: "Credit", cardLastFour: "1234", showCardAuth: true },
       { id: uid(), type: "message", align: "center", text: "Thank you for your business!" },
-      { id: uid(), type: "barcode", align: "center", value: barcodeValue, showText: true },
+      { id: uid(), type: "barcode", align: "center", value: receiptNumber, showText: true },
     ],
   };
 }
@@ -460,6 +460,21 @@ export const PRESETS = [
   { id: "invoice", label: "🧾 Paid invoice" },
 ] as const;
 export type PresetId = (typeof PRESETS)[number]["id"];
+
+/** The receipt number printed on the receipt, if it has a date & time section with one. */
+export function receiptNumberOf(sections: Section[]): string | undefined {
+  for (const s of sections) {
+    if (s.type === "datetime" && s.receiptNumber !== undefined) return s.receiptNumber;
+  }
+  return undefined;
+}
+
+/** Barcodes carry the receipt number, unless their value was typed by hand. */
+export function syncBarcodes(sections: Section[]): Section[] {
+  const value = receiptNumberOf(sections);
+  if (value === undefined) return sections;
+  return sections.map((s) => (s.type === "barcode" && !s.customValue ? { ...s, value } : s));
+}
 
 /** Generic, non-brand starting layouts for the builder. */
 export function presetDoc(id: PresetId): ReceiptDoc {
@@ -505,11 +520,12 @@ export function presetDoc(id: PresetId): ReceiptDoc {
   }
 
   if (id === "retail") {
+    const receiptNumber = randomReceiptNumber();
     return {
       settings: base,
       sections: [
         { id: uid(), type: "header", align: "center", divider: dash, storeName: "Your Store", address: "123 Market St\nCity, ST 00000", phone: "(555) 123-4567" },
-        { id: uid(), type: "datetime", align: "left", divider: dash, date: todayISO(), time: nowHHMM(), receiptNumber: randomReceiptNumber() },
+        { id: uid(), type: "datetime", align: "left", divider: dash, date: todayISO(), time: nowHHMM(), receiptNumber },
         { id: uid(), type: "twocol", divider: "none", flow: true, rows: [{ label: "Store #", value: "1042" }, { label: "Reg", value: "3" }, { label: "Cashier", value: "Alex" }] },
         {
           id: uid(),
@@ -529,7 +545,7 @@ export function presetDoc(id: PresetId): ReceiptDoc {
         },
         { id: uid(), type: "payment", divider: dash, method: "Card", cardType: "Credit", cardLastFour: "4821", showCardAuth: true },
         { id: uid(), type: "message", align: "center", divider: "none", text: "Thank you for shopping with us!" },
-        { id: uid(), type: "barcode", align: "center", divider: "none", value: randomReceiptNumber(), showText: true },
+        { id: uid(), type: "barcode", align: "center", divider: "none", value: receiptNumber, showText: true },
       ],
     };
   }

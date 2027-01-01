@@ -29,9 +29,11 @@ import {
   newSection,
   presetDoc,
   PRESETS,
+  receiptNumberOf,
   RECEIPT_LABELS,
   SECTION_LABEL,
   SPACING_DEFAULTS,
+  syncBarcodes,
   WIDTH_PRESETS,
   type ReceiptLabelKey,
 } from "@/lib/sections";
@@ -483,10 +485,10 @@ export default function SectionBuilder() {
 
   const patchSection = (id: string, patch: Record<string, unknown>) => {
     markEdited();
-    setDoc((d) => ({
-      ...d,
-      sections: d.sections.map((s) => (s.id === id ? ({ ...s, ...patch } as Section) : s)),
-    }));
+    setDoc((d) => {
+      const sections = d.sections.map((s) => (s.id === id ? ({ ...s, ...patch } as Section) : s));
+      return { ...d, sections: "receiptNumber" in patch ? syncBarcodes(sections) : sections };
+    });
   };
 
   const removeSection = (id: string) => {
@@ -496,7 +498,10 @@ export default function SectionBuilder() {
 
   const addSection = (type: SectionType) => {
     markEdited();
-    setDoc((d) => ({ ...d, sections: [...d.sections, newSection(type, d.settings.currency)] }));
+    setDoc((d) => {
+      const sections = [...d.sections, newSection(type, d.settings.currency)];
+      return { ...d, sections: type === "barcode" || type === "datetime" ? syncBarcodes(sections) : sections };
+    });
     setShowAdd(false);
   };
 
@@ -1218,7 +1223,8 @@ export default function SectionBuilder() {
       case "barcode":
         return (
           <div className="space-y-3">
-            <TextField label="Value" defaultValue={s.value} onChange={(v) => patchSection(s.id, { value: v })} />
+            {/* Uncontrolled input: the key remounts it when the receipt number, and so the value, changes. */}
+            <TextField key={receiptNumberOf(doc.sections)} label="Value" defaultValue={s.value} onChange={(v) => patchSection(s.id, { value: v, customValue: true })} />
             <div className="flex items-center justify-between">
               <span className="text-sm text-slate-700">Show value text</span>
               <Toggle checked={s.showText ?? true} onChange={(c) => patchSection(s.id, { showText: c })} />
