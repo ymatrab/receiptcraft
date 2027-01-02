@@ -12,8 +12,6 @@ import type { PaperFinish, ReceiptData } from "@/lib/types";
 import { docFromReceiptData } from "@/lib/sections";
 import ReceiptDocPaper from "@/components/receipt/ReceiptDocPaper";
 import ReceiptAnatomy from "@/components/home/ReceiptAnatomy";
-import ComparisonTable from "@/components/comparison/ComparisonTable";
-import { MAKECEPEIT, COMPETITORS, PRICING_AS_OF, ALTERNATIVE_COUNT } from "@/lib/comparisons";
 
 const DEMO_RECEIPT: ReceiptData = {
   businessName: "Daily Grind Coffee Co.",
@@ -375,7 +373,11 @@ export default function HomePage() {
           wrapper is a flex column and the hero, brands and templates sections
           take negative `order`, so the two pickers follow the hero. Phones
           since 2026-11-23; desktop since 2026-11-24, where they sat at 3,706
-          and 4,319px on a 1366x768 laptop. The HTML order never changes. */}
+          and 4,319px on a 1366x768 laptop. The HTML order never changes.
+          2026-12-28: the business-type templates come first and the store
+          row second, because the page now leads with small businesses and
+          freelancers; the rival comparison table left this page (it stays on
+          /alternatives). */}
       <div className="flex flex-col">
       {/* ===== HERO ===== */}
       <section className="bg-grid relative -order-3 overflow-hidden">
@@ -397,27 +399,27 @@ export default function HomePage() {
           <div className="flex flex-col">
             <p className="order-first inline-flex items-center self-start gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              Free to build · {BRAND_COUNT} brand templates · No sign-up to
-              download
+              Free to build · Live preview · No sign-up to download
             </p>
             <h1 className="order-first mt-5 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-              Receipt templates &amp;{" "}
+              Receipts for your{" "}
               <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
-                store receipt generators
+                small business or freelance work
               </span>
             </h1>
             <p className="order-first mt-5 max-w-xl text-lg leading-relaxed text-slate-600">
-              Pick one of {TEMPLATE_COUNT} receipt templates for your business
-              or {BRAND_COUNT} store layouts, customize items, tax and payment
-              details with a live preview, then download as a PDF or PNG.
-              Starting from a blank receipt? Use the{" "}
+              Give a customer or client a clear, itemized receipt for a sale,
+              a service you delivered, rent or a payment you received. Add your
+              business name, items, tax and payment method, watch the live
+              preview update, then download a PDF or PNG. Start from a blank
+              page in the{" "}
               <Link
                 href="/create"
                 className="font-medium text-indigo-600 underline underline-offset-2 hover:text-indigo-700"
               >
                 receipt maker
-              </Link>
-              .
+              </Link>{" "}
+              or pick one of {TEMPLATE_COUNT} templates for your trade.
             </p>
 
             <HomeAiGenerator />
@@ -451,12 +453,12 @@ export default function HomePage() {
             </p>
             <dl className="mt-10 grid max-w-md grid-cols-3 gap-6">
               <div>
-                <dt className="text-2xl font-bold text-slate-900">{BRAND_COUNT}</dt>
-                <dd className="mt-0.5 text-sm text-slate-500">Brand templates</dd>
-              </div>
-              <div>
                 <dt className="text-2xl font-bold text-slate-900">{TEMPLATE_COUNT}</dt>
                 <dd className="mt-0.5 text-sm text-slate-500">Business templates</dd>
+              </div>
+              <div>
+                <dt className="text-2xl font-bold text-slate-900">{PAPER_STYLE_COUNT}</dt>
+                <dd className="mt-0.5 text-sm text-slate-500">Paper styles</dd>
               </div>
               <div>
                 <dt className="text-2xl font-bold text-slate-900">$0</dt>
@@ -727,7 +729,7 @@ export default function HomePage() {
       </section>
 
       {/* ===== BRAND RECEIPTS ===== */}
-      <section className="-order-2 py-14 sm:py-20" aria-labelledby="brands-heading">
+      <section className="-order-1 py-14 sm:py-20" aria-labelledby="brands-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <Eyebrow>Brand templates</Eyebrow>
@@ -797,7 +799,7 @@ export default function HomePage() {
 
       {/* ===== TEMPLATES ===== */}
       <section
-        className="-order-1 border-t border-slate-100 bg-slate-50/60 py-14 sm:py-20"
+        className="-order-2 border-t border-slate-100 bg-slate-50/60 py-14 sm:py-20"
         aria-labelledby="templates-heading"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -910,61 +912,6 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      {/* ===== COMPARISON ===== */}
-      <section
-        className="border-t border-slate-100 bg-slate-50/60 py-14 sm:py-20"
-        aria-labelledby="compare-heading"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <Eyebrow>Compared</Eyebrow>
-            <h2
-              id="compare-heading"
-              className="mt-2 text-3xl font-bold tracking-tight text-slate-900"
-            >
-              How {SITE.name} compares to other receipt makers
-            </h2>
-            <p className="mt-3 text-lg text-slate-600">
-              Three well-known alternatives, on the ten things people
-              actually choose between. ✓ = yes, ~ = partial, ✕ = no.
-            </p>
-          </div>
-
-          <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
-            <ComparisonTable
-              columns={[
-                { name: `${MAKECEPEIT.name} (us)`, cells: MAKECEPEIT.cells, highlight: true },
-                ...COMPETITORS.slice(0, 3).map((c) => ({ name: c.name, cells: c.cells })),
-              ]}
-            />
-          </div>
-
-          <p className="mt-4 text-xs text-slate-500">
-            Feature and pricing details verified as of {PRICING_AS_OF}. Competitor
-            plans change — check their sites for current terms.
-          </p>
-
-          <div className="mt-8">
-            <Link
-              href="/alternatives"
-              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 transition-colors hover:text-indigo-700"
-            >
-              See the full comparison of {ALTERNATIVE_COUNT} receipt generators
-              <svg
-                aria-hidden="true"
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5-5 5M6 12h12" />
-              </svg>
-            </Link>
-          </div>
         </div>
       </section>
 

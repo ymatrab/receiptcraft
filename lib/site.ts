@@ -12,7 +12,12 @@ export const SITE = {
   // same ones). The home moves to "receipt templates" (~12,100/mo, nobody owns
   // it; /templates sits at p75) plus the store-generator catalogue, and passes
   // "receipt maker" to /create as anchor text from the hero.
-  tagline: "Makecepeit — Receipt Templates & Store Receipt Generators",
+  // 2026-12-28: the store-generator framing is what the December 2026 core
+  // update demoted (2 Dec: 19,316 impressions; 20–26 Dec: about 72 a day). The
+  // home now leads with receipts for small businesses and freelancers; /create
+  // keeps "receipt maker" through the hero link, and store pages stay linked
+  // lower on the page.
+  tagline: "Makecepeit — Receipts for Small Businesses & Freelancers",
   // The default meta description lives in lib/counts.ts as SITE_DESCRIPTION,
   // because it quotes the real brand count and this module is imported by client
   // components — importing the catalogue here would ship it to the browser.

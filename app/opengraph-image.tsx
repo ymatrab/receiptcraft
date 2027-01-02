@@ -1,5 +1,4 @@
 import { ImageResponse } from "next/og";
-import { BRAND_COUNT } from "@/lib/counts";
 
 export const alt = "Makecepeit — Free Receipt Maker";
 export const size = { width: 1200, height: 630 };
@@ -46,10 +45,10 @@ export default function OpenGraphImage() {
             Make a receipt online
           </div>
           <div style={{ marginTop: 28, color: "#c7d2fe", fontSize: 30, lineHeight: 1.4 }}>
-            {/* One interpolated string, not a mixed array: Satori (next/og)
-                renders text children only as strings, and a bare number child
-                throws during build. */}
-            {`Free to build · ${BRAND_COUNT} brand templates · PDF & PNG`}
+            {/* One plain string, not a mixed array: Satori (next/og) renders
+                text children only as strings. 2026-12-28: no store count, to
+                match the home page's small-business framing. */}
+            {"For small businesses & freelancers · Live preview · PDF & PNG"}
           </div>
         </div>
 

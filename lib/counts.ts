@@ -27,4 +27,7 @@ export const TEMPLATE_COUNT = TEMPLATES.length;
  *
  * Kept under ~160 chars so it doesn't truncate in SERPs.
  */
-export const SITE_DESCRIPTION = `Free receipt templates and ${BRAND_COUNT} store receipt generators — customize every field in a live preview, then download a PDF or PNG with no account needed.`;
+// 2026-12-28: leads with small businesses and freelancers, names no store and
+// no store count, and says plainly that the free download carries a watermark.
+export const SITE_DESCRIPTION =
+  "Receipts for small businesses and freelancers: a sale, a service, rent or a payment received. Build it with a live preview and download free with a watermark.";
