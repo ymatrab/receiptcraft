@@ -4033,7 +4033,7 @@ const ALL_TEMPLATES: ReceiptTemplate[] = [
       {
         question: "Can I make a replacement receipt instead?",
         answer:
-          "Not for an expense claim. Use a missing receipt form, which says plainly that the receipt is missing. A recreated receipt submitted as if it were the original would misrepresent the document.",
+          "Not for an expense claim. A receipt made here does not replace the original. The honest route is your company's missing receipt form, which says plainly that the receipt is missing, with your card statement line attached.",
       },
     ],
     defaults: {

@@ -260,6 +260,8 @@ const REWORKED: Readonly<Record<string, string>> = {
   "/templates/towing-receipt": "2026-12-24",
   "/templates/cash-receipt": "2026-12-24",
   "/templates/airline-receipt": "2026-12-24",
+  // 2026-12-29: the replacement-receipt FAQ answer no longer says "recreated receipt".
+  "/templates/missing-receipt-form": "2026-12-29",
 };
 const reworked = (path: string): string | null => REWORKED[path] ?? null;
 const lostSpokes = (slug: string) =>
