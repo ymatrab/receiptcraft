@@ -128,7 +128,7 @@ export async function generateJson(
   config: AiConfig,
   system: string,
   prompt: string,
-  schema: object
+  schema: Record<string, unknown>
 ): Promise<unknown> {
   switch (config.provider) {
     case "google":
@@ -159,7 +159,7 @@ function parseJson(text: string, provider: string): unknown {
 }
 
 // --- Anthropic (Claude) -----------------------------------------------------
-async function generateAnthropic(config: AiConfig, system: string, prompt: string, schema: object) {
+async function generateAnthropic(config: AiConfig, system: string, prompt: string, schema: Record<string, unknown>) {
   // The SDK defaults to a 10-minute timeout and 2 retries, so a stalled Claude
   // could hold the request for half an hour on its own. Failover across
   // providers is the retry that matters here, so this one gets a single shot on

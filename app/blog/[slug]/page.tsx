@@ -216,7 +216,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) return { title: "Post not found" };
-  const description = fitSeoDescription(post.seoDescription ?? post.excerpt, { neutral: true });
+  const description = fitSeoDescription(post.seoDescription ?? post.excerpt ?? "", { neutral: true });
   // Setting openGraph here replaces the root metadata's openGraph wholesale, so
   // `images: undefined` did not fall back to the site image — it emitted a
   // summary_large_image card with no image at all. About 136 of 172 posts were
