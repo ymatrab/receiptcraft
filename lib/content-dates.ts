@@ -210,10 +210,15 @@ const CLEANUP_UPDATED = "2026-12-24";
 // Pages whose own text was rewritten in the same project, by path. Add a page
 // here on the day its new text goes live.
 const REWORKED: Readonly<Record<string, string>> = {
-  "/templates/retail-store": "2026-12-24",
+  // 2026-12-28: "recreated receipt" wording removed: the restaurant FAQ, and
+  // the card-number section on grocery-store, pharmacy, retail-store and
+  // clothing-store-receipt. Visible text changed on these five only.
+  "/templates/pharmacy": "2026-12-28",
+  "/templates/clothing-store-receipt": "2026-12-28",
+  "/templates/retail-store": "2026-12-28",
   "/templates/vat-receipt": "2026-12-24",
   "/templates/rent-receipt-ontario": "2026-12-24",
-  "/templates/grocery-store": "2026-12-24",
+  "/templates/grocery-store": "2026-12-28",
   "/templates/bill-format": "2026-12-24",
   "/templates/superbill": "2026-12-24",
   "/templates/billing-statement": "2026-12-24",
@@ -229,7 +234,7 @@ const REWORKED: Readonly<Record<string, string>> = {
   "/templates/rent-receipt": "2026-12-24",
   "/templates/oil-change-receipt": "2026-12-24",
   "/templates/gas-station": "2026-12-24",
-  "/templates/restaurant": "2026-12-24",
+  "/templates/restaurant": "2026-12-28",
   "/templates/veterinary-receipt": "2026-12-24",
   "/templates/donation-receipt": "2026-12-24",
   "/templates/taxi": "2026-12-24",
